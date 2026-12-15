@@ -16,13 +16,13 @@ Cada paso empieza solo con el permiso de la persona que trabaja. Tras cada paso:
 |---|---|---|
 | 0 | Lectura de enunciado, E1–E3, Tema6–8 y prácticas. Resumen en `CLAUDE.md` | Hecho |
 | 1 | Mapa de pantallas: `entrega4/mapa_pantallas.md` | Hecho |
-| 2 | Wireframes para Figma: `entrega4/wireframes_figma.md` | Especificación hecha. Falta dibujar en Figma |
+| 2 | Wireframes: especificación (`entrega4/wireframes_figma.md`) y dibujo en Figma | Especificación hecha. Dibujo en Figma en curso |
 | 3 | Plan de evaluación | Pendiente |
 | 4 | Prototipo QML | Pendiente |
 | 5 | Cambios tras la evaluación | Pendiente |
 | 6 | Documento de la entrega | Pendiente |
 
-**Paso 2. Wireframes para Figma.** Archivo `entrega4/wireframes_figma.md`. Para cada pantalla, una especificación que se pueda dibujar rápido en Figma: marco de 1920x1080, rejilla, bloques con tamaño y posición, textos de ejemplo en español, solo grises (baja fidelidad). Aparte, la lista de transiciones del prototipo de Figma (qué elemento → a qué marco), para probar con usuarios sobre un prototipo navegable. Después **el grupo dibuja en Figma** (las personas, no el asistente).
+**Paso 2. Wireframes para Figma.** Archivo `entrega4/wireframes_figma.md`. Para cada pantalla, una especificación que se pueda dibujar rápido en Figma: marco de 1920x1080, rejilla, bloques con tamaño y posición, textos de ejemplo en español, solo grises (baja fidelidad). Aparte, la lista de transiciones del prototipo de Figma (qué elemento → a qué marco), para probar con usuarios sobre un prototipo navegable. Después **Claude Code dibuja en Figma** los 24 marcos y las transiciones según la especificación (decisión de Kyrylo, 2026-12-15). El grupo revisa el dibujo y lo corrige si hace falta. Se declara en el uso de IA.
 
 **Paso 3. Plan de evaluación con ≥3 usuarios.** En español: tareas de la prueba (de los casos de uso de E2 y del escenario anómalo), métricas (éxito, tiempo, errores, comentarios), protocolo corto y cuestionario (por ejemplo SUS, Tema8). Plantilla de la tabla de resultados. **La prueba la hacen las personas del grupo. Los resultados no se inventan.**
 

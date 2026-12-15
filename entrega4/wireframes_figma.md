@@ -166,6 +166,7 @@ Cuando el panel se abre, el mapa se estrecha y se centra en el dron. La telemetr
 - Arriba del panel: «Paso n de 3» 18 px G4 en `828, 176`.
 - El vídeo pequeño se queda en `48, 640` y «Cambiar vista» en `448, 800`.
 - Los botones del mapa pasan a `724, 176` para quedar dentro del mapa estrecho.
+- El contenido del mapa se escala al 60 % (739 × 427 px) y se coloca en `12, 40` dentro del mapa, encima del vídeo pequeño. Así casa, P1, P2 y toda la ruta se ven siempre. Las etiquetas de batería de los destinos van a 18 px, sin escalar.
 
 ### F07b · Alarma activa (ALM-01, paso 1 de 3)
 Copia de F07a con el panel abierto. Banda «Alarma alta». Tarjeta «Batería» en variante alarma. En el mapa, junto a cada destino: «Casa: no llega», «P1: 15 %» (ejemplo), «P2: 22 %».
