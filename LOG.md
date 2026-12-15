@@ -60,7 +60,7 @@
 - Segunda revisión de Kyrylo de «Vuelo»: sin «Cambiar vista», «Reconocer» en el panel de alarma (no en la banda), vídeo más alto con la alarma (480 × 432), geovalla = límite discontinuo de la zona permitida alrededor de todo el mapa, F07a en modo MANUAL. Pendiente: si los mandos siguen activos en manual y qué hace «Pausar».
 - Tercera revisión de Kyrylo de «Vuelo»: geovalla solo alrededor de la ruta (P1 y P2 dentro, sin tapar vídeo ni telemetría). Mando «Pausar» pasa a «Hover» (y «Salir de hover»), activo en modo manual. Alarma en dos pasos: F07b solo «Reconocer», F07b2 acción, batería, destino recomendado y «Elegir destino».
 - Figma: dibujados también F00, F01, F01-I, F02 (sin «Inicio» ni «Cerrar sesión», misión en curso) y F10. Total dibujado: 13 de 24 marcos. Al dibujar F11a–F11d se alcanzó el límite de llamadas del MCP de Figma (plan Starter). Faltan F11a–F11d, F14a–F14c, F15a–F15d y las transiciones del prototipo.
-- Cierre de la segunda sesión de Kyrylo (2026-12-15). Hecho: paso 2 de E4, especificación de wireframes (24 marcos) y 13 marcos dibujados en Figma, con tres rondas de revisión de «Vuelo». Siguiente: terminar los 11 marcos del inspector y las transiciones cuando el MCP de Figma vuelva a funcionar. Prompt de traspaso: `traspaso/2026-12-15_kyrylo_2.md`.
+- Cierre de la segunda sesión de Kyrylo (2026-12-15). Hecho: paso 2 de E4, especificación de wireframes (24 marcos) y 13 marcos dibujados en Figma, con tres rondas de revisión de «Vuelo». Siguiente: terminar los 11 marcos del inspector y las transiciones cuando el MCP de Figma vuelva a funcionar. Prompt de traspaso: `traspaso/2026-12-15_kyrylo_2.md` (borrado después, lo sustituye `_4`).
 
 ## 2026-12-15 (tarde) · Kyrylo · plugin local de Figma
 - El MCP de Figma (plan Starter) tiene un límite de llamadas al mes. Para no esperar, se escribe un plugin local en `entrega4/plugin_figma/`. Dibuja F11a–F11d, F14a–F14c, F15a–F15d y crea las transiciones y los flujos CU1–CU4.
@@ -75,7 +75,7 @@
 - Recorrer el prototipo con clics no se pudo hacer. El modo Play de Figma no acepta clics del asistente si Figma no está delante. Kyrylo pidió no ocupar toda la pantalla. Se añade al plugin una verificación: lee las transiciones que hay en Figma, las compara con la tabla del apartado 5 (46 transiciones) y recorre cada flujo desde su inicio. (Hecha más tarde, ver la sesión de la noche.)
 - Decisión de Kyrylo: el asistente hace commit y push solo cuando él lo pide, no tras cada paso.
 - Asistente: Claude Code (Kyrylo). Plugin de Figma (dibujo de 11 marcos, transiciones, correcciones y verificación) y revisión de los marcos con capturas.
-- Cierre de la tercera sesión de Kyrylo (2026-12-15). Prompt de traspaso: `traspaso/2026-12-15_kyrylo_3.md`.
+- Cierre de la tercera sesión de Kyrylo (2026-12-15). Prompt de traspaso: `traspaso/2026-12-15_kyrylo_3.md` (borrado después, lo sustituye `_4`).
 
 ## 2026-12-15 (noche) · Kyrylo · revisión de Kyrylo como usuario
 Kyrylo es piloto y fue usuario entrevistado en E1. Revisó los marcos y dio su opinión como usuario. Todo se hizo con el plugin y se comprobó en Figma con capturas.
