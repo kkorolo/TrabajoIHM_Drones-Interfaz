@@ -41,3 +41,4 @@ Versión en español de `LOG.md`.
 - Decisión: coordinadora de E4 Alejandra Franco. Fecha límite viernes 18.12.
 - Decisión: sin reparto de roles ni plan por días. Se trabaja por turnos: aviso en el chat del grupo al empezar y al terminar, `git pull` antes y `git push` después.
 - Decisión: todos los textos de Figma y del programa en español. Los archivos .md se duplican en español (`*.es.md`) para que el equipo trabaje con ellos en su Claude Code. README en español.
+- Paso 1 de E4: mapa de pantallas en `entrega4/mapa_pantallas.md`. 16 pantallas a partir de 28 contenedores de E3: los contenedores en paralelo (») van en la misma pantalla y los pasos cortos (P09–P12, I03–I04, I06, I08) en un panel lateral o un diálogo. Barra de estado común con el modo. Prioridad en Figma: 1, 2, 7, 11, 14, 15.
