@@ -29,6 +29,8 @@ Este archivo vale para cualquier asistente. Codex llega aquí desde `AGENTS.md`.
 - Cada persona usa su asistente: Kyrylo, Isaac y Luisa usan Claude Code. Alejandra usa Codex (ChatGPT Plus).
 
 ## Prompt de traspaso (al final de cada sesión)
+- Las personas no usan git a mano. El asistente hace `git pull` al empezar y commit + `git push` tras cada paso.
+- Cuando la persona dice «cierra la sesión», el asistente actualiza `LOG.md`, `UROKY.md` y `BACKLOG.md`, escribe el prompt de traspaso, hace push y le da el prompt.
 - El asistente escribe `traspaso/AAAA-MM-DD_nombre.md` en español y se lo da a quien ha trabajado. Esa persona lo manda al chat del grupo. La siguiente persona lo pega en su asistente (Claude Code o Codex) y empieza a trabajar sin más.
 - El prompt no depende de ninguna herramienta concreta. No cita herramientas propias de un asistente (por ejemplo, conectores de Figma).
 - El prompt se basta solo. Incluye:
@@ -71,7 +73,7 @@ Este archivo vale para cualquier asistente. Codex llega aquí desde `AGENTS.md`.
 - `traspaso/`: prompts de traspaso entre sesiones.
 - `docs/`: enunciado del proyecto, PDF de E1–E3, `practicas/sesi_n_1`…`sesi_n_9` (prácticas de Qt: PDF y código). `docs/teoria/` (Tema4–Tema8) no se sube a GitHub.
 - `prototipo_qml/`: código del prototipo QML de E4 (vacía por ahora).
-- Figma baja fidelidad: https://www.figma.com/design/6ByJg2DvFKEdYnrBuQ6hVm/Untitled?node-id=1-2 (marco `mainScreen` 1920x1080).
+- Figma baja fidelidad: https://www.figma.com/design/6ByJg2DvFKEdYnrBuQ6hVm/Drones_Interfaz (marco `mainScreen` 1920x1080).
 
 ## Qt
 - Equipo de Kyrylo: Qt 6.12.0 (macOS arm64), Qt Creator 20.0.2, Qt Design Studio. Faltan Qt Location y Qt Positioning (hacen falta para E5).

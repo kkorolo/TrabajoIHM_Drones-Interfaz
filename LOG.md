@@ -46,3 +46,4 @@
 - Guía rápida de una página para el grupo: `guia/Guia_rapida.pdf` (fuente: `guia/Guia_rapida.html`).
 - Asistente: Claude Code (Kyrylo). Configuración del repositorio, archivos .md, mapa de pantallas y guía rápida.
 
+- Guía rápida reescrita para personas, sin comandos de git: el asistente hace pull y push. Frase para cerrar: «cierra la sesión». Enlace de Figma actualizado (archivo «Drones_Interfaz»).

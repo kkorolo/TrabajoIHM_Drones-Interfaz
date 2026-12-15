@@ -26,7 +26,7 @@ Mientras alguien trabaja, nadie toca su parte.
 - `prototipo_qml/`: prototipo navegable de la entrega 4.
 
 ## Figma
-Prototipo de baja fidelidad: https://www.figma.com/design/6ByJg2DvFKEdYnrBuQ6hVm/Untitled?node-id=1-2
+Prototipo de baja fidelidad: https://www.figma.com/design/6ByJg2DvFKEdYnrBuQ6hVm/Drones_Interfaz
 
 ## Compilar
 Se añadirá con el prototipo QML (Qt 6, qmake, Qt Creator).

@@ -15,37 +15,34 @@ td:first-child { width: 28%; font-weight: 600; }
 .box { border: 2px solid #111; padding: 6px 9px; margin-top: 10px; }
 </style></head><body>
 <h1>Guía rápida: cómo trabajar en el proyecto</h1>
-<p class="sub">IHM · Estación de tierra para un dron de inspección · Repositorio: github.com/kkorolo/TrabajoIHM_Drones-Interfaz</p>
+<p class="sub">IHM · Estación de tierra para un dron de inspección · Grupo: Isaac, Kyrylo, Alejandra y Luisa</p>
 
 <h2>1. Cada vez que trabajes</h2>
 <ol>
 <li><b>Avisa en el chat del grupo</b> de que empiezas. Trabaja una persona cada vez. Si alguien está trabajando, no toques su parte.</li>
-<li><b>Baja lo último:</b> <code>git pull</code>. La primera vez: <code>git clone https://github.com/kkorolo/TrabajoIHM_Drones-Interfaz.git</code></li>
-<li><b>Pega en tu asistente</b> (Claude Code o Codex) el prompt de traspaso más reciente de la carpeta <code>traspaso/</code> o del chat. Con eso ya sabe todo el contexto.</li>
-<li><b>Trabaja.</b> Al terminar cada paso: commit con un mensaje corto y <code>git push</code>.</li>
-<li><b>Al terminar la sesión,</b> pide a tu asistente que actualice <code>LOG.md</code>, <code>UROKY.md</code> y <code>BACKLOG.md</code> y que escriba el nuevo prompt de traspaso. Haz push.</li>
-<li><b>Avisa en el chat</b> de que has terminado, qué has hecho y manda el prompt de traspaso.</li>
+<li><b>Abre tu asistente</b> (Claude Code o Codex) <b>y pega el último prompt de traspaso</b> que se mandó al chat. Con eso ya conoce el proyecto y sabe qué toca hacer. Él se encarga de bajar y subir los cambios a GitHub.</li>
+<li><b>Trabaja con él paso a paso.</b> Lee lo que propone antes de aceptarlo. Tú decides, él ayuda.</li>
+<li><b>Al terminar, escríbele «cierra la sesión».</b> Apunta lo hecho, sube todo y te da el nuevo prompt de traspaso.</li>
+<li><b>Avisa en el chat</b> de que has terminado, cuenta qué has hecho en dos líneas y manda el prompt de traspaso.</li>
 </ol>
 
 <h2>2. Reglas</h2>
 <ul>
-<li>Todo en <b>español</b>: documentos, textos de Figma y de QML, comentarios del código y archivos .md.</li>
+<li>Todo en <b>español</b>: documentos, textos de las pantallas en Figma y en el programa.</li>
 <li>Frases cortas con punto. Sin punto y coma.</li>
-<li>No inventes requisitos ni datos. Si algo no está en nuestras entregas, márcalo <code>[Por confirmar]</code> y pregunta en el chat.</li>
-<li>Cada decisión de la interfaz se justifica con un requisito, un escenario o una prueba con usuarios.</li>
-<li>No se copia QGroundControl. No se suben carpetas <code>build*/</code> ni archivos <code>*.user</code>.</li>
-<li><b>Uso de IA:</b> apunta en <code>LOG.md</code> qué asistente has usado y para qué. Hace falta para la declaración de cada entrega.</li>
+<li>No inventes requisitos ni datos. Si algo no está en nuestras entregas, pregunta en el chat.</li>
+<li>Cada decisión de diseño tiene que poder explicarse con un requisito, un escenario o una prueba con usuarios. En la defensa nos lo preguntan a cada uno.</li>
+<li>No se copia QGroundControl ni ninguna otra aplicación.</li>
+<li>Los resultados de las pruebas con usuarios son reales. No se inventan.</li>
 </ul>
 
-<h2>3. Qué hay en el repositorio</h2>
+<h2>3. Dónde está cada cosa</h2>
 <table>
-<tr><td>CLAUDE.md</td><td>Contexto y reglas. Lo leen Claude Code y Codex (Codex lo encuentra desde AGENTS.md).</td></tr>
-<tr><td>LOG.md · UROKY.md · BACKLOG.md</td><td>Qué se ha hecho y decidido · lecciones · tareas abiertas.</td></tr>
-<tr><td>traspaso/</td><td>Prompts para seguir el trabajo. El más reciente es el que vale.</td></tr>
-<tr><td>entrega4/</td><td>Documentos de la entrega 4. Empieza por <code>mapa_pantallas.md</code>.</td></tr>
-<tr><td>prototipo_qml/</td><td>Prototipo navegable en QML (Qt 6, qmake, Qt Creator).</td></tr>
-<tr><td>docs/</td><td>Enunciado, entregas 1–3 y prácticas. No hace falta releerlo: CLAUDE.md lo resume.</td></tr>
+<tr><td>Figma</td><td>Un solo archivo para todos: figma.com/design/6ByJg2DvFKEdYnrBuQ6hVm/Drones_Interfaz</td></tr>
+<tr><td>GitHub</td><td>github.com/kkorolo/TrabajoIHM_Drones-Interfaz. Ahí está todo el trabajo y el historial.</td></tr>
+<tr><td>Chat del grupo</td><td>Avisos de inicio y fin, y los prompts de traspaso.</td></tr>
+<tr><td>Entrega 4</td><td>Mapa de pantallas, especificación para Figma y prototipo QML. El asistente sabe dónde están.</td></tr>
 </table>
 
-<div class="box"><b>Entrega 4 (Prototipos):</b> viernes 18-12-2026. Coordinadora: Alejandra Franco. Figma (un solo archivo para todos): figma.com/design/6ByJg2DvFKEdYnrBuQ6hVm</div>
+<div class="box"><b>Entrega 4 (Prototipos):</b> viernes 18-12-2026. Coordinadora: Alejandra Franco.</div>
 </body></html>
