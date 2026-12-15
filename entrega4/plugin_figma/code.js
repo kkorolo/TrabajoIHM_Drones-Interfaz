@@ -236,9 +236,9 @@ function dibujarF14() {
   ['Alta', 'Media', 'Baja'].forEach((s, i) => inst(i === 0 ? pri : sec, pc, 16 + i * 156, 344, 140, 48, s).name = 'Prioridad ' + s);
   txt(pc, 'Coordenadas: 39,48 N · 0,34 O (ejemplo)', 16, 416, 20, G5, false);
   txt(pc, 'Hora: 10:31 (ejemplo)', 16, 448, 20, G5, false);
-  txt(pc, 'Comentario', 16, 468, 18, G4, false);
-  rect(pc, 'Campo comentario', 16, 496, 732, 120, G0, G3, 2);
-  inst(sec, pc, 16, 632, 296, 56, 'Guardar comentario');
+  txt(pc, 'Comentario', 16, 496, 18, G4, false);
+  rect(pc, 'Campo comentario', 16, 524, 732, 120, G0, G3, 2);
+  inst(sec, pc, 16, 660, 296, 56, 'Guardar comentario');
   inst(pri, pc, 388, 808, 360, 72, 'Generar informe');
   return ids;
 }
@@ -416,7 +416,8 @@ async function transiciones() {
   await clic('F07d', 'Cancelar', 'F07c');
   await trasEspera('F07e', 5, 'F02');
   await clic('F07e', 'Abortar y elegir otro destino', 'F07c');
-  await clic('F07h', 'Foto', 'F07i');
+  // La foto se hace con la emisora (no hay botón «Foto»). A los 5 s en hover se simula la foto guardada.
+  await trasEspera('F07h', 5, 'F07i');
   await clic('F07h', 'Salir de hover', 'F07a');
   await clic('F07i', 'Salir de hover', 'F07a');
 
@@ -454,11 +455,91 @@ async function transiciones() {
 
   // Puntos de inicio de los flujos
   const inicios = [['CU1 · La batería no alcanza', 'F01'], ['CU2 · Hallazgo en vuelo', 'F07a'],
-    ['CU3 · Dar acceso', 'F01-I'], ['CU4 · Revisión e informe', 'F01-I']];
+    ['CU3 y CU4 · Inspectora (dar acceso, revisión e informe)', 'F01-I']]; // un marco solo puede iniciar un flujo
   const lista = [];
   for (const [nombre, c] of inicios) { const f = marco(c); if (f) lista.push({ nodeId: f.id, name: nombre }); }
   try { figma.currentPage.flowStartingPoints = lista; }
   catch (e) { informe.push('No puedo crear los puntos de inicio: ' + e.message); }
+}
+
+
+// ---------- Verificación de las transiciones ----------
+// Lee las transiciones que hay de verdad en Figma (no las que el plugin cree haber puesto),
+// las compara con la tabla del apartado 5 de wireframes_figma.md y recorre cada flujo.
+const ESPERADAS = [
+  ['F01', 'Entrar', 'F02'], ['F01-I', 'Entrar', 'F10'],
+  ['F02', 'Volver al vuelo', 'F07a2'], ['F02', 'Elegir misión', 'F00'], ['F02', 'Registro de eventos', 'F00'],
+  ['F02', 'Histórico de vuelos', 'F00'], ['F00', 'Volver', 'ATRÁS'],
+  ['F10', 'Inspecciones', 'F11a'], ['F10', 'Histórico de revisiones', 'F00'], ['F10', 'Registro de eventos', 'F00'],
+  ['F07a2', '(espera)', 'F07b'],
+  ['F07a', 'Hover', 'F07h'], ['F07a', 'Aterrizar ya', 'F07d'], ['F07a', 'Volver a casa', 'F07e'],
+  ['F07b', 'Reconocer', 'F07b2'], ['F07b2', 'Elegir destino', 'F07c'],
+  ['F07c', 'Aterrizar aquí', 'F07d'], ['F07c', 'Volver', 'F07b2'],
+  ['F07d', 'Confirmar', 'F07e'], ['F07d', 'Cancelar', 'F07c'],
+  ['F07e', '(espera)', 'F02'], ['F07e', 'Abortar y elegir otro destino', 'F07c'],
+  ['F07h', '(espera)', 'F07i'], ['F07h', 'Salir de hover', 'F07a'], ['F07i', 'Salir de hover', 'F07a'],
+  ['F11a', 'Dar acceso', 'F11b'], ['F11a', 'Abrir', 'F14a'], ['F11a', 'Nueva inspección', 'F00'], ['F11d', 'Abrir', 'F14a'],
+  ['F11b', 'Siguiente', 'F11c'], ['F11b', 'Cancelar', 'F11a'], ['F11c', 'Confirmar', 'F11d'], ['F11c', 'Atrás', 'F11b'],
+  ['F14a', 'Alta (4)', 'F14b'], ['F14b', 'Marcador 4', 'F14c'], ['F14b', 'Todas (12)', 'F14a'], ['F14c', 'Todas (12)', 'F14a'],
+  ['F14c', 'Generar informe', 'F15a'], ['F15a', 'Pasar a firmar', 'F15b'], ['F15a', 'Volver a la revisión', 'F14c'],
+  ['F15b', 'Caja de firma', 'F15c'], ['F15b', 'Atrás', 'F15a'], ['F15c', 'Atrás', 'F15a'],
+  ['F15c', 'Exportar PDF y JSON', 'F15d'], ['F15d', 'Ir al histórico', 'F00'], ['F15d', 'Cerrar', 'F11a']
+];
+const FLUJOS = [
+  ['CU1', 'F01', ['F02', 'F07a2', 'F07b', 'F07b2', 'F07c', 'F07d', 'F07e']],
+  ['CU2', 'F07a', ['F07h', 'F07i']],
+  ['CU3 y CU4', 'F01-I', ['F10', 'F11a', 'F11b', 'F11c', 'F11d', 'F14a', 'F14b', 'F14c', 'F15a', 'F15b', 'F15c', 'F15d']]
+];
+
+function codigo(n) { return n ? n.name.split(' ')[0] : '?'; }
+function etiqueta(n, F) {
+  if (n === F) return '(espera)';
+  const t = n.type === 'TEXT' ? n : (n.findOne ? n.findOne(x => x.type === 'TEXT') : null);
+  return t ? t.characters : n.name;
+}
+function verificar(pagina) {
+  const lineas = [];
+  const marcos = pagina.children.filter(n => n.type === 'FRAME' && /^F\d/.test(n.name));
+  const porId = {}; marcos.forEach(f => porId[f.id] = f);
+  const reales = []; // [desde, etiqueta, hacia, nombreDelNodo]
+  for (const F of marcos) {
+    const nodos = [F].concat(F.findAll(n => n.reactions && n.reactions.length > 0));
+    for (const n of nodos) {
+      for (const r of (n.reactions || [])) {
+        for (const a of (r.actions || (r.action ? [r.action] : []))) {
+          if (!a) continue;
+          let hacia = null;
+          if (a.type === 'BACK') hacia = 'ATRÁS';
+          else if (a.type === 'NODE' && a.destinationId) hacia = codigo(porId[a.destinationId]) || '?';
+          if (hacia) reales.push([codigo(F), etiqueta(n, F), hacia, n.name]);
+        }
+      }
+    }
+  }
+  // 1) Transiciones de la tabla que faltan en Figma
+  const faltan = ESPERADAS.filter(([d, e, h]) =>
+    !reales.some(r => r[0] === d && r[2] === h && (r[1] === e || r[3] === e || r[3] === 'Botón ' + e)));
+  lineas.push('Transiciones en Figma: ' + reales.length + ' · de la tabla: ' + ESPERADAS.length + ' · faltan: ' + faltan.length);
+  faltan.forEach(([d, e, h]) => lineas.push('  FALTA ' + d + ' «' + e + '» → ' + h));
+  // 2) Transiciones que van a un sitio distinto del de la tabla
+  for (const r of reales) {
+    const mismo = ESPERADAS.filter(([d, e]) => d === r[0] && (r[1] === e || r[3] === 'Botón ' + e));
+    if (mismo.length && !mismo.some(x => x[2] === r[2]))
+      lineas.push('  DISTINTO ' + r[0] + ' «' + r[1] + '» → ' + r[2] + ' (tabla: ' + mismo.map(x => x[2]).join(', ') + ')');
+  }
+  // 3) Recorrido de cada flujo desde su inicio
+  const aristas = {};
+  reales.forEach(([d, , h]) => { if (h !== 'ATRÁS') (aristas[d] = aristas[d] || new Set()).add(h); });
+  for (const [nombre, inicio, necesarios] of FLUJOS) {
+    const vistos = new Set([inicio]), cola = [inicio];
+    while (cola.length) { const x = cola.shift(); for (const y of (aristas[x] || [])) if (!vistos.has(y)) { vistos.add(y); cola.push(y); } }
+    const noLlega = necesarios.filter(m => !vistos.has(m));
+    lineas.push('Flujo ' + nombre + ' desde ' + inicio + ': ' + (noLlega.length ? 'NO llega a ' + noLlega.join(', ') : 'llega a todos sus marcos (' + necesarios.length + ')'));
+  }
+  // 4) Puntos de inicio
+  const fsp = pagina.flowStartingPoints || [];
+  lineas.push('Puntos de inicio: ' + fsp.map(p => p.name + ' → ' + codigo(porId[p.nodeId])).join(' · '));
+  return lineas;
 }
 
 // ---------- Programa principal ----------
@@ -472,6 +553,55 @@ async function main() {
   [barC, pri, sec, dis] = await Promise.all(['13:18', '13:2', '13:4', '13:6'].map(i => figma.getNodeByIdAsync(i)));
   if (!barC || !pri || !sec || !dis) throw new Error('Faltan los componentes (barra 13:18, botones 13:2, 13:4, 13:6)');
 
+  // Barra de estado: «Cerrar sesión» no cabe en una línea en el botón de 140 px.
+  // Se bajan los dos botones («Inicio» y «Cerrar sesión») a 16 px en el componente, sin salto de línea, y se centran.
+  for (const t of barC.findAll(n => n.type === 'TEXT' && (n.characters === 'Cerrar sesión' || n.characters === 'Inicio'))) {
+    await figma.loadFontAsync(t.fontName);
+    t.fontSize = 16;
+    t.textAutoResize = 'WIDTH_AND_HEIGHT';
+    const p = t.parent;
+    if (p && p.layoutMode === 'NONE') { t.x = (p.width - t.width) / 2; t.y = (p.height - t.height) / 2; }
+  }
+
+  // F07c «Elegir destino»: la opción elegida (P2) se marca con fondo oscuro y texto blanco,
+  // igual que los filtros elegidos, para que se vea mejor (revisión de Kyrylo).
+  const f07c = pagina.children.find(n => n.name.startsWith('F07c '));
+  const elegida = f07c && f07c.findOne(n => n.name === 'Opción P2 · llega con 22 %');
+  if (elegida) {
+    elegida.fills = [g(G5)];
+    for (const t of elegida.findAll(n => n.type === 'TEXT')) {
+      await figma.loadFontAsync(t.fontName);
+      t.fills = [g(G0)];
+    }
+  } else informe.push('No encuentro la opción P2 en F07c');
+
+  // Marcos con la alarma de batería (F07b–F07e): la batería es 30 % y para volver hacen falta 41 %.
+  // Antes la barra de estado, la telemetría y la barra PNR decían 64 % (revisión de Kyrylo).
+  for (const c of ['F07b', 'F07b2', 'F07c', 'F07d', 'F07e']) {
+    const F = pagina.children.find(n => n.type === 'FRAME' && n.name.startsWith(c + ' '));
+    if (!F) { informe.push('No encuentro ' + c + ' para la batería'); continue; }
+    const barra = F.findOne(n => n.type === 'INSTANCE' && n.name === 'Barra de estado');
+    if (barra) barra.setProperties({ 'Batería#13:14': 'Batería 30 %' });
+    for (const t of F.findAll(n => n.type === 'TEXT' && (n.characters === '64 %' || n.characters === '64 % · 14 min'))) {
+      await figma.loadFontAsync(t.fontName);
+      t.characters = '30 %';
+    }
+    const pnr = F.findOne(n => n.name === 'Barra PNR (sobre el mapa)');
+    if (pnr) {
+      const W = pnr.width;
+      const resto = pnr.findOne(n => n.name === 'Batería restante');
+      if (resto) resto.resize(Math.round(W * 0.30), resto.height);
+      const marca = pnr.findOne(n => n.name === 'Marca PNR');
+      if (marca) marca.x = Math.round(W * 0.41) - 2;
+      for (const t of pnr.findAll(n => n.type === 'TEXT')) {
+        await figma.loadFontAsync(t.fontName);
+        if (t.characters === 'Batería 64 %') t.characters = 'Batería 30 %';
+        else if (t.characters === 'PNR') t.x = Math.round(W * 0.41) + 8;
+        else if (t.characters.startsWith('Margen para volver')) t.characters = 'Faltan 11 % para volver';
+      }
+    } else informe.push('Sin barra PNR en ' + c);
+  }
+
   // Borrar lo que dibujó este plugin antes (también restos a medias de F11 hechos con el MCP).
   for (const n of [...pagina.children]) {
     if (/^(F11|F14|F15|F07a2) /.test(n.name) || n.name === 'F15z Informe del plugin' || /^F1[145][a-d]/.test(n.name)) n.remove();
@@ -481,8 +611,10 @@ async function main() {
   await transiciones();
 
   // Informe en la página, para ver los avisos sin abrir la consola.
+  const ver = verificar(pagina);
   const rep = txt(pagina, 'Informe del plugin · ' + new Date().toLocaleString('es-ES') + '\n' +
-    (informe.length ? informe.join('\n') : 'Sin avisos'), 0, 5120, 24, G5, false, 1920);
+    (informe.length ? informe.join('\n') : 'Sin avisos') + '\n\nVerificación de las transiciones\n' + ver.join('\n'),
+    0, 5120, 24, G5, false, 1920);
   rep.name = 'F15z Informe del plugin';
   figma.viewport.scrollAndZoomIntoView(Object.values(nuevos));
   return Object.keys(nuevos).length;

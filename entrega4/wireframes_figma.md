@@ -156,7 +156,7 @@ Los marcos F07 ya están dibujados en Figma. Esta es la descripción de lo dibuj
 | Geovalla | Rectángulo discontinuo de 4 px en `1060, 376, 740 × 536` alrededor de la ruta, con P1 y P2 dentro | Límite de la zona permitida. No entra en el vídeo ni en la telemetría. Etiqueta «Geovalla · zona permitida» arriba a la derecha. Fuera del límite no se puede volar |
 | Telemetría sobre el mapa | `32, 152, 1856 × 88` | Siete datos en cajas de 192 × 88 (blanco al 92 %): Posición GPS, Altitud, Velocidad, Batería (14 min), Enlace, Satélites, Misión |
 | Brújula | `656, 152, 400 × 88` | En el centro de la fila de telemetría. Escala S · 210 · 240 · O · 300 con puntero y «245°». Sustituye a la tarjeta «Rumbo». Diseño propio, no copia otra aplicación |
-| Barra PNR sobre el mapa | `32, 256, 1856 × 40` | Batería restante, marca «PNR», «Margen para volver: 26 %» |
+| Barra PNR sobre el mapa | `32, 256, 1856 × 40` | Batería restante, marca «PNR», «Margen para volver: 26 %». En los marcos con la alarma de batería (F07b–F07e): batería 30 %, marca PNR en 41 % y «Faltan 11 % para volver» (la barra de estado y la telemetría también dicen 30 %) |
 | Vídeo | `200, 504, 768 × 432` | Grande, sobre el mapa, hacia el centro. Sin «Cambiar vista»: la cámara se cambia con el botón de abajo o con la emisora. Con el panel de alarma abierto pasa a `520, 504, 480 × 432` |
 | Mandos | `32, 968` · tres de 296 × 96 | «Hover» (o «Salir de hover» si el dron ya está en hover), «Volver a casa», «Aterrizar ya». Activos también en modo manual |
 | Orden y estado | `968, 968, 452 × 96` | Orden enviada y estado confirmado |
@@ -276,6 +276,11 @@ En Figma: pestaña Prototype. Acción «On click → Navigate to», animación �
 | CU2 · Hallazgo en vuelo | F07a | Pausar, hacer la foto, reanudar |
 | CU3 · Dar acceso | F01-I | Dar acceso a Javier a «Peñaltar» durante 72 h |
 | CU4 · Revisión e informe | F01-I | Filtrar alta, abrir el bloque 4, comentar, generar, firmar y exportar |
+
+**Cambios al montarlo en Figma (plugin, 2026-12-15).**
+- Un marco solo puede iniciar un flujo. Por eso CU3 y CU4 son un solo flujo, «CU3 y CU4 · Inspectora», que empieza en F01-I.
+- La espera de 5 s hacia la alarma va en una copia de F07a, el marco F07a2 (solo CU1). F02 «Volver al vuelo» lleva a F07a2. Así CU2, que empieza en F07a, no salta a la alarma.
+- En F07h no hay botón «Foto», porque la foto se hace con la emisora. F07h pasa a F07i tras una espera de 5 s.
 
 ### Lista de transiciones
 | Desde | Elemento | Disparador | Hacia |

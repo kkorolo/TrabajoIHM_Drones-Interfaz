@@ -65,5 +65,14 @@
 ## 2026-12-15 (tarde) · Kyrylo · plugin local de Figma
 - El MCP de Figma (plan Starter) tiene un límite de llamadas al mes. Para no esperar, se escribe un plugin local en `entrega4/plugin_figma/`. Dibuja F11a–F11d, F14a–F14c, F15a–F15d y crea las transiciones y los flujos CU1–CU4.
 - Para el flujo CU1 se añade la copia «F07a2» de F07a con una espera de 5 s hacia la alarma. Así CU2 no salta a la alarma.
-- Falta: importarlo y ejecutarlo en Figma de escritorio, y revisar el resultado.
-- Asistente: Claude Code (Kyrylo). Código del plugin de Figma.
+- Kyrylo importó el plugin en Figma de escritorio y lo ejecutó varias veces. Están los 24 marcos y F07a2. El informe del plugin no da avisos.
+- Primera ejecución, 2 avisos corregidos: F07h no tiene botón «Foto» (la foto se hace con la emisora), así que F07h pasa a F07i tras una espera de 5 s. Un marco solo puede iniciar un flujo en Figma, así que CU3 y CU4 son un solo flujo «CU3 y CU4 · Inspectora» desde F01-I.
+- Correcciones tras la revisión de Kyrylo:
+  - F14c: el rótulo «Comentario» tapaba la hora. Se ha bajado.
+  - Componente «Barra de estado»: «Inicio» y «Cerrar sesión» a 16 px, en una línea. Antes «Cerrar sesión» ocupaba dos líneas.
+  - F07c: la opción elegida (P2) tiene fondo oscuro y texto blanco, como los filtros elegidos.
+  - F07b–F07e: la batería es 30 % en la barra de estado, la telemetría y la barra PNR. La barra PNR tiene la marca en el 41 % y el texto «Faltan 11 % para volver». Antes decían 64 % y «Margen para volver: 26 %», en contradicción con la alarma. Apuntado en `wireframes_figma.md`.
+- Recorrer el prototipo con clics no se pudo hacer. El modo Play de Figma no acepta clics del asistente si Figma no está delante. Kyrylo pidió no ocupar toda la pantalla. Se añade al plugin una verificación: lee las transiciones que hay en Figma, las compara con la tabla del apartado 5 (46 transiciones) y recorre cada flujo desde su inicio. **Pendiente:** ejecutar el plugin y leer la «Verificación de las transiciones» en el informe (debajo de los marcos).
+- Decisión de Kyrylo: el asistente hace commit y push solo cuando él lo pide, no tras cada paso.
+- Asistente: Claude Code (Kyrylo). Plugin de Figma (dibujo de 11 marcos, transiciones, correcciones y verificación) y revisión de los marcos con capturas.
+- Cierre de la tercera sesión de Kyrylo (2026-12-15). Prompt de traspaso: `traspaso/2026-12-15_kyrylo_3.md`.

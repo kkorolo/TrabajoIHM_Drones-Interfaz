@@ -59,3 +59,13 @@
 - Cada cambio de diseño que contradice E2 o E3 se apunta en el momento (tabla «antes, ahora, motivo»). Así el apartado «Cambios» de la entrega sale solo.
 - El MCP de Figma en el plan Starter tiene un límite de llamadas. Para un prototipo grande hay que agrupar el trabajo en pocas llamadas o tener un plan de reserva (el grupo dibuja con la especificación).
 
+## 2026-12-15 — plugin de Figma
+- Cuando una herramienta tiene un límite (el MCP de Figma en el plan Starter), se busca otra vía con lo que ya hay. El código que se mandaba al MCP sirve casi igual como plugin local de Figma. Sin límite y se repite con una tecla.
+- Un plugin que se ejecuta muchas veces tiene que borrar primero lo que dibujó antes. Si no, cada ejecución deja copias.
+- El plugin escribe su informe en la propia página de Figma. Así los avisos se leen en una captura, sin abrir la consola.
+- Figma no deja que una espera («After delay») valga solo en un flujo, ni que un marco inicie dos flujos. Se resuelve con una copia del marco (F07a2) y con un flujo común para la inspectora.
+- Los datos de ejemplo tienen que ser coherentes en todo el marco. Si la alarma dice 30 %, la barra de estado, la telemetría y la barra PNR también. Un número que no cuadra confunde en la prueba.
+- Lo elegido se marca igual en todas las pantallas: fondo oscuro y texto blanco (filtros, opción de destino).
+- Comprobar en la captura el estado real, no el que se espera. Una edición que «no dio error» puede no haberse aplicado (un `cd` que falló, un plugin que no se volvió a ejecutar).
+- El asistente no puede pulsar en el modo Play de Figma desde segundo plano. Para comprobar un prototipo sin tomar la pantalla, se comprueban las transiciones con código: lo que existe en Figma contra la tabla de la especificación, y el recorrido de cada flujo.
+- Preguntar a la persona cómo quiere trabajar con git. Kyrylo quiere push solo cuando lo pide.
