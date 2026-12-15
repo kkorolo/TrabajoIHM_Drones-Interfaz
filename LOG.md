@@ -44,3 +44,5 @@
 ## 2026-12-15
 - E3 здано. Старт E4 (Prototipos) у Claude Code. Створено CONTEXTO_PROYECTO.md (контекст для Claude Code) і entrega4/MASTER_PROMPT_ClaudeCode.md. Кирило дасть Claude Code 10 PDF практичних для рівня Qt.
 - Налаштовано Git: remote origin = kkorolo/TrabajoIHM_Drones-Interfaz, доступ є. Перший pull/push робить Claude Code. Далі E4 ведемо в Claude Code локально.
+- Claude Code, налаштування: `git pull --allow-unrelated-histories`, `.gitignore` (build*/, *.user, .DS_Store, docs/teoria/), перший коміт і push. Figma MCP працює (фрейм `mainScreen` 1920x1080, порожній). Посилання на Figma low-fi додано в CLAUDE.md.
+- Крок 0 E4: прочитано завдання, E1–E3, Tema6–8, практичні S1–S9 (PDF + код). Рівень Qt описано Кирилу. Чекаємо відповіді на уточнювальні питання перед кроком 1.
