@@ -1,0 +1,6 @@
+build*/
+*.user
+.DS_Store
+docs/teoria/
+.qtcreator/
+CMakeLists.txt.user*
