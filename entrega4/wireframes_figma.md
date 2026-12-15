@@ -151,12 +151,13 @@ Los marcos F07 ya están dibujados en Figma. Esta es la descripción de lo dibuj
 | Bloque | Posición | Contenido |
 |---|---|---|
 | Barra de estado | `0, 0, 1920 × 64` | Sin «Inicio» ni «Cerrar sesión»: durante la misión no se sale del vuelo. Se vuelve a «Inicio» solo con el dron en tierra |
-| Banda de alarmas | `0, 64, 1920 × 72` | Un solo «Reconocer», en la banda. «+1 alarma» indica cuántas alarmas activas más hay |
-| Mapa | `0, 136, 1920 × 816` · G2 | Ocupa todo el ancho. Ruta, geovalla, P1, P2, casa y dron en la mitad derecha (escala 0,8). Botones «+», «−», «Centrar en el dron» en `1832, 312` |
+| Banda de alarmas | `0, 64, 1920 × 72` | Prioridad y mensaje de la alarma. «+1 alarma» indica cuántas alarmas activas más hay. Sin botón: «Reconocer» está en el panel de alarma |
+| Mapa | `0, 136, 1920 × 816` · G2 | Ocupa todo el ancho. Ruta, P1, P2, casa y dron en la mitad derecha (escala 0,8). Botones «+», «−», «Centrar en el dron» en `1832, 312` |
+| Geovalla | Rectángulo discontinuo de 4 px en `16, 152, 1888 × 784` (todo el mapa) | Límite de la zona permitida. Etiqueta «Geovalla · zona permitida» abajo a la derecha. Fuera del límite no se puede volar |
 | Telemetría sobre el mapa | `32, 152, 1856 × 88` | Siete datos en cajas de 192 × 88 (blanco al 92 %): Posición GPS, Altitud, Velocidad, Batería (14 min), Enlace, Satélites, Misión |
 | Brújula | `656, 152, 400 × 88` | En el centro de la fila de telemetría. Escala S · 210 · 240 · O · 300 con puntero y «245°». Sustituye a la tarjeta «Rumbo». Diseño propio, no copia otra aplicación |
 | Barra PNR sobre el mapa | `32, 256, 1856 × 40` | Batería restante, marca «PNR», «Margen para volver: 26 %» |
-| Vídeo | `200, 504, 768 × 432` | Grande, sobre el mapa, hacia el centro. «Cambiar vista» dentro, arriba a la derecha. Con el panel de alarma abierto pasa a `520, 720, 384 × 216` |
+| Vídeo | `200, 504, 768 × 432` | Grande, sobre el mapa, hacia el centro. Sin «Cambiar vista»: la cámara se cambia con el botón de abajo o con la emisora. Con el panel de alarma abierto pasa a `520, 504, 480 × 432` |
 | Mandos | `32, 968` · tres de 296 × 96 | «Pausar» (o «Reanudar»), «Volver a casa», «Aterrizar ya» |
 | Orden y estado | `968, 968, 452 × 96` | Orden enviada y estado confirmado |
 | Cámara | `1436, 968, 452 × 96` | Un solo botón: «Cambiar a cámara fija» o «Cambiar a cámara de grabación». Pitch, zoom y foto se manejan con la emisora |
@@ -165,9 +166,9 @@ Los marcos F07 ya están dibujados en Figma. Esta es la descripción de lo dibuj
 
 | Marco | Contenido |
 |---|---|
-| F07a · Vuelo normal | Banda «Sin alarmas». Modo AUTOMÁTICO |
-| F07b · Alarma activa | Banda alta. Modo «GUIADO · hover». Panel: «ALTA 10:42», título de 34 px «La batería no alcanza para volver», caja «Dron parado en hover», caja oscura «ACCIÓN · Elegir dónde aterrizar» (30 px), «Batería 30 % · hacen falta 41 %», botón «Elegir destino». Sin causa ni consecuencia repetidas. En el mapa: «Casa: no llega», «P1: 15 %», «P2: 22 %». Batería de la telemetría marcada «ALTA» |
-| F07b2 · Alarma reconocida | Igual que F07b con la banda «RECONOCIDA 10:43» |
+| F07a · Vuelo normal | Banda «Sin alarmas». Modo MANUAL (el piloto lleva el dron con la emisora). Estado: «vuelo manual» |
+| F07b · Alarma activa | Banda alta. Modo «GUIADO · hover». Panel: «ALTA 10:42», título de 34 px «La batería no alcanza para volver», caja «Dron parado en hover», caja oscura «ACCIÓN · Elegir dónde aterrizar» (30 px), «Batería 30 % · hacen falta 41 %», botón «Reconocer» y botón «Elegir destino». Sin causa ni consecuencia repetidas. En el mapa: «Casa: no llega», «P1: 15 %», «P2: 22 %». Batería de la telemetría marcada «ALTA» |
+| F07b2 · Alarma reconocida | Igual que F07b. La banda dice «RECONOCIDA 10:43» y el botón del panel pasa a «Reconocida 10:43» deshabilitado |
 | F07c · Elegir destino | Paso 2 de 3. Cuatro opciones de 440 × 80 (P2 recomendado, P1, Casa no viable, aterrizar aquí). «Volver» y «Aterrizar aquí» |
 | F07d · Confirmar aterrizaje | Paso 3 de 3. Destino, distancia, batería a la llegada. «Confirmar» en `48, 672` (otra posición que «Aterrizar aquí»). «Cancelar» |
 | F07e · Maniobra en curso | Modo GUIADO. Estados Regreso · Aterrizando · Aterrizado, orden y estado, última posición, «Abortar y elegir otro destino». Vídeo con cámara fija. Línea discontinua del dron a P2 |
@@ -293,7 +294,7 @@ En Figma: pestaña Prototype. Acción «On click → Navigate to», animación �
 | F07a | «Pausar» | Clic | F07h |
 | F07a | «Aterrizar ya» | Clic | F07d |
 | F07a | «Volver a casa» | Clic | F07e |
-| F07b | «Reconocer» (banda) | Clic | F07b2 |
+| F07b | «Reconocer» (panel) | Clic | F07b2 |
 | F07b, F07b2 | «Elegir destino» | Clic | F07c |
 | F07c | «Aterrizar aquí» | Clic | F07d |
 | F07c | «Volver» | Clic | F07b2 |
@@ -322,7 +323,7 @@ En Figma: pestaña Prototype. Acción «On click → Navigate to», animación �
 | F15d | «Ir al histórico» | Clic | F00 |
 | F15d | «Cerrar» | Clic | F11a |
 
-«Cambiar a cámara fija», «Cambiar vista», los botones del mapa y el campo de comentario no navegan. En la prueba se mira si la persona los encuentra.
+«Cambiar a cámara fija», los botones del mapa y el campo de comentario no navegan. En la prueba se mira si la persona los encuentra.
 
 ## 6. Puntos débiles de este diseño
 
@@ -348,12 +349,12 @@ Estos cambios se apartan de E2 o E3. Hay que explicarlos en el apartado «Cambio
 | Cámara | La estación ajusta pitch, zoom y hace la foto (E3 P13, E2 CU2) | La estación solo cambia entre cámara fija y de grabación. Pitch, zoom y foto se hacen con la emisora | Pulsar botones en el portátil con el dron en vuelo no es realista |
 | Hover con la alarma | El dron sigue la misión mientras el piloto decide (E2 CU1). Hover automático solo con geovalla (ALM-06) | Con una alarma alta el dron pasa a hover y la interfaz lo dice («Dron parado en hover», modo «GUIADO · hover») | Decisión de Kyrylo: el piloto lleva la misión y el dron se para ante una alarma |
 | Texto de la alarma | Causa, consecuencia, acción, hora y posición (E3 P09, ISA-18.2) | Título (la causa), estado del dron, acción destacada y batería. Sin repetir la causa | Menos texto, reacción más rápida |
-| Botones de la alarma | «Reconocer» en la banda y en el panel. «Abrir asistente» | Un solo «Reconocer» (banda). «Elegir destino» en lugar de «Abrir asistente» | Un botón por acción. Nombre que dice lo que hace |
+| Botones de la alarma | «Reconocer» en la banda y en el panel. «Abrir asistente» | Un solo «Reconocer», grande, en el panel de alarma. «Elegir destino» en lugar de «Abrir asistente» | En la banda el botón era pequeño. Un botón por acción, con un nombre que dice lo que hace |
 | Rumbo | Tarjeta «Rumbo» | Brújula en el centro de la telemetría | Se lee de un vistazo |
 | Disposición | Mapa y telemetría en columnas | Mapa en todo el ancho, telemetría, brújula, PNR y vídeo grande encima | Ver el mapa y el vídeo mientras se vuela |
 | Barra de estado en vuelo | «Inicio» y «Cerrar sesión» | Sin esos botones | Cerrar sesión con el dron en vuelo es peligroso |
+| Geovalla | Zona prohibida: la alarma salta al entrar (E3 ALM-06 «Dentro de zona prohibida») | Límite de la zona permitida, discontinuo, alrededor de todo el mapa. La alarma salta al salir del límite | Se vuela dentro de la geovalla. Hay que cambiar el texto de ALM-06 |
+| Modo en vuelo | Modo automático: el dron sigue la ruta (E3 4.1) | Modo MANUAL: el piloto lleva el dron con la emisora. Con una alarma alta, hover automático (modo «GUIADO · hover») | Decisión de Kyrylo |
 
-`[Por confirmar]` **Geovalla.** Kyrylo pide que la geovalla cubra todo el mapa. En E3 la geovalla es una zona prohibida (ALM-06 «Dentro de zona prohibida»). Hay que aclarar si se dibuja también el límite de la zona permitida alrededor de todo el mapa.
-
-`[Por confirmar]` **Modo durante la misión.** Kyrylo dice que el piloto lleva la misión, no el dron. En E3 el modo automático es «el dron sigue la ruta planificada» y en modo manual los mandos de la estación se deshabilitan. Hay que decidir qué modo se ve en F07a y qué hace «Pausar».
+`[Por confirmar]` **Mandos en modo manual.** En E3 los mandos de la estación se deshabilitan en modo manual. En F07a siguen activos. Falta decidir si se quedan activos y qué hace «Pausar» (¿pasa a hover?).
 
