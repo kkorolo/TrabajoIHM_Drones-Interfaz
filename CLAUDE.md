@@ -21,7 +21,7 @@
 1. Специфікація вимог, 15 % (інтерв'ю, ≥2 персони, скорочений Volere, конкуренти). **Здано.** PDF: `entrega1/final/`.
 2. Сценарії й задачі, 15 % (≥4 сценарії, 1 аномальний, HTA + таблиця помилок, casos de uso concretos). **Здано.** PDF: `entrega2/Entrega2_final_enviada.pdf`.
 3. Концептуальний дизайн, 15 % (об'єкти задач, діаграма вмісту за Stone et al. 2005, розподіл функцій, дизайн тривог). **Здано.**
-4. Прототипи, 15 % **В роботі (low-fi у Figma)** (low-fi з ≥3 користувачами, навігаційний QML без логіки).
+4. Прототипи, 15 % **В роботі (low-fi у Figma)** (low-fi з ≥3 користувачами, навігаційний QML без логіки). Дедлайн пт 2026-12-18. Координаторка E4: Alejandra Franco. Шаблону й рубрики немає, орієнтир Tema7 і Tema8. Figma-файл один на всю групу.
 5. Застосунок Qt Quick + C++ з симулятором, 30 % (симулятор не змінювати, історія тривог у файлі/SQLite, посібник, демо зі збоями, git-тег).
 - Захист індивідуальний, 10 %.
 - Використання ШІ дозволено, але треба задекларувати (інструмент і частини коду).
@@ -39,3 +39,4 @@
 - Інтерв'ю й персони: `entrevistas_final.md`.
 - Git: репозиторій https://github.com/kkorolo/TrabajoIHM_Drones-Interfaz (гілка main). Налаштовано 2026-12-15: pull, `.gitignore`, перший коміт і push зроблено. Прогрес пушимо в GitHub.
 - Figma low-fi: https://www.figma.com/design/6ByJg2DvFKEdYnrBuQ6hVm/Untitled?node-id=1-2 (фрейм `mainScreen` 1920x1080). Figma MCP працює.
+- Qt у Кирила: Qt 6.12.0 (macOS arm64), Qt Creator 20.0.2, Qt Design Studio. Є QtQuick, Controls, Charts, Multimedia, Sql. Немає Qt Location/Positioning і Qt Graphs. Збірка як у практичних: qmake (`.pro` + `.qrc`), перевірено тестовою збіркою 2026-12-15.
