@@ -61,3 +61,9 @@
 - Tercera revisión de Kyrylo de «Vuelo»: geovalla solo alrededor de la ruta (P1 y P2 dentro, sin tapar vídeo ni telemetría). Mando «Pausar» pasa a «Hover» (y «Salir de hover»), activo en modo manual. Alarma en dos pasos: F07b solo «Reconocer», F07b2 acción, batería, destino recomendado y «Elegir destino».
 - Figma: dibujados también F00, F01, F01-I, F02 (sin «Inicio» ni «Cerrar sesión», misión en curso) y F10. Total dibujado: 13 de 24 marcos. Al dibujar F11a–F11d se alcanzó el límite de llamadas del MCP de Figma (plan Starter). Faltan F11a–F11d, F14a–F14c, F15a–F15d y las transiciones del prototipo.
 - Cierre de la segunda sesión de Kyrylo (2026-12-15). Hecho: paso 2 de E4, especificación de wireframes (24 marcos) y 13 marcos dibujados en Figma, con tres rondas de revisión de «Vuelo». Siguiente: terminar los 11 marcos del inspector y las transiciones cuando el MCP de Figma vuelva a funcionar. Prompt de traspaso: `traspaso/2026-12-15_kyrylo_2.md`.
+
+## 2026-12-15 (tarde) · Kyrylo · plugin local de Figma
+- El MCP de Figma (plan Starter) tiene un límite de llamadas al mes. Para no esperar, se escribe un plugin local en `entrega4/plugin_figma/`. Dibuja F11a–F11d, F14a–F14c, F15a–F15d y crea las transiciones y los flujos CU1–CU4.
+- Para el flujo CU1 se añade la copia «F07a2» de F07a con una espera de 5 s hacia la alarma. Así CU2 no salta a la alarma.
+- Falta: importarlo y ejecutarlo en Figma de escritorio, y revisar el resultado.
+- Asistente: Claude Code (Kyrylo). Código del plugin de Figma.
