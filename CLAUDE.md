@@ -37,4 +37,5 @@
 - Завдання: `Proyecto de IHM interfaz de supervisión de un sistema automatizado.pdf`. Шаблон Volere: `template_es.pdf`.
 - Теорія: `teoria/Tema4…Tema8`.
 - Інтерв'ю й персони: `entrevistas_final.md`.
-- Git: репозиторій https://github.com/kkorolo/TrabajoIHM_Drones-Interfaz (гілка main, на GitHub уже є 1 коміт). Remote origin додано. Перший крок: `git pull origin main --allow-unrelated-histories`, `.gitignore`, перший коміт і push. Прогрес пушимо в GitHub.
+- Git: репозиторій https://github.com/kkorolo/TrabajoIHM_Drones-Interfaz (гілка main). Налаштовано 2026-12-15: pull, `.gitignore`, перший коміт і push зроблено. Прогрес пушимо в GitHub.
+- Figma low-fi: https://www.figma.com/design/6ByJg2DvFKEdYnrBuQ6hVm/Untitled?node-id=1-2 (фрейм `mainScreen` 1920x1080). Figma MCP працює.
