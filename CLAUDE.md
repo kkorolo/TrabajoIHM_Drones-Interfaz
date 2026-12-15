@@ -13,7 +13,7 @@ Este archivo vale para cualquier asistente. Codex llega aquí desde `AGENTS.md`.
 - **Todos los textos de los diseños (Figma) y del programa (QML) van en español.** Los comentarios del código también.
 - Todos los archivos .md del proyecto van solo en español.
 - Responde en el idioma de quien escribe. Con Kyrylo, en ucraniano. Con el resto del equipo, en español.
-- El avance se apunta en archivos .md: `LOG.md` (hechos y decisiones), `UROKY.md` (lecciones de cada sesión), `BACKLOG.md` (tareas abiertas). Al final de cada sesión se actualizan los tres.
+- El avance se apunta en archivos .md: `LOG.md` (hechos y decisiones), `LECCIONES.md` (lecciones de cada sesión), `BACKLOG.md` (tareas abiertas). Al final de cada sesión se actualizan los tres.
 - En los documentos de la asignatura no se usa punto y coma. Frases cortas con punto, para que el texto se lea como escrito por una persona.
 - Formatos compactos y simples. Sin formatos pesados (fichas Volere completas) ni jerga si no se piden.
 - Cuando alguien manda un borrador: corregir poco y mantener su estructura.
@@ -30,7 +30,7 @@ Este archivo vale para cualquier asistente. Codex llega aquí desde `AGENTS.md`.
 
 ## Prompt de traspaso (al final de cada sesión)
 - Las personas no usan git a mano. El asistente hace `git pull` al empezar y commit + `git push` tras cada paso.
-- Cuando la persona dice «cierra la sesión», el asistente actualiza `LOG.md`, `UROKY.md` y `BACKLOG.md`, escribe el prompt de traspaso, hace push y le da el prompt.
+- Cuando la persona dice «cierra la sesión», el asistente actualiza `LOG.md`, `LECCIONES.md` y `BACKLOG.md`, escribe el prompt de traspaso, hace push y le da el prompt.
 - El asistente escribe `traspaso/AAAA-MM-DD_nombre.md` en español y se lo da a quien ha trabajado. Esa persona lo manda al chat del grupo. La siguiente persona lo pega en su asistente (Claude Code o Codex) y empieza a trabajar sin más.
 - El prompt no depende de ninguna herramienta concreta. No cita herramientas propias de un asistente (por ejemplo, conectores de Figma).
 - El prompt se basta solo. Incluye:
@@ -68,7 +68,7 @@ Este archivo vale para cualquier asistente. Codex llega aquí desde `AGENTS.md`.
 - Cuestiones abiertas: no hay caso de uso de planificación de la misión en E2. El PDF final de E1 no tiene ID de requisitos (RF-01…). Las alarmas de altitud y desviación de la ruta se citan en «Cambios».
 
 ## Archivos
-- Raíz: `CLAUDE.md`, `LOG.md`, `UROKY.md`, `BACKLOG.md`, `README.md`.
+- Raíz: `CLAUDE.md`, `LOG.md`, `LECCIONES.md`, `BACKLOG.md`, `README.md`.
 - `entrega4/`: documentos de E4 (`mapa_pantallas.md`, paso 1).
 - `traspaso/`: prompts de traspaso entre sesiones.
 - `docs/`: enunciado del proyecto, PDF de E1–E3, `practicas/sesi_n_1`…`sesi_n_9` (prácticas de Qt: PDF y código). `docs/teoria/` (Tema4–Tema8) no se sube a GitHub.

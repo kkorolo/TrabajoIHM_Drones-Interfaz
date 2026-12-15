@@ -47,3 +47,5 @@
 - Asistente: Claude Code (Kyrylo). Configuración del repositorio, archivos .md, mapa de pantallas y guía rápida.
 
 - Guía rápida reescrita para personas, sin comandos de git: el asistente hace pull y push. Frase para cerrar: «cierra la sesión». Enlace de Figma actualizado (archivo «Drones_Interfaz»).
+- `UROKY.md` pasa a llamarse `LECCIONES.md` (nombre en español).
+- Cierre de la sesión de Kyrylo (2026-12-15). Hecho: configuración del repositorio, archivos .md en español, `AGENTS.md`, guía rápida, paso 1 de E4 (mapa de pantallas). Siguiente: paso 2 de E4 (especificación de wireframes y transiciones para Figma). Prompt de traspaso: `traspaso/2026-12-15_kyrylo.md`.

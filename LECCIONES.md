@@ -1,4 +1,4 @@
-# UROKY — lecciones de las sesiones
+# LECCIONES — lecciones de las sesiones
 
 ## 2026-11-27
 - **Se evalúa el proceso, no solo el código.** Entregas 1–4 (documentos y prototipos) = 60 %, aplicación = 30 %, defensa = 10 %. No se empieza por el QML: primero usuarios, requisitos y escenarios.
@@ -40,3 +40,9 @@
 - Antes de trabajar, comprobar que los archivos existen de verdad y que están descargados de iCloud.
 - Claude Code hace push con los permisos de git de quien lo usa. No hace falta gh. `git ls-remote origin` dice si hay acceso y si el repositorio está vacío.
 - En un grupo que trabaja por turnos, el aviso en el chat al empezar y al terminar sustituye al plan por días. `git pull` antes de empezar y `git push` al terminar evitan conflictos.
+- Un contenedor del diagrama de contenidos no es siempre una pantalla. Los contenedores en paralelo (») van en la misma pantalla. Los pasos cortos van en un panel lateral o un diálogo. Si no, un asistente de emergencia taparía los mandos.
+- El diagrama de contenidos no dice cómo se vuelve al inicio ni dónde se ve el modo. Hace falta una barra de estado común. El modo activo siempre visible (Tema8, confusión de modos).
+- Un prototipo de interfaz de supervisión enseña también los estados anómalos (modo manual, sin enlace, alarma), no solo el vuelo normal (Tema7).
+- Con varios asistentes de IA en el grupo, las reglas viven en un solo archivo (`CLAUDE.md`) y `AGENTS.md` solo remite a él. Dos copias de las reglas acaban siendo distintas.
+- Una guía para personas no lleva comandos. Lo técnico (git) lo hace el asistente. La persona decide y revisa.
+- Los nombres de archivo también en el idioma del equipo: `LECCIONES.md`, no `UROKY.md`.

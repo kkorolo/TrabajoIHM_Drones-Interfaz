@@ -18,7 +18,7 @@ Mientras alguien trabaja, nadie toca su parte.
 - `CLAUDE.md`: contexto y reglas del proyecto (para Claude Code y Codex).
 - `AGENTS.md`: punto de entrada para Codex. Remite a `CLAUDE.md`.
 - `LOG.md`: hechos y decisiones.
-- `UROKY.md`: lecciones aprendidas.
+- `LECCIONES.md`: lecciones aprendidas.
 - `BACKLOG.md`: tareas abiertas.
 - `entrega4/`: documentos de la entrega 4.
 - `traspaso/`: prompt para la siguiente persona que trabaje. Pégalo en tu Claude Code al empezar.
