@@ -23,7 +23,7 @@
 - [x] `MASTER_PROMPT_ClaudeCode.md` borrado. Sus pasos están en `entrega4/plan_E4.md`.
 - [x] Paso 1: mapa de pantallas (`entrega4/mapa_pantallas.md`, 2026-12-15).
 - [x] Paso 2: especificación de wireframes y transiciones (`entrega4/wireframes_figma.md`, 2026-12-15). Pantallas de prioridad alta y una versión simple de la 10, 24 marcos.
-- [ ] **Siguiente:** dibujar en Figma los 24 marcos de `wireframes_figma.md` y sus transiciones (lo hace el grupo).
+- [ ] **Siguiente:** terminar Figma. Hechos 13 de 24 marcos (F00, F01, F01-I, F02, F07a–F07i, F10). Faltan F11a–F11d, F14a–F14c, F15a–F15d y las transiciones. El MCP de Figma llegó al límite del plan Starter el 2026-12-15.
 - [ ] Prototipo de baja fidelidad en Figma (navegable), evaluado con ≥3 usuarios.
 - [ ] Prototipo navegable en QML sin lógica (qmake, Qt 6).
 - [ ] En el QML (paso 4), las variantes de «Vuelo» que no van en Figma: modo manual y sin enlace (ALM-03).
