@@ -46,3 +46,6 @@
 - Налаштовано Git: remote origin = kkorolo/TrabajoIHM_Drones-Interfaz, доступ є. Перший pull/push робить Claude Code. Далі E4 ведемо в Claude Code локально.
 - Claude Code, налаштування: `git pull --allow-unrelated-histories`, `.gitignore` (build*/, *.user, .DS_Store, docs/teoria/), перший коміт і push. Figma MCP працює (фрейм `mainScreen` 1920x1080, порожній). Посилання на Figma low-fi додано в CLAUDE.md.
 - Крок 0 E4: прочитано завдання, E1–E3, Tema6–8, практичні S1–S9 (PDF + код). Рівень Qt описано Кирилу. Чекаємо відповіді на уточнювальні питання перед кроком 1.
+- Qt у Кирила перевірено: 6.12.0 + Qt Creator 20.0.2, тестовий qmake-проєкт зібрався. Для E5 доставити Qt Location/Positioning.
+- Рішення Кирила: E4 координує Alejandra Franco, дедлайн пт 18.12. Розподіл ролей і план по днях від Claude відхилено. Працюємо по черзі: повідомлення в чат групи на початку й наприкінці, pull перед роботою, push після.
+- Рішення Кирила: усі тексти у Figma і в програмі іспанською. MD-файли дублюємо іспанською (`*.es.md`), щоб колеги-іспанці працювали з ними у своєму Claude Code. Додано README іспанською.
