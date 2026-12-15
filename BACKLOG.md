@@ -20,7 +20,7 @@
 - [ ] Todos los textos de Figma y QML en español.
 - [ ] Kyrylo: mandar al grupo `guia/Guia_rapida.pdf` y `traspaso/2026-12-15_kyrylo.md`.
 - [ ] Alejandra: conectar GitHub en ChatGPT para que Codex pueda trabajar con el repositorio.
-- [ ] Decidir si se borra `MASTER_PROMPT_ClaudeCode.md` (en ucraniano, sustituido por `traspaso/`).
+- [x] `MASTER_PROMPT_ClaudeCode.md` borrado. Sus pasos están en `entrega4/plan_E4.md`.
 - [x] Paso 1: mapa de pantallas (`entrega4/mapa_pantallas.md`, 2026-12-15).
 - [ ] **Siguiente:** paso 2, especificación de wireframes y transiciones para Figma (`entrega4/`). Kyrylo da permiso antes de empezar.
 - [ ] Prototipo de baja fidelidad en Figma (navegable), evaluado con ≥3 usuarios.

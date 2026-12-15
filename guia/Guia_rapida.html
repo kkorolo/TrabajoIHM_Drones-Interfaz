@@ -12,6 +12,7 @@ code { font-family: Menlo, Consolas, monospace; font-size: 9.3pt; background: #e
 table { border-collapse: collapse; width: 100%; font-size: 9.8pt; }
 td { border: 1px solid #aaa; padding: 3px 6px; vertical-align: top; }
 td:first-child { width: 28%; font-weight: 600; }
+.copy { border: 1.5px dashed #333; background: #f2f2f2; padding: 5px 8px; margin: 4px 0; font-family: Menlo, Consolas, monospace; font-size: 9.6pt; }
 .box { border: 2px solid #111; padding: 6px 9px; margin-top: 10px; }
 </style></head><body>
 <h1>Guía rápida: cómo trabajar en el proyecto</h1>
@@ -20,7 +21,9 @@ td:first-child { width: 28%; font-weight: 600; }
 <h2>1. Cada vez que trabajes</h2>
 <ol>
 <li><b>Avisa en el chat del grupo</b> de que empiezas. Trabaja una persona cada vez. Si alguien está trabajando, no toques su parte.</li>
-<li><b>Abre tu asistente</b> (Claude Code o Codex) <b>y pega el último prompt de traspaso</b> que se mandó al chat. Con eso ya conoce el proyecto y sabe qué toca hacer. Él se encarga de bajar y subir los cambios a GitHub.</li>
+<li><b>Abre tu asistente</b> (Claude Code o Codex), <b>copia esta frase y pégala:</b>
+<div class="copy">Continuamos el proyecto. Haz git pull, lee el último archivo de la carpeta traspaso/ y empieza el paso siguiente que dice.</div>
+La primera vez, pega antes el prompt de traspaso que se mandó al chat. El asistente baja y sube los cambios a GitHub por ti.</li>
 <li><b>Trabaja con él paso a paso.</b> Lee lo que propone antes de aceptarlo. Tú decides, él ayuda.</li>
 <li><b>Al terminar, escríbele «cierra la sesión».</b> Apunta lo hecho, sube todo y te da el nuevo prompt de traspaso.</li>
 <li><b>Avisa en el chat</b> de que has terminado, cuenta qué has hecho en dos líneas y manda el prompt de traspaso.</li>

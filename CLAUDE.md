@@ -69,7 +69,7 @@ Este archivo vale para cualquier asistente. Codex llega aquí desde `AGENTS.md`.
 
 ## Archivos
 - Raíz: `CLAUDE.md`, `LOG.md`, `LECCIONES.md`, `BACKLOG.md`, `README.md`.
-- `entrega4/`: documentos de E4 (`mapa_pantallas.md`, paso 1).
+- `entrega4/`: documentos de E4. `plan_E4.md` (pasos 0–6 y su estado), `mapa_pantallas.md` (paso 1).
 - `traspaso/`: prompts de traspaso entre sesiones.
 - `docs/`: enunciado del proyecto, PDF de E1–E3, `practicas/sesi_n_1`…`sesi_n_9` (prácticas de Qt: PDF y código). `docs/teoria/` (Tema4–Tema8) no se sube a GitHub.
 - `prototipo_qml/`: código del prototipo QML de E4 (vacía por ahora).
