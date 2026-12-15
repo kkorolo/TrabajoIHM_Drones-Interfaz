@@ -46,3 +46,16 @@
 - Con varios asistentes de IA en el grupo, las reglas viven en un solo archivo (`CLAUDE.md`) y `AGENTS.md` solo remite a él. Dos copias de las reglas acaban siendo distintas.
 - Una guía para personas no lleva comandos. Lo técnico (git) lo hace el asistente. La persona decide y revisa.
 - Los nombres de archivo también en el idioma del equipo: `LECCIONES.md`, no `UROKY.md`.
+
+## 2026-12-15 — wireframes y Figma
+- Un plan escrito por el asistente puede decir cosas que la persona no ha leído («el grupo dibuja en Figma»). Antes de un paso, decir en una frase qué se va a entregar y dónde se verá: un texto o un dibujo.
+- Una especificación en px no es un diseño. La persona entiende el diseño cuando lo ve. Enseñar pronto una pantalla dibujada ahorra rondas de cambios.
+- En Figma, un marco es una imagen fija. Cada estado que el usuario debe ver en la prueba necesita su propio marco. Por eso salen más marcos que pantallas.
+- El usuario de la estación no es un usuario de web. Nada de botones que no sirven en vuelo: sin «Inicio» ni «Cerrar sesión» con el dron en el aire, un solo «Reconocer», nombres de botón que dicen lo que hacen («Elegir destino», no «Abrir asistente»).
+- Una alarma va por pasos. Primero se reconoce con poca información y texto grande. Después se muestran la acción, la batería y el destino recomendado. No repetir la causa si ya está en el título.
+- Lo que se hace con la emisora (pitch, zoom, foto) no se pone en la pantalla. Pulsar botones en el portátil con el dron en vuelo no es realista.
+- El mapa es lo principal en vuelo. La telemetría, la brújula, la barra PNR y el vídeo van encima del mapa, sin tapar la ruta ni el dron.
+- La geovalla puede ser la zona permitida (se vuela dentro), no solo la prohibida. Cambia el texto de la alarma ALM-06. Hay que explicarlo en «Cambios».
+- Cada cambio de diseño que contradice E2 o E3 se apunta en el momento (tabla «antes, ahora, motivo»). Así el apartado «Cambios» de la entrega sale solo.
+- El MCP de Figma en el plan Starter tiene un límite de llamadas. Para un prototipo grande hay que agrupar el trabajo en pocas llamadas o tener un plan de reserva (el grupo dibuja con la especificación).
+

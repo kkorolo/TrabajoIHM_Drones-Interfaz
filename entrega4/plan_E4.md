@@ -16,7 +16,7 @@ Cada paso empieza solo con el permiso de la persona que trabaja. Tras cada paso:
 |---|---|---|
 | 0 | Lectura de enunciado, E1–E3, Tema6–8 y prácticas. Resumen en `CLAUDE.md` | Hecho |
 | 1 | Mapa de pantallas: `entrega4/mapa_pantallas.md` | Hecho |
-| 2 | Wireframes: especificación (`entrega4/wireframes_figma.md`) y dibujo en Figma | Especificación hecha. Dibujo en Figma en curso |
+| 2 | Wireframes: especificación (`entrega4/wireframes_figma.md`) y dibujo en Figma | Especificación hecha. En Figma 13 de 24 marcos. Faltan F11, F14, F15 y transiciones |
 | 3 | Plan de evaluación | Pendiente |
 | 4 | Prototipo QML | Pendiente |
 | 5 | Cambios tras la evaluación | Pendiente |
