@@ -2,6 +2,8 @@
 
 Especificación para dibujar en Figma las pantallas de prioridad alta del mapa (`mapa_pantallas.md`): 1, 2, 7 con todos sus estados, 11 con el diálogo «Dar acceso», 14 y 15. Las demás pantallas se sustituyen por un marco de relleno para que la navegación no se corte.
 
+Las variantes «modo manual» y «sin enlace» de la pantalla 7 no se dibujan en Figma porque ninguna tarea de la prueba pasa por ellas. Se hacen en el prototipo QML (paso 4).
+
 Archivo de Figma: https://www.figma.com/design/6ByJg2DvFKEdYnrBuQ6hVm/Drones_Interfaz. Ya existe el marco `mainScreen` de 1920x1080. Se duplica para cada marco de esta lista.
 
 Las posiciones van en px como `x, y, ancho × alto`, medidas desde la esquina superior izquierda del marco.
@@ -70,7 +72,7 @@ Se crean como componentes para no repetir el trabajo en cada marco.
 | Botón «Inicio» | `1592, 8, 140 × 48` |
 | Botón «Cerrar sesión» | `1748, 8, 140 × 48` |
 
-Variantes del modo: AUTOMÁTICO, GUIADO, MANUAL. En las pantallas del inspector: «Elena · Inspectora» y, sin vuelo activo, «Sin vuelo» en lugar de modo, enlace, GPS y batería.
+Variantes del modo: AUTOMÁTICO y GUIADO. En las pantallas del inspector: «Elena · Inspectora» y, sin vuelo activo, «Sin vuelo» en lugar de modo, enlace, GPS y batería.
 
 **Banda de alarmas** · `0, 64, 1920 × 72` · solo en pantallas del piloto.
 | Variante | Contenido |
@@ -78,11 +80,10 @@ Variantes del modo: AUTOMÁTICO, GUIADO, MANUAL. En las pantallas del inspector:
 | Sin alarmas | Fondo G0, línea inferior 1 px G3. Texto G4 30 px «Sin alarmas activas» en x 32 |
 | Alarma alta | Fondo G5. Etiqueta «ALTA» (borde blanco 2 px) `32, 76, 120 × 48`. Texto blanco 30 px «La batería no alcanza para volver · 10:42» en x 176. Contador «+1 media» `1460, 76, 200 × 48`. Botón «Reconocer» (fondo blanco, texto G5) `1688, 72, 200 × 56` |
 | Alarma reconocida | Igual que «Alarma alta», con «RECONOCIDA 10:43» en lugar del botón. La alarma sigue visible (R03) |
-| Sin enlace | Igual que «Alarma alta» con el texto «Sin enlace con el dron · 10:51» |
 
 **Botón** · tres tamaños. Grande 296 × 96 (mandos de vuelo). Normal 296 × 72. Pequeño 140 × 48. Principal: relleno G5 y texto blanco. Secundario: borde 2 px G5 y texto G5. Deshabilitado: relleno G1, borde G3, texto G3.
 
-**Tarjeta de telemetría** · `296 × 168` · fondo G1. Nombre del grupo 18 px G4 arriba a la izquierda (16 px de margen). Valor 32 px G5 debajo. Variantes: normal, **alarma** (borde 4 px G5 y etiqueta «ALTA»), **obsoleto** (valor en G3 y etiqueta «DATO OBSOLETO · hace 12 s»).
+**Tarjeta de telemetría** · `296 × 168` · fondo G1. Nombre del grupo 18 px G4 arriba a la izquierda (16 px de margen). Valor 32 px G5 debajo. Variantes: normal y **alarma** (borde 4 px G5 y etiqueta «ALTA»).
 
 **Marco de relleno** `F00 · Fuera de la prueba` · Texto centrado 32 px «Esta pantalla no forma parte de la prueba» y botón «Volver» (normal) en el centro.
 
@@ -92,7 +93,6 @@ Variantes del modo: AUTOMÁTICO, GUIADO, MANUAL. En las pantallas del inspector:
 |---|---|---|
 | F00 | — | Relleno para las pantallas no dibujadas |
 | F01 | 1 Iniciar sesión | Piloto (usuario «javier») |
-| F01-I | 1 Iniciar sesión | Inspectora (usuario «elena») |
 | F02 | 2 Inicio del piloto | Misión en curso |
 | F07a | 7 Vuelo | Vuelo normal |
 | F07b | 7 Vuelo | Alarma activa (ALM-01), paso 1 de 3 |
@@ -100,8 +100,6 @@ Variantes del modo: AUTOMÁTICO, GUIADO, MANUAL. En las pantallas del inspector:
 | F07c | 7 Vuelo | Asistente: elegir destino, paso 2 de 3 |
 | F07d | 7 Vuelo | Confirmar aterrizaje, paso 3 de 3 |
 | F07e | 7 Vuelo | Maniobra en curso |
-| F07f | 7 Vuelo | Modo manual |
-| F07g | 7 Vuelo | Sin enlace (ALM-03) |
 | F07h | 7 Vuelo | Misión en pausa (CU2) |
 | F07i | 7 Vuelo | Foto guardada (CU2) |
 | F11a | 11 Inspecciones | Lista |
@@ -116,7 +114,7 @@ Variantes del modo: AUTOMÁTICO, GUIADO, MANUAL. En las pantallas del inspector:
 | F15c | 15 Informe | Paso 2: firmado |
 | F15d | 15 Informe | Exportado |
 
-Son 25 marcos. Diez de ellos son copias de F07a con pocos cambios. Nombre en Figma: `F07b · Vuelo · Alarma activa`.
+Son 22 marcos. Siete de ellos son copias de F07a con pocos cambios. Nombre en Figma: `F07b · Vuelo · Alarma activa`.
 
 ## 4. Marcos
 
@@ -130,8 +128,6 @@ Sin barra de estado ni banda. Fondo G0.
 | Campo contraseña | `688, 504, 544 × 64` | Etiqueta «Contraseña» encima. «••••••••» |
 | Mensaje de error | `688, 584` | Vacío. En una variante opcional: «Usuario o contraseña incorrectos» 20 px |
 | Botón «Entrar» | `688, 712, 544 × 72` | Principal |
-
-**F01-I**: copia de F01 con «elena» en el campo usuario. Sirve para empezar las tareas del inspector.
 
 ### F02 · Inicio del piloto
 Barra de estado (modo AUTOMÁTICO) y banda «Sin alarmas».
@@ -159,7 +155,7 @@ Barra de estado (modo AUTOMÁTICO) y banda «Sin alarmas». La zona útil va de 
 | Orden y estado | `968, 952, 296 × 96` · G1 | «Orden enviada: —» y «Estado: siguiendo la ruta», 18 px (P07: orden y estado por separado) |
 | Cámara | `1280, 952` · seis botones de 88 × 96 separados 16 | «Fija / Grab.», «Pitch −», «Pitch +», «Zoom −», «Zoom +», «Foto» |
 
-### Panel lateral de «Vuelo» (F07b a F07e y F07g)
+### Panel lateral de «Vuelo» (F07b a F07e)
 Cuando el panel se abre, el mapa se estrecha y se centra en el dron. La telemetría, la barra PNR, los mandos y la cámara no se mueven.
 - Mapa: `32, 160, 764 × 712`. El dron en el centro.
 - Panel: `812, 160, 452 × 712` · fondo G1, borde 2 px G5. Relleno interior de 16 px, así el contenido va de x 828 a x 1248 (ancho 420).
@@ -215,13 +211,6 @@ Barra con modo GUIADO. Banda «Alarma reconocida». El vídeo pequeño pasa a «
 | Botón «Abortar y elegir otro destino» | `828, 792, 420 × 72` | Secundario |
 
 El hueco «Orden y estado» de los mandos dice lo mismo que el panel.
-
-### F07f · Modo manual
-Copia de F07a. Barra con modo MANUAL. Los tres mandos y los seis botones de cámara en variante deshabilitada. El hueco «Orden y estado» (`968, 952`) dice «Modo manual: se pilota con la emisora». La telemetría y la banda siguen visibles.
-
-### F07g · Sin enlace (ALM-03)
-Copia de F07a con el panel abierto (mapa estrecho). Banda «Sin enlace». Las ocho tarjetas de telemetría en variante obsoleto. Dron con triángulo vacío (solo borde) y la etiqueta «Última posición válida · 10:51». Mandos deshabilitados. El hueco «Orden y estado» dice «Sin enlace: no se pueden enviar órdenes».
-Panel (paso 1 de 3): «ALTA · 10:51», título «Sin enlace con el dron», «Tiempo sin enlace: 12 s», «Última posición válida: 39,48 N · 0,34 O», «Acción: recuperar el enlace. El dron vuelve solo a casa» (E3 tabla 5). Botones «Reconocer» y «Abrir asistente» en las mismas posiciones que en F07b.
 
 ### F07h · Misión en pausa (CU2)
 Copia de F07a. Barra con modo GUIADO. El primer mando dice «Reanudar» en lugar de «Pausar». Aviso sin sonido sobre el mapa: `48, 176, 400 × 56` · G1 con borde G5 · «Misión en pausa». El hueco «Orden y estado»: «Orden enviada: pausar · 10:30» y «Estado: en vuelo estacionario».
@@ -318,15 +307,13 @@ En Figma: pestaña Prototype. Acción «On click → Navigate to», animación �
 |---|---|---|
 | CU1 · La batería no alcanza | F01 | Escenario anómalo: reconocer la alarma, elegir P2, confirmar |
 | CU2 · Hallazgo en vuelo | F07a | Pausar, hacer la foto, reanudar |
-| CU3 · Dar acceso | F01-I | Dar acceso a Javier a «Peñaltar» durante 72 h |
-| CU4 · Revisión e informe | F01-I | Filtrar alta, abrir el bloque 4, comentar, generar, firmar y exportar |
-| Estados de Vuelo | F07f | Solo para enseñar el modo manual y la pérdida de enlace |
+| CU3 · Dar acceso | F11a | Dar acceso a Javier a «Peñaltar» durante 72 h |
+| CU4 · Revisión e informe | F11a | Filtrar alta, abrir el bloque 4, comentar, generar, firmar y exportar |
 
 ### Lista de transiciones
 | Desde | Elemento | Disparador | Hacia |
 |---|---|---|---|
 | F01 | «Entrar» | Clic | F02 |
-| F01-I | «Entrar» | Clic | F11a (la pantalla 10 no se dibuja) |
 | Todas | «Cerrar sesión» | Clic | F01 |
 | Marcos del piloto | «Inicio» | Clic | F02 |
 | Marcos del inspector | «Inicio» | Clic | F11a |
@@ -347,7 +334,6 @@ En Figma: pestaña Prototype. Acción «On click → Navigate to», animación �
 | F07e | «Abortar y elegir otro destino» | Clic | F07c |
 | F07h | «Foto» | Clic | F07i |
 | F07h, F07i | «Reanudar» | Clic | F07a |
-| F07f | — | After delay 4 s | F07g |
 | F11a | «Dar acceso» de la fila «Peñaltar» | Clic | F11b |
 | F11a, F11d | «Abrir» de la fila «Línea MT tramo 3» | Clic | F14a |
 | F11a | «Nueva inspección», otros «Abrir» y «Dar acceso» | Clic | F00 |
@@ -379,6 +365,6 @@ Los botones de cámara, «Cambiar vista», los del mapa y el campo de comentario
 
 ## 7. Cuestiones abiertas
 
-- `[Por confirmar]` La pantalla 10 «Inicio del inspector» no se dibuja: al entrar como inspectora se va directo a «Inspecciones». ¿Se acepta para la prueba o se dibuja una versión simple?
+- `[Por confirmar]` La pantalla 10 «Inicio del inspector» no se dibuja y las tareas de la inspectora empiezan en «Inspecciones» (F11a), sin iniciar sesión. ¿Se acepta para la prueba o se dibuja una versión simple?
 - `[Por confirmar]` Los valores de P1 (15 %) y de la batería disponible y necesaria (30 % y 41 %) no están en E2. Son ejemplos del dibujo. El grupo puede cambiarlos.
 - `[Por confirmar]` Las opciones de caducidad 24 h y 7 días no están en E2 (solo 72 h).
