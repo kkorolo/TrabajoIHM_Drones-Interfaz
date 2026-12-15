@@ -1,6 +1,6 @@
 # Entrega 4 · Paso 2. Wireframes de baja fidelidad para Figma
 
-Especificación para dibujar en Figma las pantallas de prioridad alta del mapa (`mapa_pantallas.md`): 1, 2, 7 con todos sus estados, 11 con el diálogo «Dar acceso», 14 y 15. Las demás pantallas se sustituyen por un marco de relleno para que la navegación no se corte.
+Especificación para dibujar en Figma las pantallas de prioridad alta del mapa (`mapa_pantallas.md`): 1, 2, 7 con todos sus estados, 11 con el diálogo «Dar acceso», 14 y 15. Además, una versión simple de la pantalla 10 para que las tareas de la inspectora empiecen al iniciar sesión. Las demás pantallas se sustituyen por un marco de relleno para que la navegación no se corte.
 
 Las variantes «modo manual» y «sin enlace» de la pantalla 7 no se dibujan en Figma porque ninguna tarea de la prueba pasa por ellas. Se hacen en el prototipo QML (paso 4).
 
@@ -93,6 +93,7 @@ Variantes del modo: AUTOMÁTICO y GUIADO. En las pantallas del inspector: «Elen
 |---|---|---|
 | F00 | — | Relleno para las pantallas no dibujadas |
 | F01 | 1 Iniciar sesión | Piloto (usuario «javier») |
+| F01-I | 1 Iniciar sesión | Inspectora (usuario «elena») |
 | F02 | 2 Inicio del piloto | Misión en curso |
 | F07a | 7 Vuelo | Vuelo normal |
 | F07b | 7 Vuelo | Alarma activa (ALM-01), paso 1 de 3 |
@@ -102,6 +103,7 @@ Variantes del modo: AUTOMÁTICO y GUIADO. En las pantallas del inspector: «Elen
 | F07e | 7 Vuelo | Maniobra en curso |
 | F07h | 7 Vuelo | Misión en pausa (CU2) |
 | F07i | 7 Vuelo | Foto guardada (CU2) |
+| F10 | 10 Inicio del inspector | Versión simple |
 | F11a | 11 Inspecciones | Lista |
 | F11b | 11 Inspecciones | Diálogo «Dar acceso», paso 1 |
 | F11c | 11 Inspecciones | Diálogo «Dar acceso», paso 2 |
@@ -114,7 +116,7 @@ Variantes del modo: AUTOMÁTICO y GUIADO. En las pantallas del inspector: «Elen
 | F15c | 15 Informe | Paso 2: firmado |
 | F15d | 15 Informe | Exportado |
 
-Son 22 marcos. Siete de ellos son copias de F07a con pocos cambios. Nombre en Figma: `F07b · Vuelo · Alarma activa`.
+Son 24 marcos. Siete de ellos son copias de F07a con pocos cambios. Nombre en Figma: `F07b · Vuelo · Alarma activa`.
 
 ## 4. Marcos
 
@@ -128,6 +130,8 @@ Sin barra de estado ni banda. Fondo G0.
 | Campo contraseña | `688, 504, 544 × 64` | Etiqueta «Contraseña» encima. «••••••••» |
 | Mensaje de error | `688, 584` | Vacío. En una variante opcional: «Usuario o contraseña incorrectos» 20 px |
 | Botón «Entrar» | `688, 712, 544 × 72` | Principal |
+
+**F01-I**: copia de F01 con «elena» en el campo usuario. Sirve para empezar las tareas de la inspectora.
 
 ### F02 · Inicio del piloto
 Barra de estado (modo AUTOMÁTICO) y banda «Sin alarmas».
@@ -218,6 +222,16 @@ Copia de F07a. Barra con modo GUIADO. El primer mando dice «Reanudar» en lugar
 ### F07i · Foto guardada (CU2)
 Copia de F07h. El aviso dice «Foto guardada · 10:31». En el mapa aparece un marcador de cámara de 32 px junto al dron.
 
+### F10 · Inicio del inspector (versión simple)
+Barra de estado del inspector. Sin banda de alarmas. Sin mandos de vuelo (RF01).
+| Bloque | Posición | Contenido |
+|---|---|---|
+| Título | `32, 88` | «Inicio» 32 px |
+| Tarjeta «Inspecciones pendientes y en curso» | `32, 152, 1856 × 440` · G1 | Título 24 px. Cuatro filas de 64 px desde y 216: «Peñaltar · Pendiente», «Línea MT tramo 3 · Completada · pendiente de informe» y dos filas de ejemplo |
+| Botón «Inspecciones» | `32, 624, 608 × 120` | Principal |
+| Botón «Histórico de revisiones» | `656, 624, 608 × 120` | Secundario |
+| Botón «Registro de eventos» | `1280, 624, 608 × 120` | Secundario |
+
 ### F11a · Inspecciones
 Barra de estado del inspector. Sin banda de alarmas. La zona útil empieza en y 88.
 | Bloque | Posición | Contenido |
@@ -237,7 +251,7 @@ F11a debajo con una capa negra al 40 %. Diálogo `580, 260, 760 × 560` · G0, b
 | Título | `612, 292` | «Dar acceso · Peñaltar» 28 px y «Paso 1 de 2» 18 px G4 |
 | Usuario | `612, 380, 696 × 64` | Desplegable «Javier» |
 | Rol | `612, 484, 696 × 64` | Desplegable «Piloto» |
-| Caducidad | `612, 588` · tres botones de 200 × 64 | «24 h», «72 h» (elegido), «7 días». Las opciones 24 h y 7 días son de ejemplo |
+| Caducidad | Etiqueta «Caduca el» en `612, 556`. Campo de fecha `612, 588, 400 × 64` y campo de hora `1028, 588, 280 × 64` | «18-12-2026» y «10:00». Debajo, 18 px G4: «Dentro de 72 h» (se calcula solo) |
 | Botón «Cancelar» | `612, 708, 200 × 64` | Secundario |
 | Botón «Siguiente» | `1108, 708, 200 × 64` | Principal |
 
@@ -307,19 +321,22 @@ En Figma: pestaña Prototype. Acción «On click → Navigate to», animación �
 |---|---|---|
 | CU1 · La batería no alcanza | F01 | Escenario anómalo: reconocer la alarma, elegir P2, confirmar |
 | CU2 · Hallazgo en vuelo | F07a | Pausar, hacer la foto, reanudar |
-| CU3 · Dar acceso | F11a | Dar acceso a Javier a «Peñaltar» durante 72 h |
-| CU4 · Revisión e informe | F11a | Filtrar alta, abrir el bloque 4, comentar, generar, firmar y exportar |
+| CU3 · Dar acceso | F01-I | Dar acceso a Javier a «Peñaltar» durante 72 h |
+| CU4 · Revisión e informe | F01-I | Filtrar alta, abrir el bloque 4, comentar, generar, firmar y exportar |
 
 ### Lista de transiciones
 | Desde | Elemento | Disparador | Hacia |
 |---|---|---|---|
 | F01 | «Entrar» | Clic | F02 |
+| F01-I | «Entrar» | Clic | F10 |
 | Todas | «Cerrar sesión» | Clic | F01 |
 | Marcos del piloto | «Inicio» | Clic | F02 |
-| Marcos del inspector | «Inicio» | Clic | F11a |
+| Marcos del inspector | «Inicio» | Clic | F10 |
 | F02 | «Volver al vuelo» | Clic | F07a |
 | F02 | «Elegir misión», «Registro de eventos», «Histórico de vuelos» | Clic | F00 |
 | F00 | «Volver» | Clic | Back (marco anterior) |
+| F10 | «Inspecciones» | Clic | F11a |
+| F10 | «Histórico de revisiones», «Registro de eventos», filas de la tarjeta | Clic | F00 |
 | F07a | — | After delay 5 s (solo en el flujo CU1) | F07b |
 | F07a | «Pausar» | Clic | F07h |
 | F07a | «Aterrizar ya» | Clic | F07d |
@@ -361,10 +378,12 @@ Los botones de cámara, «Cambiar vista», los del mapa y el campo de comentario
 - **«Aterrizar ya» abre F07d con P2.** El mapa dice que «Aterrizar ya» abre «Confirmar aterrizaje» directamente, pero el destino debería ser «aquí». En el prototipo se reutiliza F07d para no añadir marcos. Si da tiempo, un marco F07d-2 con «Destino: aquí, en la vertical».
 - **Sin color no se prueba la codificación de las alarmas.** En gris la prioridad solo se ve por el texto y el borde. La codificación redundante (color, icono y texto, E3 apartado 5) solo se podrá evaluar en el prototipo QML.
 - **Ocho tarjetas de telemetría iguales.** Pesan lo mismo la batería y el rumbo. El piloto pidió ver de un vistazo batería, altitud y velocidad (E1). Hay que observar en la prueba si encuentra la batería rápido.
+- **La caducidad se escribe como fecha.** E2 habla de «72 h», pero el diálogo pide fecha y hora. Es más flexible, pero obliga a calcular y da más ocasiones de error al teclear. Por eso el diálogo muestra «Dentro de 72 h». En la prueba se mira si la persona pone la fecha correcta.
 - **Botones de cámara de 88 px de ancho.** Cumplen los 48 × 48 px, pero «Fija / Grab.» es un texto largo para ese tamaño. Si no se lee bien, se pasa a dos líneas o a un icono con texto.
 
-## 7. Cuestiones abiertas
+## 7. Decisiones tomadas (2026-12-15, Kyrylo)
 
-- `[Por confirmar]` La pantalla 10 «Inicio del inspector» no se dibuja y las tareas de la inspectora empiezan en «Inspecciones» (F11a), sin iniciar sesión. ¿Se acepta para la prueba o se dibuja una versión simple?
-- `[Por confirmar]` Los valores de P1 (15 %) y de la batería disponible y necesaria (30 % y 41 %) no están en E2. Son ejemplos del dibujo. El grupo puede cambiarlos.
-- `[Por confirmar]` Las opciones de caducidad 24 h y 7 días no están en E2 (solo 72 h).
+- La pantalla 10 se dibuja en versión simple (F10). Las tareas de la inspectora empiezan en «Iniciar sesión».
+- Los valores de P1 (15 %) y de la batería disponible y necesaria (30 % y 41 %) se quedan como ejemplo del dibujo. No están en E2.
+- La caducidad del acceso se elige con campos de fecha y hora, no con botones fijos.
+- Las variantes «modo manual» y «sin enlace» de la pantalla 7 no van en Figma. Se hacen en el QML (paso 4).
