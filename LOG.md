@@ -42,3 +42,7 @@
 - Decisión: los archivos .md del proyecto (CLAUDE, LOG, UROKY, BACKLOG, README) solo en español. Se borran las versiones en ucraniano (siguen en el historial de git). Con Kyrylo, Claude habla en ucraniano.
 - Decisión: al final de cada sesión, Claude prepara un prompt de traspaso en `traspaso/` para la siguiente persona.
 - Paso 1 de E4: mapa de pantallas en `entrega4/mapa_pantallas.md`. 16 pantallas a partir de 28 contenedores de E3: los contenedores en paralelo (») van en la misma pantalla y los pasos cortos (P09–P12, I03–I04, I06, I08) en un panel lateral o un diálogo. Barra de estado común con el modo. Prioridad en Figma: 1, 2, 7, 11, 14, 15.
+- Alejandra usa Codex (ChatGPT Plus), no Claude Code. Se añade `AGENTS.md` (Codex lo lee solo) que manda leer `CLAUDE.md`. `CLAUDE.md` vale para cualquier asistente. El prompt de traspaso no depende de la herramienta y se basta solo (incluye `git clone`). Cada persona apunta en `LOG.md` qué asistente ha usado, para la declaración de IA.
+- Guía rápida de una página para el grupo: `guia/Guia_rapida.pdf` (fuente: `guia/Guia_rapida.html`).
+- Asistente: Claude Code (Kyrylo). Configuración del repositorio, archivos .md, mapa de pantallas y guía rápida.
+

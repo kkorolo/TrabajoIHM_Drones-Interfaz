@@ -14,7 +14,9 @@ Grupo: Isaac Garrido, Kyrylo Korolov, Alejandra Franco Vicente y Luisa Fernanda 
 Mientras alguien trabaja, nadie toca su parte.
 
 ## Archivos
-- `CLAUDE.md`: contexto y reglas del proyecto (también para Claude Code).
+- `guia/Guia_rapida.pdf`: guía de una página. Léela primero.
+- `CLAUDE.md`: contexto y reglas del proyecto (para Claude Code y Codex).
+- `AGENTS.md`: punto de entrada para Codex. Remite a `CLAUDE.md`.
 - `LOG.md`: hechos y decisiones.
 - `UROKY.md`: lecciones aprendidas.
 - `BACKLOG.md`: tareas abiertas.

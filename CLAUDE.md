@@ -1,4 +1,6 @@
-# Contexto del proyecto IHM (para Claude Code)
+# Contexto del proyecto IHM (para el asistente de IA: Claude Code o Codex)
+
+Este archivo vale para cualquier asistente. Codex llega aquí desde `AGENTS.md`.
 
 ## Quién y qué
 - Grupo de 4 personas de la UPV, Grado en Informática Industrial y Robótica: Isaac Garrido, Kyrylo Korolov, Alejandra Franco Vicente y Luisa Fernanda Arango Torres.
@@ -24,7 +26,23 @@
 - Al terminar: hace commit y `git push`, y escribe en el chat que ha terminado y qué ha hecho.
 - Mientras alguien trabaja, nadie toca su parte.
 - No hay reparto fijo de roles ni plan por días.
-- **Al final de cada sesión** Claude escribe un prompt de traspaso en `traspaso/AAAA-MM-DD_nombre.md` (en español) y se lo da a quien ha trabajado. Esa persona lo manda al grupo. La siguiente persona lo pega en su Claude Code para seguir sin empezar de cero. El prompt dice qué se ha hecho, qué falta, qué archivos leer y qué no hace falta leer (la teoría y las prácticas ya están resumidas en este archivo).
+- Cada persona usa su asistente: Kyrylo, Isaac y Luisa usan Claude Code. Alejandra usa Codex (ChatGPT Plus).
+
+## Prompt de traspaso (al final de cada sesión)
+- El asistente escribe `traspaso/AAAA-MM-DD_nombre.md` en español y se lo da a quien ha trabajado. Esa persona lo manda al chat del grupo. La siguiente persona lo pega en su asistente (Claude Code o Codex) y empieza a trabajar sin más.
+- El prompt no depende de ninguna herramienta concreta. No cita herramientas propias de un asistente (por ejemplo, conectores de Figma).
+- El prompt se basta solo. Incluye:
+  1. Cómo conseguir el repositorio si no está: `git clone https://github.com/kkorolo/TrabajoIHM_Drones-Interfaz.git`, y si ya está, `git pull`.
+  2. Qué leer: `CLAUDE.md`, `BACKLOG.md`, `LOG.md` (solo la última fecha) y los archivos de la tarea.
+  3. Qué no hace falta leer: la teoría y las prácticas de `docs/`, porque `CLAUDE.md` ya las resume.
+  4. Qué se ha hecho en la sesión y en qué estado queda.
+  5. La siguiente tarea concreta y qué hay que preguntar a la persona antes de empezar.
+  6. Recordatorio: avisar en el chat al empezar y al terminar, y apuntar el asistente usado en `LOG.md`.
+  7. «Si tu asistente no puede leer el repositorio, pega también el contenido de `CLAUDE.md`.»
+
+## Declaración de uso de IA
+- Se puede usar IA, pero hay que declararlo en cada entrega: herramienta y partes.
+- Cada persona apunta en su entrada de `LOG.md` qué asistente ha usado y para qué (por ejemplo: «Asistente: Claude Code. Mapa de pantallas y código QML de Vuelo»). La tabla de la declaración se saca de ahí.
 
 ## Git y GitHub
 - Repositorio: https://github.com/kkorolo/TrabajoIHM_Drones-Interfaz (rama `main`).

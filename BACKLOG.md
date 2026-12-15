@@ -18,6 +18,7 @@
 ## Entrega 4. Prototipos (15 %) — en curso, fecha límite viernes 2026-12-18. Coordinadora: Alejandra Franco
 - [ ] Kyrylo: compartir el archivo de Figma con todo el grupo (permiso de edición).
 - [ ] Todos los textos de Figma y QML en español.
+- [ ] Mandar al grupo `guia/Guia_rapida.pdf` y el primer prompt de `traspaso/`.
 - [x] Paso 1: mapa de pantallas (`entrega4/mapa_pantallas.md`, 2026-12-15).
 - [ ] Paso 2: especificación de wireframes y transiciones para Figma.
 - [ ] Prototipo de baja fidelidad en Figma (navegable), evaluado con ≥3 usuarios.

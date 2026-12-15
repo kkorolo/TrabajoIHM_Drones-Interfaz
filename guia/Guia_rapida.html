@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Guía rápida del proyecto</title>
+<style>
+@page { size: A4; margin: 16mm 18mm; }
+body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 10.5pt; line-height: 1.38; color: #111; }
+h1 { font-size: 16pt; margin: 0 0 2px; }
+.sub { color: #555; margin: 0 0 10px; font-size: 9.5pt; }
+h2 { font-size: 11.5pt; margin: 12px 0 4px; border-bottom: 1px solid #999; padding-bottom: 2px; }
+ol, ul { margin: 2px 0 0 0; padding-left: 18px; }
+li { margin: 2px 0; }
+code { font-family: Menlo, Consolas, monospace; font-size: 9.3pt; background: #eee; padding: 0 3px; }
+table { border-collapse: collapse; width: 100%; font-size: 9.8pt; }
+td { border: 1px solid #aaa; padding: 3px 6px; vertical-align: top; }
+td:first-child { width: 28%; font-weight: 600; }
+.box { border: 2px solid #111; padding: 6px 9px; margin-top: 10px; }
+</style></head><body>
+<h1>Guía rápida: cómo trabajar en el proyecto</h1>
+<p class="sub">IHM · Estación de tierra para un dron de inspección · Repositorio: github.com/kkorolo/TrabajoIHM_Drones-Interfaz</p>
+
+<h2>1. Cada vez que trabajes</h2>
+<ol>
+<li><b>Avisa en el chat del grupo</b> de que empiezas. Trabaja una persona cada vez. Si alguien está trabajando, no toques su parte.</li>
+<li><b>Baja lo último:</b> <code>git pull</code>. La primera vez: <code>git clone https://github.com/kkorolo/TrabajoIHM_Drones-Interfaz.git</code></li>
+<li><b>Pega en tu asistente</b> (Claude Code o Codex) el prompt de traspaso más reciente de la carpeta <code>traspaso/</code> o del chat. Con eso ya sabe todo el contexto.</li>
+<li><b>Trabaja.</b> Al terminar cada paso: commit con un mensaje corto y <code>git push</code>.</li>
+<li><b>Al terminar la sesión,</b> pide a tu asistente que actualice <code>LOG.md</code>, <code>UROKY.md</code> y <code>BACKLOG.md</code> y que escriba el nuevo prompt de traspaso. Haz push.</li>
+<li><b>Avisa en el chat</b> de que has terminado, qué has hecho y manda el prompt de traspaso.</li>
+</ol>
+
+<h2>2. Reglas</h2>
+<ul>
+<li>Todo en <b>español</b>: documentos, textos de Figma y de QML, comentarios del código y archivos .md.</li>
+<li>Frases cortas con punto. Sin punto y coma.</li>
+<li>No inventes requisitos ni datos. Si algo no está en nuestras entregas, márcalo <code>[Por confirmar]</code> y pregunta en el chat.</li>
+<li>Cada decisión de la interfaz se justifica con un requisito, un escenario o una prueba con usuarios.</li>
+<li>No se copia QGroundControl. No se suben carpetas <code>build*/</code> ni archivos <code>*.user</code>.</li>
+<li><b>Uso de IA:</b> apunta en <code>LOG.md</code> qué asistente has usado y para qué. Hace falta para la declaración de cada entrega.</li>
+</ul>
+
+<h2>3. Qué hay en el repositorio</h2>
+<table>
+<tr><td>CLAUDE.md</td><td>Contexto y reglas. Lo leen Claude Code y Codex (Codex lo encuentra desde AGENTS.md).</td></tr>
+<tr><td>LOG.md · UROKY.md · BACKLOG.md</td><td>Qué se ha hecho y decidido · lecciones · tareas abiertas.</td></tr>
+<tr><td>traspaso/</td><td>Prompts para seguir el trabajo. El más reciente es el que vale.</td></tr>
+<tr><td>entrega4/</td><td>Documentos de la entrega 4. Empieza por <code>mapa_pantallas.md</code>.</td></tr>
+<tr><td>prototipo_qml/</td><td>Prototipo navegable en QML (Qt 6, qmake, Qt Creator).</td></tr>
+<tr><td>docs/</td><td>Enunciado, entregas 1–3 y prácticas. No hace falta releerlo: CLAUDE.md lo resume.</td></tr>
+</table>
+
+<div class="box"><b>Entrega 4 (Prototipos):</b> viernes 18-12-2026. Coordinadora: Alejandra Franco. Figma (un solo archivo para todos): figma.com/design/6ByJg2DvFKEdYnrBuQ6hVm</div>
+</body></html>
