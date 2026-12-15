@@ -72,7 +72,31 @@
   - Componente «Barra de estado»: «Inicio» y «Cerrar sesión» a 16 px, en una línea. Antes «Cerrar sesión» ocupaba dos líneas.
   - F07c: la opción elegida (P2) tiene fondo oscuro y texto blanco, como los filtros elegidos.
   - F07b–F07e: la batería es 30 % en la barra de estado, la telemetría y la barra PNR. La barra PNR tiene la marca en el 41 % y el texto «Faltan 11 % para volver». Antes decían 64 % y «Margen para volver: 26 %», en contradicción con la alarma. Apuntado en `wireframes_figma.md`.
-- Recorrer el prototipo con clics no se pudo hacer. El modo Play de Figma no acepta clics del asistente si Figma no está delante. Kyrylo pidió no ocupar toda la pantalla. Se añade al plugin una verificación: lee las transiciones que hay en Figma, las compara con la tabla del apartado 5 (46 transiciones) y recorre cada flujo desde su inicio. **Pendiente:** ejecutar el plugin y leer la «Verificación de las transiciones» en el informe (debajo de los marcos).
+- Recorrer el prototipo con clics no se pudo hacer. El modo Play de Figma no acepta clics del asistente si Figma no está delante. Kyrylo pidió no ocupar toda la pantalla. Se añade al plugin una verificación: lee las transiciones que hay en Figma, las compara con la tabla del apartado 5 (46 transiciones) y recorre cada flujo desde su inicio. (Hecha más tarde, ver la sesión de la noche.)
 - Decisión de Kyrylo: el asistente hace commit y push solo cuando él lo pide, no tras cada paso.
 - Asistente: Claude Code (Kyrylo). Plugin de Figma (dibujo de 11 marcos, transiciones, correcciones y verificación) y revisión de los marcos con capturas.
 - Cierre de la tercera sesión de Kyrylo (2026-12-15). Prompt de traspaso: `traspaso/2026-12-15_kyrylo_3.md`.
+
+## 2026-12-15 (noche) · Kyrylo · revisión de Kyrylo como usuario
+Kyrylo es piloto y fue usuario entrevistado en E1. Revisó los marcos y dio su opinión como usuario. Todo se hizo con el plugin y se comprobó en Figma con capturas.
+- **Verificación de las transiciones hecha.** Informe sin avisos, 48 transiciones de la tabla, los flujos CU1, CU2 y CU3+CU4 llegan a todos sus marcos.
+- **Vuelo (F07a–F07i):**
+  - la telemetría va en tres grupos: vuelo (posición, altitud, velocidad, brújula), dron (batería, enlace, satélites) y misión. El piloto mira una fracción de segundo, a veces de reojo, y así sabe en qué grupo buscar;
+  - el vídeo pasa a 898 × 568, el tamaño que Kyrylo dejó en F07a. Con el panel de alarma: 524 × 568, sin tapar la ruta;
+  - barra PNR: el margen se escribe en el tramo entre la marca PNR y el final de la batería («Margen para volver 26 %»). Con la alarma: «Faltan 11 %». Antes iba a la derecha del todo, lejos de lo que mide.
+- **Barra de estado:**
+  - «Inicio» pasa al lado izquierdo. Junto a «Cerrar sesión» Kyrylo lo leyó como «Iniciar sesión». La parte izquierda usa auto layout para que no quede hueco cuando «Inicio» está oculto (vuelo);
+  - la barra del inspector no lleva «Sin vuelo activo» ni «Sin vuelo»;
+  - F02: sin «Modo: MANUAL» (en «Inicio» el dron está en tierra).
+- **Inicio de sesión (F01, F01-I):** selector «Entrar como: Piloto / Inspector», con transiciones entre las dos pantallas.
+- **Inicio del piloto (F02):**
+  - fuera «En vuelo · modo manual»: el piloto no vuelve a «Inicio» con el dron en vuelo;
+  - la misión activa lleva una descripción corta con datos de E2 (2 km de línea de media tensión, 12 waypoints, P1 y P2);
+  - «Elegir misión» va en la tarjeta de la misión, junto a «Volver al vuelo». En la fila de abajo parecía del mismo grupo que los registros (ley de continuidad). Abajo queda el recuadro «Consultar» con «Registro de eventos» e «Histórico de vuelos».
+- **Inspector:**
+  - F10: todas las filas con letra normal. La negrita no quería decir nada;
+  - F11d: sin el aviso de arriba. El periodo de acceso va en la columna «Fecha» de la fila «Peñaltar» («Acceso 15-12 10:00 / hasta 18-12 10:00»). La columna «Sector» pasa a x 1000 para dejar aire.
+- Plugin: se probó a dejarlo abierto para que «Hot reload plugin» lo vuelva a ejecutar solo. No funcionó y Figma mostraba «Running…», así que vuelve a cerrarse al terminar. El asistente no puede ejecutar el plugin con Figma en segundo plano: para cada ejecución Kyrylo le da unos segundos de control de la pantalla.
+- Todos los cambios están en `wireframes_figma.md` (apartados 3, 4, 5 y 8, con el motivo de cada uno).
+- Asistente: Claude Code (Kyrylo). Cambios del plugin de Figma tras la revisión de Kyrylo, comprobación con capturas y actualización de la especificación.
+- Cierre de la cuarta sesión de Kyrylo (2026-12-15). Prompt de traspaso: `traspaso/2026-12-15_kyrylo_4.md`.

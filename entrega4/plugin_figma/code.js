@@ -65,10 +65,17 @@ function inspBar(F) {
   F.appendChild(b);
   b.name = 'Barra de estado';
   b.setProperties({
-    'Usuario#13:10': 'Elena · Inspectora', 'Misión#13:11': 'Sin vuelo activo',
-    'Modo#13:15': 'Sin vuelo', 'Enlace#13:12': ' ', 'GPS#13:13': ' ', 'Batería#13:14': ' '
+    'Usuario#13:10': 'Elena · Inspectora', 'Misión#13:11': ' ',
+    'Modo#13:15': ' ', 'Enlace#13:12': ' ', 'GPS#13:13': ' ', 'Batería#13:14': ' '
   });
+  barraInspector(b);
   return b;
+}
+// La inspectora no vuela: sin «Sin vuelo activo» ni la caja «Sin vuelo» (revisión de Kyrylo).
+function barraInspector(b) {
+  b.setProperties({ 'Misión#13:11': ' ', 'Modo#13:15': ' ' });
+  const caja = b.findOne(n => n.name === 'Caja del modo');
+  if (caja) caja.visible = false;
 }
 function smallText(btn) {
   const t = btn.findOne(x => x.type === 'TEXT');
@@ -104,7 +111,7 @@ function dibujarF11() {
   inst(pri, A, 1592, 152, 296, 56, 'Nueva inspección');
 
   const head = rect(A, 'Cabecera', 32, 232, 1856, 56, G1);
-  const colsHead = [16, 484, 796, 952, 1264, 1576];
+  const colsHead = [16, 484, 796, 1000, 1264, 1576]; // «Sector» en 1000: aire tras la fecha (revisión de Kyrylo)
   ['Inspección', 'Estado', 'Fecha', 'Sector', 'Pilotos con acceso', 'Acciones'].forEach((s, i) => {
     const t = txt(head, s, colsHead[i], 0, 20, G5, true); t.y = 28 - t.height / 2;
   });
@@ -117,7 +124,7 @@ function dibujarF11() {
   ];
   for (let n = 3; n <= 11; n++)
     filas.push(['Inspección de ejemplo ' + n, estados[n % 3], String(n).padStart(2, '0') + '-12-2026', 'Sector ' + n, '—']);
-  const cols = [16, 484, 796, 952, 1264];
+  const cols = [16, 484, 796, 1000, 1264];
   filas.forEach((r, i) => {
     const row = rect(A, 'Fila ' + r[0], 32, 288 + i * 64, 1856, 64, G0);
     row.strokes = [g(G3)]; row.strokeAlign = 'INSIDE';
@@ -168,10 +175,13 @@ function dibujarF11() {
   // F11d · acceso concedido
   const D = A.clone();
   D.name = 'F11d · Acceso concedido'; D.x = 8480; D.y = 2560; ids.F11d = D;
-  D.findOne(n => n.name === 'Fila Peñaltar').findOne(n => n.name === 'Pilotos').characters = 'Javier (72 h)';
-  const av = rect(D, 'Aviso', 1280, 88, 608, 56, G1, G5, 2);
-  const at = txt(av, 'Acceso concedido a Javier hasta el 18-12 10:00', 16, 0, 20, G5, true);
-  at.y = 28 - at.height / 2;
+  // El periodo de acceso va en la fila, en «Fecha» (desde y hasta, con hora), no en un aviso suelto arriba (revisión de Kyrylo).
+  const fila = D.findOne(n => n.name === 'Fila Peñaltar');
+  fila.findOne(n => n.name === 'Pilotos').characters = 'Javier';
+  const fe = fila.findOne(n => n.name === 'Fecha');
+  fe.fontSize = 16; fe.lineHeight = { value: 20, unit: 'PIXELS' };
+  fe.characters = 'Acceso 15-12 10:00\nhasta 18-12 10:00';
+  fe.y = 32 - fe.height / 2;
   return ids;
 }
 
@@ -387,6 +397,8 @@ async function transiciones() {
   // Inicio de sesión e inicio
   await clic('F01', 'Entrar', 'F02');
   await clic('F01-I', 'Entrar', 'F10');
+  await clic('F01', 'Inspector', 'F01-I');
+  await clic('F01-I', 'Piloto', 'F01');
   await clic('F02', 'Volver al vuelo', 'F07a2');
   for (const s of ['Elegir misión', 'Registro de eventos', 'Histórico de vuelos']) await clic('F02', s, 'F00');
   await clic('F00', 'Volver', 'BACK');
@@ -467,7 +479,7 @@ async function transiciones() {
 // Lee las transiciones que hay de verdad en Figma (no las que el plugin cree haber puesto),
 // las compara con la tabla del apartado 5 de wireframes_figma.md y recorre cada flujo.
 const ESPERADAS = [
-  ['F01', 'Entrar', 'F02'], ['F01-I', 'Entrar', 'F10'],
+  ['F01', 'Entrar', 'F02'], ['F01-I', 'Entrar', 'F10'], ['F01', 'Inspector', 'F01-I'], ['F01-I', 'Piloto', 'F01'],
   ['F02', 'Volver al vuelo', 'F07a2'], ['F02', 'Elegir misión', 'F00'], ['F02', 'Registro de eventos', 'F00'],
   ['F02', 'Histórico de vuelos', 'F00'], ['F00', 'Volver', 'ATRÁS'],
   ['F10', 'Inspecciones', 'F11a'], ['F10', 'Histórico de revisiones', 'F00'], ['F10', 'Registro de eventos', 'F00'],
@@ -542,6 +554,175 @@ function verificar(pagina) {
   return lineas;
 }
 
+// ---------- «Vuelo»: grupos de telemetría y vídeo ----------
+// Tres grupos: vuelo (posición, altitud, velocidad, rumbo), dron (batería, enlace, satélites) y misión.
+// Cada grupo es un recuadro G1 con borde G5. Entre grupos hay 24 px. Se puede ejecutar varias veces.
+function agruparTelemetria(F) {
+  const hud = F.findOne(n => n.name === 'Telemetría (sobre el mapa)');
+  if (!hud) { informe.push('Sin telemetría en ' + codigo(F)); return; }
+  if (hud.findOne(n => n.name === 'Grupo vuelo')) return; // ya agrupada
+  const dato = p => hud.findOne(n => n.name.startsWith(p));
+  const grupos = [
+    ['Grupo vuelo', [[dato('Dato Posición'), 192], [dato('Dato Altitud'), 150], [dato('Dato Velocidad'), 150], [dato('Brújula'), 400]]],
+    ['Grupo dron', [[dato('Dato Bater'), 180], [dato('Dato Enlace'), 180], [dato('Dato Satélites'), 180]]],
+    ['Grupo misión', [[dato('Dato Misión'), 310]]]
+  ];
+  const PAD = 6, HUECO = 6, ENTRE = 24;
+  hud.resize(hud.width, 88 + 2 * PAD);
+  let x = 0;
+  for (const [nombre, datos] of grupos) {
+    const faltan = datos.filter(d => !d[0]);
+    if (faltan.length) { informe.push('Faltan datos de ' + nombre + ' en ' + codigo(F)); continue; }
+    const ancho = datos.reduce((s, d) => s + d[1], 0) + HUECO * (datos.length - 1) + 2 * PAD;
+    const gr = rect(hud, nombre, x, 0, ancho, 88 + 2 * PAD, G1, G5, 2);
+    let xi = PAD;
+    for (const [n, w] of datos) {
+      gr.appendChild(n);
+      n.resize(w, n.height); n.x = xi; n.y = PAD;
+      const tag = n.findOne(c => c.name === 'ALTA');
+      if (tag) tag.x = w - tag.width - 8;
+      xi += w + HUECO;
+    }
+    x += ancho + ENTRE;
+  }
+  // La barra PNR baja para no tocar los grupos.
+  const pnr = F.findOne(n => n.name === 'Barra PNR (sobre el mapa)');
+  if (pnr) pnr.y = hud.y + hud.height + 12;
+}
+
+// Vídeo como el que dejó Kyrylo en F07a: 70, 354, 898 × 568.
+// Con el panel de la izquierda, el vídeo empieza a su derecha y llega hasta x 1044, antes de la geovalla.
+function videoGrande(F) {
+  const v = F.findOne(n => n.name === 'Vídeo' && n.parent === F);
+  if (!v) { informe.push('Sin vídeo en ' + codigo(F)); return; }
+  const panel = F.children.find(n => n.type === 'FRAME' && n !== v && n.x <= 40 && n.y >= 300 && n.width < 600 && n.height > 300);
+  const aviso = F.children.find(n => n.name === 'Aviso');
+  let x = 70, w = 898, y = 354;
+  if (panel) { x = panel.x + panel.width + 16; w = 1044 - x; }
+  if (aviso && !panel) y = aviso.y + aviso.height + 16;
+  const abajo = 922; // 46 px por encima de los mandos (y 968)
+  v.resize(w, abajo - y); v.x = x; v.y = y;
+}
+
+// Barra PNR (revisión de Kyrylo): el margen ya no va a la derecha del todo.
+// Se escribe en el tramo entre la marca PNR y el final de la batería, que es justo lo que mide.
+// Con margen: «Margen para volver 26 %». Sin margen (alarma): «Faltan 11 %» en el tramo que falta.
+async function etiquetaPNR(F) {
+  const pnr = F.findOne(n => n.name === 'Barra PNR (sobre el mapa)');
+  if (!pnr) return;
+  const W = pnr.width;
+  const resto = pnr.findOne(n => n.name === 'Batería restante');
+  const marca = pnr.findOne(n => n.name === 'Marca PNR');
+  const t = pnr.findOne(n => n.type === 'TEXT' && /^(Margen|Faltan)/.test(n.characters));
+  if (!resto || !marca || !t) { informe.push('Barra PNR incompleta en ' + codigo(F)); return; }
+  const fin = resto.width, pnrX = marca.x + marca.width / 2;
+  const pct = Math.round(Math.abs(fin - pnrX) / W * 100);
+  await figma.loadFontAsync(t.fontName);
+  t.fontSize = 18;
+  t.characters = fin >= pnrX ? 'Margen para volver ' + pct + ' %' : 'Faltan ' + pct + ' %';
+  t.x = Math.round((Math.min(fin, pnrX) + Math.max(fin, pnrX)) / 2 - t.width / 2);
+  t.y = Math.round((pnr.height - t.height) / 2);
+}
+
+// ---------- Revisión de Kyrylo de las pantallas de inicio ----------
+// Pone el nodo n directamente en el marco F, en x, y.
+function poner(F, n, x, y) { if (n.parent !== F) F.appendChild(n); n.x = x; n.y = y; }
+function unBoton(F, etiqueta) { return boton(F, etiqueta)[0]; }
+
+// «Inicio» junto a «Cerrar sesión» se leía como «Iniciar sesión». Pasa al lado izquierdo de la barra.
+function inicioALaIzquierda() {
+  if (barC.layoutMode && barC.layoutMode !== 'NONE') { informe.push('La barra de estado usa auto layout: no muevo «Inicio»'); return; }
+  const bIni = barC.findAll(n => n.type === 'INSTANCE').find(n => n.findOne(t => t.type === 'TEXT' && t.characters === 'Inicio'));
+  if (!bIni) { informe.push('No encuentro «Inicio» en la barra'); return; }
+  if (bIni.parent.name === 'Grupo izquierda') return; // ya está hecho
+  const us = barC.findOne(n => n.name === 'Usuario'), mi = barC.findOne(n => n.name === 'Misión');
+  // Auto layout: si «Inicio» está oculto (pantallas de vuelo), el nombre se pega a la izquierda sin hueco.
+  const gi = figma.createFrame();
+  gi.name = 'Grupo izquierda';
+  barC.appendChild(gi);
+  gi.fills = [];
+  gi.layoutMode = 'HORIZONTAL';
+  gi.primaryAxisSizingMode = 'AUTO';
+  gi.counterAxisSizingMode = 'FIXED';
+  gi.counterAxisAlignItems = 'CENTER';
+  gi.itemSpacing = 32;
+  gi.resize(100, 64);
+  gi.x = 32; gi.y = 0;
+  for (const n of [bIni, us, mi]) if (n) gi.appendChild(n);
+}
+
+// F01 y F01-I: elegir el rol al entrar. «Piloto» o «Inspector», como los filtros (el elegido en oscuro).
+function selectorRol(F, piloto) {
+  if (!F) return;
+  const viejo = F.findOne(n => n.name === 'Selector de rol');
+  if (viejo) viejo.remove();
+  const ent = unBoton(F, 'Entrar');
+  if (!ent) { informe.push('Sin «Entrar» en ' + codigo(F)); return; }
+  const bx = ent.absoluteTransform[0][2] - F.absoluteTransform[0][2];
+  const by = ent.absoluteTransform[1][2] - F.absoluteTransform[1][2];
+  const w = (ent.width - 16) / 2;
+  const sel = rect(F, 'Selector de rol', bx, by - 104, ent.width, 84, null);
+  txt(sel, 'Entrar como', 0, 0, 18, G4, false);
+  inst(piloto ? pri : sec, sel, 0, 28, w, 56, 'Piloto');
+  inst(piloto ? sec : pri, sel, w + 16, 28, w, 56, 'Inspector');
+}
+
+// F02 (revisión de Kyrylo):
+// - El piloto no va a «Inicio» con el dron en vuelo: fuera «En vuelo · modo manual».
+// - La misión activa lleva una descripción corta (datos de E2: 2 km de línea de media tensión, P1 y P2).
+// - «Elegir misión» va dentro de la tarjeta de la misión, junto a «Volver al vuelo». En la fila de abajo
+//   parecía del mismo grupo que los registros. Abajo queda solo el recuadro «Consultar».
+async function inicioPiloto(F) {
+  if (!F) return;
+  // En «Inicio» el dron está en tierra: la barra no muestra el modo de vuelo (revisión de Kyrylo).
+  const barra = F.findOne(n => n.type === 'INSTANCE' && n.name === 'Barra de estado');
+  const caja = barra && barra.findOne(n => n.name === 'Caja del modo');
+  if (caja) caja.visible = false;
+  const vuelo = F.findOne(n => n.type === 'TEXT' && n.characters === 'En vuelo · modo manual');
+  if (vuelo) {
+    const p = vuelo.parent, y0 = vuelo.y;
+    const debajo = p.children.filter(n => n.type === 'TEXT' && n.y > y0 + 1).sort((a, b) => a.y - b.y);
+    const salto = debajo.length ? debajo[0].y - y0 : 0;
+    vuelo.remove();
+    for (const n of debajo) n.y -= salto;
+  }
+  const acceso = F.findOne(n => n.type === 'TEXT' && n.characters.startsWith('Acceso hasta'));
+  if (acceso && !F.findOne(n => n.name === 'Descripción de la misión')) {
+    const p = acceso.parent;
+    await figma.loadFontAsync({ family: 'Inter', style: 'Regular' });
+    const d = txt(p, 'Inspección de 2 km de línea de media tensión. 12 waypoints. Puntos de emergencia P1 y P2.',
+      acceso.x, acceso.y, 20, G5, false, 840);
+    d.name = 'Descripción de la misión';
+    acceso.y = d.y + d.height + 12;
+  }
+  const t1 = F.findOne(n => n.name === 'Título Nueva misión');
+  if (t1) t1.remove();
+  const em = unBoton(F, 'Elegir misión'), re = unBoton(F, 'Registro de eventos'), hv = unBoton(F, 'Histórico de vuelos');
+  const vv = unBoton(F, 'Volver al vuelo');
+  if (!em || !re || !hv || !vv) { informe.push('Faltan botones en F02'); return; }
+  const tarjeta = vv.parent;
+  const xEm = vv.x + vv.width + 16;
+  poner(tarjeta, em, xEm, vv.y);
+  em.resize(Math.min(400, tarjeta.width - xEm - 32), vv.height);
+  let box = F.findOne(n => n.name === 'Grupo Consultar');
+  if (!box) { box = rect(F, 'Grupo Consultar', 32, 600, 1856, 200, G1); txt(box, 'Consultar', 16, 16, 24, G5, true); }
+  box.x = 32; box.y = 600; box.resize(1856, 200);
+  poner(box, re, 16, 64); re.resize(904, 120);
+  poner(box, hv, 936, 64); hv.resize(904, 120);
+}
+
+// F10: todas las filas con el mismo peso de letra (la negrita no quería decir nada).
+async function inicioInspector(F) {
+  if (!F) return;
+  for (const t of F.findAll(n => n.type === 'TEXT' && / · /.test(n.characters) && !n.characters.includes('Inspectora'))) {
+    let p = t.parent, enInstancia = false;
+    while (p && p !== F) { if (p.type === 'INSTANCE') enInstancia = true; p = p.parent; }
+    if (enInstancia) continue;
+    await figma.loadFontAsync({ family: 'Inter', style: 'Regular' });
+    t.fontName = { family: 'Inter', style: 'Regular' };
+  }
+}
+
 // ---------- Programa principal ----------
 async function main() {
   const pagina = figma.root.children.find(p => p.name === 'Wireframes');
@@ -602,6 +783,25 @@ async function main() {
     } else informe.push('Sin barra PNR en ' + c);
   }
 
+  // «Vuelo» (revisión de Kyrylo, piloto y usuario de E1): la telemetría en tres grupos,
+  // para encontrar un dato de un vistazo, y el vídeo grande como el que dejó Kyrylo en F07a.
+  for (const F of pagina.children.filter(n => n.type === 'FRAME' && /^F07[a-i]2? /.test(n.name) && !n.name.startsWith('F07a2 '))) {
+    agruparTelemetria(F);
+    videoGrande(F);
+    await etiquetaPNR(F);
+  }
+
+  // Pantallas de inicio y barra (revisión de Kyrylo)
+  inicioALaIzquierda();
+  for (const F of pagina.children.filter(n => n.type === 'FRAME' && /^F1[0145]/.test(n.name))) {
+    const b = F.findOne(n => n.type === 'INSTANCE' && n.name === 'Barra de estado');
+    if (b) barraInspector(b);
+  }
+  selectorRol(marco('F01'), true);
+  selectorRol(marco('F01-I'), false);
+  await inicioPiloto(marco('F02'));
+  await inicioInspector(marco('F10'));
+
   // Borrar lo que dibujó este plugin antes (también restos a medias de F11 hechos con el MCP).
   for (const n of [...pagina.children]) {
     if (/^(F11|F14|F15|F07a2) /.test(n.name) || n.name === 'F15z Informe del plugin' || /^F1[145][a-d]/.test(n.name)) n.remove();
@@ -623,7 +823,7 @@ async function main() {
 main()
   .then(n => {
     console.log('Avisos del plugin:', informe);
-    const extra = informe.length ? ' · Avisos: ' + informe.length + ' (ver consola)' : '';
+    const extra = informe.length ? ' · Avisos: ' + informe.length + ' (ver informe)' : '';
     figma.closePlugin('Hecho: ' + n + ' marcos y transiciones' + extra);
   })
   .catch(e => figma.closePlugin('Error: ' + e.message));

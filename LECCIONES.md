@@ -69,3 +69,15 @@
 - Comprobar en la captura el estado real, no el que se espera. Una edición que «no dio error» puede no haberse aplicado (un `cd` que falló, un plugin que no se volvió a ejecutar).
 - El asistente no puede pulsar en el modo Play de Figma desde segundo plano. Para comprobar un prototipo sin tomar la pantalla, se comprueban las transiciones con código: lo que existe en Figma contra la tabla de la especificación, y el recorrido de cada flujo.
 - Preguntar a la persona cómo quiere trabajar con git. Kyrylo quiere push solo cuando lo pide.
+
+## 2026-12-15 — revisión de un usuario real
+- Un usuario real ve en minutos lo que el diseñador no ve. Kyrylo, piloto, leyó «Inicio» junto a «Cerrar sesión» como «Iniciar sesión». Dos botones juntos se leen como una pareja: lo que no va junto, se separa.
+- La proximidad y la continuidad (Gestalt) agrupan aunque no se quiera. Tres botones iguales en una fila parecen una sola función. Una acción distinta va en otro sitio, junto a lo que hace (elegir misión, en la tarjeta de la misión).
+- Un dato se escribe junto a lo que mide. El margen de batería, entre la marca PNR y el final de la batería. El periodo de acceso, en la fila de la misión, no en un aviso suelto.
+- Una pantalla muestra solo los datos que valen en ese momento. En «Inicio» el dron está en tierra: sin modo de vuelo. La inspectora no vuela: sin datos de vuelo.
+- La negrita, un color o un recuadro tienen que querer decir algo. Si no, el usuario busca un significado que no existe.
+- Agrupar la telemetría por lo que el piloto busca (vuelo, dron, misión). Se mira una fracción de segundo, a veces de reojo.
+- Se apunta el motivo de cada cambio en el momento, en la tabla «antes, ahora, motivo». Es material directo para «Cambios» y para la defensa.
+- En un componente compartido, un botón que se oculta en unas pantallas deja hueco. Con auto layout el hueco desaparece.
+- Una idea técnica que no funciona (hot reload) se quita enseguida y se apunta. Si no, deja efectos raros («Running…» sin fin) que confunden a la persona.
+

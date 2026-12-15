@@ -5,7 +5,7 @@ Dibuja en la página «Wireframes» los marcos F11a–F11d, F14a–F14c y F15a�
 ## Cómo usarlo
 1. Abrir el archivo de Figma «Drones_Interfaz» en la **aplicación de escritorio** de Figma (en el navegador no se puede importar un plugin local).
 2. Menú Plugins → Development → Import plugin from manifest… y elegir `entrega4/plugin_figma/manifest.json`. Solo la primera vez.
-3. Ejecutarlo: Plugins → Development → «Wireframes E4 · F11, F14, F15 y transiciones». Para repetirlo: Cmd + Option + P.
+3. Ejecutarlo: Plugins → Development → «Wireframes E4 · F11, F14, F15 y transiciones». Para repetirlo: Cmd + Option + P (con Figma delante). Al terminar se cierra solo y muestra «Hecho: …».
 
 Cada vez que se ejecuta borra los marcos que dibujó antes y los vuelve a dibujar. Los marcos hechos a mano con otros nombres no se tocan.
 
@@ -19,6 +19,13 @@ Figma no permite una espera que solo valga en un flujo. Por eso el plugin crea u
   - componente «Barra de estado»: «Inicio» y «Cerrar sesión» a 16 px;
   - F07c: la opción P2 elegida con fondo oscuro;
   - F07b–F07e: batería 30 % y barra PNR con la marca en el 41 %.
+- Revisión de Kyrylo como usuario (2026-12-15):
+  - «Vuelo»: telemetría en tres grupos (vuelo, dron, misión), vídeo de 898 × 568 (524 × 568 con el panel de alarma) y el margen de la barra PNR escrito entre la marca PNR y el final de la batería;
+  - componente «Barra de estado»: «Inicio» a la izquierda, con auto layout. La barra del inspector sin datos de vuelo. F02 sin la caja del modo;
+  - F01 y F01-I: selector «Piloto» / «Inspector»;
+  - F02: sin «En vuelo · modo manual», descripción de la misión, «Elegir misión» en la tarjeta de la misión y recuadro «Consultar»;
+  - F10: filas sin negrita. F11: columna «Sector» en x 1000. F11d: periodo de acceso en «Fecha», sin aviso arriba.
+  Estos ajustes comprueban si ya están hechos, así que se pueden repetir sin duplicar nada.
 - F07h pasa a F07i tras 5 s, porque la foto se hace con la emisora y no hay botón «Foto».
 - Un marco solo puede iniciar un flujo. Por eso CU3 y CU4 son un solo flujo, «CU3 y CU4 · Inspectora», que empieza en F01-I.
 - Al final escribe en el informe una «Verificación de las transiciones» con tres partes:

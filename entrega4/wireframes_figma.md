@@ -63,16 +63,16 @@ Se crean como componentes para no repetir el trabajo en cada marco.
 **Barra de estado** · `0, 0, 1920 × 64` · fondo G1, línea inferior de 1 px G3. Texto a 20 px, centrado en vertical.
 | Elemento | Posición |
 |---|---|
-| «Javier · Piloto» | x 32 |
-| «Misión: Peñaltar» | x 344 |
+| Botón «Inicio», «Javier · Piloto» y «Misión: Peñaltar» | Desde x 32, en fila (auto layout, 32 px entre ellos). Si «Inicio» está oculto, el nombre empieza en x 32 |
 | Caja del modo «Modo: AUTOMÁTICO» (borde 2 px G5, texto 22 px en mayúsculas) | `656, 8, 296 × 48` |
 | «Enlace 98 %» | x 968 |
 | «GPS 14 sat.» | x 1124 |
 | «Batería 64 %» | x 1280 |
-| Botón «Inicio» | `1592, 8, 140 × 48` |
 | Botón «Cerrar sesión» | `1748, 8, 140 × 48` |
 
-Variantes del modo: AUTOMÁTICO y GUIADO. En las pantallas del inspector: «Elena · Inspectora» y, sin vuelo activo, «Sin vuelo» en lugar de modo, enlace, GPS y batería.
+Variantes del modo: AUTOMÁTICO y GUIADO. En las pantallas del inspector: solo «Inicio», «Elena · Inspectora» y «Cerrar sesión». Sin misión, modo, enlace, GPS ni batería (la inspectora no vuela).
+
+«Inicio» estaba a la derecha, junto a «Cerrar sesión». Kyrylo lo leyó como «Iniciar sesión». Por eso pasa al lado izquierdo, lejos de «Cerrar sesión».
 
 **Banda de alarmas** · `0, 64, 1920 × 72` · solo en pantallas del piloto.
 | Variante | Contenido |
@@ -129,20 +129,19 @@ Sin barra de estado ni banda. Fondo G0.
 | Campo usuario | `688, 384, 544 × 64` | Etiqueta «Usuario» encima. Texto «javier» |
 | Campo contraseña | `688, 504, 544 × 64` | Etiqueta «Contraseña» encima. «••••••••» |
 | Mensaje de error | `688, 584` | Vacío. En una variante opcional: «Usuario o contraseña incorrectos» 20 px |
+| Rol | `688, 608, 544 × 84` | Etiqueta «Entrar como» 18 px. Dos botones de 264 × 56: «Piloto» y «Inspector». El elegido en oscuro |
 | Botón «Entrar» | `688, 712, 544 × 72` | Principal |
 
-**F01-I**: copia de F01 con «elena» en el campo usuario. Sirve para empezar las tareas de la inspectora.
+**F01-I**: copia de F01 con «elena» en el campo usuario y «Inspector» elegido. Sirve para empezar las tareas de la inspectora. «Inspector» en F01 lleva a F01-I y «Piloto» en F01-I lleva a F01.
 
 ### F02 · Inicio del piloto
-Barra de estado (modo AUTOMÁTICO) y banda «Sin alarmas».
+Barra de estado sin la caja del modo (en «Inicio» el dron está en tierra) y banda «Sin alarmas».
 | Bloque | Posición | Contenido |
 |---|---|---|
 | Título | `32, 160` | «Inicio» 32 px |
-| Tarjeta «Estado del dron» | `32, 224, 920 × 360` · G1 | «Dron DRN-01» (ejemplo), «En vuelo», batería, GPS, enlace. Una línea por dato, 20 px |
-| Tarjeta «Misión activa» | `968, 224, 920 × 360` · G1 | «Peñaltar · En curso», «Acceso hasta el 18-12 10:00». Botón «Volver al vuelo» `1000, 480, 400 × 72` (principal) |
-| Botón «Elegir misión» | `32, 616, 608 × 120` | Secundario |
-| Botón «Registro de eventos» | `656, 616, 608 × 120` | Secundario |
-| Botón «Histórico de vuelos» | `1280, 616, 608 × 120` | Secundario |
+| Tarjeta «Estado del dron» | `32, 224, 920 × 360` · G1 | «Dron DRN-01» (ejemplo), batería, GPS, enlace. Una línea por dato, 20 px. Sin «En vuelo · modo manual»: el piloto no vuelve a «Inicio» con el dron en vuelo |
+| Tarjeta «Misión activa» | `968, 224, 920 × 360` · G1 | «Peñaltar · En curso». Descripción corta 20 px (datos de E2): «Inspección de 2 km de línea de media tensión. 12 waypoints. Puntos de emergencia P1 y P2.» «Acceso hasta el 18-12 10:00». Botones «Volver al vuelo» `1000, 480, 400 × 72` (principal) y «Elegir misión» al lado, 400 × 72 (secundario) |
+| Recuadro «Consultar» | `32, 600, 1856 × 200` · G1. Título 24 px | Botones «Registro de eventos» y «Histórico de vuelos», 904 × 120 cada uno. Secundarios |
 
 ### Pantalla 7 «Vuelo» (versión 2, tras la revisión de Kyrylo del 2026-12-15)
 Los marcos F07 ya están dibujados en Figma. Esta es la descripción de lo dibujado.
@@ -154,10 +153,10 @@ Los marcos F07 ya están dibujados en Figma. Esta es la descripción de lo dibuj
 | Banda de alarmas | `0, 64, 1920 × 72` | Prioridad y mensaje de la alarma. «+1 alarma» indica cuántas alarmas activas más hay. Sin botón: «Reconocer» está en el panel de alarma |
 | Mapa | `0, 136, 1920 × 816` · G2 | Ocupa todo el ancho. Ruta, P1, P2, casa y dron en la mitad derecha (escala 0,8). Botones «+», «−», «Centrar en el dron» en `1832, 312` |
 | Geovalla | Rectángulo discontinuo de 4 px en `1060, 376, 740 × 536` alrededor de la ruta, con P1 y P2 dentro | Límite de la zona permitida. No entra en el vídeo ni en la telemetría. Etiqueta «Geovalla · zona permitida» arriba a la derecha. Fuera del límite no se puede volar |
-| Telemetría sobre el mapa | `32, 152, 1856 × 88` | Siete datos en cajas de 192 × 88 (blanco al 92 %): Posición GPS, Altitud, Velocidad, Batería (14 min), Enlace, Satélites, Misión |
+| Telemetría sobre el mapa | `32, 152, 1856 × 100` | Tres grupos (recuadro G1 con borde G5, 24 px entre grupos). **Vuelo:** Posición GPS, Altitud, Velocidad y brújula. **Dron:** Batería (14 min), Enlace, Satélites. **Misión:** WP 5 de 12. Cajas en blanco al 92 %. La barra PNR baja a y 264 |
 | Brújula | `656, 152, 400 × 88` | En el centro de la fila de telemetría. Escala S · 210 · 240 · O · 300 con puntero y «245°». Sustituye a la tarjeta «Rumbo». Diseño propio, no copia otra aplicación |
-| Barra PNR sobre el mapa | `32, 256, 1856 × 40` | Batería restante, marca «PNR», «Margen para volver: 26 %». En los marcos con la alarma de batería (F07b–F07e): batería 30 %, marca PNR en 41 % y «Faltan 11 % para volver» (la barra de estado y la telemetría también dicen 30 %) |
-| Vídeo | `200, 504, 768 × 432` | Grande, sobre el mapa, hacia el centro. Sin «Cambiar vista»: la cámara se cambia con el botón de abajo o con la emisora. Con el panel de alarma abierto pasa a `520, 504, 480 × 432` |
+| Barra PNR sobre el mapa | `32, 256, 1856 × 40` | Batería restante, marca «PNR» y el margen escrito en el tramo entre la marca PNR y el final de la batería: «Margen para volver 26 %» (antes iba a la derecha del todo, lejos de lo que mide, revisión de Kyrylo). En los marcos con la alarma de batería (F07b–F07e): batería 30 %, marca PNR en 41 % y «Faltan 11 %» en el tramo que falta (la barra de estado y la telemetría también dicen 30 %) |
+| Vídeo | `70, 354, 898 × 568` (tamaño de Kyrylo) | Grande, sobre el mapa, a la izquierda de la geovalla. Sin «Cambiar vista»: la cámara se cambia con el botón de abajo o con la emisora. Con el panel de alarma abierto pasa a `520, 354, 524 × 568` (hasta x 1044, sin tapar la ruta). Con el aviso «Dron parado en hover» empieza debajo del aviso |
 | Mandos | `32, 968` · tres de 296 × 96 | «Hover» (o «Salir de hover» si el dron ya está en hover), «Volver a casa», «Aterrizar ya». Activos también en modo manual |
 | Orden y estado | `968, 968, 452 × 96` | Orden enviada y estado confirmado |
 | Cámara | `1436, 968, 452 × 96` | Un solo botón: «Cambiar a cámara fija» o «Cambiar a cámara de grabación». Pitch, zoom y foto se manejan con la emisora |
@@ -180,7 +179,7 @@ Barra de estado del inspector. Sin banda de alarmas. Sin mandos de vuelo (RF01).
 | Bloque | Posición | Contenido |
 |---|---|---|
 | Título | `32, 88` | «Inicio» 32 px |
-| Tarjeta «Inspecciones pendientes y en curso» | `32, 152, 1856 × 440` · G1 | Título 24 px. Cuatro filas de 64 px desde y 216: «Peñaltar · Pendiente», «Línea MT tramo 3 · Completada · pendiente de informe» y dos filas de ejemplo |
+| Tarjeta «Inspecciones pendientes y en curso» | `32, 152, 1856 × 440` · G1 | Título 24 px. Cuatro filas de 64 px desde y 216: «Peñaltar · Pendiente», «Línea MT tramo 3 · Completada · pendiente de informe» y dos filas de ejemplo. Todas con letra normal (antes dos iban en negrita sin motivo) |
 | Botón «Inspecciones» | `32, 624, 608 × 120` | Principal |
 | Botón «Histórico de revisiones» | `656, 624, 608 × 120` | Secundario |
 | Botón «Registro de eventos» | `1280, 624, 608 × 120` | Secundario |
@@ -192,7 +191,7 @@ Barra de estado del inspector. Sin banda de alarmas. La zona útil empieza en y 
 | Título | `32, 88` | «Inspecciones» 32 px |
 | Filtros | `32, 152` · cuatro botones de 200 × 56, separados 16 | «Todas» (elegido, relleno G5), «Pendiente», «En curso», «Completada» |
 | Botón «Nueva inspección» | `1592, 152, 296 × 56` | Principal |
-| Cabecera de tabla | `32, 232, 1856 × 56` · G1 | «Inspección» (x 32), «Estado» (x 500), «Fecha» (x 812), «Sector» (x 968), «Pilotos con acceso» (x 1280), «Acciones» (x 1592) |
+| Cabecera de tabla | `32, 232, 1856 × 56` · G1 | «Inspección» (x 32), «Estado» (x 500), «Fecha» (x 812), «Sector» (x 1016), «Pilotos con acceso» (x 1280), «Acciones» (x 1592) |
 | Filas | `32, 288` · 11 filas de 1856 × 64, línea de 1 px G3 entre filas | En «Acciones», dos botones pequeños: «Dar acceso» (x 1592) y «Abrir» (x 1748) |
 
 Filas de ejemplo: «Peñaltar · Pendiente · sin pilotos». «Línea MT tramo 3 · Completada». Las otras nueve filas con «Inspección de ejemplo 3» … «11» y estados variados. Sector y fecha: valores de ejemplo.
@@ -212,7 +211,7 @@ F11a debajo con una capa negra al 40 %. Diálogo `580, 260, 760 × 560` · G0, b
 Mismo diálogo. Título con «Paso 2 de 2». Resumen a 24 px, una línea por dato: «Piloto: Javier», «Misión: Peñaltar», «Rol: piloto», «Caduca el 18-12-2026 a las 10:00 (72 h)». Botones «Atrás» (`612, 708`) y «Confirmar» (`1108, 708`).
 
 ### F11d · Acceso concedido
-Copia de F11a. Fila «Peñaltar» con «Javier (72 h)» en «Pilotos con acceso». Aviso `1280, 88, 608 × 56` · G1 con borde G5: «Acceso concedido a Javier hasta el 18-12 10:00».
+Copia de F11a. Fila «Peñaltar»: «Javier» en «Pilotos con acceso» y el periodo de acceso en «Fecha», en dos líneas de 16 px: «Acceso 15-12 10:00» y «hasta 18-12 10:00». Sin aviso suelto arriba (Kyrylo no veía a qué se refería).
 
 ### F14a · Revisar inspección
 Barra de estado del inspector.
@@ -287,6 +286,8 @@ En Figma: pestaña Prototype. Acción «On click → Navigate to», animación �
 |---|---|---|---|
 | F01 | «Entrar» | Clic | F02 |
 | F01-I | «Entrar» | Clic | F10 |
+| F01 | «Inspector» | Clic | F01-I |
+| F01-I | «Piloto» | Clic | F01 |
 | Todas | «Cerrar sesión» | Clic | F01 |
 | Marcos del piloto | «Inicio» | Clic | F02 |
 | Marcos del inspector | «Inicio» | Clic | F10 |
@@ -332,7 +333,7 @@ En Figma: pestaña Prototype. Acción «On click → Navigate to», animación �
 
 ## 6. Puntos débiles de este diseño
 
-- **El panel de alarma tapa el vídeo grande.** Con la alarma el vídeo se reduce a 384 × 216 para dejar sitio al panel. Si el piloto necesita el vídeo para decidir, lo tiene pequeño. Hay que mirarlo en la prueba.
+- **El panel de alarma estrecha el vídeo.** Con la alarma el vídeo pasa a 524 × 568 para dejar sitio al panel sin tapar la ruta. Hay que mirar en la prueba si el piloto lo ve bien.
 - **Telemetría sobre el mapa.** Gana espacio de mapa, pero las cajas tapan la franja superior del mapa. Se usa fondo blanco al 92 % para que se lea a pleno sol.
 - **«Aterrizar ya» abre F07d con P2.** El mapa dice que «Aterrizar ya» abre «Confirmar aterrizaje» directamente, pero el destino debería ser «aquí». En el prototipo se reutiliza F07d para no añadir marcos. Si da tiempo, un marco F07d-2 con «Destino: aquí, en la vertical».
 - **Sin color no se prueba la codificación de las alarmas.** En gris la prioridad solo se ve por el texto y el borde. La codificación redundante (color, icono y texto, E3 apartado 5) solo se podrá evaluar en el prototipo QML.
@@ -357,7 +358,15 @@ Estos cambios se apartan de E2 o E3. Hay que explicarlos en el apartado «Cambio
 | Botones de la alarma | «Reconocer» en la banda y en el panel. «Abrir asistente» | Un solo «Reconocer», grande, en el panel de alarma. «Elegir destino» en lugar de «Abrir asistente» | En la banda el botón era pequeño. Un botón por acción, con un nombre que dice lo que hace |
 | Rumbo | Tarjeta «Rumbo» | Brújula en el centro de la telemetría | Se lee de un vistazo |
 | Disposición | Mapa y telemetría en columnas | Mapa en todo el ancho, telemetría, brújula, PNR y vídeo grande encima | Ver el mapa y el vídeo mientras se vuela |
+| Telemetría | Siete datos en una fila | Tres grupos: vuelo (posición, altitud, velocidad, rumbo), dron (batería, enlace, satélites) y misión | El piloto mira la telemetría una fracción de segundo, a veces de reojo. Sabe en qué grupo está el dato que busca (Kyrylo, piloto y usuario entrevistado en E1) |
 | Barra de estado en vuelo | «Inicio» y «Cerrar sesión» | Sin esos botones | Cerrar sesión con el dron en vuelo es peligroso |
+| «Inicio» en la barra | A la derecha, junto a «Cerrar sesión» | A la izquierda | Kyrylo lo leyó como «Iniciar sesión» |
+| Barra del inspector | «Sin vuelo activo» y «Sin vuelo» | Solo nombre, «Inicio» y «Cerrar sesión» | Datos de vuelo que no sirven a la inspectora |
+| Inicio de sesión | Dos pantallas sin elegir rol | Selector «Piloto» / «Inspector» | El usuario dice con qué rol entra |
+| Inicio del piloto | Tres botones iguales en fila | «Elegir misión» en la tarjeta de la misión, junto a «Volver al vuelo». Abajo, un recuadro «Consultar» con los dos registros | Son funciones distintas. En la misma fila parecían un solo grupo (ley de continuidad) |
+| Misión activa | Solo nombre, estado y acceso | Con una descripción corta | El piloto sabe qué va a volar sin abrir la misión |
+| Estado del dron en «Inicio» | «En vuelo · modo manual» | Se quita | El piloto no vuelve a «Inicio» con el dron en vuelo |
+| Acceso concedido (F11d) | Aviso arriba a la derecha | Periodo en la columna «Fecha» de la fila | El aviso no decía de qué fila era |
 | Geovalla | Zona prohibida: la alarma salta al entrar (E3 ALM-06 «Dentro de zona prohibida») | Límite de la zona permitida, discontinuo, alrededor de la ruta con P1 y P2. La alarma salta al salir del límite | Se vuela dentro de la geovalla. Hay que cambiar el texto de ALM-06 |
 | Modo en vuelo | Modo automático: el dron sigue la ruta (E3 4.1) | Modo MANUAL: el piloto lleva el dron con la emisora. Con una alarma alta, hover automático (modo «GUIADO · hover») | Decisión de Kyrylo |
 | Mandos en modo manual | Deshabilitados en modo manual (E3 4.1). «Pausar/Reanudar» | Activos. «Hover» para el dron en el sitio y «Salir de hover» devuelve el mando a la emisora | Con el piloto a mando, un botón para parar el dron al momento |
