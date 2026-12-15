@@ -50,3 +50,5 @@
 - `UROKY.md` pasa a llamarse `LECCIONES.md` (nombre en español).
 - Cierre de la sesión de Kyrylo (2026-12-15). Hecho: configuración del repositorio, archivos .md en español, `AGENTS.md`, guía rápida, paso 1 de E4 (mapa de pantallas). Siguiente: paso 2 de E4 (especificación de wireframes y transiciones para Figma). Prompt de traspaso: `traspaso/2026-12-15_kyrylo.md`.
 - Borrado `MASTER_PROMPT_ClaudeCode.md` (en ucraniano). Los pasos de E4 pasan a `entrega4/plan_E4.md`. La guía rápida lleva una frase para copiar y empezar a trabajar.
+- Paso 2 de E4: `entrega4/wireframes_figma.md`. Solo pantallas de prioridad alta (1, 2, 7, 11, 14, 15), decidido por Kyrylo. Rejilla de 12 columnas (140/16/32), 6 grises, componentes comunes, 25 marcos con posiciones en px, lista de transiciones y flujos de prueba CU1–CU4. Datos de ejemplo de E2. Puntos débiles y 3 cuestiones abiertas al final. En Figma solo existe el marco `mainScreen`.
+- Asistente: Claude Code (Kyrylo). Especificación de wireframes y transiciones para Figma.

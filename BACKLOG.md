@@ -22,7 +22,9 @@
 - [ ] Alejandra: conectar GitHub en ChatGPT para que Codex pueda trabajar con el repositorio.
 - [x] `MASTER_PROMPT_ClaudeCode.md` borrado. Sus pasos están en `entrega4/plan_E4.md`.
 - [x] Paso 1: mapa de pantallas (`entrega4/mapa_pantallas.md`, 2026-12-15).
-- [ ] **Siguiente:** paso 2, especificación de wireframes y transiciones para Figma (`entrega4/`). Kyrylo da permiso antes de empezar.
+- [x] Paso 2: especificación de wireframes y transiciones (`entrega4/wireframes_figma.md`, 2026-12-15). Pantallas de prioridad alta, 25 marcos.
+- [ ] **Siguiente:** dibujar en Figma los 25 marcos de `wireframes_figma.md` y sus transiciones (lo hace el grupo).
+- [ ] Responder las 3 cuestiones abiertas de `wireframes_figma.md` (pantalla 10, valores de ejemplo de P1 y batería, opciones de caducidad).
 - [ ] Prototipo de baja fidelidad en Figma (navegable), evaluado con ≥3 usuarios.
 - [ ] Prototipo navegable en QML sin lógica (qmake, Qt 6).
 - [ ] Lista de cambios tras la evaluación.
