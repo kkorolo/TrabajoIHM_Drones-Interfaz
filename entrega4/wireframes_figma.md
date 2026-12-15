@@ -144,84 +144,35 @@ Barra de estado (modo AUTOMÁTICO) y banda «Sin alarmas».
 | Botón «Registro de eventos» | `656, 616, 608 × 120` | Secundario |
 | Botón «Histórico de vuelos» | `1280, 616, 608 × 120` | Secundario |
 
-### F07a · Vuelo normal
-Barra de estado (modo AUTOMÁTICO) y banda «Sin alarmas». La zona útil va de y 160 a y 1048.
+### Pantalla 7 «Vuelo» (versión 2, tras la revisión de Kyrylo del 2026-12-15)
+Los marcos F07 ya están dibujados en Figma. Esta es la descripción de lo dibujado.
+
+**Disposición común**
 | Bloque | Posición | Contenido |
 |---|---|---|
-| Mapa | `32, 160, 1232 × 712` · G2 | Ruta: línea G5 de 4 px con 12 waypoints (círculos de 24 px numerados). Geovalla: rectángulo con borde discontinuo G4 de 3 px y texto «Geovalla». PAE: cuadros de 48 px «P1» y «P2». Casa: círculo de 48 px «H». Dron: triángulo G5 de 40 px con «DRN-01» |
-| Botones del mapa | `1192, 176` · tres de 56 × 56 en columna, separados 16 | «+», «−», «Centrar en el dron» |
-| Vídeo pequeño | `48, 640, 384 × 216` · G1 con borde G5 | «Vídeo · Cámara de grabación · Pitch −15° · Zoom ×6» |
-| Botón «Cambiar vista» | `448, 800, 176 × 56` | Secundario. Intercambia mapa y vídeo |
-| Telemetría · título | `1280, 160` | «Telemetría» 24 px |
-| Telemetría · tarjetas | `1280, 216` · 2 columnas × 4 filas de 296 × 168, separadas 16 | Posición GPS «39,48 N · 0,34 O». Altitud «62 m». Velocidad «8,4 m/s». Rumbo «245°». Batería «64 % · 22,1 V · 14 min». Enlace «98 %». Satélites «14». Estado de la misión «WP 5 de 12» (valores de ejemplo, grupos de E1) |
-| Barra PNR | `32, 888, 1232 × 48` · G1 | Relleno G4 hasta el 64 %. Marca vertical G5 de 4 px en el 38 % con el texto «PNR». A la derecha: «Margen para volver: 26 %» 20 px |
-| Mandos | `32, 952` · tres botones grandes de 296 × 96 en x 32, 344 y 656 | «Pausar», «Volver a casa», «Aterrizar ya». Principales |
-| Orden y estado | `968, 952, 296 × 96` · G1 | «Orden enviada: —» y «Estado: siguiendo la ruta», 18 px (P07: orden y estado por separado) |
-| Cámara | `1280, 952` · seis botones de 88 × 96 separados 16 | «Fija / Grab.», «Pitch −», «Pitch +», «Zoom −», «Zoom +», «Foto» |
+| Barra de estado | `0, 0, 1920 × 64` | Sin «Inicio» ni «Cerrar sesión»: durante la misión no se sale del vuelo. Se vuelve a «Inicio» solo con el dron en tierra |
+| Banda de alarmas | `0, 64, 1920 × 72` | Un solo «Reconocer», en la banda. «+1 alarma» indica cuántas alarmas activas más hay |
+| Mapa | `0, 136, 1920 × 816` · G2 | Ocupa todo el ancho. Ruta, geovalla, P1, P2, casa y dron en la mitad derecha (escala 0,8). Botones «+», «−», «Centrar en el dron» en `1832, 312` |
+| Telemetría sobre el mapa | `32, 152, 1856 × 88` | Siete datos en cajas de 192 × 88 (blanco al 92 %): Posición GPS, Altitud, Velocidad, Batería (14 min), Enlace, Satélites, Misión |
+| Brújula | `656, 152, 400 × 88` | En el centro de la fila de telemetría. Escala S · 210 · 240 · O · 300 con puntero y «245°». Sustituye a la tarjeta «Rumbo». Diseño propio, no copia otra aplicación |
+| Barra PNR sobre el mapa | `32, 256, 1856 × 40` | Batería restante, marca «PNR», «Margen para volver: 26 %» |
+| Vídeo | `200, 504, 768 × 432` | Grande, sobre el mapa, hacia el centro. «Cambiar vista» dentro, arriba a la derecha. Con el panel de alarma abierto pasa a `520, 720, 384 × 216` |
+| Mandos | `32, 968` · tres de 296 × 96 | «Pausar» (o «Reanudar»), «Volver a casa», «Aterrizar ya» |
+| Orden y estado | `968, 968, 452 × 96` | Orden enviada y estado confirmado |
+| Cámara | `1436, 968, 452 × 96` | Un solo botón: «Cambiar a cámara fija» o «Cambiar a cámara de grabación». Pitch, zoom y foto se manejan con la emisora |
 
-### Panel lateral de «Vuelo» (F07b a F07e)
-Cuando el panel se abre, el mapa se estrecha y se centra en el dron. La telemetría, la barra PNR, los mandos y la cámara no se mueven.
-- Mapa: `32, 160, 764 × 712`. El dron en el centro.
-- Panel: `812, 160, 452 × 712` · fondo G1, borde 2 px G5. Relleno interior de 16 px, así el contenido va de x 828 a x 1248 (ancho 420).
-- Arriba del panel: «Paso n de 3» 18 px G4 en `828, 176`.
-- El vídeo pequeño se queda en `48, 640` y «Cambiar vista» en `448, 800`.
-- Los botones del mapa pasan a `724, 176` para quedar dentro del mapa estrecho.
-- El contenido del mapa se escala al 60 % (739 × 427 px) y se coloca en `12, 40` dentro del mapa, encima del vídeo pequeño. Así casa, P1, P2 y toda la ruta se ven siempre. Las etiquetas de batería de los destinos van a 18 px, sin escalar.
+**Panel de alarma**: `32, 312, 472 × 624`, a la izquierda, sobre el mapa. No tapa el dron, la ruta ni los mandos.
 
-### F07b · Alarma activa (ALM-01, paso 1 de 3)
-Copia de F07a con el panel abierto. Banda «Alarma alta». Tarjeta «Batería» en variante alarma. En el mapa, junto a cada destino: «Casa: no llega», «P1: 15 %» (ejemplo), «P2: 22 %».
-| Bloque | Posición | Contenido |
-|---|---|---|
-| Etiqueta y hora | `828, 208` | «ALTA» (relleno G5) y «10:42» |
-| Título | `828, 264, 420` | «La batería no alcanza para volver» 30 px, dos líneas |
-| Causa | `828, 368` | «Causa: la batería restante es menor que la necesaria para volver» 20 px |
-| Consecuencia | `828, 448` | «Consecuencia: aterrizaje lejos del piloto» |
-| Acción | `828, 512` | «Acción: elegir casa, un PAE viable o aterrizar» |
-| Batería | `828, 576` | «Disponible 30 % · Necesaria 41 %» (ejemplo, E3 tabla 6) |
-| Posición | `828, 624` | «A 1,4 km del despegue» |
-| Botón «Reconocer» | `828, 704, 420 × 72` | Secundario |
-| Botón «Abrir asistente» | `828, 792, 420 × 72` | Principal |
-
-**F07b2 · Alarma reconocida**: copia de F07b. Banda en variante «Alarma reconocida». El botón «Reconocer» pasa a deshabilitado con el texto «Reconocida 10:43».
-
-### F07c · Asistente: elegir destino (paso 2 de 3)
-Banda «Alarma reconocida». Mapa con las tres etiquetas de batería de F07b.
-| Bloque | Posición | Contenido |
-|---|---|---|
-| Título | `828, 208` | «Elegir destino» 30 px |
-| Opción P2 | `828, 272, 420 × 96` · borde 4 px G5 (elegida) | «P2 · llega con 22 % · RECOMENDADO» |
-| Opción P1 | `828, 384, 420 × 96` · borde 2 px G5 | «P1 · llega con 15 %» (ejemplo) |
-| Opción Casa | `828, 496, 420 × 96` · deshabilitada | «Casa · no llega» |
-| Opción aquí | `828, 608, 420 × 96` · borde 2 px G5 | «Aterrizar aquí, en la vertical» |
-| Botón «Volver» | `828, 792, 202 × 72` | Secundario |
-| Botón «Aterrizar aquí» | `1046, 792, 202 × 72` | Principal. Aterriza en el destino elegido (texto de E2) |
-
-### F07d · Confirmar aterrizaje (paso 3 de 3)
-«Confirmar» no está en la posición del botón pulsado antes (`1046, 792`), según P11 y R08.
-| Bloque | Posición | Contenido |
-|---|---|---|
-| Título | `828, 208` | «Confirmar aterrizaje» 30 px |
-| Resumen | `828, 288` | «Destino: P2», «Distancia: 0,6 km» (ejemplo), «Batería a la llegada: 22 %». Una línea por dato, 24 px |
-| Botón «Confirmar» | `828, 600, 420 × 72` | Principal |
-| Botón «Cancelar» | `828, 792, 202 × 72` | Secundario |
-
-### F07e · Maniobra en curso
-Barra con modo GUIADO. Banda «Alarma reconocida». El vídeo pequeño pasa a «Cámara fija». En el mapa, línea discontinua del dron a P2.
-| Bloque | Posición | Contenido |
-|---|---|---|
-| Título | `828, 208` | «Maniobra en curso» 30 px |
-| Estados | `828, 272, 420 × 64` | Tres bloques en fila: «Regreso» (relleno G5) · «Aterrizando» · «Aterrizado» |
-| Orden y estado | `828, 368` | «Orden enviada: ir a P2 y aterrizar · 10:44» y «Estado confirmado: volando a P2» |
-| Última posición | `828, 480` | «Última posición válida: 39,47 N · 0,35 O · 10:45» (ejemplo) |
-| Botón «Abortar y elegir otro destino» | `828, 792, 420 × 72` | Secundario |
-
-El hueco «Orden y estado» de los mandos dice lo mismo que el panel.
-
-### F07h · Misión en pausa (CU2)
-Copia de F07a. Barra con modo GUIADO. El primer mando dice «Reanudar» en lugar de «Pausar». Aviso sin sonido sobre el mapa: `48, 176, 400 × 56` · G1 con borde G5 · «Misión en pausa». El hueco «Orden y estado»: «Orden enviada: pausar · 10:30» y «Estado: en vuelo estacionario».
-
-### F07i · Foto guardada (CU2)
-Copia de F07h. El aviso dice «Foto guardada · 10:31». En el mapa aparece un marcador de cámara de 32 px junto al dron.
+| Marco | Contenido |
+|---|---|
+| F07a · Vuelo normal | Banda «Sin alarmas». Modo AUTOMÁTICO |
+| F07b · Alarma activa | Banda alta. Modo «GUIADO · hover». Panel: «ALTA 10:42», título de 34 px «La batería no alcanza para volver», caja «Dron parado en hover», caja oscura «ACCIÓN · Elegir dónde aterrizar» (30 px), «Batería 30 % · hacen falta 41 %», botón «Elegir destino». Sin causa ni consecuencia repetidas. En el mapa: «Casa: no llega», «P1: 15 %», «P2: 22 %». Batería de la telemetría marcada «ALTA» |
+| F07b2 · Alarma reconocida | Igual que F07b con la banda «RECONOCIDA 10:43» |
+| F07c · Elegir destino | Paso 2 de 3. Cuatro opciones de 440 × 80 (P2 recomendado, P1, Casa no viable, aterrizar aquí). «Volver» y «Aterrizar aquí» |
+| F07d · Confirmar aterrizaje | Paso 3 de 3. Destino, distancia, batería a la llegada. «Confirmar» en `48, 672` (otra posición que «Aterrizar aquí»). «Cancelar» |
+| F07e · Maniobra en curso | Modo GUIADO. Estados Regreso · Aterrizando · Aterrizado, orden y estado, última posición, «Abortar y elegir otro destino». Vídeo con cámara fija. Línea discontinua del dron a P2 |
+| F07h · Misión en pausa | Modo GUIADO. «Reanudar». Aviso «Misión en pausa» en `32, 312` |
+| F07i · Foto guardada | Como F07h, con el aviso «Foto guardada · 10:31» y un marcador de foto junto al dron. La foto se hace con la emisora |
 
 ### F10 · Inicio del inspector (versión simple)
 Barra de estado del inspector. Sin banda de alarmas. Sin mandos de vuelo (RF01).
@@ -342,8 +293,8 @@ En Figma: pestaña Prototype. Acción «On click → Navigate to», animación �
 | F07a | «Pausar» | Clic | F07h |
 | F07a | «Aterrizar ya» | Clic | F07d |
 | F07a | «Volver a casa» | Clic | F07e |
-| F07b | «Reconocer» (banda o panel) | Clic | F07b2 |
-| F07b, F07b2 | «Abrir asistente» | Clic | F07c |
+| F07b | «Reconocer» (banda) | Clic | F07b2 |
+| F07b, F07b2 | «Elegir destino» | Clic | F07c |
 | F07c | «Aterrizar aquí» | Clic | F07d |
 | F07c | «Volver» | Clic | F07b2 |
 | F07d | «Confirmar» | Clic | F07e |
@@ -371,16 +322,15 @@ En Figma: pestaña Prototype. Acción «On click → Navigate to», animación �
 | F15d | «Ir al histórico» | Clic | F00 |
 | F15d | «Cerrar» | Clic | F11a |
 
-Los botones de cámara, «Cambiar vista», los del mapa y el campo de comentario no navegan. En la prueba se mira si la persona los encuentra.
+«Cambiar a cámara fija», «Cambiar vista», los botones del mapa y el campo de comentario no navegan. En la prueba se mira si la persona los encuentra.
 
 ## 6. Puntos débiles de este diseño
 
-- **El panel estrecha el mapa.** Con el panel abierto el mapa pasa de 1232 a 764 px de ancho. El dron se ve porque el mapa se centra en él, pero se pierde contexto de la ruta. Es lo que exige E3 (no tapar el dron ni los mandos), pero hay que mirarlo en la prueba.
+- **El panel de alarma tapa el vídeo grande.** Con la alarma el vídeo se reduce a 384 × 216 para dejar sitio al panel. Si el piloto necesita el vídeo para decidir, lo tiene pequeño. Hay que mirarlo en la prueba.
+- **Telemetría sobre el mapa.** Gana espacio de mapa, pero las cajas tapan la franja superior del mapa. Se usa fondo blanco al 92 % para que se lea a pleno sol.
 - **«Aterrizar ya» abre F07d con P2.** El mapa dice que «Aterrizar ya» abre «Confirmar aterrizaje» directamente, pero el destino debería ser «aquí». En el prototipo se reutiliza F07d para no añadir marcos. Si da tiempo, un marco F07d-2 con «Destino: aquí, en la vertical».
 - **Sin color no se prueba la codificación de las alarmas.** En gris la prioridad solo se ve por el texto y el borde. La codificación redundante (color, icono y texto, E3 apartado 5) solo se podrá evaluar en el prototipo QML.
-- **Ocho tarjetas de telemetría iguales.** Pesan lo mismo la batería y el rumbo. El piloto pidió ver de un vistazo batería, altitud y velocidad (E1). Hay que observar en la prueba si encuentra la batería rápido.
 - **La caducidad se escribe como fecha.** E2 habla de «72 h», pero el diálogo pide fecha y hora. Es más flexible, pero obliga a calcular y da más ocasiones de error al teclear. Por eso el diálogo muestra «Dentro de 72 h». En la prueba se mira si la persona pone la fecha correcta.
-- **Botones de cámara de 88 px de ancho.** Cumplen los 48 × 48 px, pero «Fija / Grab.» es un texto largo para ese tamaño. Si no se lee bien, se pasa a dos líneas o a un icono con texto.
 
 ## 7. Decisiones tomadas (2026-12-15, Kyrylo)
 
@@ -388,3 +338,22 @@ Los botones de cámara, «Cambiar vista», los del mapa y el campo de comentario
 - Los valores de P1 (15 %) y de la batería disponible y necesaria (30 % y 41 %) se quedan como ejemplo del dibujo. No están en E2.
 - La caducidad del acceso se elige con campos de fecha y hora, no con botones fijos.
 - Las variantes «modo manual» y «sin enlace» de la pantalla 7 no van en Figma. Se hacen en el QML (paso 4).
+
+## 8. Cambios en la pantalla «Vuelo» tras la revisión de Kyrylo (2026-12-15)
+
+Estos cambios se apartan de E2 o E3. Hay que explicarlos en el apartado «Cambios» del documento de E4.
+
+| Cambio | Antes (E2/E3) | Ahora | Motivo |
+|---|---|---|---|
+| Cámara | La estación ajusta pitch, zoom y hace la foto (E3 P13, E2 CU2) | La estación solo cambia entre cámara fija y de grabación. Pitch, zoom y foto se hacen con la emisora | Pulsar botones en el portátil con el dron en vuelo no es realista |
+| Hover con la alarma | El dron sigue la misión mientras el piloto decide (E2 CU1). Hover automático solo con geovalla (ALM-06) | Con una alarma alta el dron pasa a hover y la interfaz lo dice («Dron parado en hover», modo «GUIADO · hover») | Decisión de Kyrylo: el piloto lleva la misión y el dron se para ante una alarma |
+| Texto de la alarma | Causa, consecuencia, acción, hora y posición (E3 P09, ISA-18.2) | Título (la causa), estado del dron, acción destacada y batería. Sin repetir la causa | Menos texto, reacción más rápida |
+| Botones de la alarma | «Reconocer» en la banda y en el panel. «Abrir asistente» | Un solo «Reconocer» (banda). «Elegir destino» en lugar de «Abrir asistente» | Un botón por acción. Nombre que dice lo que hace |
+| Rumbo | Tarjeta «Rumbo» | Brújula en el centro de la telemetría | Se lee de un vistazo |
+| Disposición | Mapa y telemetría en columnas | Mapa en todo el ancho, telemetría, brújula, PNR y vídeo grande encima | Ver el mapa y el vídeo mientras se vuela |
+| Barra de estado en vuelo | «Inicio» y «Cerrar sesión» | Sin esos botones | Cerrar sesión con el dron en vuelo es peligroso |
+
+`[Por confirmar]` **Geovalla.** Kyrylo pide que la geovalla cubra todo el mapa. En E3 la geovalla es una zona prohibida (ALM-06 «Dentro de zona prohibida»). Hay que aclarar si se dibuja también el límite de la zona permitida alrededor de todo el mapa.
+
+`[Por confirmar]` **Modo durante la misión.** Kyrylo dice que el piloto lleva la misión, no el dron. En E3 el modo automático es «el dron sigue la ruta planificada» y en modo manual los mandos de la estación se deshabilitan. Hay que decidir qué modo se ve en F07a y qué hace «Pausar».
+
