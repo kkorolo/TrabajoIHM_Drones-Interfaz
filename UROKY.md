@@ -1,42 +1,42 @@
-# UROKY — уроки сесій
+# UROKY — lecciones de las sesiones
 
 ## 2026-11-27
-- **Оцінюють процес, а не лише код.** Здачі 1–4 (документи й прототипи) = 60 %, застосунок = 30 %, захист = 10 %. Тож не починаємо з QML: спершу користувачі, вимоги, сценарії.
-- **Кожне рішення інтерфейсу має спиратися** на вимогу, сценарій або тест із користувачем. Без цього на захисті не відповісти «звідки ця екранна форма».
-- **Замовлення неповне навмисно.** Відсутнє дізнаємось на інтерв'ю з «клієнтом» (викладач) і з пілотами дронів, а не вигадуємо.
-- **QGroundControl — лише для аналізу конкурентів.** Копіювати його код чи екрани заборонено (провал проєкту).
-- **Група з 4 осіб є, але формально кожен відповідає за одну частину**, координує хоча б одну здачу й комітить свою частину в git. Працювати над усіма частинами корисно (на захисті питають про все), але свою «офіційну» частину треба мати, і не забирати роботу в колег, бо це б'є по peer-оцінці всієї групи.
-- **ШІ можна використовувати, але треба задекларувати** інструмент і частини коду.
+- **Se evalúa el proceso, no solo el código.** Entregas 1–4 (documentos y prototipos) = 60 %, aplicación = 30 %, defensa = 10 %. No se empieza por el QML: primero usuarios, requisitos y escenarios.
+- **Cada decisión de la interfaz se apoya** en un requisito, un escenario o una prueba con usuarios. Sin eso no se puede contestar en la defensa «de dónde sale esta pantalla».
+- **El encargo está incompleto a propósito.** Lo que falta se obtiene en la entrevista con el «cliente» (el profesor) y con pilotos de drones, no se inventa.
+- **QGroundControl solo sirve para el análisis de la competencia.** Copiar su código o sus pantallas está prohibido (suspenso del proyecto).
+- **Cada miembro es responsable de una parte**, coordina al menos una entrega y sube su parte a git. No quitar trabajo a los compañeros, porque afecta a la evaluación entre compañeros.
+- **Se puede usar IA, pero hay que declararlo**: herramienta y partes del código.
 
-## 2026-11-27 — таблиця інтерв'ю
-- Інтерв'ю фіксує поточну практику й реальний біль, а не уявне використання майбутньої системи. Уявне позначаємо як «Expectativa», не як факт.
-- Персону будуємо з реальних даних респондента (Xtra2 UPV, ручний політ), а не з вигаданого сценарію (лінії електропередач, фургон). Літак з фіксованим крилом не зависає, тож Hover там не підходить.
-- Автор, який сам є респондентом, має це прямо вказати в методології.
+## 2026-11-27 — tabla de entrevistas
+- La entrevista recoge la práctica actual y el problema real, no el uso imaginado del sistema futuro. Lo imaginado se marca como «Expectativa», no como hecho.
+- La persona se construye con datos reales del entrevistado (Xtra2 UPV, vuelo manual), no con un escenario inventado. Un avión de ala fija no hace vuelo estacionario, así que Hover no encaja ahí.
+- Si un autor es también entrevistado, se dice claramente en la metodología.
 
-## 2026-11-27 — вимоги
-- «Volere reducida» = таблиця з описом, критерієм і джерелом; повні картки (snow card) не потрібні, якщо Кирило не просить.
-- Критерій прийняття має бути числом або перевіркою, яку можна виконати (не «cero errores», не «cumple normativa»).
-- Не можна вимагати від симулятора того, що ми не контролюємо (частота 10 Hz).
-- Кирило не любить «;» у текстах документів: писати короткими реченнями з крапками.
+## 2026-11-27 — requisitos
+- «Volere reducida» = tabla con descripción, criterio y fuente. No hacen falta las fichas completas (snow card).
+- El criterio de aceptación debe ser un número o una prueba que se pueda hacer (no «cero errores», no «cumple la normativa»).
+- No se puede exigir al simulador algo que no controlamos (frecuencia de 10 Hz).
+- En los documentos no se usa punto y coma: frases cortas con punto.
 
 ## 2026-12-09 — objetos de tarea (E3)
-- Дія в таблиці об'єктів = те, що робить **користувач**. Те, що робить система сама (відкликати доступ через 72 h, перевірити геовалу, розрахувати маршрут), йде в asignación de funciones, а не в acciones.
-- Атрибут без власних дій і з даними, що належать іншим об'єктам (батарея), лишаємо атрибутом. Об'єкт = те, що користувач шукає, дивиться або змінює.
-- Origen чесно: якщо атрибут є лише в даних симулятора чи в RF, це D, навіть якщо схоже слово є в сценарії.
-- Одне поняття, одне ім'я й одне місце: стан «pausa» не має бути і в режимі дрона, і в стані місії.
-- Фінальний PDF E1 не має ID вимог (RF-01…). Посилання «RF07» у наступних здачах викладач не зможе перевірити, поки ID не додано.
-- Колонка Origen має бути однозначною: один набір кодів для атрибутів і для дій, з легендою. «D» і «(D)» в різних колонках плутають читача.
-- Фактчекінг = цитата з джерела. Якщо цитати немає, це «Dominio», і про це треба знати перед захистом.
-- «Покажи, звідки взяв» = пояснити Кирилові в чаті чи нотатці, а НЕ змінювати формат документа для здачі. Формат таблиці міняти лише на пряме прохання.
-- Підоб'єкт (objeto hijo) має власний рядок з атрибутами і стоїть як атрибут у батька: Misión → Ruta → Waypoint. Батька видно в назві: «Ruta (en Misión)».
-- «Histórico de X» зазвичай не атрибут, а список об'єктів-батьків з фільтром (історія польотів = місії з «Dron asignado»).
-- Поточні значення (телеметрія зараз) належать Dron. Запис за весь політ (traza) належить Misión. Одне поняття, одне місце, без дублів.
-- Тип тривоги — атрибут Alarma, тому всі тривоги з наших документів входять у список, навіть якщо їх немає в E1. Тоді це пишемо в «Cambios».
-- Критична дія за Tema 5 = підтвердження АБО умова перед виконанням. Номери RF/R у тексті таблиці читачеві не зрозумілі, називати дії так само, як у таблиці.
-- Не змішувати чужі таблиці з таблицею Кирила без прохання. Брати чужі ідеї лише тоді, коли він сам їх приносить.
+- Una acción en la tabla de objetos = lo que hace el **usuario**. Lo que hace el sistema solo (revocar el acceso a las 72 h, comprobar la geovalla, calcular la ruta) va en la asignación de funciones, no en las acciones.
+- Un atributo sin acciones propias y con datos de otros objetos (batería) se queda como atributo. Objeto = lo que el usuario busca, ve o cambia.
+- Origen honesto: si un atributo solo está en los datos del simulador o en un RF, es D, aunque una palabra parecida salga en un escenario.
+- Un concepto, un nombre y un sitio: el estado «pausa» no puede estar a la vez en el modo del dron y en el estado de la misión.
+- El PDF final de E1 no tiene ID de requisitos (RF-01…). El profesor no puede comprobar «RF07» en otras entregas hasta que se añadan los ID.
+- La columna Origen debe ser clara: un solo conjunto de códigos para atributos y acciones, con leyenda.
+- Comprobar una fuente = citarla. Si no hay cita, es «Dominio», y hay que saberlo antes de la defensa.
+- «Enséñame de dónde lo has sacado» = explicarlo en el chat o en una nota, NO cambiar el formato del documento de la entrega.
+- Un objeto hijo tiene su propia fila con atributos y aparece como atributo en el padre: Misión → Ruta → Waypoint. El padre se ve en el nombre: «Ruta (en Misión)».
+- «Histórico de X» no suele ser un atributo, sino una lista de objetos padre con filtro (histórico de vuelos = misiones con «Dron asignado»).
+- Los valores actuales (telemetría ahora) son del Dron. El registro de todo el vuelo (traza) es de la Misión. Un concepto, un sitio, sin duplicados.
+- El tipo de alarma es un atributo de Alarma, así que entran todas las alarmas de nuestros documentos, aunque no estén en E1. Eso se explica en «Cambios».
+- Acción crítica según el Tema 5 = confirmación O condición previa. Los números RF/R no se entienden en el texto de la tabla: nombrar las acciones igual que en la tabla.
+- No mezclar tablas de otros con la propia sin que se pida.
 
 ## 2026-12-15
-- Передача роботи в Claude Code: постійний контекст іде в CLAUDE.md, одноразове завдання в master prompt. Не змішувати їх.
-- Перед роботою перевіряти, що файли справді є (у Кирила 9 сесій практичних, а не 10) і що вони завантажені з iCloud.
-- Claude Code пушить з твоїми git-доступами. gh не потрібен. `git ls-remote origin` показує, чи є доступ і чи порожній репо.
-- У групі, що працює по черзі, повідомлення в чат на початку й наприкінці замінює план по днях. `git pull` перед роботою і `git push` після неї рятують від конфліктів.
+- Pasar trabajo a Claude Code: el contexto permanente va en CLAUDE.md, la tarea puntual en el master prompt. No mezclarlos.
+- Antes de trabajar, comprobar que los archivos existen de verdad y que están descargados de iCloud.
+- Claude Code hace push con los permisos de git de quien lo usa. No hace falta gh. `git ls-remote origin` dice si hay acceso y si el repositorio está vacío.
+- En un grupo que trabaja por turnos, el aviso en el chat al empezar y al terminar sustituye al plan por días. `git pull` antes de empezar y `git push` al terminar evitan conflictos.

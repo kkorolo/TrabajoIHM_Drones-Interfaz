@@ -1,47 +1,62 @@
-# Контекст проєкту IHM (для Claude Code)
+# Contexto del proyecto IHM (para Claude Code)
 
-> **Nota para el equipo (ES):** la versión en español de este archivo es `CLAUDE.es.md`. Si el usuario escribe en español, lee `CLAUDE.es.md`, sigue sus reglas y responde en español. Lo mismo para `LOG.es.md`, `UROKY.es.md` y `BACKLOG.es.md`.
+## Quién y qué
+- Grupo de 4 personas de la UPV, Grado en Informática Industrial y Robótica: Isaac Garrido, Kyrylo Korolov, Alejandra Franco Vicente y Luisa Fernanda Arango Torres.
+- Asignatura IHM: proyecto «interfaz de supervisión de un sistema automatizado». Vale el 40 % de la nota.
+- Tema del grupo: **B, estación de tierra para un dron de inspección** (Qt 6, Qt Quick/QML + C++). Portátil de 1920x1080 usado a pleno sol. No se copia QGroundControl.
+- Cuatro partes: planificación de la misión, vuelo y telemetría, alarmas y emergencias, revisión de la inspección.
 
-## Хто і що
-- Кирило (Kyrylo), студент UPV, Grado Informática Industrial y Robótica.
-- Курс IHM: проєкт «interfaz de supervisión de un sistema automatizado», 40 % оцінки курсу. Група з 4 осіб.
-- Тема групи: **B, наземна станція для дрона-інспектора** (Qt 6, Qt Quick/QML + C++). Ноутбук 1920x1080, робота на сонці. Не копіювати QGroundControl.
-- Чотири частини: планування місії, політ і телеметрія, тривоги й аварії, перегляд інспекції. Кирило працює над усіма.
+## Reglas de trabajo
+- Los documentos de la asignatura se escriben **en español**.
+- **Todos los textos de los diseños (Figma) y del programa (QML) van en español.** Los comentarios del código también.
+- Todos los archivos .md del proyecto van solo en español.
+- Responde en el idioma de quien escribe. Con Kyrylo, en ucraniano. Con el resto del equipo, en español.
+- El avance se apunta en archivos .md: `LOG.md` (hechos y decisiones), `UROKY.md` (lecciones de cada sesión), `BACKLOG.md` (tareas abiertas). Al final de cada sesión se actualizan los tres.
+- En los documentos de la asignatura no se usa punto y coma. Frases cortas con punto, para que el texto se lea como escrito por una persona.
+- Formatos compactos y simples. Sin formatos pesados (fichas Volere completas) ni jerga si no se piden.
+- Cuando alguien manda un borrador: corregir poco y mantener su estructura.
+- Hacer solo lo que se pide. No mezclar tablas de compañeros sin que lo pidan. No inventar sistemas de códigos de fuentes nuevos.
+- No inventar requisitos ni datos. Si algo no está en los archivos, se marca `[Por confirmar]` y se pregunta.
 
-## Правила роботи
-- Документи для курсу пишемо **іспанською**. Нотатки й спілкування з Кирилом **українською**. З колегами (іспанці) іспанською.
-- **Усі тексти в дизайнах (Figma) і в програмі (QML) лише іспанською.** Коментарі в коді теж іспанською.
-- MD-файли ведемо двома мовами: `CLAUDE.md`, `LOG.md`, `UROKY.md`, `BACKLOG.md` (укр.) і `*.es.md` (ісп.). Змінив один, онови і другий у тому ж коміті.
-- Спосіб роботи групи (рішення Кирила 2026-12-15): працює одна людина за раз. Перед початком пише в чат групи, що починає, і робить `git pull`. Наприкінці робить коміт і `git push` та пише в чат, що закінчила і що зроблено. Поки хтось працює, його частину не чіпаємо. Жорсткого розподілу ролей і плану по днях немає.
-- Хід роботи фіксуємо в .md: `LOG.md` (події й рішення), `UROKY.md` (уроки сесій), `BACKLOG.md` (відкриті задачі). Наприкінці кожної сесії оновлювати всі три.
-- Стиль: суворий ментор, крок за кроком, уточнювати перед точною відповіддю.
-- У курсових документах без крапок з комою. Короткі речення з крапками, щоб текст читався як написаний людиною.
-- Компактні прості формати. Без важких форматів (повні картки Volere) і жаргону, якщо не просять.
-- Коли Кирило надсилає чернетку: правити легко, зберігати його структуру.
-- Робити лише те, що просить. Не зливати чужі таблиці колег у його. Не вигадувати нові системи кодів джерел.
-- Не питати про його «формальну» частину в групі.
-- Git/GitHub: після кожного завершеного кроку коміт з коротким зрозумілим повідомленням і `git push`. Перед комітом показати Кирилу `git status`. Не комітити build-папки (`build/`, `*.user`) і секрети. Теги на здачі (`entrega4`, `entrega5`).
+## Forma de trabajar del grupo
+- Trabaja una persona cada vez.
+- Antes de empezar: avisa en el chat del grupo de que empieza y hace `git pull`.
+- Al terminar: hace commit y `git push`, y escribe en el chat que ha terminado y qué ha hecho.
+- Mientras alguien trabaja, nadie toca su parte.
+- No hay reparto fijo de roles ni plan por días.
+- **Al final de cada sesión** Claude escribe un prompt de traspaso en `traspaso/AAAA-MM-DD_nombre.md` (en español) y se lo da a quien ha trabajado. Esa persona lo manda al grupo. La siguiente persona lo pega en su Claude Code para seguir sin empezar de cero. El prompt dice qué se ha hecho, qué falta, qué archivos leer y qué no hace falta leer (la teoría y las prácticas ya están resumidas en este archivo).
 
-## Здачі (вага)
-1. Специфікація вимог, 15 % (інтерв'ю, ≥2 персони, скорочений Volere, конкуренти). **Здано.** PDF: `entrega1/final/`.
-2. Сценарії й задачі, 15 % (≥4 сценарії, 1 аномальний, HTA + таблиця помилок, casos de uso concretos). **Здано.** PDF: `entrega2/Entrega2_final_enviada.pdf`.
-3. Концептуальний дизайн, 15 % (об'єкти задач, діаграма вмісту за Stone et al. 2005, розподіл функцій, дизайн тривог). **Здано.**
-4. Прототипи, 15 % **В роботі (low-fi у Figma)** (low-fi з ≥3 користувачами, навігаційний QML без логіки). Дедлайн пт 2026-12-18. Координаторка E4: Alejandra Franco. Шаблону й рубрики немає, орієнтир Tema7 і Tema8. Figma-файл один на всю групу.
-5. Застосунок Qt Quick + C++ з симулятором, 30 % (симулятор не змінювати, історія тривог у файлі/SQLite, посібник, демо зі збоями, git-тег).
-- Захист індивідуальний, 10 %.
-- Використання ШІ дозволено, але треба задекларувати (інструмент і частини коду).
+## Git y GitHub
+- Repositorio: https://github.com/kkorolo/TrabajoIHM_Drones-Interfaz (rama `main`).
+- Tras cada paso terminado: commit con un mensaje corto y claro, y `git push`. Antes del commit se enseña `git status`.
+- No se suben carpetas de build (`build*/`, `*.user`) ni secretos.
+- Etiquetas en las entregas con código: `entrega4`, `entrega5`.
 
-## Entrega 3 (здано, довідка)
-- Таблиця об'єктів задач фінальна (16 об'єктів, з objetos hijo: Misión → Ruta → Waypoint, Geovalla). Файли: `entrega3/objetos_tarea.md/.docx`, генерує `entrega3/_gen/objetos.py`. Колонка Origen лише C1–C4 (casos de uso E2) і D (dominio).
-- Цитати джерел для Кирила: `entrega3/fuentes_objetos.md`. Гайд для колег: `entrega3/guia/`.
-- Залишилось: діаграма вмісту, розподіл функцій (туди ж авто-відкликання через 72 год), дизайн тривог.
-- Відкриті питання: немає caso de uso для планування місії в E2; у фінальному PDF E1 немає ID вимог (RF-01…), додати в розділ «Cambios»; тривоги altitud і desviación de la ruta згадати в «Cambios».
+## Entregas (peso)
+1. Especificación de requisitos, 15 % (entrevistas, ≥2 personas, Volere reducida, competencia). **Entregada.**
+2. Escenarios y tareas, 15 % (≥4 escenarios, 1 anómalo, HTA + tabla de errores, casos de uso concretos). **Entregada.**
+3. Diseño conceptual, 15 % (objetos de tarea, diagrama de contenidos según Stone et al. 2005, asignación de funciones, diseño de alarmas). **Entregada.**
+4. Prototipos, 15 %. **En curso (baja fidelidad en Figma).** Prototipo de baja fidelidad evaluado con ≥3 usuarios, prototipo navegable en QML sin lógica, cambios tras la evaluación. Fecha límite: viernes 2026-12-18. Coordinadora: Alejandra Franco. No hay plantilla ni rúbrica. Referencia: Tema7 y Tema8. Un solo archivo de Figma para todo el grupo.
+5. Aplicación Qt Quick + C++ con el simulador, 30 % (el simulador no se modifica, histórico de alarmas en fichero o SQLite, manual, demo con fallos, etiqueta git).
+- Defensa individual, 10 %.
+- Se puede usar IA, pero hay que declararlo (herramienta y partes del código).
 
-## Файли
-- Структура в Claude Code: `CLAUDE.md`, `LOG.md`, `UROKY.md`, `BACKLOG.md` у корені. `docs/` (PDF завдання, E1–E3, `teoria/`). `docs/practicas/sesi_n_1`…`sesi_n_9` (практичні Qt: PDF завдань + мій код і файли проєктів, рівень Qt брати звідси). `prototipo_qml/` у корені (код E4).
-- Завдання: `Proyecto de IHM interfaz de supervisión de un sistema automatizado.pdf`. Шаблон Volere: `template_es.pdf`.
-- Теорія: `teoria/Tema4…Tema8`.
-- Інтерв'ю й персони: `entrevistas_final.md`.
-- Git: репозиторій https://github.com/kkorolo/TrabajoIHM_Drones-Interfaz (гілка main). Налаштовано 2026-12-15: pull, `.gitignore`, перший коміт і push зроблено. Прогрес пушимо в GitHub.
-- Figma low-fi: https://www.figma.com/design/6ByJg2DvFKEdYnrBuQ6hVm/Untitled?node-id=1-2 (фрейм `mainScreen` 1920x1080). Figma MCP працює.
-- Qt у Кирила: Qt 6.12.0 (macOS arm64), Qt Creator 20.0.2, Qt Design Studio. Є QtQuick, Controls, Charts, Multimedia, Sql. Немає Qt Location/Positioning і Qt Graphs. Збірка як у практичних: qmake (`.pro` + `.qrc`), перевірено тестовою збіркою 2026-12-15.
+## Entrega 3 (entregada, referencia)
+- Tabla de objetos de tarea final (16 objetos, con objetos hijo: Misión → Ruta → Waypoint, Geovalla). Columna Origen: solo C1–C4 (casos de uso de E2) y D (dominio).
+- Contenedores del piloto: C00, P00–P15. Del inspector: I00–I11. La banda de alarmas (P08) está en todas las pantallas del piloto. Los mandos (P07) siempre visibles en vuelo.
+- Catálogo de alarmas ALM-01…ALM-08 y 4 asistentes de emergencia (3 pasos como máximo, nunca tapan los mandos).
+- Cuestiones abiertas: no hay caso de uso de planificación de la misión en E2. El PDF final de E1 no tiene ID de requisitos (RF-01…). Las alarmas de altitud y desviación de la ruta se citan en «Cambios».
+
+## Archivos
+- Raíz: `CLAUDE.md`, `LOG.md`, `UROKY.md`, `BACKLOG.md`, `README.md`.
+- `entrega4/`: documentos de E4 (`mapa_pantallas.md`, paso 1).
+- `traspaso/`: prompts de traspaso entre sesiones.
+- `docs/`: enunciado del proyecto, PDF de E1–E3, `practicas/sesi_n_1`…`sesi_n_9` (prácticas de Qt: PDF y código). `docs/teoria/` (Tema4–Tema8) no se sube a GitHub.
+- `prototipo_qml/`: código del prototipo QML de E4 (vacía por ahora).
+- Figma baja fidelidad: https://www.figma.com/design/6ByJg2DvFKEdYnrBuQ6hVm/Untitled?node-id=1-2 (marco `mainScreen` 1920x1080).
+
+## Qt
+- Equipo de Kyrylo: Qt 6.12.0 (macOS arm64), Qt Creator 20.0.2, Qt Design Studio. Faltan Qt Location y Qt Positioning (hacen falta para E5).
+- Compilación como en las prácticas: qmake (`.pro` + `.qrc`).
+- Versión de Qt del laboratorio: `[Por confirmar]`. No usar nada más nuevo que esa versión.
+- Nivel de Qt de las prácticas: layouts, bindings, Q_PROPERTY, Q_INVOKABLE, señales, QAbstractListModel + ListView, componentes propios. StackView, Loader y Dialog se vieron en S7 pero sin código propio. El prototipo se escribe a ese nivel o un poco más, explicando lo nuevo.

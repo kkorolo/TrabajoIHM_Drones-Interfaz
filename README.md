@@ -14,11 +14,12 @@ Grupo: Isaac Garrido, Kyrylo Korolov, Alejandra Franco Vicente y Luisa Fernanda 
 Mientras alguien trabaja, nadie toca su parte.
 
 ## Archivos
-- `CLAUDE.es.md`: contexto y reglas del proyecto (también para Claude Code).
-- `LOG.es.md`: hechos y decisiones.
-- `UROKY.es.md`: lecciones aprendidas.
-- `BACKLOG.es.md`: tareas abiertas.
-- Los archivos sin `.es` son la versión en ucraniano.
+- `CLAUDE.md`: contexto y reglas del proyecto (también para Claude Code).
+- `LOG.md`: hechos y decisiones.
+- `UROKY.md`: lecciones aprendidas.
+- `BACKLOG.md`: tareas abiertas.
+- `entrega4/`: documentos de la entrega 4.
+- `traspaso/`: prompt para la siguiente persona que trabaje. Pégalo en tu Claude Code al empezar.
 - `docs/`: enunciado, entregas 1–3 y prácticas de Qt.
 - `prototipo_qml/`: prototipo navegable de la entrega 4.
 

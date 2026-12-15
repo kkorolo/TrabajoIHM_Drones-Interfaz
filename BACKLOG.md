@@ -1,57 +1,38 @@
-# BACKLOG — відкриті задачі
+# BACKLOG — tareas abiertas
 
-## Організаційне
-- [ ] Уточнити у викладача, які розділи Volere входять у «скорочену» версію.
-- [ ] Повідомити склад групи, тему й розподіл частин до першої здачі.
-- [ ] Дізнатися дати здач і отримати рубрики.
-- [x] Git-репозиторій на GitHub підключено (2026-12-15). README іспанською додано.
-- [ ] (низький пріоритет) Формальна частина Кирила — зараз не важливо, не нагадувати.
+## Organización
+- [ ] Preguntar al profesor qué apartados de Volere entran en la versión «reducida».
+- [ ] Saber las fechas de las entregas y conseguir las rúbricas.
+- [x] Repositorio de GitHub conectado (2026-12-15). README en español añadido.
+- [x] Forma de trabajar: por turnos, con aviso en el chat del grupo al empezar y al terminar (2026-12-15).
 
-## Здача 1. Специфікація вимог (15 %) — координатор: Кирило
-- [ ] Скласти план здачі: хто що робить, внутрішній дедлайн.
-- [ ] Реєстр внесків (хто що зробив) і імена 4 членів + координатора в PDF.
-- [ ] Інтерв'ю з клієнтом (викладач) і пілотами / клубами / групами UPV; спостереження.
-- [ ] Резюме інтерв'ю та спостереження.
-- [ ] Профілі користувачів (пілот, інспектор) і щонайменше 2 персони.
-- [~] Функціональні й нефункціональні вимоги за скороченим Volere (v1 у `entrega1/`, чекає рішення про формат і відповідей клієнта).
-- [ ] Спитати викладача (клієнта) 9 питань з розділу 3.4 «Aspectos abiertos»: команди симулятора, частота телеметрії, звідки відео/фото, геозони, кілька дронів, адмін, запас батареї, категорія UAS, підпис PDF.
-- [ ] Після здачі 2 проставити номери сценаріїв у поле Event/use case карток вимог.
-- [ ] Аналіз конкурентів (QGroundControl, застосунок виробника тощо).
+## Entrega 1. Especificación de requisitos (15 %) — entregada
+- [ ] Preguntar al profesor (cliente) las 9 cuestiones abiertas: órdenes del simulador, frecuencia de la telemetría, origen del vídeo y las fotos, geovallas, varios drones, administrador, reserva de batería, categoría UAS, firma del PDF.
 
-## Здача 2. Сценарії й задачі (15 %)
-- [ ] ≥ 4 сценарії задач і сценарії використання, 1 з них аномальний.
-- [ ] HTA щонайменше 1 задачі з таблицею помилок і вимог.
-- [ ] Конкретні випадки використання.
+## Entrega 3. Diseño conceptual (15 %) — entregada (pendientes solo como referencia)
+- [x] Objetos de tarea: tabla final aprobada el 2026-12-09.
+- [ ] La parte 1 «Planificación de la misión» no tiene caso de uso concreto en E2. Ruta, Waypoint y Geovalla tienen origen D. Decidir: añadir un caso de uso corto de planificación o explicarlo.
+- [ ] El PDF final de E1 no tiene ID de requisitos (RF-01…). Añadirlos en «Cambios respecto a entregas anteriores» para que las referencias a RF se puedan comprobar.
+- [ ] Las alarmas de altitud y desviación de la ruta no están en E1 y el simulador no las provoca. Citarlas en «Cambios».
 
-## Здача 3. Концептуальний дизайн (15 %) — ЗДАНО (відкриті пункти нижче лише для довідки)
-- [x] Об'єкти задач: фінальна таблиця entrega3/objetos_tarea.docx погоджена 2026-12-09.
-- [ ] Частина 1 «Planificación de la misión» не має caso de uso concreto в E2. Ruta, Waypoint, Geovalla зараз з origen D. Вирішити: додати короткий CU планування або пояснити у вступі E3.
-- [ ] У фінальному PDF E1 немає ID вимог (RF-01…). Додати їх у розділ «Cambios respecto a entregas anteriores» E3, щоб посилання на RF можна було перевірити.
-- [ ] Тривоги altitud і desviación de la ruta додано в Alarma (E3). Їх немає в E1-10 і симулятор їх не провокує: згадати в «Cambios» E3 і в diseño de alarmas.
-- [x] Mapa offline і yaw камери додано (2026-12-09).
-- [ ] Діаграма вмісту (контейнери, призначення, функції, зв'язки), Stone et al. 2005.
-- [ ] Розподіл функцій: що автоматизує система, що вирішує користувач.
-- [ ] Дизайн тривог.
+## Entrega 4. Prototipos (15 %) — en curso, fecha límite viernes 2026-12-18. Coordinadora: Alejandra Franco
+- [ ] Kyrylo: compartir el archivo de Figma con todo el grupo (permiso de edición).
+- [ ] Todos los textos de Figma y QML en español.
+- [x] Paso 1: mapa de pantallas (`entrega4/mapa_pantallas.md`, 2026-12-15).
+- [ ] Paso 2: especificación de wireframes y transiciones para Figma.
+- [ ] Prototipo de baja fidelidad en Figma (navegable), evaluado con ≥3 usuarios.
+- [ ] Prototipo navegable en QML sin lógica (qmake, Qt 6).
+- [ ] Lista de cambios tras la evaluación.
+- [ ] Averiguar la versión de Qt del laboratorio (en casa de Kyrylo, 6.12.0). No usar nada más nuevo.
+- [ ] (para E5) Instalar Qt Location y Qt Positioning con MaintenanceTool.
 
-## Здача 4. Прототипи (15 %) — В РОБОТІ, дедлайн пт 2026-12-18. Координаторка: Alejandra Franco
-- [ ] Кирило: розшарити Figma-файл на всю групу (права edit).
-- [x] Спосіб роботи: по черзі, з повідомленням у чат групи на початку й наприкінці (2026-12-15). Розподіл ролей не потрібен.
-- [ ] Усі тексти у Figma і QML іспанською.
-- [x] Крок 1: карта екранів (`entrega4/mapa_pantallas.md`, 2026-12-15).
-- [ ] Крок 2: специфікація wireframe і переходів для Figma.
-- [ ] Прототип низької точності у Figma (клікабельний), оцінений ≥ 3 користувачами.
-- [ ] Навігаційний прототип у QML без логіки (qmake, Qt 6).
-- [ ] Список змін після оцінювання.
-- [ ] Дізнатись версію Qt у лабораторії (вдома 6.12.0). Не використовувати нічого новішого за неї.
-- [ ] (до E5) Доставити Qt Location і Qt Positioning через MaintenanceTool.
+## Entrega 5. Aplicación (30 %)
+- [ ] Qt Quick + C++ conectada al simulador (el simulador no se modifica).
+- [ ] Histórico de alarmas y eventos en fichero o SQLite.
+- [ ] Manual de usuario breve.
+- [ ] Demostración con fallos provocados (pérdida de enlace, batería, viento, GPS, geovalla).
+- [ ] Etiqueta git de la entrega.
 
-## Здача 5. Застосунок (30 %)
-- [ ] Qt Quick + C++, підключений до симулятора (симулятор не змінюємо).
-- [ ] Історія тривог і подій у файлі або SQLite.
-- [ ] Короткий посібник користувача.
-- [ ] Демонстрація з викликаними збоями (втрата зв'язку, батарея, вітер, GPS, геозона).
-- [ ] Git-тег для здачі.
-
-## Захист (10 %)
-- [ ] Рефлексія на 1 сторінку «що зробив би інакше».
-- [ ] Підготуватися до питань по всіх частинах і рішеннях дизайну.
+## Defensa (10 %)
+- [ ] Reflexión de 1 página «qué haría distinto».
+- [ ] Preparar preguntas sobre todas las partes y las decisiones de diseño.
