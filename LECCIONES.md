@@ -101,3 +101,12 @@
 - Después de un cambio global (la barra), mirar un marco de cada tipo: inicio, vuelo e inspección. En vuelo «Cerrar sesión» está oculto y la caja del modo se montaba sobre el nombre.
 - El orden de los pasos del plugin importa. Alinear el mapa antes de bajar todo 8 px dejó el mapa desalineado con el vídeo. Lo que alinea va al final.
 - Texto que cambia de largo junto a un borde: grupo con auto layout y restricción a la derecha, para que crezca hacia dentro.
+
+
+## 2026-12-17 — del Figma al QML
+- «Igual que en Figma» quiere decir igual en todo: textos, datos de ejemplo, negritas y posiciones. Hacer el QML desde la especificación escrita dejó muchas diferencias pequeñas que el usuario vio enseguida. Hay que mirar cada marco de Figma, no la descripción.
+- Si la herramienta de Figma no responde (límite de llamadas del plan), se puede recorrer el archivo con la tecla N (siguiente marco) y ampliar las zonas con detalle.
+- Lo que el usuario pide explícitamente gana a Figma, pero se apunta como diferencia (barra de F02 sin batería).
+- Una ventana de 1920 × 1080 no cabe en un portátil. El lienzo se escala y la ventana se abre maximizada.
+- Una prueba automática de clics por los casos de uso encuentra enseguida un botón movido. Si cambia la posición de un botón, primero se corrige la prueba y después se mira si el fallo es del programa.
+- Un paso de asistente no pone el botón de confirmar donde estaba el del paso anterior. Así un doble clic no confirma dos pasos.

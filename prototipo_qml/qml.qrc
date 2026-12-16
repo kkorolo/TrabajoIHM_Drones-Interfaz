@@ -1,0 +1,28 @@
+<RCC>
+    <qresource prefix="/">
+        <file>Main.qml</file>
+        <file>Theme.qml</file>
+        <file>Nav.qml</file>
+        <file>componentes/BandaAlarmas.qml</file>
+        <file>componentes/BarraEstado.qml</file>
+        <file>componentes/BarraPNR.qml</file>
+        <file>componentes/Boton.qml</file>
+        <file>componentes/Brujula.qml</file>
+        <file>componentes/Campo.qml</file>
+        <file>componentes/DatoTelemetria.qml</file>
+        <file>componentes/EtiquetaPrioridad.qml</file>
+        <file>componentes/IconoCasa.qml</file>
+        <file>componentes/MapaVuelo.qml</file>
+        <file>componentes/PanelAlarma.qml</file>
+        <file>componentes/RectDiscontinuo.qml</file>
+        <file>componentes/Telemetria.qml</file>
+        <file>pantallas/Informe.qml</file>
+        <file>pantallas/IniciarSesion.qml</file>
+        <file>pantallas/InicioInspector.qml</file>
+        <file>pantallas/InicioPiloto.qml</file>
+        <file>pantallas/Inspecciones.qml</file>
+        <file>pantallas/Relleno.qml</file>
+        <file>pantallas/RevisarInspeccion.qml</file>
+        <file>pantallas/Vuelo.qml</file>
+    </qresource>
+</RCC>

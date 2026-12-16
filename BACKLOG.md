@@ -28,16 +28,22 @@
 - [x] Revisión de Kyrylo como usuario: telemetría en grupos, vídeo grande, barra PNR, «Inicio» a la izquierda, selector de rol, F02, F10 y F11d (2026-12-15).
 - [x] Revisión de F14 por Kyrylo: subtítulo «Prioridad del hallazgo:» y marcadores negros = entran en el filtro (2026-12-16).
 - [x] Revisión con la teoría (Gestalt, Nielsen, Wickens, ISA-101) y ajustes de Kyrylo como piloto: grupo «Dron» en la telemetría, barra PNR desde la marca, mapa alineado con el vídeo, zoom dentro del mapa, panel del asistente a la derecha del mapa, «Paso 1/2 de 3», «Confirmar destino», navegador en la barra, nombre y misión junto a «Cerrar sesión», modo de vuelo en la telemetría (2026-12-16).
-- [ ] **Siguiente:** Kyrylo recorre CU1–CU4 en el modo Play de Figma y dice qué falla. Con eso se cierra el paso 2.
+- [x] Kyrylo recorre CU1–CU4 en el modo Play de Figma. Paso 2 cerrado (2026-12-16).
 - [ ] (opcional) F07c: que la selección cambie al pulsar P1 o «Aterrizar aquí» (variantes de componente con «Change to»). Ahora la selección de P2 es fija.
 - [ ] Grupo: revisar los marcos de Figma dibujados por Claude Code.
 - [ ] Documento de E4, apartado «Cambios»: explicar los cambios de «Vuelo» respecto a E2/E3 (tabla en `wireframes_figma.md`, apartado 8). Entre ellos: modo manual en vuelo, hover con la alarma, geovalla como zona permitida (cambia ALM-06), cámara con la emisora, telemetría en grupos y los cambios de la revisión de Kyrylo (barra de estado, inicio de sesión, F02, F11d) y de la revisión con la teoría del 2026-12-16 (navegador, modo en la telemetría, panel del asistente).
 - [ ] En la prueba con usuarios, comprobar dos riesgos: el mapa se mueve al centro cuando sale el panel de la alarma (ISA-101) y el piloto puede salir de «Vuelo» con el navegador durante la misión.
 - [ ] En el QML, un color de acento propio solo para alarmas y acciones principales (regla 60-30-10). En baja fidelidad el negro hace de texto y de acento.
-- [ ] Después: paso 3, plan de evaluación (tareas de CU1–CU4, métricas, protocolo, SUS, tabla de resultados).
+- [x] Paso 3: borrador del plan de evaluación (`entrega4/plan_evaluacion.md`, 2026-12-16).
+- [ ] **Siguiente:** apuntar los resultados de la prueba y completar en el plan quién hizo la prueba, con qué 3 participantes, cuándo y dónde, y aprobar los objetivos de usabilidad.
 - [ ] Prototipo de baja fidelidad en Figma (navegable), evaluado con ≥3 usuarios.
-- [ ] Prototipo navegable en QML sin lógica (qmake, Qt 6).
-- [ ] En el QML (paso 4), las variantes de «Vuelo» que no van en Figma: modo manual y sin enlace (ALM-03).
+- [x] Prototipo navegable en QML sin lógica (`prototipo_qml/`, 2026-12-17). Igual que Figma (24 marcos comparados uno a uno), con color en las alarmas. Prueba de clics CU1–CU4 correcta.
+- [ ] Grupo: abrir el prototipo QML y revisarlo (instrucciones en `prototipo_qml/README.md`).
+- [ ] (si hace falta) «Registro de eventos» e «Histórico de vuelos» (pantallas 8 y 9). Ahora llevan a F00. Kyrylo decidió no hacerlas (2026-12-17).
+- [ ] Apuntar los resultados de la prueba con usuarios en `entrega4/plan_evaluacion.md` (apartado 7). Kyrylo dice que la prueba ya está hecha.
+- [ ] Paso 5: cambios tras la evaluación, en Figma y en el QML.
+- [ ] Poner la etiqueta git `entrega4` cuando el QML tenga los cambios del paso 5.
+- [ ] Variantes de «Vuelo» modo manual y sin enlace (ALM-03): Kyrylo decidió (2026-12-17) que el QML sea solo como Figma. Pasan a E5.
 - [ ] Lista de cambios tras la evaluación.
 - [ ] Averiguar la versión de Qt del laboratorio (en casa de Kyrylo, 6.12.0). No usar nada más nuevo.
 - [ ] (para E5) Instalar Qt Location y Qt Positioning con MaintenanceTool.

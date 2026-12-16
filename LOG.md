@@ -133,3 +133,17 @@ Kyrylo preguntó si se habían aplicado las leyes de la Gestalt y el resto de la
 - Plugin: `mainComponent` ya no se puede leer de forma síncrona. Se usa `getMainComponentAsync`. Ejecutado con el menú Plugins → Development (Cmd + Option + P no lo lanzó). Informe: sin avisos, 48 transiciones, todos los flujos llegan.
 - Motivos y principio de cada cambio: apartado 8 de `wireframes_figma.md`.
 - Asistente: Claude Code (Kyrylo). Lectura de la teoría, revisión de los marcos y cambios con el plugin.
+
+## 2026-12-17 · Kyrylo · plan de evaluación y prototipo en QML (pasos 3 y 4)
+- Paso 2 cerrado: Kyrylo recorrió CU1–CU4 en el modo Play de Figma (2026-12-16).
+- Paso 3: borrador del plan de evaluación en `entrega4/plan_evaluacion.md` (tareas T1–T4 de CU1–CU4, errores de E2, métricas de Tema8, cuestionario SUS en español, protocolo de 20 min y tablas de resultados vacías). Participantes, fechas y objetivos: `[Por confirmar]`. Kyrylo dice que la prueba con usuarios ya está hecha. Faltan los resultados en el apartado 7.
+- Paso 4: prototipo navegable en QML sin lógica en `prototipo_qml/` (qmake, `.pro` + `.qrc`, como en las prácticas). Decisiones de Kyrylo:
+  - primero igual que Figma. Los cambios de la prueba van en el paso 5;
+  - gris y color solo en las alarmas;
+  - solo los estados de Figma, con las esperas de 5 s como `Timer`. Las variantes modo manual y sin enlace pasan a E5.
+- Estructura: un `Loader` carga la pantalla según `Nav.pantalla` (código del marco de Figma). Los marcos de una misma pantalla son estados con bindings. `Theme` y `Nav` son singletons registrados desde C++.
+- Revisión de Kyrylo al abrirlo: la barra de F02 no debe enseñar enlace, GPS ni batería (quitados). La ventana no cabía en la pantalla del Mac (ahora se abre maximizada y se escala). Pidió que todo coincida con Figma: se recorrieron los 24 marcos en Figma uno a uno y se ajustó todo (telemetría en recuadros blancos, valores 62 m y 8,4 m/s, brújula con la escala arriba, ruta cerrada con «H» y waypoints numerados, P1 y P2 cuadrados, «+1 alarma», textos del panel de la alarma, datos de la tabla de F11, ruta de F14, textos «(ejemplo)» de F15, orden «Cerrar» / «Ir al histórico»).
+- «Registro de eventos» e «Histórico de vuelos» no se han diseñado (pantallas 8 y 9 del mapa, fuera de la prueba). Llevan a F00. Kyrylo decidió no hacerlas ahora.
+- Comprobación: prueba automática de clics por CU1–CU4, 38 pasos correctos (también que un doble clic en «Confirmar destino» no confirma el paso 3). Capturas de los 24 marcos comparadas con Figma.
+- Asistente: Claude Code (Kyrylo). Borrador del plan de evaluación, código QML y C++ del prototipo, comparación con Figma y pruebas.
+- Cierre de la sesión de Kyrylo (2026-12-17). Prompt de traspaso: `traspaso/2026-12-17_kyrylo.md`.
