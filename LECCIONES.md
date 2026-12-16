@@ -89,4 +89,15 @@
 - Resaltar en vez de ocultar deja el contexto (los demás hallazgos siguen en la ruta). Si se aparta del caso de uso, se apunta en «Cambios».
 - Al empezar, preguntar en qué punto está la persona, aunque el traspaso diga otra cosa. El traspaso daba el paso 2 por cerrado y Kyrylo quería seguir con él.
 
-- Colocar un panel no es solo ver que no tapa nada. Hay que recorrer la tarea: dónde mira el piloto y dónde pulsa en cada paso. El asistente estaba a 1000 px del mapa donde se elige el destino (2026-12-16).
+
+## 2026-12-16 (noche) — revisión con la teoría y ajustes de Kyrylo como piloto
+- Colocar un panel no es solo ver que no tapa nada. Hay que recorrer la tarea: dónde mira el piloto y dónde pulsa en cada paso. El asistente estaba a 1000 px del mapa donde se elige el destino.
+- Un dato se muestra una sola vez y en su grupo. La batería salía en la barra, en la telemetría y en la barra PNR. Repetir datos no da seguridad, da ruido.
+- Lo que no se entiende se quita. «Satélites» no le decía nada al piloto, y la pérdida de GPS ya es una alarma.
+- Los controles que pertenecen a algo van dentro de ese algo. Los botones del zoom fuera del mapa no se leían como parte del mapa (Gestalt, región común).
+- Dos controles con el mismo nombre y distinto efecto confunden (H4). La opción y el botón de F07c se llamaban igual: «Aterrizar aquí».
+- En una alarma no se separa ni se mueve un mando: se resalta. La posición fija ayuda a la memoria del piloto (ISA-101).
+- Un navegador se hace como en una web: enlaces de texto y la página actual marcada. Un botón oscuro con solo «Inicio» parecía «Iniciar sesión». La casa con texto lo deja claro (H6).
+- Después de un cambio global (la barra), mirar un marco de cada tipo: inicio, vuelo e inspección. En vuelo «Cerrar sesión» está oculto y la caja del modo se montaba sobre el nombre.
+- El orden de los pasos del plugin importa. Alinear el mapa antes de bajar todo 8 px dejó el mapa desalineado con el vídeo. Lo que alinea va al final.
+- Texto que cambia de largo junto a un borde: grupo con auto layout y restricción a la derecha, para que crezca hacia dentro.

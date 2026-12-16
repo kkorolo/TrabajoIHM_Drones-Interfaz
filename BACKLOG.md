@@ -18,7 +18,7 @@
 ## Entrega 4. Prototipos (15 %) — en curso, fecha límite viernes 2026-12-18. Coordinadora: Alejandra Franco
 - [ ] Kyrylo: compartir el archivo de Figma con todo el grupo (permiso de edición).
 - [ ] Todos los textos de Figma y QML en español.
-- [ ] Kyrylo: mandar al grupo `guia/Guia_rapida.pdf` y `traspaso/2026-12-16_kyrylo.md`.
+- [ ] Kyrylo: mandar al grupo `guia/Guia_rapida.pdf` y `traspaso/2026-12-16_kyrylo_2.md`.
 - [ ] Alejandra: conectar GitHub en ChatGPT para que Codex pueda trabajar con el repositorio.
 - [x] `MASTER_PROMPT_ClaudeCode.md` borrado. Sus pasos están en `entrega4/plan_E4.md`.
 - [x] Paso 1: mapa de pantallas (`entrega4/mapa_pantallas.md`, 2026-12-15).
@@ -27,10 +27,13 @@
 - [x] Verificación de las transiciones con el plugin: sin avisos, 48 transiciones, todos los flujos llegan (2026-12-15).
 - [x] Revisión de Kyrylo como usuario: telemetría en grupos, vídeo grande, barra PNR, «Inicio» a la izquierda, selector de rol, F02, F10 y F11d (2026-12-15).
 - [x] Revisión de F14 por Kyrylo: subtítulo «Prioridad del hallazgo:» y marcadores negros = entran en el filtro (2026-12-16).
+- [x] Revisión con la teoría (Gestalt, Nielsen, Wickens, ISA-101) y ajustes de Kyrylo como piloto: grupo «Dron» en la telemetría, barra PNR desde la marca, mapa alineado con el vídeo, zoom dentro del mapa, panel del asistente a la derecha del mapa, «Paso 1/2 de 3», «Confirmar destino», navegador en la barra, nombre y misión junto a «Cerrar sesión», modo de vuelo en la telemetría (2026-12-16).
 - [ ] **Siguiente:** Kyrylo recorre CU1–CU4 en el modo Play de Figma y dice qué falla. Con eso se cierra el paso 2.
 - [ ] (opcional) F07c: que la selección cambie al pulsar P1 o «Aterrizar aquí» (variantes de componente con «Change to»). Ahora la selección de P2 es fija.
 - [ ] Grupo: revisar los marcos de Figma dibujados por Claude Code.
-- [ ] Documento de E4, apartado «Cambios»: explicar los cambios de «Vuelo» respecto a E2/E3 (tabla en `wireframes_figma.md`, apartado 8). Entre ellos: modo manual en vuelo, hover con la alarma, geovalla como zona permitida (cambia ALM-06), cámara con la emisora, telemetría en grupos y los cambios de la revisión de Kyrylo (barra de estado, inicio de sesión, F02, F11d).
+- [ ] Documento de E4, apartado «Cambios»: explicar los cambios de «Vuelo» respecto a E2/E3 (tabla en `wireframes_figma.md`, apartado 8). Entre ellos: modo manual en vuelo, hover con la alarma, geovalla como zona permitida (cambia ALM-06), cámara con la emisora, telemetría en grupos y los cambios de la revisión de Kyrylo (barra de estado, inicio de sesión, F02, F11d) y de la revisión con la teoría del 2026-12-16 (navegador, modo en la telemetría, panel del asistente).
+- [ ] En la prueba con usuarios, comprobar dos riesgos: el mapa se mueve al centro cuando sale el panel de la alarma (ISA-101) y el piloto puede salir de «Vuelo» con el navegador durante la misión.
+- [ ] En el QML, un color de acento propio solo para alarmas y acciones principales (regla 60-30-10). En baja fidelidad el negro hace de texto y de acento.
 - [ ] Después: paso 3, plan de evaluación (tareas de CU1–CU4, métricas, protocolo, SUS, tabla de resultados).
 - [ ] Prototipo de baja fidelidad en Figma (navegable), evaluado con ≥3 usuarios.
 - [ ] Prototipo navegable en QML sin lógica (qmake, Qt 6).
