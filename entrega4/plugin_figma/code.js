@@ -196,8 +196,10 @@ function dibujarF14() {
   const A = frame('F14a · Revisar inspección', 0, 3840); ids.F14a = A;
   inspBar(A);
   txt(A, 'Línea MT tramo 3 · Completada', 32, 88, 32, G5, true);
+  // Subtítulo delante del filtro: sin él no se sabe qué es «Alta» (revisión de Kyrylo, 2026-12-16).
+  txt(A, 'Prioridad del hallazgo:', 32, 167, 20, G5, true).name = 'Subtítulo del filtro';
   ['Todas (12)', 'Alta (4)', 'Media (5)', 'Baja (3)'].forEach((s, i) =>
-    inst(i === 0 ? pri : sec, A, 32 + i * 216, 152, 200, 56, s).name = 'Filtro ' + s);
+    inst(i === 0 ? pri : sec, A, 288 + i * 192, 152, 180, 56, s).name = 'Filtro ' + s);
 
   const mapa = rect(A, 'Mapa', 32, 224, 1076, 824, G2);
   mapa.clipsContent = true;
@@ -205,11 +207,11 @@ function dibujarF14() {
   vector(mapa, 'Ruta volada', 'M 40 770 ' + RUTA.map(p => 'L ' + p[0] + ' ' + p[1]).join(' '), G5, 4);
   const casa = rect(mapa, 'Casa', 24, 754, 32, 32, G0, G5, 2);
   txt(mapa, 'Casa', 64, 756, 18, G5, true);
+  // Marcador negro = entra en el filtro elegido. Con «Todas» todos son negros (revisión de Kyrylo, 2026-12-16).
   RUTA.forEach((p, i) => {
-    const n = i + 1, alta = ALTA.includes(n);
-    const m = rect(mapa, 'Marcador ' + n, p[0] - 20, p[1] - 20, 40, 40, alta ? G5 : G0, G5, 2);
+    const m = rect(mapa, 'Marcador ' + (i + 1), p[0] - 20, p[1] - 20, 40, 40, G5, G5, 2);
     m.cornerRadius = 20;
-    centerText(m, String(n), 18, alta ? G0 : G5, true);
+    centerText(m, String(i + 1), 18, G0, true);
   });
 
   const panel = rect(A, 'Panel de detalle', 1124, 152, 764, 896, G1);
@@ -220,8 +222,9 @@ function dibujarF14() {
   B.name = 'F14b · Filtro «Alta (4)»'; B.x = 2120; B.y = 3840; ids.F14b = B;
   B.findOne(n => n.name === 'Filtro Todas (12)').swapComponent(sec);
   B.findOne(n => n.name === 'Filtro Alta (4)').swapComponent(pri);
+  // Los que no son de prioridad alta se quedan en el mapa, pero en blanco.
   B.findAll(n => n.name.startsWith('Marcador ') && !ALTA.includes(Number(n.name.slice(9))))
-    .forEach(n => n.remove());
+    .forEach(n => { n.fills = [g(G0)]; n.children[0].fills = [g(G5)]; });
 
   // F14c · hallazgo del bloque 4
   const C = B.clone();
@@ -243,7 +246,8 @@ function dibujarF14() {
   const f2 = rect(pc, 'Foto anterior', 390, 72, 358, 202, G2);
   centerText(f2, 'Revisión anterior', 18, G4, false);
   txt(pc, 'Filtración nueva', 16, 296, 20, G5, true);
-  ['Alta', 'Media', 'Baja'].forEach((s, i) => inst(i === 0 ? pri : sec, pc, 16 + i * 156, 344, 140, 48, s).name = 'Prioridad ' + s);
+  txt(pc, 'Prioridad del hallazgo:', 16, 356, 20, G5, true).name = 'Subtítulo de la prioridad';
+  ['Alta', 'Media', 'Baja'].forEach((s, i) => inst(i === 0 ? pri : sec, pc, 272 + i * 156, 344, 140, 48, s).name = 'Prioridad ' + s);
   txt(pc, 'Coordenadas: 39,48 N · 0,34 O (ejemplo)', 16, 416, 20, G5, false);
   txt(pc, 'Hora: 10:31 (ejemplo)', 16, 448, 20, G5, false);
   txt(pc, 'Comentario', 16, 496, 18, G4, false);

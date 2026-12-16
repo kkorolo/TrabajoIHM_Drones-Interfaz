@@ -218,12 +218,13 @@ Barra de estado del inspector.
 | Bloque | Posición | Contenido |
 |---|---|---|
 | Título | `32, 88` | «Línea MT tramo 3 · Completada» 32 px |
-| Filtros | `32, 152` · cuatro botones de 200 × 56 | «Todas (12)» (elegido), «Alta (4)», «Media (5)», «Baja (3)». Totales de media y baja: ejemplo |
-| Mapa | `32, 224, 1076 × 824` · G2 | Ruta volada (línea G5 de 4 px). 12 marcadores circulares de 40 px numerados. Los de prioridad alta con relleno G5 |
+| Subtítulo del filtro | `32, 167` | «Prioridad del hallazgo:» 20 px, seminegrita |
+| Filtros | `288, 152` · cuatro botones de 180 × 56, separados 12 | «Todas (12)» (elegido), «Alta (4)», «Media (5)», «Baja (3)». Totales de media y baja: ejemplo |
+| Mapa | `32, 224, 1076 × 824` · G2 | Ruta volada (línea G5 de 4 px). 12 marcadores circulares de 40 px numerados. Con «Todas» todos con relleno G5 (negro = entra en el filtro) |
 | Panel de detalle | `1124, 152, 764 × 896` · G1 | Texto centrado G4: «Elige un hallazgo en el mapa» |
 
 ### F14b · Filtro «Alta (4)»
-Copia de F14a. «Alta (4)» elegido. En el mapa solo quedan los 4 marcadores de prioridad alta.
+Copia de F14a. «Alta (4)» elegido. Los 4 marcadores de prioridad alta siguen negros. Los otros 8 se quedan en el mapa, en blanco (relleno G0, número G5).
 
 ### F14c · Hallazgo del bloque 4
 Copia de F14b con el marcador del bloque 4 rodeado por un anillo de 4 px. Panel de detalle (relleno interior 16, contenido de x 1140 a x 1872):
@@ -233,7 +234,7 @@ Copia de F14b con el marcador del bloque 4 rodeado por un anillo de 4 px. Panel 
 | Foto actual | `1140, 224, 358 × 202` · G2 | «Foto actual · 18-12-2026» |
 | Foto anterior | `1514, 224, 358 × 202` · G2 | «Revisión anterior» (misma escala) |
 | Etiqueta | `1140, 448` | «Filtración nueva» 20 px |
-| Prioridad | `1140, 496` · tres botones de 140 × 48 | «Alta» (elegido), «Media», «Baja» |
+| Prioridad | `1140, 508` subtítulo y `1396, 496` · tres botones de 140 × 48 | «Prioridad del hallazgo:» 20 px y «Alta» (elegido), «Media», «Baja» |
 | Datos | `1140, 568` | «Coordenadas: 39,48 N · 0,34 O» y «Hora: 10:31» (ejemplo) |
 | Comentario | `1140, 648, 732 × 120` · G0 con borde G3 | Campo de texto vacío |
 | Botón «Guardar comentario» | `1140, 784, 296 × 56` | Secundario |
@@ -371,4 +372,6 @@ Estos cambios se apartan de E2 o E3. Hay que explicarlos en el apartado «Cambio
 | Modo en vuelo | Modo automático: el dron sigue la ruta (E3 4.1) | Modo MANUAL: el piloto lleva el dron con la emisora. Con una alarma alta, hover automático (modo «GUIADO · hover») | Decisión de Kyrylo |
 | Mandos en modo manual | Deshabilitados en modo manual (E3 4.1). «Pausar/Reanudar» | Activos. «Hover» para el dron en el sitio y «Salir de hover» devuelve el mando a la emisora | Con el piloto a mando, un botón para parar el dron al momento |
 | Orden de la alarma | Reconocer y elegir en el mismo panel | Paso 1: solo «Reconocer». Paso 2: acción, batería, destino recomendado y «Elegir destino» | Lo primero es reconocer. Menos información a la vez, reacción más rápida |
+| Prioridad del hallazgo (F14a–F14c) | Filtro «Todas · Alta · Media · Baja» y botones de prioridad sin subtítulo | Subtítulo «Prioridad del hallazgo:» delante del filtro y de los botones del panel | Kyrylo (revisión del 2026-12-16) no sabía qué era «Alta». Además, las alarmas usan las mismas palabras (alta, media, baja) y se confundía con su prioridad. Se mantiene el filtro porque es un paso de CU4 (E2) |
+| Marcadores del mapa (F14a, F14b) | Los de prioridad alta en negro siempre. Con el filtro «Alta» los demás desaparecen | Negro = entra en el filtro elegido. Con «Todas», todos negros. Con «Alta», los de alta negros y los demás en blanco, sin desaparecer | Kyrylo (2026-12-16): el negro no tenía leyenda. Ahora significa lo mismo en todos los estados. Los demás hallazgos siguen en la ruta y dan contexto. E2 CU4 dice «muestra solo los hallazgos con esa prioridad»: se cumple resaltando, no ocultando |
 

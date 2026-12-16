@@ -100,3 +100,12 @@ Kyrylo es piloto y fue usuario entrevistado en E1. Revisó los marcos y dio su o
 - Todos los cambios están en `wireframes_figma.md` (apartados 3, 4, 5 y 8, con el motivo de cada uno).
 - Asistente: Claude Code (Kyrylo). Cambios del plugin de Figma tras la revisión de Kyrylo, comprobación con capturas y actualización de la especificación.
 - Cierre de la cuarta sesión de Kyrylo (2026-12-15). Prompt de traspaso: `traspaso/2026-12-15_kyrylo_4.md`.
+
+## 2026-12-16 · Kyrylo · revisión de F14 (paso 2)
+Kyrylo sigue en el paso 2. Nadie ha cambiado el Figma desde el 2026-12-15 y nadie ha recorrido aún CU1–CU4 en el modo Play.
+- **F14a–F14c, subtítulo «Prioridad del hallazgo:».** Kyrylo, como usuario, no entendía «Alta, Media, Baja». No sabía si era la prioridad de una alarma o de otra cosa. Es la prioridad del hallazgo (E2 CU2 y CU4, E3 I07–I08). Se elige el subtítulo y no quitar el filtro, porque filtrar por prioridad alta es un paso de CU4. El subtítulo va delante del filtro (F14a, F14b) y delante de los botones de prioridad del panel (F14c).
+- **Marcadores del mapa (idea de Kyrylo).** Negro quiere decir «entra en el filtro elegido». Con «Todas», los 12 negros. Con «Alta», los 4 de prioridad alta negros y los otros 8 en blanco, sin desaparecer. Antes el negro no tenía leyenda. Diferencia con E2 CU4 («muestra solo»): se resalta en vez de ocultar. Apuntado en el apartado 8 de `wireframes_figma.md`.
+- Plugin ejecutado dos veces. Informe: sin avisos, 48 transiciones, todos los flujos llegan. «Plugins → Run last plugin» desde el menú en segundo plano no ejecuta el plugin. Hace falta Cmd + Option + P con Figma delante (unos segundos de control de la pantalla).
+- Falta: recorrer CU1–CU4 en el modo Play (Kyrylo) antes de cerrar el paso 2.
+- Asistente: Claude Code (Kyrylo). Cambios del plugin de Figma en F14, comprobación con capturas y actualización de la especificación.
+- Cierre de la sesión de Kyrylo (2026-12-16). Prompt de traspaso: `traspaso/2026-12-16_kyrylo.md`.

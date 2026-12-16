@@ -16,7 +16,7 @@ Cada paso empieza solo con el permiso de la persona que trabaja. Tras cada paso:
 |---|---|---|
 | 0 | Lectura de enunciado, E1–E3, Tema6–8 y prácticas. Resumen en `CLAUDE.md` | Hecho |
 | 1 | Mapa de pantallas: `entrega4/mapa_pantallas.md` | Hecho |
-| 2 | Wireframes: especificación (`entrega4/wireframes_figma.md`) y dibujo en Figma | Hecho: 24 marcos y transiciones (plugin `entrega4/plugin_figma/`). Falta leer la verificación de las transiciones y la revisión del grupo |
+| 2 | Wireframes: especificación (`entrega4/wireframes_figma.md`) y dibujo en Figma | Hecho: 24 marcos y transiciones (plugin `entrega4/plugin_figma/`). Verificación de las transiciones hecha. Revisión de F14 (2026-12-16). Falta recorrer CU1–CU4 en el modo Play y la revisión del grupo |
 | 3 | Plan de evaluación | Pendiente |
 | 4 | Prototipo QML | Pendiente |
 | 5 | Cambios tras la evaluación | Pendiente |

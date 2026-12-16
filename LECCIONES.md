@@ -81,3 +81,10 @@
 - En un componente compartido, un botón que se oculta en unas pantallas deja hueco. Con auto layout el hueco desaparece.
 - Una idea técnica que no funciona (hot reload) se quita enseguida y se apunta. Si no, deja efectos raros («Running…» sin fin) que confunden a la persona.
 
+
+## 2026-12-16 — etiquetas y significado del color
+- Un grupo de botones sin subtítulo obliga a adivinar. «Alta (4)» no dice qué es alto. Si las mismas palabras (alta, media, baja) se usan para alarmas y para hallazgos, hay que decir cuál es cuál.
+- Antes de quitar algo que confunde, mirar de dónde viene. El filtro era un paso de CU4 (E2). Quitarlo rompía la tarea de la prueba. La solución fue explicarlo, no borrarlo.
+- Un color tiene que significar lo mismo en todos los estados de la pantalla. Negro = entra en el filtro. Así no hace falta leyenda.
+- Resaltar en vez de ocultar deja el contexto (los demás hallazgos siguen en la ruta). Si se aparta del caso de uso, se apunta en «Cambios».
+- Al empezar, preguntar en qué punto está la persona, aunque el traspaso diga otra cosa. El traspaso daba el paso 2 por cerrado y Kyrylo quería seguir con él.
