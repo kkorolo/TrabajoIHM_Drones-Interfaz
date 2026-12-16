@@ -416,6 +416,15 @@ async function transiciones() {
   for (const c of piloto) { await clic(c, 'Inicio', 'F02'); await clic(c, 'Cerrar sesión', 'F01'); }
   for (const c of inspectora) { await clic(c, 'Inicio', 'F10'); await clic(c, 'Cerrar sesión', 'F01'); }
   informe.length = silencio; // en vuelo estos botones están ocultos: no es un error
+  // Pestañas del navegador. Las pantallas que no están en la prueba llevan a F00.
+  for (const c of piloto) {
+    if (!c.startsWith('F07')) await clic(c, 'Vuelo', 'F07a2');
+    for (const s of ['Registro de eventos', 'Histórico de vuelos']) await clic(c, s, 'F00');
+  }
+  for (const c of inspectora) {
+    if (c !== 'F11a') await clic(c, 'Inspecciones', 'F11a');
+    for (const s of ['Histórico de revisiones', 'Registro de eventos']) await clic(c, s, 'F00');
+  }
 
   // Vuelo (CU1 y CU2)
   await trasEspera('F07a2', 5, 'F07b');
@@ -426,7 +435,7 @@ async function transiciones() {
   }
   await clic('F07b', 'Reconocer', 'F07b2');
   await clic('F07b2', 'Elegir destino', 'F07c');
-  await clic('F07c', 'Aterrizar aquí', 'F07d');
+  await clic('F07c', 'Confirmar destino', 'F07d');
   await clic('F07c', 'Volver', 'F07b2');
   await clic('F07d', 'Confirmar', 'F07e');
   await clic('F07d', 'Cancelar', 'F07c');
@@ -490,7 +499,7 @@ const ESPERADAS = [
   ['F07a2', '(espera)', 'F07b'],
   ['F07a', 'Hover', 'F07h'], ['F07a', 'Aterrizar ya', 'F07d'], ['F07a', 'Volver a casa', 'F07e'],
   ['F07b', 'Reconocer', 'F07b2'], ['F07b2', 'Elegir destino', 'F07c'],
-  ['F07c', 'Aterrizar aquí', 'F07d'], ['F07c', 'Volver', 'F07b2'],
+  ['F07c', 'Confirmar destino', 'F07d'], ['F07c', 'Volver', 'F07b2'],
   ['F07d', 'Confirmar', 'F07e'], ['F07d', 'Cancelar', 'F07c'],
   ['F07e', '(espera)', 'F02'], ['F07e', 'Abortar y elegir otro destino', 'F07c'],
   ['F07h', '(espera)', 'F07i'], ['F07h', 'Salir de hover', 'F07a'], ['F07i', 'Salir de hover', 'F07a'],
@@ -599,10 +608,19 @@ function agruparTelemetria(F) {
 function videoGrande(F) {
   const v = F.findOne(n => n.name === 'Vídeo' && n.parent === F);
   if (!v) { informe.push('Sin vídeo en ' + codigo(F)); return; }
-  const panel = F.children.find(n => n.type === 'FRAME' && n !== v && n.x <= 40 && n.y >= 300 && n.width < 600 && n.height > 300);
+  // Panel del asistente a la derecha del mapa (revisión de Kyrylo): se elige el destino en el mapa
+  // y se confirma justo al lado (Gestalt, proximidad, y ley de Fitts). Con el panel, el mapa pasa al centro.
+  const panel = F.children.find(n => n.type === 'FRAME' && n !== v &&
+    (n.getPluginData('panelJuntoMapa') === '1' || (n.x <= 40 && n.y >= 300 && n.width < 600 && n.height > 300)));
   const aviso = F.children.find(n => n.name === 'Aviso');
-  let x = 70, w = 898, y = 354;
-  if (panel) { x = panel.x + panel.width + 16; w = 1044 - x; }
+  // Sin panel: el vídeo empieza en x 32, como la telemetría, la barra PNR y el aviso (revisión de Kyrylo).
+  let x = 32, w = 1044 - 32, y = 354;
+  if (aviso) aviso.x = 32;
+  if (panel) {
+    panel.x = 1888 - panel.width;
+    panel.setPluginData('panelJuntoMapa', '1');
+    x = 32; w = 520 - x;
+  }
   if (aviso && !panel) y = aviso.y + aviso.height + 16;
   const abajo = 922; // 46 px por encima de los mandos (y 968)
   v.resize(w, abajo - y); v.x = x; v.y = y;
@@ -634,7 +652,191 @@ function poner(F, n, x, y) { if (n.parent !== F) F.appendChild(n); n.x = x; n.y 
 function unBoton(F, etiqueta) { return boton(F, etiqueta)[0]; }
 
 // «Inicio» junto a «Cerrar sesión» se leía como «Iniciar sesión». Pasa al lado izquierdo de la barra.
+// Botón con esa etiqueta que no está dentro de la barra de estado.
+function botonFuera(F, etiqueta) {
+  return boton(F, etiqueta).find(b => { for (let p = b.parent; p && p !== F; p = p.parent) if (p.name === 'Barra de estado') return false; return true; });
+}
+
+// ---------- Navegador en la barra (revisión de Kyrylo, 2026-12-16) ----------
+// Pestañas arriba a la izquierda en todas las pantallas del piloto y de la inspectora.
+// «Inicio» lleva una casa: el botón oscuro con solo texto parecía «Iniciar sesión».
+// La pestaña de la pantalla actual va en oscuro, como los filtros elegidos (H1: dónde estoy. Consistencia).
+const PESTANAS = ['Inicio', 'Vuelo', 'Inspecciones', 'Histórico de revisiones', 'Registro de eventos', 'Histórico de vuelos'];
+const PEST_PILOTO = ['Inicio', 'Vuelo', 'Registro de eventos', 'Histórico de vuelos'];
+const PEST_INSPECTORA = ['Inicio', 'Inspecciones', 'Histórico de revisiones', 'Registro de eventos'];
+
+async function navegador() {
+  let comp = figma.currentPage.children.find(n => n.type === 'COMPONENT' && n.name === 'Pestaña');
+  if (!comp) {
+    comp = figma.createComponent();
+    comp.name = 'Pestaña';
+    comp.x = barC.x + barC.width + 80; comp.y = barC.y;
+    comp.layoutMode = 'HORIZONTAL';
+    comp.primaryAxisSizingMode = 'AUTO'; comp.counterAxisSizingMode = 'FIXED';
+    comp.primaryAxisAlignItems = 'CENTER'; comp.counterAxisAlignItems = 'CENTER';
+    comp.paddingLeft = 16; comp.paddingRight = 16; comp.itemSpacing = 8;
+    comp.resize(120, 48);
+    comp.fills = [g(G0)]; comp.strokes = [g(G5)]; comp.strokeWeight = 2; comp.strokeAlign = 'INSIDE';
+    comp.cornerRadius = typeof sec.cornerRadius === 'number' ? sec.cornerRadius : 4;
+    const casa = figma.createVector();
+    casa.name = 'Icono casa';
+    casa.vectorPaths = [{ windingRule: 'NONZERO', data: 'M 10 1 L 19 9 L 16 9 L 16 18 L 12 18 L 12 12 L 8 12 L 8 18 L 4 18 L 4 9 L 1 9 Z' }];
+    casa.fills = [g(G5)]; casa.strokes = [];
+    comp.appendChild(casa);
+    casa.visible = false;
+    const t = figma.createText();
+    t.fontName = { family: 'Inter', style: 'Semi Bold' };
+    t.characters = 'Pestaña'; t.fontSize = 16; t.fills = [g(G5)];
+    t.name = 'Texto';
+    comp.appendChild(t);
+  }
+  // resize() deja el ancho fijo: la pestaña se ajusta al texto.
+  comp.primaryAxisSizingMode = 'AUTO';
+  // Enlaces de texto, como en una web (revisión de Kyrylo): sin borde ni fondo. Solo «Inicio» es botón.
+  comp.fills = []; comp.strokes = [];
+  const tc = comp.findOne(n => n.type === 'TEXT');
+  if (tc) { tc.textAutoResize = 'WIDTH_AND_HEIGHT'; tc.fontSize = 18; } // 18 px: se leía pequeño (revisión de Kyrylo)
+  if (barC.findOne(n => n.name === 'Navegador')) return;
+  const viejo = barC.findAll(n => n.type === 'INSTANCE').find(n => n.findOne(t => t.type === 'TEXT' && t.characters === 'Inicio'));
+  const grupo = viejo ? viejo.parent : barC.findOne(n => n.name === 'Grupo izquierda');
+  if (!grupo) { informe.push('No encuentro dónde poner el navegador en la barra'); return; }
+  const nav = figma.createFrame();
+  nav.name = 'Navegador';
+  nav.fills = [];
+  nav.layoutMode = 'HORIZONTAL';
+  nav.primaryAxisSizingMode = 'AUTO'; nav.counterAxisSizingMode = 'AUTO';
+  nav.counterAxisAlignItems = 'CENTER'; nav.itemSpacing = 8;
+  grupo.insertChild(viejo ? grupo.children.indexOf(viejo) : 0, nav);
+  if (!grupo.layoutMode || grupo.layoutMode === 'NONE') { nav.x = 32; nav.y = 12; }
+  for (const et of PESTANAS) {
+    const i = comp.createInstance();
+    nav.appendChild(i);
+    i.name = 'Pestaña ' + et;
+    const t = i.findOne(n => n.type === 'TEXT');
+    await figma.loadFontAsync(t.fontName);
+    t.characters = et;
+    if (et === 'Inicio') i.findOne(n => n.name === 'Icono casa').visible = true;
+  }
+  if (viejo) viejo.remove();
+}
+
+// Qué pestañas ve cada pantalla y cuál está activa. En las pantallas sin rol (F00, F01) no hay navegador.
+async function configurarNavegador(F, lista, activa) {
+  const barra = F && F.findOne(n => n.type === 'INSTANCE' && n.name === 'Barra de estado');
+  const nav = barra && barra.findOne(n => n.name === 'Navegador');
+  if (!nav) return;
+  nav.visible = !!lista;
+  if (!lista) return;
+  for (const tab of nav.children) {
+    const t = tab.findOne(n => n.type === 'TEXT');
+    tab.visible = lista.includes(t.characters);
+    const on = t.characters === activa;
+    await figma.loadFontAsync(t.fontName);
+    if (t.characters === 'Inicio') {
+      // «Inicio»: botón con casa. Oscuro en la pantalla de inicio, claro con borde en las demás.
+      tab.strokes = [g(G5)]; tab.strokeWeight = 2; tab.strokeAlign = 'INSIDE';
+      tab.fills = [g(on ? G5 : G0)];
+      t.fills = [g(on ? G0 : G5)];
+      const casa = tab.findOne(n => n.name === 'Icono casa');
+      if (casa) casa.fills = [g(on ? G0 : G5)];
+    } else {
+      // Enlace: la página actual en negrita y subrayada (H1: dónde estoy). Las demás, texto normal.
+      tab.strokes = []; tab.fills = [];
+      const f = { family: 'Inter', style: on ? 'Semi Bold' : 'Regular' };
+      await figma.loadFontAsync(f);
+      t.fontName = f;
+      t.fills = [g(G5)];
+      t.textDecoration = on ? 'UNDERLINE' : 'NONE';
+    }
+  }
+}
+
+async function navegadorEnPantallas(pagina) {
+  for (const F of pagina.children.filter(n => n.type === 'FRAME' && /^F\d/.test(n.name))) {
+    const c = codigo(F);
+    if (c === 'F02') await configurarNavegador(F, PEST_PILOTO, 'Inicio');
+    else if (/^F07/.test(c)) { await configurarNavegador(F, PEST_PILOTO, 'Vuelo'); await modoEnTelemetria(F); }
+    else if (c === 'F10') await configurarNavegador(F, PEST_INSPECTORA, 'Inicio');
+    else if (/^F1[145]/.test(c)) await configurarNavegador(F, PEST_INSPECTORA, 'Inspecciones');
+    else await configurarNavegador(F, null);
+  }
+  // F10: los botones grandes repetían las pestañas (H8).
+  const f10 = pagina.children.find(n => n.type === 'FRAME' && n.name.startsWith('F10 '));
+  if (f10) for (const s of ['Inspecciones', 'Histórico de revisiones', 'Registro de eventos']) { const b = botonFuera(f10, s); if (b) b.remove(); }
+}
+
+// Nombre del usuario junto a «Cerrar sesión» (revisión de Kyrylo, 2026-12-16).
+// Proximidad (Gestalt): quién está dentro y cómo salir van juntos. El navegador queda solo a la izquierda.
+// Texto de ancho fijo alineado a la derecha: así el nombre toca el botón sea cual sea su largo.
+async function nombreALaDerecha() {
+  const us = barC.findOne(n => n.name === 'Usuario'), mi = barC.findOne(n => n.name === 'Misión');
+  const cs = barC.findAll(n => n.type === 'INSTANCE').find(n => n.findOne(t => t.type === 'TEXT' && t.characters === 'Cerrar sesión'));
+  if (!us || !cs) { informe.push('No encuentro el nombre o «Cerrar sesión» en la barra'); return; }
+  const csX = cs.absoluteTransform[0][2] - barC.absoluteTransform[0][2];
+  // Misión y nombre juntos, como antes, en un grupo con auto layout pegado a la derecha (restricción MAX):
+  // si el texto cambia de largo, el grupo crece hacia la izquierda y no pisa «Cerrar sesión».
+  let gd = barC.findOne(n => n.name === 'Grupo derecha');
+  if (!gd) {
+    gd = figma.createFrame();
+    gd.name = 'Grupo derecha';
+    barC.appendChild(gd);
+    gd.fills = [];
+    gd.layoutMode = 'HORIZONTAL';
+    gd.primaryAxisSizingMode = 'AUTO'; gd.counterAxisSizingMode = 'AUTO';
+    gd.counterAxisAlignItems = 'CENTER'; gd.itemSpacing = 32;
+  }
+  // Enlace, GPS y batería (solo se ven en «Inicio») van delante, en el mismo grupo: así no se pisan con la misión.
+  const estado = ['Enlace', 'GPS', 'Batería'].map(k => barC.findOne(n => n.type === 'TEXT' && !!n.componentPropertyReferences &&
+    String(n.componentPropertyReferences.characters || '').startsWith(k + '#')));
+  for (const t of [...estado, mi, us]) {
+    if (!t) continue;
+    if (t.type === 'TEXT') {
+      await figma.loadFontAsync(t.fontName);
+      t.textAlignHorizontal = 'LEFT';
+      t.textAutoResize = 'WIDTH_AND_HEIGHT';
+    }
+    gd.appendChild(t); // en este orden: estado, misión y nombre (junto a «Cerrar sesión»)
+  }
+  gd.x = csX - 24 - gd.width;
+  gd.y = (barC.height - gd.height) / 2;
+  gd.constraints = { horizontal: 'MAX', vertical: 'CENTER' };
+  // El modo de vuelo sale de la barra: ahora es una ficha de la telemetría (ver modoEnTelemetria).
+  const caja = barC.findOne(n => n.name === 'Caja del modo');
+  if (caja) caja.visible = false;
+}
+
+// Modo de vuelo como ficha de la telemetría, junto a «Misión» (revisión de Kyrylo, 2026-12-16).
+// Es un dato del vuelo: va con los otros datos (Gestalt, proximidad). La ficha de misión se estrecha.
+async function modoEnTelemetria(F) {
+  const barra = F.findOne(n => n.type === 'INSTANCE' && n.name === 'Barra de estado');
+  const hud = F.findOne(n => n.name === 'Telemetría (sobre el mapa)');
+  const grupo = hud && hud.findOne(n => n.name === 'Grupo misión');
+  const mision = grupo && grupo.findOne(n => n.name.startsWith('Dato Misión'));
+  if (!barra || !mision) { informe.push('No puedo poner el modo en la telemetría de ' + codigo(F)); return; }
+  let modo = String((barra.componentProperties['Modo#13:15'] || {}).value || '').replace(/^Modo:\s*/, '').trim();
+  const caja = barra.findOne(n => n.name === 'Caja del modo');
+  if (caja) caja.visible = false;
+  let ficha = grupo.findOne(n => n.name === 'Dato Modo');
+  if (!modo) modo = ficha ? (ficha.getPluginData('modo') || '') : '';
+  if (!modo) { informe.push('Sin modo de vuelo en ' + codigo(F)); return; }
+  const PAD = 6, HUECO = 6, WM = 190, WD = 250;
+  if (!ficha) {
+    ficha = mision.clone();
+    grupo.appendChild(ficha);
+    ficha.name = 'Dato Modo';
+  }
+  ficha.setPluginData('modo', modo);
+  mision.resize(WM, mision.height); mision.x = PAD;
+  ficha.resize(WD, mision.height); ficha.x = PAD + WM + HUECO; ficha.y = mision.y;
+  const ts = ficha.findAll(n => n.type === 'TEXT').sort((a, b) => a.y - b.y);
+  if (ts[0]) await ponerTexto(ts[0], 'Modo');
+  if (ts[1]) { await ponerTexto(ts[1], modo); ts[1].textAutoResize = 'WIDTH_AND_HEIGHT'; }
+  grupo.resize(PAD + WM + HUECO + WD + PAD, grupo.height);
+  if (grupo.x + grupo.width > hud.width) hud.resize(grupo.x + grupo.width, hud.height);
+}
+
 function inicioALaIzquierda() {
+  if (barC.findOne(n => n.name === 'Navegador')) return; // el navegador ya sustituye a «Inicio»
   if (barC.layoutMode && barC.layoutMode !== 'NONE') { informe.push('La barra de estado usa auto layout: no muevo «Inicio»'); return; }
   const bIni = barC.findAll(n => n.type === 'INSTANCE').find(n => n.findOne(t => t.type === 'TEXT' && t.characters === 'Inicio'));
   if (!bIni) { informe.push('No encuentro «Inicio» en la barra'); return; }
@@ -653,6 +855,268 @@ function inicioALaIzquierda() {
   gi.resize(100, 64);
   gi.x = 32; gi.y = 0;
   for (const n of [bIni, us, mi]) if (n) gi.appendChild(n);
+}
+
+// ---------- Revisión con la teoría (2026-12-16) ----------
+// Gestalt, Norman, Nielsen y Wickens (Tema2, Tema6). Cada cambio se puede ejecutar varias veces.
+function hijoDirecto(n, padre) { while (n && n.parent !== padre) n = n.parent; return n; }
+function dentroDe(n, nombres) { for (let p = n.parent; p; p = p.parent) if (nombres.includes(p.name)) return true; return false; }
+async function ponerTexto(t, s) { await figma.loadFontAsync(t.fontName); t.characters = s; }
+
+// Grupo «Dron» de la telemetría: batería, enlace y satélites. Se crea si falta (lo había quitado una revisión anterior).
+async function grupoDron(F, alarma) {
+  const hud = F.findOne(n => n.name === 'Telemetría (sobre el mapa)');
+  if (!hud) { informe.push('Sin telemetría en ' + codigo(F)); return; }
+  const vuelo = hud.findOne(n => n.name === 'Grupo vuelo'), mision = hud.findOne(n => n.name === 'Grupo misión');
+  let dron = hud.findOne(n => n.name === 'Grupo dron');
+  // Las tarjetas nuevas son copias de la tarjeta «Altitud»: mismo estilo que el resto.
+  const tarjeta = vuelo && vuelo.findOne(n => n.name.startsWith('Dato Altitud'));
+  if (!dron) {
+    if (!vuelo || !tarjeta) { informe.push('No puedo crear el grupo Dron en ' + codigo(F)); return; }
+    const PAD = 6, HUECO = 6, W = 180, H = vuelo.height;
+    dron = rect(hud, 'Grupo dron', 0, 0, 3 * W + 2 * HUECO + 2 * PAD, H, G1, G5, 2);
+    const datos = [[alarma ? 'Batería' : 'Batería (14 min)', alarma ? '30 %' : '64 %', 'Dato Batería'],
+      ['Enlace', '98 %', 'Dato Enlace']];
+    for (const [i, [et, val, nombre]] of datos.entries()) {
+      const c = tarjeta.clone();
+      dron.appendChild(c);
+      c.name = nombre;
+      c.resize(W, H - 2 * PAD); c.x = PAD + i * (W + HUECO); c.y = PAD;
+      const ts = c.findAll(n => n.type === 'TEXT').sort((a, b) => a.y - b.y);
+      if (ts[0]) await ponerTexto(ts[0], et);
+      if (ts[1]) await ponerTexto(ts[1], val);
+    }
+  }
+  // Sin «Satélites» (revisión de Kyrylo): el piloto no sabe qué significa. La pérdida de GPS ya es una alarma.
+  const sat = dron.findOne(n => n.name === 'Dato Satélites');
+  if (sat) {
+    sat.remove();
+    const der = Math.max(...dron.children.map(n => n.x + n.width));
+    dron.resize(der + 6, dron.height);
+  }
+  if (vuelo) dron.x = vuelo.x + vuelo.width + 24;
+  if (mision) mision.x = dron.x + dron.width + 24;
+}
+
+// Barra PNR desde la marca (revisión de Kyrylo): a la izquierda de la marca no había nada útil.
+// El borde izquierdo es el PNR. La zona gris es el margen para volver. Sin margen, la barra va vacía
+// y el texto dice cuánto falta. El ancho no cambia. Se guarda el margen en pluginData para poder repetir.
+async function barraDesdePNR(F) {
+  const pnr = F.findOne(n => n.name === 'Barra PNR (sobre el mapa)');
+  if (!pnr) return;
+  const W = pnr.width;
+  const resto = pnr.findOne(n => n.name === 'Batería restante');
+  const marca = pnr.findOne(n => n.name === 'Marca PNR');
+  const etq = pnr.findOne(n => n.type === 'TEXT' && n.characters === 'PNR');
+  const t = pnr.findOne(n => n.type === 'TEXT' && /^(Margen|Faltan)/.test(n.characters));
+  if (!resto || !marca || !etq || !t) { informe.push('Barra PNR incompleta en ' + codigo(F)); return; }
+  let margen; // en tanto por ciento, negativo si falta batería
+  if (marca.x > 4) {
+    margen = Math.round((resto.x + resto.width - (marca.x + marca.width / 2)) / W * 100);
+    pnr.setPluginData('margenPNR', String(margen));
+  } else margen = Number(pnr.getPluginData('margenPNR'));
+  marca.x = 0;
+  etq.x = marca.width + 8;
+  await figma.loadFontAsync(t.fontName);
+  if (margen > 0) {
+    resto.visible = true;
+    resto.x = 0;
+    resto.resize(Math.max(1, Math.round(W * margen / 100)), resto.height);
+    t.characters = 'Margen para volver ' + margen + ' %';
+  } else {
+    resto.visible = false;
+    t.characters = 'Faltan ' + (-margen) + ' % para volver';
+  }
+  const bold = { family: t.fontName.family, style: 'Semi Bold' };
+  try { await figma.loadFontAsync(bold); t.fontName = bold; } catch (e) { /* se queda la fuente que tenía */ }
+  t.x = etq.x + etq.width + 16;
+  t.y = Math.round((pnr.height - t.height) / 2);
+  etq.y = Math.round((pnr.height - etq.height) / 2);
+}
+
+// Mapa alineado (revisión de Kyrylo): la geovalla va de arriba abajo igual que el vídeo
+// y los botones del zoom empiezan a su misma altura. El contenido del mapa se mueve con la geovalla.
+// Gestalt, continuidad: bordes alineados se leen como una sola rejilla.
+// Después de bajar 8 px: el panel del asistente con el mismo arriba y abajo que el vídeo y el mapa
+// (más aire bajo la barra PNR), y los mandos de 80 px de alto (más aire hasta el borde de abajo). Revisión de Kyrylo.
+function panelYMandos(F) {
+  const v = F.findOne(n => n.name === 'Vídeo' && n.parent === F);
+  const panel = F.children.find(n => n.getPluginData('panelJuntoMapa') === '1');
+  if (v && panel && (panel.y !== v.y || panel.height !== v.height)) {
+    const viejo = panel.height, dyArriba = v.y - panel.y, menos = viejo - v.height;
+    // Lo pegado abajo (botones) conserva su distancia al borde de abajo. Lo de arriba se mueve con el panel.
+    for (const n of panel.children) if (n.y + n.height > viejo - 100) n.y -= menos;
+    panel.resize(panel.width, v.height);
+    panel.y = v.y;
+    panel.setPluginData('yBarra72', String(panel.y));
+    if (dyArriba < 0) informe.push('Panel por encima del vídeo en ' + codigo(F));
+  }
+  for (const n of F.children) {
+    if ((n.type === 'INSTANCE' && n.name.startsWith('Mando ')) || n.name === 'Orden y estado') {
+      if (n.height !== 80) n.resize(n.width, 80);
+    }
+  }
+}
+
+function mapaAlineado(F) {
+  const mapa = F.findOne(n => n.name === 'Mapa' && n.parent === F);
+  if (!mapa) return;
+  const geo = mapa.findOne(n => n.name.startsWith('Geovalla') && n.parent === mapa);
+  const bot = mapa.findOne(n => n.name === 'Botones del mapa');
+  if (!geo || !bot) { informe.push('Mapa incompleto en ' + codigo(F)); return; }
+  const v = F.findOne(n => n.name === 'Vídeo' && n.parent === F);
+  // Con el panel del asistente a la derecha, el mapa va entre el vídeo y los botones del zoom.
+  const conPanel = F.children.some(n => n.getPluginData('panelJuntoMapa') === '1');
+  const ARR = v ? v.y : 362, ABA = v ? v.y + v.height : 930; // coordenadas del marco
+  // Los botones del zoom van dentro del mapa, arriba a la derecha (Gestalt, región común: Kyrylo no veía que eran del mapa).
+  const IZQ = conPanel ? 544 : 1068, DER = conPanel ? 1392 : 1888;
+  const nx = IZQ - mapa.x, ny = ARR - mapa.y, nw = DER - IZQ, nh = ABA - ARR;
+  if (geo.x !== nx || geo.y !== ny || geo.width !== nw || geo.height !== nh) {
+    const dx = Math.round(nx + nw / 2 - (geo.x + geo.width / 2));
+    const dy = Math.round(ny + nh / 2 - (geo.y + geo.height / 2));
+    for (const n of mapa.children) if (n !== geo && n !== bot) { n.x += dx; n.y += dy; }
+    geo.resize(nw, nh); geo.x = nx; geo.y = ny;
+  }
+  mapa.appendChild(bot); // encima de la geovalla y la ruta
+  bot.x = nx + nw - bot.width - 16; bot.y = ny + 16;
+  const etq = mapa.findOne(n => n.name === 'Etiqueta geovalla');
+  if (etq) { etq.x = nx + 8; etq.y = ny + 8; } // el rótulo pasa arriba a la izquierda
+}
+
+// «Paso N de 3» arriba del panel de alarma, con el mismo estilo que en F07c (revisión de Kyrylo).
+// Reconocer es el paso 1. Elegir destino es el paso 2 (F07b2 y F07c).
+function pasoEnPanel(F, texto, plantilla) {
+  const panel = F && F.findOne(n => n.name === 'Panel de alarma' && n.parent === F);
+  if (!panel || !plantilla) { informe.push('No puedo poner «' + texto + '» en ' + (F ? codigo(F) : '?')); return; }
+  if (panel.findOne(n => n.type === 'TEXT' && n.characters.startsWith('Paso '))) return;
+  const t = plantilla.clone();
+  panel.appendChild(t);
+  t.characters = texto;
+  const arriba = Math.min(...panel.children.filter(n => n !== t).map(n => n.y));
+  t.x = plantilla.x; t.y = plantilla.y;
+  const dy = t.y + t.height + 8 - arriba;
+  if (dy > 0) for (const n of panel.children) if (n !== t) n.y += dy;
+}
+
+async function revisionTeoria(pagina) {
+  const vuelo = pagina.children.filter(n => n.type === 'FRAME' && /^F07[a-i]2? /.test(n.name) && !n.name.startsWith('F07a2 '));
+  for (const F of vuelo) {
+    // 1 y 2. Un dato, un sitio (H8, Wickens P3). Revisión de Kyrylo: los datos del dron van en la telemetría,
+    // tercer grupo «Dron» (batería, enlace, satélites). En «Vuelo» la barra de estado ya no los repite.
+    const alarma = /^F07[b-e]2? /.test(F.name);
+    await grupoDron(F, alarma);
+    const barra = F.findOne(n => n.type === 'INSTANCE' && n.name === 'Barra de estado');
+    if (barra) for (const t of barra.findAll(n => n.type === 'TEXT' && /^(Enlace|GPS|Batería)/.test(n.characters))) t.visible = false;
+    // La barra PNR solo dice el punto de no retorno y el margen. La batería está en la telemetría.
+    const pnr = F.findOne(n => n.name === 'Barra PNR (sobre el mapa)');
+    if (pnr) for (const t of pnr.findAll(n => n.type === 'TEXT' && n.characters.startsWith('Batería'))) t.remove();
+    await barraDesdePNR(F);
+
+    // 3. La banda dice qué pasa. El panel dice qué hacer: sin repetir el título, la prioridad ni la hora.
+    const panel = F.findOne(n => n.name === 'Panel de alarma' && n.parent === F);
+    if (panel) {
+      const sobra = t => t.type === 'TEXT' && (t.characters === 'ALTA' || /^\d\d:\d\d$/.test(t.characters) ||
+        t.characters.replace(/\s+/g, ' ') === 'La batería no alcanza para volver');
+      const quitar = new Set();
+      for (const t of panel.findAll(sobra)) {
+        const h = hijoDirecto(t, panel);
+        const otros = h.type === 'TEXT' ? [] : h.findAll(n => n.type === 'TEXT' && !sobra(n));
+        quitar.add(otros.length ? t : h);
+      }
+      if (quitar.size) {
+        const arriba = Math.min(...[...quitar].map(n => hijoDirecto(n, panel).y));
+        for (const n of quitar) n.remove();
+        const resto = panel.children;
+        if (resto.length) {
+          const d = Math.min(...resto.map(n => n.y)) - arriba;
+          if (d > 0) for (const n of resto) n.y -= d;
+        }
+      }
+    }
+    // F07b2: la recomendación se ve al elegir destino (F07c), no antes (revisión de Kyrylo). Lo de debajo sube.
+    if (panel && F.name.startsWith('F07b2 ')) {
+      const rec = panel.findOne(n => n.type === 'TEXT' && n.characters.startsWith('Recomendado:'));
+      if (rec) {
+        let h = hijoDirecto(rec, panel);
+        if (h.type !== 'TEXT' && h.findAll(n => n.type === 'TEXT').length > 1) h = rec; // no borrar un grupo con más cosas
+        const y0 = h.y;
+        const debajo = h.parent === panel ? panel.children.filter(n => n !== h && n.y > y0) : [];
+        const dy = debajo.length ? Math.min(...debajo.map(n => n.y)) - y0 : 0;
+        h.remove();
+        for (const n of debajo) n.y -= dy;
+      }
+    }
+    // Opción del asistente: «Aterrizar aquí», sin «en la vertical» (revisión de Kyrylo).
+    for (const t of F.findAll(n => n.type === 'TEXT' && n.characters === 'Aterrizar aquí, en la vertical')) await ponerTexto(t, 'Aterrizar aquí');
+    // El botón que confirma el destino elegido pasa a «Confirmar destino»: no puede llamarse igual que la opción (H4).
+    if (F.name.startsWith('F07c ')) for (const b of boton(F, 'Aterrizar aquí')) {
+      if ((await b.getMainComponentAsync()) !== pri) continue; // solo el botón principal, no la opción
+      for (const t of b.findAll(n => n.type === 'TEXT' && n.characters === 'Aterrizar aquí')) await ponerTexto(t, 'Confirmar destino');
+    }
+    // «Confirmar destino» en una línea: «Volver» más estrecho y el botón principal más ancho.
+    if (F.name.startsWith('F07c ')) {
+      const conf = boton(F, 'Confirmar destino')[0], vol = boton(F, 'Volver')[0];
+      if (conf && vol && conf.parent === vol.parent) {
+        const der = conf.x + conf.width;
+        vol.resize(152, vol.height);
+        conf.x = vol.x + 152 + 16;
+        conf.resize(der - conf.x, conf.height);
+      } else informe.push('No encuentro «Volver» y «Confirmar destino» en F07c');
+    }
+    // El modo ya dice «hover»: en el mapa basta el nombre del dron.
+    for (const t of F.findAll(n => n.type === 'TEXT' && /^DRN-01 · /.test(n.characters))) await ponerTexto(t, 'DRN-01');
+
+    // 4. Mapping (Norman): el botón de la cámara va sobre el vídeo, no entre los mandos de vuelo (proximidad).
+    const v = F.findOne(n => n.name === 'Vídeo' && n.parent === F);
+    const cam = F.findOne(n => n.name === 'Cámara' && n.parent === F);
+    if (v && cam) { cam.resize(360, 64); cam.x = v.x + v.width - 16 - 360; cam.y = v.y + v.height - 16 - 64; }
+    else informe.push('Sin vídeo o cámara en ' + codigo(F));
+
+    // 5 y 6. Mandos con borde, iguales y a la misma distancia (revisión de Kyrylo).
+    // Con la alarma de batería, «Aterrizar ya» se resalta en negro: es el mando que responde a esa alarma (Wickens P3).
+    const mandos = F.children.filter(n => n.type === 'INSTANCE' && n.name.startsWith('Mando ')).sort((a, b) => a.x - b.x);
+    const xs = [32, 344, 656];
+    for (const [i, m] of mandos.entries()) {
+      const comp = alarma && m.name === 'Mando Aterrizar ya' ? pri : sec;
+      if ((await m.getMainComponentAsync()) !== comp) m.swapComponent(comp);
+      if (i < 3) m.x = xs[i];
+      if (comp === sec) m.strokeWeight = 3;
+    }
+    const oe = F.findOne(n => n.name === 'Orden y estado' && n.parent === F);
+    if (oe) { oe.x = 1000; oe.resize(1888 - 1000, oe.height); }
+  }
+
+  // Pasos del asistente de batería
+  {
+    const f07c = pagina.children.find(n => n.type === 'FRAME' && n.name.startsWith('F07c '));
+    const pl = f07c && f07c.findOne(n => n.type === 'TEXT' && n.characters.startsWith('Paso 2 de 3'));
+    if (pl) {
+      await figma.loadFontAsync(pl.fontName);
+      pasoEnPanel(pagina.children.find(n => n.type === 'FRAME' && n.name.startsWith('F07b ')), 'Paso 1 de 3', pl);
+      pasoEnPanel(pagina.children.find(n => n.type === 'FRAME' && n.name.startsWith('F07b2 ')), 'Paso 2 de 3', pl);
+    } else informe.push('No encuentro «Paso 2 de 3» en F07c');
+  }
+
+  // 2. F02: la barra de estado ya da batería, GPS y enlace. Fuera la tarjeta «Estado del dron».
+  const f02 = marco('F02');
+  const tEst = f02 && f02.findOne(n => n.type === 'TEXT' && n.characters === 'Estado del dron');
+  if (tEst) {
+    hijoDirecto(tEst, f02).remove();
+    const vv = unBoton(f02, 'Volver al vuelo');
+    const tarjeta = vv && hijoDirecto(vv, f02);
+    if (tarjeta) { tarjeta.x = 32; tarjeta.resize(1856, tarjeta.height); }
+  }
+
+  // 7. Texto de 16 px como mínimo (Tema2). No se tocan los mapas ni la vista previa del PDF (simulan otra escala).
+  const fuera = ['Mapa', 'Mapa pequeño', 'Vista previa del PDF'];
+  const raices = pagina.children.filter(n => (n.type === 'FRAME' && /^F\d/.test(n.name)) || n.type === 'COMPONENT' || n.type === 'COMPONENT_SET');
+  for (const r of raices) {
+    for (const t of r.findAll(n => n.type === 'TEXT' && typeof n.fontSize === 'number' && n.fontSize < 16 && !dentroDe(n, fuera))) {
+      if (t.fontName === figma.mixed) continue;
+      await figma.loadFontAsync(t.fontName);
+      t.fontSize = 16;
+    }
+  }
 }
 
 // Barra de estado de 72 px (antes 64, revisión de Kyrylo del 2026-12-16). 72 y no 74 para seguir la rejilla de 8 px.
@@ -734,18 +1198,16 @@ async function inicioPiloto(F) {
   }
   const t1 = F.findOne(n => n.name === 'Título Nueva misión');
   if (t1) t1.remove();
-  const em = unBoton(F, 'Elegir misión'), re = unBoton(F, 'Registro de eventos'), hv = unBoton(F, 'Histórico de vuelos');
-  const vv = unBoton(F, 'Volver al vuelo');
-  if (!em || !re || !hv || !vv) { informe.push('Faltan botones en F02'); return; }
+  const em = botonFuera(F, 'Elegir misión'), vv = botonFuera(F, 'Volver al vuelo');
+  if (!em || !vv) { informe.push('Faltan botones en F02'); return; }
   const tarjeta = vv.parent;
   const xEm = vv.x + vv.width + 16;
   poner(tarjeta, em, xEm, vv.y);
   em.resize(Math.min(400, tarjeta.width - xEm - 32), vv.height);
-  let box = F.findOne(n => n.name === 'Grupo Consultar');
-  if (!box) { box = rect(F, 'Grupo Consultar', 32, 600, 1856, 200, G1); txt(box, 'Consultar', 16, 16, 24, G5, true); }
-  box.x = 32; box.y = 600; box.resize(1856, 200);
-  poner(box, re, 16, 64); re.resize(904, 120);
-  poner(box, hv, 936, 64); hv.resize(904, 120);
+  // «Registro de eventos» e «Histórico de vuelos» están en el navegador de la barra: fuera el grupo «Consultar» (H8).
+  const box = F.findOne(n => n.name === 'Grupo Consultar');
+  if (box) box.remove();
+  for (const s of ['Registro de eventos', 'Histórico de vuelos']) { const b = botonFuera(F, s); if (b) b.remove(); }
 }
 
 // F10: todas las filas con el mismo peso de letra (la negrita no quería decir nada).
@@ -830,6 +1292,8 @@ async function main() {
 
   // Pantallas de inicio y barra (revisión de Kyrylo)
   inicioALaIzquierda();
+  await navegador();
+  await nombreALaDerecha();
   for (const F of pagina.children.filter(n => n.type === 'FRAME' && /^F1[0145]/.test(n.name))) {
     const b = F.findOne(n => n.type === 'INSTANCE' && n.name === 'Barra de estado');
     if (b) barraInspector(b);
@@ -838,7 +1302,7 @@ async function main() {
   selectorRol(marco('F01-I'), false);
   await inicioPiloto(marco('F02'));
   await inicioInspector(marco('F10'));
-
+  await revisionTeoria(pagina);
   // Borrar lo que dibujó este plugin antes (también restos a medias de F11 hechos con el MCP).
   for (const n of [...pagina.children]) {
     if (/^(F11|F14|F15|F07a2) /.test(n.name) || n.name === 'F15z Informe del plugin' || /^F1[145][a-d]/.test(n.name)) n.remove();
@@ -847,7 +1311,10 @@ async function main() {
   const nuevos = Object.assign({}, dibujarF11(), dibujarF14(), dibujarF15());
   // Barra de 72 px. Antes de las transiciones: F07a2 se copia de F07a ya bajado.
   barra72();
+  await navegadorEnPantallas(pagina); // después de dibujar F11, F14 y F15
   for (const F of pagina.children.filter(n => n.type === 'FRAME' && /^F\d/.test(n.name))) bajarBajoLaBarra(F);
+  // El mapa se alinea con el vídeo cuando el vídeo ya está en su sitio final (después de bajar 8 px).
+  for (const F of pagina.children.filter(n => n.type === 'FRAME' && /^F07[a-i]2? /.test(n.name) && !n.name.startsWith('F07a2 '))) { mapaAlineado(F); panelYMandos(F); }
   await transiciones();
 
   // Informe en la página, para ver los avisos sin abrir la consola.

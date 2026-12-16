@@ -111,3 +111,25 @@ Kyrylo sigue en el paso 2. Nadie ha cambiado el Figma desde el 2026-12-15 y nadi
 - **Después del cierre.** Kyrylo cambió a mano el botón «Inicio» del componente de la barra (fondo #111111). Pidió la barra de 74 px. Se hace de 72 px para seguir la rejilla de 8 px (decisión de Kyrylo), y todo lo de debajo baja 8 px en todos los marcos con barra. El plugin lo hace sin repetirlo al volver a ejecutarse (comprobado con dos ejecuciones). Informe: sin avisos, 48 transiciones, todos los flujos llegan.
 - Visto al comprobar: en F02 la barra no enseñaba «Inicio» ni «Cerrar sesión» (las transiciones existían, los botones estaban ocultos). Kyrylo pidió volver a mostrarlos: lo hace el plugin. Comprobado con captura.
 - Cierre de la sesión de Kyrylo (2026-12-16). Prompt de traspaso: `traspaso/2026-12-16_kyrylo.md`.
+
+## 2026-12-16 (noche) · Kyrylo · revisión con la teoría
+Kyrylo preguntó si se habían aplicado las leyes de la Gestalt y el resto de la teoría, y vio datos repetidos (la batería tres veces). Respuesta: hasta ahora solo en parte. Se leyó la teoría de Tema1–Tema8 (Kyrylo mandó Tema1–3) y se revisaron los marcos. Kyrylo aprobó todas las propuestas:
+- un dato, un sitio. Primero se quitó el grupo «Dron» de la telemetría. Kyrylo lo pidió de vuelta: batería (14 min), enlace y satélites van en la telemetría, y la barra de estado de vuelo ya no los repite. La barra PNR solo da el margen. F02 pierde la tarjeta «Estado del dron» (los datos van en su barra). F07b2 sin «Recomendado» (se ve en F07c);
+- panel de alarma sin repetir prioridad, hora ni título de la banda. En el mapa, «DRN-01» sin «· hover»;
+- botón de la cámara sobre el vídeo (mapping de Norman, proximidad);
+- mandos con borde en vez de negro (Wickens P3), iguales y a la misma distancia. Con la alarma de batería, «Aterrizar ya» en negro (Kyrylo no quiso el hueco extra);
+- panel del asistente a la derecha del mapa (antes a la izquierda del todo): se elige en el mapa y se confirma al lado. Se probó entre el vídeo y el mapa y a Kyrylo no le gustó. Con la alarma el mapa pasa al centro: mirarlo en la prueba;
+- botones del zoom dentro del mapa, arriba a la derecha (Kyrylo no veía que eran del mapa). El mapa crece hasta el borde;
+- alineación: vídeo, telemetría, PNR y aviso con el borde izquierdo en x 32. Panel del asistente con el mismo alto que vídeo y mapa. Mandos de 80 px. Opción «Aterrizar aquí» sin «en la vertical». Fuera el botón «Inicio» de la barra en F02 y F10;
+- botón de F07c «Confirmar destino» (antes «Aterrizar aquí», igual que la opción);
+- navegador en la barra de todas las pantallas del piloto y de la inspectora: «Inicio» con casa y enlaces de texto, la pantalla actual en negrita y subrayada. Fuera los botones grandes repetidos de F02 y F10;
+- nombre del usuario y misión a la derecha, junto a «Cerrar sesión». Navegador a 18 px. El modo de vuelo sale de la barra y es una ficha de la telemetría, junto a «Misión»;
+- «Paso 1 de 3» en F07b y «Paso 2 de 3» en F07b2 (como F07c);
+- fuera «Satélites» del grupo «Dron»: Kyrylo, como piloto, no sabe qué indica. La pérdida de GPS ya es una alarma;
+- barra PNR desde la marca PNR: el gris es el margen. Sin margen, vacía con «Faltan 11 % para volver». Mismo ancho (decisión de Kyrylo);
+- mapa alineado con el vídeo (y 362–930, el plugin lo alinea al final, después de bajar 8 px) y botones del zoom a la altura de la geovalla;
+- texto de 16 px como mínimo (Tema2), salvo en los mapas y la vista previa del PDF.
+- «Inicio» oscuro en la barra: se deja como lo puso Kyrylo. Se avisó de que se parece a una acción principal.
+- Plugin: `mainComponent` ya no se puede leer de forma síncrona. Se usa `getMainComponentAsync`. Ejecutado con el menú Plugins → Development (Cmd + Option + P no lo lanzó). Informe: sin avisos, 48 transiciones, todos los flujos llegan.
+- Motivos y principio de cada cambio: apartado 8 de `wireframes_figma.md`.
+- Asistente: Claude Code (Kyrylo). Lectura de la teoría, revisión de los marcos y cambios con el plugin.

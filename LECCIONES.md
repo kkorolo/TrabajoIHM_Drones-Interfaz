@@ -88,3 +88,5 @@
 - Un color tiene que significar lo mismo en todos los estados de la pantalla. Negro = entra en el filtro. Así no hace falta leyenda.
 - Resaltar en vez de ocultar deja el contexto (los demás hallazgos siguen en la ruta). Si se aparta del caso de uso, se apunta en «Cambios».
 - Al empezar, preguntar en qué punto está la persona, aunque el traspaso diga otra cosa. El traspaso daba el paso 2 por cerrado y Kyrylo quería seguir con él.
+
+- Colocar un panel no es solo ver que no tapa nada. Hay que recorrer la tarea: dónde mira el piloto y dónde pulsa en cada paso. El asistente estaba a 1000 px del mapa donde se elige el destino (2026-12-16).

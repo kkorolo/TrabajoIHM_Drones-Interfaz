@@ -60,16 +60,14 @@ Los demás números (altitud, coordenadas, distancias, porcentajes) son **valore
 
 Se crean como componentes para no repetir el trabajo en cada marco.
 
-**Barra de estado** · `0, 0, 1920 × 72` · fondo G1, línea inferior de 1 px G3. Texto a 20 px, centrado en vertical. Botón «Inicio» con fondo #111111 (cambio de Kyrylo en Figma).
+**Barra de estado** · `0, 0, 1920 × 72` · fondo G1, línea inferior de 1 px G3. Texto a 20 px, centrado en vertical. A la izquierda, el navegador: botón «Inicio» con una casa y enlaces de texto a las otras pantallas (la actual en negrita y subrayada). Ver §8, «Navegador en la barra».
 
 **Barra de 72 px (2026-12-16).** Antes medía 64 px. Ahora mide 72 px y todo lo que hay debajo baja 8 px en todos los marcos con barra. Las posiciones y de los apartados 2 y 4 son las de antes: hay que sumar 8 a las que están por debajo de y 64.
 | Elemento | Posición |
 |---|---|
-| Botón «Inicio», «Javier · Piloto» y «Misión: Peñaltar» | Desde x 32, en fila (auto layout, 32 px entre ellos). Si «Inicio» está oculto, el nombre empieza en x 32 |
-| Caja del modo «Modo: AUTOMÁTICO» (borde 2 px G5, texto 22 px en mayúsculas) | `656, 8, 296 × 48` |
-| «Enlace 98 %» | x 968 |
-| «GPS 14 sat.» | x 1124 |
-| «Batería 64 %» | x 1280 |
+| Navegador («Inicio» con casa y enlaces de texto a 18 px) | Desde x 32 |
+| Caja del modo (oculta) | El modo de vuelo es ahora una ficha de la telemetría. Ver §8, «Modo de vuelo» |
+| Enlace, GPS, batería (solo en «Inicio»), misión y nombre | En fila a la derecha (auto layout, 32 px entre ellos), terminan 24 px antes de «Cerrar sesión» |
 | Botón «Cerrar sesión» | `1748, 8, 140 × 48` |
 
 Variantes del modo: AUTOMÁTICO y GUIADO. En las pantallas del inspector: solo «Inicio», «Elena · Inspectora» y «Cerrar sesión». Sin misión, modo, enlace, GPS ni batería (la inspectora no vuela).
@@ -151,7 +149,7 @@ Los marcos F07 ya están dibujados en Figma. Esta es la descripción de lo dibuj
 **Disposición común**
 | Bloque | Posición | Contenido |
 |---|---|---|
-| Barra de estado | `0, 0, 1920 × 64` | Sin «Inicio» ni «Cerrar sesión»: durante la misión no se sale del vuelo. Se vuelve a «Inicio» solo con el dron en tierra |
+| Barra de estado | `0, 0, 1920 × 72` | Con el navegador («Vuelo» marcado). «Cerrar sesión» sigue oculto durante la misión |
 | Banda de alarmas | `0, 64, 1920 × 72` | Prioridad y mensaje de la alarma. «+1 alarma» indica cuántas alarmas activas más hay. Sin botón: «Reconocer» está en el panel de alarma |
 | Mapa | `0, 136, 1920 × 816` · G2 | Ocupa todo el ancho. Ruta, P1, P2, casa y dron en la mitad derecha (escala 0,8). Botones «+», «−», «Centrar en el dron» en `1832, 312` |
 | Geovalla | Rectángulo discontinuo de 4 px en `1060, 376, 740 × 536` alrededor de la ruta, con P1 y P2 dentro | Límite de la zona permitida. No entra en el vídeo ni en la telemetría. Etiqueta «Geovalla · zona permitida» arriba a la derecha. Fuera del límite no se puede volar |
@@ -163,15 +161,33 @@ Los marcos F07 ya están dibujados en Figma. Esta es la descripción de lo dibuj
 | Orden y estado | `968, 968, 452 × 96` | Orden enviada y estado confirmado |
 | Cámara | `1436, 968, 452 × 96` | Un solo botón: «Cambiar a cámara fija» o «Cambiar a cámara de grabación». Pitch, zoom y foto se manejan con la emisora |
 
-**Panel de alarma**: `32, 312, 472 × 624`, a la izquierda, sobre el mapa. No tapa el dron, la ruta ni los mandos.
+**Revisión con la teoría (2026-12-16).** Lo que dicen las tablas de este apartado y del F02 cambia así (lo hace el plugin):
+- Telemetría con tres grupos: «Vuelo», «Dron» (Batería (14 min) 64 %, Enlace 98 %) y «Misión». En las alarmas, «Batería 30 %».
+- En los marcos de vuelo la barra de estado no lleva enlace, GPS ni batería (están en el grupo «Dron»). En F02 sí, porque allí no hay telemetría.
+- La barra PNR empieza en la marca PNR (borde izquierdo). La parte gris es el margen para volver. Ancho igual, 1856 px. Con margen: «PNR · Margen para volver 26 %». Sin margen (alarma): barra vacía y «PNR · Faltan 11 % para volver». Sin batería.
+- Mapa: la geovalla va de x 1068 a 1888 y tiene el mismo arriba y abajo que el vídeo (y 362–930). Los botones del zoom (+, −, centrar) van dentro del mapa, arriba a la derecha (16 px del borde). El rótulo «Geovalla · zona permitida» pasa arriba a la izquierda. El contenido del mapa se mueve con la geovalla.
+- F07b2: sin «Recomendado: P2 · llega con 22 %». La recomendación se ve en F07c, al elegir destino.
+- Panel de alarma sin la prioridad, la hora ni el título (ya están en la banda). Empieza con «Dron parado en hover».
+- En el mapa, «DRN-01» sin «· hover».
+- «Cambiar a cámara …» va sobre el vídeo, abajo a la derecha (360 × 64).
+- Mandos iguales, con borde de 3 px, en x 32, 344 y 656 (16 px entre ellos). Con la alarma de batería (F07b–F07e), «Aterrizar ya» en negro. «Orden y estado» en `1000, 968, 888 × 96`.
+- Sin panel, el vídeo va de x 32 a 1044: el mismo borde izquierdo que la telemetría, la barra PNR y el aviso «Dron parado en hover».
+- Mandos y «Orden y estado» de 80 px de alto (antes 96): 24 px hasta el borde de abajo.
+- Opción del asistente «Aterrizar aquí», sin «en la vertical».
+- F02 y F10: «Inicio» marcado en oscuro en el navegador. Sin los botones grandes que repetían los enlaces.
+- Panel de alarma: «Paso 1 de 3» en F07b (Reconocer) y «Paso 2 de 3» en F07b2 y F07c (elegir destino), con el estilo de F07c.
+- F02 sin la tarjeta «Estado del dron». «Misión activa» ocupa todo el ancho.
+- Ningún texto por debajo de 16 px, salvo dentro de los mapas y de la vista previa del PDF.
+
+**Panel de alarma**: `1416, 362, 472 × 568`, a la derecha del mapa, con el mismo arriba y abajo que el vídeo y el mapa (revisión de Kyrylo, 2026-12-16). Los botones de abajo del panel guardan su distancia al borde. No tapa el dron, la ruta ni los mandos. Con el panel, el vídeo pasa a `32, 362, 488 × 568`, la geovalla a x 544–1392.
 
 | Marco | Contenido |
 |---|---|
 | F07a · Vuelo normal | Banda «Sin alarmas». Modo MANUAL (el piloto lleva el dron con la emisora). Estado: «vuelo manual» |
 | F07b · Alarma activa (paso 1: reconocer) | Banda alta. Modo «GUIADO · hover». Panel solo con lo necesario para el primer paso: «ALTA 10:42», título de 34 px «La batería no alcanza para volver», caja «Dron parado en hover» y botón principal «Reconocer» (440 × 96). Batería de la telemetría marcada «ALTA» |
 | F07b2 · Alarma reconocida (acción) | Banda «RECONOCIDA 10:43». «Reconocer» desaparece. Aparecen la caja oscura «ACCIÓN · Elegir dónde aterrizar» (30 px), «Batería 30 % · para volver hacen falta 41 %», la caja «Recomendado: P2 · llega con 22 %» y el botón «Elegir destino». En el mapa: «Casa: no llega», «P1: 15 %», «P2: 22 %» |
-| F07c · Elegir destino | Paso 2 de 3. Cuatro opciones de 440 × 80 (P2 recomendado, P1, Casa no viable, aterrizar aquí). «Volver» y «Aterrizar aquí» |
-| F07d · Confirmar aterrizaje | Paso 3 de 3. Destino, distancia, batería a la llegada. «Confirmar» en `48, 672` (otra posición que «Aterrizar aquí»). «Cancelar» |
+| F07c · Elegir destino | Paso 2 de 3. Cuatro opciones de 440 × 80 (P2 recomendado, P1, Casa no viable, aterrizar aquí). «Volver» y «Confirmar destino» |
+| F07d · Confirmar aterrizaje | Paso 3 de 3. Destino, distancia, batería a la llegada. «Confirmar» en `48, 672` (otra posición que «Confirmar destino»). «Cancelar» |
 | F07e · Maniobra en curso | Modo GUIADO. Estados Regreso · Aterrizando · Aterrizado, orden y estado, última posición, «Abortar y elegir otro destino». Vídeo con cámara fija. Línea discontinua del dron a P2 |
 | F07h · Dron en hover | El piloto ha pulsado «Hover». Modo GUIADO. El mando dice «Salir de hover». Aviso «Dron parado en hover» en `32, 312` |
 | F07i · Foto guardada | Como F07h, con el aviso «Foto guardada · 10:31» y un marcador de foto junto al dron. La foto se hace con la emisora |
@@ -294,18 +310,20 @@ En Figma: pestaña Prototype. Acción «On click → Navigate to», animación �
 | Todas | «Cerrar sesión» | Clic | F01 |
 | Marcos del piloto | «Inicio» | Clic | F02 |
 | Marcos del inspector | «Inicio» | Clic | F10 |
+| Marcos del piloto | «Vuelo» | Clic | F07a2 |
+| Marcos del inspector | «Inspecciones» | Clic | F11a |
+| Marcos de los dos roles | «Registro de eventos», «Histórico de vuelos», «Histórico de revisiones» | Clic | F00 |
 | F02 | «Volver al vuelo» | Clic | F07a |
-| F02 | «Elegir misión», «Registro de eventos», «Histórico de vuelos» | Clic | F00 |
+| F02 | «Elegir misión» | Clic | F00 |
 | F00 | «Volver» | Clic | Back (marco anterior) |
-| F10 | «Inspecciones» | Clic | F11a |
-| F10 | «Histórico de revisiones», «Registro de eventos», filas de la tarjeta | Clic | F00 |
+| F10 | Filas de la tarjeta | Clic | F00 |
 | F07a | — | After delay 5 s (solo en el flujo CU1) | F07b |
 | F07a | «Hover» | Clic | F07h |
 | F07a | «Aterrizar ya» | Clic | F07d |
 | F07a | «Volver a casa» | Clic | F07e |
 | F07b | «Reconocer» (panel) | Clic | F07b2 |
 | F07b2 | «Elegir destino» | Clic | F07c |
-| F07c | «Aterrizar aquí» | Clic | F07d |
+| F07c | «Confirmar destino» | Clic | F07d |
 | F07c | «Volver» | Clic | F07b2 |
 | F07d | «Confirmar» | Clic | F07e |
 | F07d | «Cancelar» | Clic | F07c |
@@ -376,5 +394,22 @@ Estos cambios se apartan de E2 o E3. Hay que explicarlos en el apartado «Cambio
 | Orden de la alarma | Reconocer y elegir en el mismo panel | Paso 1: solo «Reconocer». Paso 2: acción, batería, destino recomendado y «Elegir destino» | Lo primero es reconocer. Menos información a la vez, reacción más rápida |
 | Prioridad del hallazgo (F14a–F14c) | Filtro «Todas · Alta · Media · Baja» y botones de prioridad sin subtítulo | Subtítulo «Prioridad del hallazgo:» delante del filtro y de los botones del panel | Kyrylo (revisión del 2026-12-16) no sabía qué era «Alta». Además, las alarmas usan las mismas palabras (alta, media, baja) y se confundía con su prioridad. Se mantiene el filtro porque es un paso de CU4 (E2) |
 | Barra de estado | 64 px de alto. «Inicio» como botón secundario | 72 px de alto y todo lo de debajo baja 8 px. «Inicio» con fondo oscuro (#111111) | Kyrylo (2026-12-16) quería una barra más alta (pidió 74 px). Se deja en 72 para seguir la rejilla de 8 px. «Inicio» oscuro: cambio de Kyrylo en Figma |
+| Datos repetidos (F07, F02) | Batería tres veces (barra, telemetría, barra PNR). Enlace y GPS dos veces. En F02, barra y tarjeta «Estado del dron» | Un dato, un sitio. En vuelo, batería, enlace y satélites van en el grupo «Dron» de la telemetría, junto a los datos de vuelo. La barra de estado no los repite. La barra PNR solo da el margen. En F02 van en la barra (no hay telemetría) | Kyrylo (2026-12-16) vio la batería repetida y pidió el grupo «Dron» en la telemetría. Nielsen H8 y Wickens P3. Gestalt, región común: los datos del dron juntos |
+| «Satélites» en la telemetría | Grupo «Dron» con batería, enlace y satélites | Sin satélites | Kyrylo (2026-12-16), como piloto: no sabe qué indica. Lo que importa (perder el GPS) ya es una alarma. H2, lenguaje del usuario, y H8 |
+| Barra PNR | Gris desde la izquierda hasta la batería. A la izquierda de la marca PNR no había nada útil | Empieza en la marca PNR. El gris es solo el margen. Sin margen, vacía y con «Faltan 11 % para volver» | Kyrylo (2026-12-16). Wickens P1: el indicador muestra solo lo que se decide (si se puede volver). H8 |
+| Mapa y botones del zoom | Botones pegados a la barra PNR, geovalla más baja que el vídeo | Geovalla con el mismo arriba y abajo que el vídeo. Botones a la altura de la geovalla | Kyrylo (2026-12-16). Gestalt, continuidad: bordes alineados se leen como una rejilla |
+| Alineación (F07) | Vídeo en x 70. Panel más alto que el vídeo, pegado a la barra PNR. Mandos a 8 px del borde de abajo | Bordes izquierdos en x 32. Panel, vídeo y mapa con el mismo arriba y abajo. Mandos de 80 px | Kyrylo (2026-12-16). Gestalt, continuidad: bordes alineados. Más aire entre bloques (proximidad: lo separado se lee como otro grupo) |
+| Navegador en la barra | Botón oscuro «Inicio» solo con texto (parecía «Iniciar sesión»). Botones grandes en F02 y F10 para ir a las otras pantallas | Navegador arriba a la izquierda en todas las pantallas del piloto y de la inspectora. «Inicio» es un botón con una casa (oscuro en la pantalla de inicio). Las demás entradas son enlaces de texto, como en una web, y la actual va en negrita y subrayada. Piloto: Inicio, Vuelo, Registro de eventos, Histórico de vuelos. Inspectora: Inicio, Inspecciones, Histórico de revisiones, Registro de eventos. Se quitan los botones grandes repetidos de F02 y F10 | Kyrylo (2026-12-16). H1 (dónde estoy), H3 (salir a cualquier pantalla), H6 (casa con texto), H8 (un camino por destino). «Registro de eventos», «Histórico de vuelos» e «Histórico de revisiones» llevan a F00 porque no están en la prueba. En vuelo la banda de alarmas sigue visible fuera de «Vuelo» |
+| Nombre del usuario y misión | A la izquierda, después del navegador. La caja del modo en la barra | A la derecha, junto a «Cerrar sesión», en este orden: enlace, GPS y batería (solo en «Inicio»), misión y nombre. El navegador a 18 px | Kyrylo (2026-12-16). Gestalt, proximidad: quién ha entrado y cómo salir van juntos. A la izquierda solo queda la navegación. A 16 px los enlaces se leían pequeños |
+| Modo de vuelo | Caja «Modo: …» en la barra de estado | Ficha «Modo» en la telemetría, junto a «Misión» (ficha de misión de 190 px, ficha de modo de 250 px) | Kyrylo (2026-12-16). Gestalt, proximidad: el modo es un dato del vuelo y va con los otros datos. Wickens P3: se lee de un vistazo junto a la misión |
+| Botón de F07c | «Aterrizar aquí», igual que la opción de aterrizar en la vertical | «Confirmar destino» | Kyrylo (2026-12-16). H4, consistencia: dos controles con el mismo nombre y distinto efecto confunden |
+| Botones del zoom | Fuera del mapa, a su derecha | Dentro del mapa, arriba a la derecha | Kyrylo (2026-12-16) no vio que eran del mapa. Gestalt, región común: lo que está dentro del mismo marco se lee como un grupo |
+| Panel del asistente (F07b–F07e) | A la izquierda (x 32). El destino se elige en el mapa, a la derecha, y se confirma a 1000 px | A la derecha del mapa (x 1416). Con la alarma el mapa pasa al centro y el vídeo se estrecha a la izquierda | Kyrylo (2026-12-16). Ley de Fitts y Gestalt, proximidad: elegir y confirmar juntos. Se probó entre el vídeo y el mapa y no le gustó. Riesgo: el mapa cambia de sitio al saltar la alarma (ISA-101 pide sitio fijo). Mirar en la prueba con usuarios |
+| «Recomendado» en F07b2 | Antes de elegir destino ya decía «Recomendado: P2» | Solo en F07c, junto a las opciones | Kyrylo (2026-12-16). Cada dato en el paso donde se usa. H8 |
+| Panel de alarma (F07b–F07e) | Repetía prioridad, hora y título de la banda | Solo lo que hay que hacer. La banda dice qué pasa | H8. Cada dato repetido compite con el importante |
+| Botón de la cámara | En la fila de los mandos de vuelo | Sobre el vídeo | Norman, mapping: el mando junto a lo que controla. Gestalt, proximidad: en la fila de mandos parecía un mando de vuelo |
+| Mandos de vuelo | Relleno negro, iguales y a la misma distancia | Con borde, sin relleno, iguales y a la misma distancia. Con la alarma de batería, «Aterrizar ya» en negro | Wickens P3: si todo está resaltado, nada lo está. Kyrylo (2026-12-16) no quiso separar «Aterrizar ya» con un hueco: se resalta solo el mando que responde a la alarma activa |
+| Pasos del asistente | «Paso 2 de 3» solo en F07c | «Paso 1 de 3» al reconocer (F07b). «Paso 2 de 3» al elegir destino (F07b2 y F07c) | Kyrylo (2026-12-16). Nielsen H1: el piloto sabe en qué paso está y cuántos quedan |
+| Tamaño del texto | Etiquetas de 12–14 px | 16 px como mínimo | Tema2: mínimo 16 px. Portátil a pleno sol |
 | Marcadores del mapa (F14a, F14b) | Los de prioridad alta en negro siempre. Con el filtro «Alta» los demás desaparecen | Negro = entra en el filtro elegido. Con «Todas», todos negros. Con «Alta», los de alta negros y los demás en blanco, sin desaparecer | Kyrylo (2026-12-16): el negro no tenía leyenda. Ahora significa lo mismo en todos los estados. Los demás hallazgos siguen en la ruta y dan contexto. E2 CU4 dice «muestra solo los hallazgos con esa prioridad»: se cumple resaltando, no ocultando |
 
