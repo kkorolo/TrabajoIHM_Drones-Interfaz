@@ -108,4 +108,6 @@ Kyrylo sigue en el paso 2. Nadie ha cambiado el Figma desde el 2026-12-15 y nadi
 - Plugin ejecutado dos veces. Informe: sin avisos, 48 transiciones, todos los flujos llegan. «Plugins → Run last plugin» desde el menú en segundo plano no ejecuta el plugin. Hace falta Cmd + Option + P con Figma delante (unos segundos de control de la pantalla).
 - Falta: recorrer CU1–CU4 en el modo Play (Kyrylo) antes de cerrar el paso 2.
 - Asistente: Claude Code (Kyrylo). Cambios del plugin de Figma en F14, comprobación con capturas y actualización de la especificación.
+- **Después del cierre.** Kyrylo cambió a mano el botón «Inicio» del componente de la barra (fondo #111111). Pidió la barra de 74 px. Se hace de 72 px para seguir la rejilla de 8 px (decisión de Kyrylo), y todo lo de debajo baja 8 px en todos los marcos con barra. El plugin lo hace sin repetirlo al volver a ejecutarse (comprobado con dos ejecuciones). Informe: sin avisos, 48 transiciones, todos los flujos llegan.
+- Visto al comprobar: en F02 la barra no enseñaba «Inicio» ni «Cerrar sesión» (las transiciones existían, los botones estaban ocultos). Kyrylo pidió volver a mostrarlos: lo hace el plugin. Comprobado con captura.
 - Cierre de la sesión de Kyrylo (2026-12-16). Prompt de traspaso: `traspaso/2026-12-16_kyrylo.md`.

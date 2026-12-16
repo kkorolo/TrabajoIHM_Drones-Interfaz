@@ -655,6 +655,31 @@ function inicioALaIzquierda() {
   for (const n of [bIni, us, mi]) if (n) gi.appendChild(n);
 }
 
+// Barra de estado de 72 px (antes 64, revisión de Kyrylo del 2026-12-16). 72 y no 74 para seguir la rejilla de 8 px.
+// El componente crece 8 px y su contenido baja 4 px para seguir centrado.
+function barra72() {
+  if (Math.round(barC.height) !== 64) return; // ya hecho
+  for (const n of barC.children) {
+    if (n.name === 'Grupo izquierda') { n.resize(n.width, 72); n.y = 0; }
+    else if (n.height <= 2) n.y = 72 - n.height; // línea inferior
+    else n.y += 4;
+  }
+  barC.resize(barC.width, 72);
+}
+// Todo lo que está debajo de la barra baja 8 px. Cada nodo movido guarda su y nueva.
+// Si un ajuste anterior del plugin lo vuelve a poner en su y vieja, se vuelve a bajar. Así se puede ejecutar varias veces.
+function bajarBajoLaBarra(F) {
+  const tieneBarra = F.children.some(n => n.type === 'INSTANCE' && n.name === 'Barra de estado' && n.y === 0);
+  if (!tieneBarra) return;
+  for (const n of F.children) {
+    if (n.name === 'Barra de estado') continue;
+    if (n.getPluginData('yBarra72') === String(n.y)) continue; // ya bajado
+    if (n.y < 64) continue; // capas a pantalla completa
+    n.y += 8;
+    n.setPluginData('yBarra72', String(n.y));
+  }
+}
+
 // F01 y F01-I: elegir el rol al entrar. «Piloto» o «Inspector», como los filtros (el elegido en oscuro).
 function selectorRol(F, piloto) {
   if (!F) return;
@@ -682,6 +707,14 @@ async function inicioPiloto(F) {
   const barra = F.findOne(n => n.type === 'INSTANCE' && n.name === 'Barra de estado');
   const caja = barra && barra.findOne(n => n.name === 'Caja del modo');
   if (caja) caja.visible = false;
+  // En «Inicio» el piloto puede cerrar sesión: «Inicio» y «Cerrar sesión» se ven (estaban ocultos, revisión de Kyrylo 2026-12-16).
+  if (barra) {
+    const esBoton = t => t.type === 'TEXT' && (t.characters === 'Inicio' || t.characters === 'Cerrar sesión');
+    for (const b of barra.findAll(n => n.type === 'INSTANCE' && n.findOne(esBoton))) {
+      b.visible = true;
+      for (const t of b.findAll(esBoton)) t.visible = true;
+    }
+  }
   const vuelo = F.findOne(n => n.type === 'TEXT' && n.characters === 'En vuelo · modo manual');
   if (vuelo) {
     const p = vuelo.parent, y0 = vuelo.y;
@@ -812,6 +845,9 @@ async function main() {
   }
 
   const nuevos = Object.assign({}, dibujarF11(), dibujarF14(), dibujarF15());
+  // Barra de 72 px. Antes de las transiciones: F07a2 se copia de F07a ya bajado.
+  barra72();
+  for (const F of pagina.children.filter(n => n.type === 'FRAME' && /^F\d/.test(n.name))) bajarBajoLaBarra(F);
   await transiciones();
 
   // Informe en la página, para ver los avisos sin abrir la consola.

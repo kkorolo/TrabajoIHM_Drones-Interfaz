@@ -60,7 +60,9 @@ Los demás números (altitud, coordenadas, distancias, porcentajes) son **valore
 
 Se crean como componentes para no repetir el trabajo en cada marco.
 
-**Barra de estado** · `0, 0, 1920 × 64` · fondo G1, línea inferior de 1 px G3. Texto a 20 px, centrado en vertical.
+**Barra de estado** · `0, 0, 1920 × 72` · fondo G1, línea inferior de 1 px G3. Texto a 20 px, centrado en vertical. Botón «Inicio» con fondo #111111 (cambio de Kyrylo en Figma).
+
+**Barra de 72 px (2026-12-16).** Antes medía 64 px. Ahora mide 72 px y todo lo que hay debajo baja 8 px en todos los marcos con barra. Las posiciones y de los apartados 2 y 4 son las de antes: hay que sumar 8 a las que están por debajo de y 64.
 | Elemento | Posición |
 |---|---|
 | Botón «Inicio», «Javier · Piloto» y «Misión: Peñaltar» | Desde x 32, en fila (auto layout, 32 px entre ellos). Si «Inicio» está oculto, el nombre empieza en x 32 |
@@ -373,5 +375,6 @@ Estos cambios se apartan de E2 o E3. Hay que explicarlos en el apartado «Cambio
 | Mandos en modo manual | Deshabilitados en modo manual (E3 4.1). «Pausar/Reanudar» | Activos. «Hover» para el dron en el sitio y «Salir de hover» devuelve el mando a la emisora | Con el piloto a mando, un botón para parar el dron al momento |
 | Orden de la alarma | Reconocer y elegir en el mismo panel | Paso 1: solo «Reconocer». Paso 2: acción, batería, destino recomendado y «Elegir destino» | Lo primero es reconocer. Menos información a la vez, reacción más rápida |
 | Prioridad del hallazgo (F14a–F14c) | Filtro «Todas · Alta · Media · Baja» y botones de prioridad sin subtítulo | Subtítulo «Prioridad del hallazgo:» delante del filtro y de los botones del panel | Kyrylo (revisión del 2026-12-16) no sabía qué era «Alta». Además, las alarmas usan las mismas palabras (alta, media, baja) y se confundía con su prioridad. Se mantiene el filtro porque es un paso de CU4 (E2) |
+| Barra de estado | 64 px de alto. «Inicio» como botón secundario | 72 px de alto y todo lo de debajo baja 8 px. «Inicio» con fondo oscuro (#111111) | Kyrylo (2026-12-16) quería una barra más alta (pidió 74 px). Se deja en 72 para seguir la rejilla de 8 px. «Inicio» oscuro: cambio de Kyrylo en Figma |
 | Marcadores del mapa (F14a, F14b) | Los de prioridad alta en negro siempre. Con el filtro «Alta» los demás desaparecen | Negro = entra en el filtro elegido. Con «Todas», todos negros. Con «Alta», los de alta negros y los demás en blanco, sin desaparecer | Kyrylo (2026-12-16): el negro no tenía leyenda. Ahora significa lo mismo en todos los estados. Los demás hallazgos siguen en la ruta y dan contexto. E2 CU4 dice «muestra solo los hallazgos con esa prioridad»: se cumple resaltando, no ocultando |
 
