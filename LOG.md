@@ -183,3 +183,4 @@ Kyrylo preguntó si se habían aplicado las leyes de la Gestalt y el resto de la
 
 ## 2026-12-18 · Alejandra Franco Vicente · Cierre de la memoria
 - ChatGPT (Codex) ayudó a revisar la declaración de uso de IA y a sincronizar PDF y Word. Comprobado que el PDF coincide con la copia del ZIP de entrega.
+- Alejandra revisó con ChatGPT (Codex) su entrada de la tabla 16 para reflejar la revisión de la interfaz y el apoyo en la elaboración de la documentación. Se actualizaron el PDF y el Word.
