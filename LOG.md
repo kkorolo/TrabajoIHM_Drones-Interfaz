@@ -180,3 +180,6 @@ Kyrylo preguntó si se habían aplicado las leyes de la Gestalt y el resto de la
 ## 2026-12-18 · Alejandra Franco Vicente · Versión editable
 - Actualizado entrega4/IHM_E4_Prototipos.docx a partir del PDF revisado. La portada y las 17 capturas proceden del Word original. El PDF, el código y el ZIP se mantienen.
 - Asistente: ChatGPT (Codex). Conversión a Word, revisión de las 12 páginas y comprobación de tablas y correcciones.
+
+## 2026-12-18 · Alejandra Franco Vicente · Cierre de la memoria
+- ChatGPT (Codex) ayudó a revisar la declaración de uso de IA y a sincronizar PDF y Word. Comprobado que el PDF coincide con la copia del ZIP de entrega.
