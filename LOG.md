@@ -176,3 +176,7 @@ Kyrylo preguntó si se habían aplicado las leyes de la Gestalt y el resto de la
 - PDF de 12 páginas en entrega4/IHM_E4_Prototipos.pdf. Se conserva el DOCX de Isaac como borrador anterior.
 - Revisión de la evaluación, las ampliaciones para E5 y las conclusiones. Retirada la referencia a la versión de Qt del laboratorio. El código y el ZIP no cambian.
 - Asistente utilizado: ChatGPT (Codex) para la revisión, propuestas de interacción, redacción y maquetación del PDF.
+
+## 2026-12-18 · Alejandra Franco Vicente · Versión editable
+- Actualizado entrega4/IHM_E4_Prototipos.docx a partir del PDF revisado. La portada y las 17 capturas proceden del Word original. El PDF, el código y el ZIP se mantienen.
+- Asistente: ChatGPT (Codex). Conversión a Word, revisión de las 12 páginas y comprobación de tablas y correcciones.

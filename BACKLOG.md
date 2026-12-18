@@ -36,7 +36,7 @@
 - [ ] En la prueba con usuarios, comprobar dos riesgos: el mapa se mueve al centro cuando sale el panel de la alarma (ISA-101) y el piloto puede salir de «Vuelo» con el navegador durante la misión.
 - [ ] En el QML, un color de acento propio solo para alarmas y acciones principales (regla 60-30-10). En baja fidelidad el negro hace de texto y de acento.
 - [x] Paso 3: borrador del plan de evaluación (`entrega4/plan_evaluacion.md`, 2026-12-16).
-- [x] Revisión del PDF de E4 por Alejandra. El DOCX es el borrador anterior.
+- [x] Revisión del PDF de E4 por Alejandra. DOCX actualizado con el contenido del PDF.
 - [ ] Confirmar con Luisa su contribución y uso de IA antes de entregar en PoliformaT.
 - [x] Memoria de E4 escrita, con huecos por confirmar (Isaac, 2026-12-18).
 - [ ] Figma: F07h no pasa solo a F07i («Foto guardada»). Poner la espera de 5 s. Después, quitar el fallo conocido de la memoria (apartados 3 y 6.4).

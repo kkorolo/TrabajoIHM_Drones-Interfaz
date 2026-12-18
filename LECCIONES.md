@@ -129,3 +129,4 @@
 - Lo que funciona y lo que no se escribe en la memoria. Quien evalúa va a pulsar en todas partes.
 - Antes de decir que algo es nuevo en GitHub, se mira `origin/main`. El enlace de Figma ya estaba.
 - E4. Comprobar la selección del destino con P1 y P2. Aceptar solo la opción inicial puede ocultar un error de confirmación.
+- En las revisiones de la memoria, comprobar que el Word y el PDF conservan los mismos apartados y la numeración de las tablas.
