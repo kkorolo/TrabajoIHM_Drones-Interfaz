@@ -110,3 +110,21 @@
 - Una ventana de 1920 × 1080 no cabe en un portátil. El lienzo se escala y la ventana se abre maximizada.
 - Una prueba automática de clics por los casos de uso encuentra enseguida un botón movido. Si cambia la posición de un botón, primero se corrige la prueba y después se mira si el fallo es del programa.
 - Un paso de asistente no pone el botón de confirmar donde estaba el del paso anterior. Así un doble clic no confirma dos pasos.
+
+## 2026-12-18
+- Probar solo el camino previsto no encuentra los errores graves. Los seis problemas de seguridad salieron al pulsar fuera de él.
+- El estado que debe durar entre pantallas (alarma, destino) va en un singleton, no en la pantalla.
+- El diseño va primero en Figma y después en el QML. Si se cambia antes el QML, hay que hacer el trabajo dos veces.
+- Comparar los textos, tamaños y posiciones de Figma y QML con un programa encuentra diferencias que a ojo no se ven.
+- Una evaluación simulada encuentra errores de la interfaz, pero no sustituye a los usuarios.
+- Figma también se prueba con clics. Las transiciones estaban creadas sin avisos, pero las esperas no saltaban y el vídeo tapaba el mapa.
+- Una tabla nueva copia el orden y el sitio de las columnas de la tabla parecida que ya existe (Gestalt, similitud).
+- La API de Figma pide las esperas («After delay») en segundos. Con milisegundos, 5 s son más de una hora y nadie lo avisa.
+- Un componente interactivo de Figma recuerda su variante entre marcos que usan el mismo nombre de capa. Si el tamaño también es una variante, se lo lleva al marco siguiente. Un componente por tamaño y un nombre por vista.
+- Lo que no se pulsa no lleva recuadro de botón (Gestalt, similitud). Fases, avisos y contadores van como texto o como pasos.
+- Un botón que no se puede usar va en gris. No desaparece ni se queda con aspecto activo (Tema 6).
+- Un color, un significado. Si el negro es «acción principal», lo elegido se marca de otra forma (borde grueso y ✓).
+- Dos textos iguales con dos funciones distintas confunden. Cada uno dice lo que hace («Filtrar por prioridad»).
+- La teoría se comprueba en todas las pantallas a la vez, puestas una al lado de la otra. Así se ven las diferencias entre pantallas parecidas.
+- Lo que funciona y lo que no se escribe en la memoria. Quien evalúa va a pulsar en todas partes.
+- Antes de decir que algo es nuevo en GitHub, se mira `origin/main`. El enlace de Figma ya estaba.

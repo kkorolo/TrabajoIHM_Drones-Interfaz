@@ -383,7 +383,7 @@ async function trasEspera(desde, segundos, hacia) {
   const f = marco(desde), h = marco(hacia);
   if (!f || !h) return;
   await f.setReactionsAsync([{
-    trigger: { type: 'AFTER_TIMEOUT', timeout: segundos * 1000 },
+    trigger: { type: 'AFTER_TIMEOUT', timeout: segundos },
     actions: [{ type: 'NODE', destinationId: h.id, navigation: 'NAVIGATE', transition: null, preserveScrollPosition: false }]
   }]);
 }

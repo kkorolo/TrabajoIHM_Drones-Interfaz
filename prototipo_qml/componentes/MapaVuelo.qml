@@ -1,7 +1,6 @@
 // MapaVuelo.qml · mapa de «Vuelo» (sitio gris G2) con la geovalla, la ruta, P1, P2, casa (H) y el dron.
-// Todo lo que está dentro de la geovalla se coloca en fracciones (0…1) de su tamaño,
-// así el contenido se mueve con ella cuando sale el panel de la alarma.
-// Los puntos se han medido en el marco F07a de Figma. Son valores de ejemplo del dibujo.
+// Los puntos son los del marco F07b de Figma, en píxeles del mapa. Son valores de ejemplo del dibujo.
+// Sin el panel de la alarma, todo se mueve a la derecha y un poco en vertical (moverX y moverY), como en Figma.
 import QtQuick
 import Prototipo 1.0
 
@@ -13,25 +12,32 @@ Rectangle {
     property real geoY: 218
     property real geoW: 820
     property real geoH: 568
+    property real moverX: 0
+    property real moverY: 0
 
     // Marcos con P1, P2 y casa con su batería a la llegada (F07b2, F07c y F07d)
-    readonly property bool conPorcentajes: ["F07b2", "F07c", "F07d"].indexOf(estado) >= 0
+    readonly property bool conPorcentajes: Nav.alarmaActiva && ["F07b2", "F07c", "F07d"].indexOf(estado) >= 0
 
     color: Theme.g2
 
     // Ruta cerrada: casa → WP 1…12 → casa. El dron está entre el WP 5 y el 6.
-    readonly property var casa: [0.476, 0.822]
-    readonly property var ruta: [[0.533, 0.706], [0.457, 0.565], [0.357, 0.452], [0.299, 0.310], [0.398, 0.167], [0.553, 0.112],
-                                 [0.711, 0.181], [0.807, 0.323], [0.866, 0.493], [0.788, 0.649], [0.671, 0.735], [0.592, 0.793]]
-    readonly property var dron: [0.476, 0.136]
-    readonly property var p1: [0.143, 0.481]
-    readonly property var p2: [0.836, 0.822]
+    readonly property var casa: [950, 690]
+    readonly property var ruta: [[998, 626], [934, 546], [854, 482], [806, 402], [886, 322], [1014, 290],
+                                 [1142, 330], [1222, 410], [1270, 506], [1206, 594], [1110, 642], [1046, 674]]
+    readonly property var dronEnRuta: [950, 306]
+    readonly property var p1: [678, 498]
+    readonly property var p2: [1246, 690]
+    // Punto de destino de la maniobra. «Aquí» es la vertical del dron.
+    readonly property var puntoDestino: Nav.destino === "P1" ? p1 : Nav.destino === "P2" ? p2 : Nav.destino === "casa" ? casa : dronEnRuta
+    // Desde la fase «Aterrizando», el dron se dibuja justo encima de su destino.
+    readonly property var dron: estado === "F07e" && Nav.fase > 0 && Nav.destino !== "aqui"
+                                ? [puntoDestino[0], puntoDestino[1] - 43] : dronEnRuta
 
-    function px(f) { return geoX + f * geoW }
-    function py(f) { return geoY + f * geoH }
+    function px(x) { return x + moverX }
+    function py(y) { return y + moverY }
 
-    onGeoXChanged: dibujo.requestPaint()
-    onGeoWChanged: dibujo.requestPaint()
+    onMoverXChanged: dibujo.requestPaint()
+    onMoverYChanged: dibujo.requestPaint()
     onEstadoChanged: dibujo.requestPaint()
 
     RectDiscontinuo {
@@ -49,13 +55,13 @@ Rectangle {
             id: rotulo
             anchors.centerIn: parent
             text: "Geovalla · zona permitida"
-            font.pixelSize: Theme.tMinimo
+            font.pixelSize: Theme.tEtiqueta
             font.weight: Font.DemiBold
             color: Theme.g4
         }
     }
 
-    // Ruta y, en la maniobra (F07e), la línea discontinua del dron a P2.
+    // Ruta y, en la maniobra (F07e), la línea discontinua del dron a su destino.
     Canvas {
         id: dibujo
         anchors.fill: parent
@@ -74,8 +80,8 @@ Rectangle {
                 c.setLineDash([4, 3])
                 c.lineWidth = 2
                 c.beginPath()
-                c.moveTo(mapa.px(mapa.dron[0]), mapa.py(mapa.dron[1]))
-                c.lineTo(mapa.px(mapa.p2[0]), mapa.py(mapa.p2[1]))
+                c.moveTo(mapa.px(mapa.dronEnRuta[0]), mapa.py(mapa.dronEnRuta[1]))
+                c.lineTo(mapa.px(mapa.puntoDestino[0]), mapa.py(mapa.puntoDestino[1]))
                 c.stroke()
             }
         }
@@ -94,7 +100,7 @@ Rectangle {
             Text {
                 anchors.centerIn: parent
                 text: parent.index + 1
-                font.pixelSize: 12
+                font.pixelSize: 14
                 font.weight: Font.DemiBold
                 color: Theme.g5
             }
@@ -138,7 +144,7 @@ Rectangle {
                 id: etiqueta
                 anchors.centerIn: parent
                 text: parent.modelData[0]
-                font.pixelSize: Theme.tMinimo
+                font.pixelSize: Theme.tEtiqueta
                 font.weight: Font.DemiBold
                 color: Theme.g5
             }
@@ -159,9 +165,12 @@ Rectangle {
         }
     }
     Text {
-        x: mapa.px(mapa.dron[0]) - width - 28; y: mapa.py(mapa.dron[1]) - 24
+        // Parado en hover con el panel, más a la izquierda para no tapar el WP 5. Sobre P2, a la derecha.
+        readonly property bool sobreP2: mapa.estado === "F07e" && Nav.fase > 0 && Nav.destino === "P2"
+        x: mapa.px(mapa.dron[0]) + (sobreP2 ? 26 : (mapa.moverX === 0 && mapa.estado !== "F07e" ? -91 : -28) - width)
+        y: mapa.py(mapa.dron[1]) - 26
         text: "DRN-01"
-        font.pixelSize: Theme.tMinimo; font.weight: Font.DemiBold; color: Theme.g5
+        font.pixelSize: Theme.tEtiqueta; font.weight: Font.DemiBold; color: Theme.g5
     }
 
     // Marcador de la foto guardada (F07i)
@@ -179,8 +188,8 @@ Rectangle {
         x: mapa.geoX + mapa.geoW - 16 - 52
         y: mapa.geoY + 16
         spacing: 18
-        Boton { width: 52; height: 52; texto: "+"; tamTexto: 24 }
-        Boton { width: 52; height: 52; texto: "−"; tamTexto: 24 }
-        Boton { width: 52; height: 52; texto: "⌖"; tamTexto: 20 }   // centrar en el dron
+        Boton { width: 52; height: 52; texto: "+"; tamTexto: 22 }
+        Boton { width: 52; height: 52; texto: "−"; tamTexto: 22 }
+        Boton { width: 52; height: 52; texto: "⌖"; tamTexto: 22 }   // centrar en el dron
     }
 }

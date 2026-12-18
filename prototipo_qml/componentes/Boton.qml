@@ -30,7 +30,7 @@ Rectangle {
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
         color: boton.tipo === "principal" || boton.tipo === "alarma" ? Theme.g0
-             : boton.tipo === "deshabilitado" ? Theme.g3 : Theme.g5
+             : boton.tipo === "deshabilitado" ? Theme.g4 : Theme.g5
     }
 
     MouseArea {

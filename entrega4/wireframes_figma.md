@@ -413,3 +413,57 @@ Estos cambios se apartan de E2 o E3. Hay que explicarlos en el apartado «Cambio
 | Tamaño del texto | Etiquetas de 12–14 px | 16 px como mínimo | Tema2: mínimo 16 px. Portátil a pleno sol |
 | Marcadores del mapa (F14a, F14b) | Los de prioridad alta en negro siempre. Con el filtro «Alta» los demás desaparecen | Negro = entra en el filtro elegido. Con «Todas», todos negros. Con «Alta», los de alta negros y los demás en blanco, sin desaparecer | Kyrylo (2026-12-16): el negro no tenía leyenda. Ahora significa lo mismo en todos los estados. Los demás hallazgos siguen en la ruta y dan contexto. E2 CU4 dice «muestra solo los hallazgos con esa prioridad»: se cumple resaltando, no ocultando |
 
+## 9. Cambios del 2026-12-18 (Figma y QML)
+Si algo de los apartados 3 a 5 no coincide con esto, vale esto.
+
+| Marcos | Qué son |
+|---|---|
+| F07c-P1, F07c-A, F07d-P1, F07d-A | Elegir y confirmar P1 o «Aterrizar aquí» |
+| F07d-S, F07d-H, F07h2 | Confirmar el aterrizaje sin alarma (en vuelo y desde hover) y hover tras abortar |
+| F07e, F07e2, F07e3 | Fases Regreso, Aterrizando y Aterrizado. Final -P1, -A, -C o -S: en P1, aquí, en casa o aquí sin alarma |
+| F14b-M, F14b-B, F14c-T | Filtros Media y Baja. Hallazgo abierto con «Todas» |
+| F02-T, F02-A0, F02-A | Inicio con el dron en tierra, con la alarma activa y con la alarma reconocida |
+| F08, F08-A0, F08-A, F08-T, F08-I | Registro de eventos: sin alarma, activa, reconocida, dron en tierra e inspectora |
+| F09, F09-A0, F09-A | Histórico de vuelos: sin alarma, activa y reconocida |
+| F16, F16-E | Histórico de revisiones, antes y después de exportar el informe |
+
+- Los enlaces del navegador llevan a F08, F09 y F16, no a F00. Con una alarma, estas pantallas se abren encima del vuelo, y «Vuelo» vuelve al mismo paso.
+- F10: «Abrir» en la fila «Línea MT tramo 3» lleva a F14a. Los otros «Abrir» llevan a F00. F15d: «Ir al histórico» lleva a F16-E.
+- «Generar informe» está en todos los marcos de «Revisar inspección».
+- El texto secundario pasa de #555555 a #3A3A3A.
+- Los motivos están en `evaluacion_simulada.md`, apartado 4. Qué responde y qué no: `funciones_prototipo.md`.
+
+### Vídeo
+- El vídeo es un componente interactivo de Figma: «Vídeo grande» y «Vídeo pequeño», con las variantes Cámara = Grabación y Cámara = Fija. El botón cambia de variante.
+- Las esperas de los marcos estaban mal puestas: la API de Figma las pide en segundos y el plugin ponía milisegundos. La alarma no salía sola en Figma. Corregido y probado.
+
+## 10. Revisión con la Gestalt (2026-12-18)
+Base: Tema 6, «Principios de Buena Composición» (P1–P6 de Wickens) y «Leyes de la Gestalt». Revisión hecha por Claude Code, sin usuarios.
+
+### Corregido en las pantallas nuevas (F08, F09, F16)
+| Problema | Cambio | Principio |
+|---|---|---|
+| El histórico de revisiones tenía las columnas en otro orden que «Inspecciones» (F11a) | Mismo orden y mismo sitio: inspección, estado, fecha, sector. El nombre va en negrita. El histórico de vuelos sigue el mismo orden | Similitud y continuidad |
+| La columna de botones no tenía título | «Acciones», como en F11a | Similitud |
+| La severidad «Alta» no se distinguía en la tabla | Recuadro y negrita, como «ALTA» en la banda | Similitud, P3 |
+| La falta de informe se escribía de dos formas: «—» y «Sin informe» | Siempre «Sin informe» | Similitud |
+| La flecha de los desplegables casi no se veía | Flecha más grande | P5, controles visibles |
+
+Ya cumplían: filtros juntos y encima de su tabla (proximidad), tabla con cabecera gris y líneas (P1), enlace activo subrayado (P2), bordes izquierdos en x 32 (continuidad) y espacio libre abajo (P4).
+
+### Corregido en las pantallas anteriores
+Kyrylo decidió qué cambiar (2026-12-18). Hecho en Figma y en el QML.
+
+| Marco | Problema | Principio | Cambio |
+|---|---|---|---|
+| F14a–F14c | Dos filas iguales con el texto «Prioridad del hallazgo». Una filtra el mapa y la otra cambia el hallazgo | Similitud | La del mapa se llama «Filtrar por prioridad» |
+| F07e | Las fases Regreso, Aterrizando y Aterrizado parecían botones, pero no se pulsan | Similitud, continuidad | Tres pasos unidos por una línea. Hecho: ✓. Actual: negro y en negrita |
+| Banda, F07b, F07h | «+1 alarma» y «Dron parado en hover» parecían un botón y un campo, pero solo informan | Similitud | Texto sin recuadro. En el panel, título como en los otros pasos |
+| F07c | El negro significaba a la vez «elegido» y «acción principal» | P3 | El destino elegido lleva borde grueso y ✓. El negro queda para la acción principal |
+| F10 | Las filas parecían campos de texto. No se veía que se pueden abrir | Similitud, P5 | Botón «Abrir» en cada fila, como en F11a |
+| F10 | El título decía «pendientes y en curso», pero hay una «Completada · pendiente de informe» | P1 | «Trabajo pendiente» |
+| F07 | La telemetría no llegaba al borde derecho del mapa y de la barra PNR | Continuidad | El dato «Modo» es más ancho. Termina en x 1888 |
+| F07 y pantallas con alarma | «Cerrar sesión» desaparecía y quedaba un hueco | Tema 6: deshabilitar, no ocultar | En gris |
+| F07b–F07d | «Salir de hover» parecía activo con la alarma, pero no respondía | Tema 6, P5 | En gris hasta resolver la alarma |
+
+Sin cambiar, por decisión de Kyrylo: los filtros, «Piloto / Inspector» (F01) y la prioridad del hallazgo siguen en negro cuando están elegidos.

@@ -21,9 +21,9 @@ Item {
     // Paso del asistente, arriba a la derecha
     Text {
         anchors.right: parent.right; anchors.rightMargin: 32
-        y: 112
+        y: 108
         text: inf.paso1 ? "Paso 1 de 2: revisar" : "Paso 2 de 2: firmar y exportar"
-        font.pixelSize: Theme.tMinimo
+        font.pixelSize: Theme.tEtiqueta
         color: Theme.g4
     }
 
@@ -35,15 +35,15 @@ Item {
         border.width: 2
         border.color: Theme.g3
 
-        Text { x: 32; y: 24; text: "Informe de inspección · Línea MT tramo 3"; font.pixelSize: Theme.tNormal; font.weight: Font.Bold; color: Theme.g5 }
-        Text { x: 32; y: 56; text: "Fecha: 18-12-2026 · Inspectora: Elena"; font.pixelSize: Theme.tMinimo; color: Theme.g4 }
+        Text { x: 32; y: 32; text: "Informe de inspección · Línea MT tramo 3"; font.pixelSize: 24; font.weight: Font.Bold; color: Theme.g5 }
+        Text { x: 32; y: 72; text: "Fecha: 18-12-2026 · Inspectora: Elena"; font.pixelSize: Theme.tEtiqueta; color: Theme.g4 }
         Rectangle {
-            x: 32; y: 88; width: 856; height: 200; color: Theme.g2
-            Text { anchors.centerIn: parent; text: "Mapa con la ruta y los hallazgos"; font.pixelSize: Theme.tMinimo; color: Theme.g4 }
+            x: 32; y: 112; width: 856; height: 200; color: Theme.g2
+            Text { anchors.centerIn: parent; text: "Mapa con la ruta y los hallazgos"; font.pixelSize: Theme.tEtiqueta; color: Theme.g4 }
         }
         // En la vista previa caben los tres primeros hallazgos.
         Column {
-            x: 32; y: 312
+            x: 32; y: 336
             spacing: 24
             Repeater {
                 model: inf.lista.slice(0, 3)
@@ -51,14 +51,14 @@ Item {
                     required property string modelData
                     spacing: 24
                     Rectangle {
-                        width: 240; height: 154; color: Theme.g2
-                        Text { anchors.centerIn: parent; text: "Foto"; font.pixelSize: Theme.tMinimo; color: Theme.g4 }
+                        width: 240; height: 152; color: Theme.g2
+                        Text { anchors.centerIn: parent; text: "Foto"; font.pixelSize: Theme.tEtiqueta; color: Theme.g4 }
                     }
                     Column {
-                        y: 16
-                        spacing: 12
-                        Text { text: modelData; font.pixelSize: Theme.tEtiqueta; font.weight: Font.Bold; color: Theme.g5 }
-                        Text { text: "Coordenadas (ejemplo) · Prioridad alta"; font.pixelSize: Theme.tMinimo; color: Theme.g4 }
+                        y: 8
+                        spacing: 16
+                        Text { text: modelData; font.pixelSize: Theme.tNormal; font.weight: Font.Bold; color: Theme.g5 }
+                        Text { text: "Coordenadas (ejemplo) · Prioridad alta"; font.pixelSize: Theme.tEtiqueta; color: Theme.g4 }
                     }
                 }
             }
@@ -84,7 +84,7 @@ Item {
                     Text {
                         x: 24; anchors.verticalCenter: parent.verticalCenter
                         text: (index + 1) + ". " + modelData
-                        font.pixelSize: Theme.tEtiqueta
+                        font.pixelSize: Theme.tNormal
                         font.weight: index === 0 ? Font.DemiBold : Font.Normal
                         color: Theme.g5
                     }
@@ -92,13 +92,13 @@ Item {
                         anchors.right: parent.right; anchors.rightMargin: 12
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 16
-                        Boton { width: 56; height: 56; texto: "▲"; tamTexto: 20 }   // Subir
-                        Boton { width: 56; height: 56; texto: "▼"; tamTexto: 20 }   // Bajar
+                        Boton { width: 56; height: 56; texto: "▲"; tamTexto: 22 }   // Subir
+                        Boton { width: 56; height: 56; texto: "▼"; tamTexto: 22 }   // Bajar
                     }
                 }
             }
         }
-        Boton { x: 968; y: 968; width: 296; height: 72; texto: "Volver a la revisión"; tamTexto: Theme.tNormal; onPulsado: Nav.ir("F14c") }
+        Boton { x: 968; y: 968; width: 296; height: 72; texto: "Volver a la revisión"; onPulsado: Nav.ir("F14c") }
         Boton { x: 1592; y: 968; width: 296; height: 72; texto: "Pasar a firmar"; tipo: "principal"; onPulsado: Nav.ir("F15b") }
     }
 
@@ -107,11 +107,11 @@ Item {
         anchors.fill: parent
         visible: !inf.paso1
 
-        Text { x: 968; y: 120; text: "Firma"; font.pixelSize: Theme.tMinimo; color: Theme.g4 }
+        Text { x: 968; y: 128; text: "Firma"; font.pixelSize: Theme.tEtiqueta; color: Theme.g4 }
 
         // Caja de firma: discontinua sin firmar, con trazo después.
         Item {
-            x: 968; y: 152
+            x: 968; y: 160
             width: 920; height: 240
             RectDiscontinuo { anchors.fill: parent; grosor: 2; color: Theme.g3; trazo: [8, 6] }
             Text {
@@ -139,9 +139,9 @@ Item {
             }
             Text {
                 visible: inf.firmado
-                x: 24; y: 200
-                text: "Firmado por Elena · 10:12"
-                font.pixelSize: Theme.tMinimo
+                x: 24; y: 196
+                text: "Firmado por Elena · 12:10"
+                font.pixelSize: Theme.tEtiqueta
                 color: Theme.g5
             }
             MouseArea {
@@ -156,7 +156,7 @@ Item {
             x: 968; y: 432
             width: 920; height: 64
             color: Theme.g1
-            Text { x: 16; anchors.verticalCenter: parent.verticalCenter; text: "Guardar en: /Informes/Linea_MT_tramo3.pdf (ejemplo)"; font.pixelSize: Theme.tEtiqueta; color: Theme.g5 }
+            Text { x: 16; anchors.verticalCenter: parent.verticalCenter; text: "Guardar en: /Informes/Linea_MT_tramo3.pdf (ejemplo)"; font.pixelSize: Theme.tNormal; color: Theme.g5 }
             Boton { anchors.right: parent.right; anchors.rightMargin: 8; y: 8; width: 140; height: 48; texto: "Cambiar"; tamTexto: Theme.tEtiqueta }
         }
 
@@ -164,10 +164,9 @@ Item {
 
         Text {
             visible: !inf.firmado
-            x: 1888 - width - 56
-            y: 924
+            x: 1488; y: 928
             text: "Firme el informe para exportarlo"
-            font.pixelSize: Theme.tMinimo
+            font.pixelSize: Theme.tEtiqueta
             color: Theme.g4
         }
         Boton {
@@ -175,7 +174,7 @@ Item {
             width: 400; height: 72
             texto: "Exportar PDF y JSON"
             tipo: inf.firmado ? "principal" : "deshabilitado"
-            onPulsado: Nav.ir("F15d")
+            onPulsado: { Nav.informeExportado = true; Nav.ir("F15d") }
         }
     }
 
@@ -195,13 +194,13 @@ Item {
 
             Text { x: 32; y: 32; text: "Informe exportado"; font.pixelSize: 28; font.weight: Font.DemiBold; color: Theme.g5 }
             Column {
-                x: 32; y: 88
-                spacing: 8
-                Text { text: "/Informes/Linea_MT_tramo3.pdf"; font.pixelSize: Theme.tEtiqueta; color: Theme.g5 }
-                Text { text: "/Informes/Linea_MT_tramo3.json"; font.pixelSize: Theme.tEtiqueta; color: Theme.g5 }
+                x: 32; y: 96
+                spacing: 12
+                Text { text: "/Informes/Linea_MT_tramo3.pdf"; font.pixelSize: Theme.tNormal; color: Theme.g5 }
+                Text { text: "/Informes/Linea_MT_tramo3.json"; font.pixelSize: Theme.tNormal; color: Theme.g5 }
             }
             Boton { x: 32; y: 216; width: 296; height: 72; texto: "Cerrar"; onPulsado: Nav.ir("F11a") }
-            Boton { x: 432; y: 216; width: 296; height: 72; texto: "Ir al histórico"; tipo: "principal"; onPulsado: Nav.ir("F00") }
+            Boton { x: 432; y: 216; width: 296; height: 72; texto: "Ir al histórico"; tipo: "principal"; onPulsado: Nav.ir("F16") }
         }
     }
 }

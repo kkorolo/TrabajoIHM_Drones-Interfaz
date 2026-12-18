@@ -6,7 +6,7 @@ Rectangle {
     id: dato
     property string nombre: ""
     property string valor: ""
-    property int tamValor: 30
+    property int tamValor: 28
 
     width: 180
     height: 88
@@ -17,12 +17,12 @@ Rectangle {
     Text {
         x: 12; y: 8
         text: dato.nombre
-        font.pixelSize: Theme.tMinimo
+        font.pixelSize: Theme.tEtiqueta
         color: Theme.g4
     }
     Text {
         x: 12
-        y: 34 + (30 - dato.tamValor) / 2
+        y: 34 + (28 - dato.tamValor) / 2
         width: parent.width - 20
         text: dato.valor
         elide: Text.ElideRight

@@ -8,7 +8,7 @@ Rectangle {
     id: barra
     property string rol: "piloto"          // "piloto" o "inspectora"
     property string activa: "Inicio"        // entrada marcada del navegador
-    property bool enVuelo: false            // en vuelo no hay «Cerrar sesión»
+    property bool enVuelo: false            // en vuelo, «Cerrar sesión» va en gris y no se pulsa
 
     x: 0; y: 0
     width: 1920
@@ -26,7 +26,9 @@ Rectangle {
         if (nombre === "Inicio") Nav.ir(rol === "piloto" ? "F02" : "F10")
         else if (nombre === "Vuelo") Nav.irAlVuelo()
         else if (nombre === "Inspecciones") Nav.ir("F11a")
-        else Nav.ir("F00")   // pantallas que no están en la prueba
+        else if (nombre === "Histórico de vuelos") Nav.ir("F09")
+        else if (nombre === "Histórico de revisiones") Nav.ir("F16")
+        else Nav.ir(rol === "piloto" ? "F08" : "F08-I")   // «Registro de eventos»
     }
 
     // ── Navegador ──────────────────────────────────────────
@@ -91,12 +93,12 @@ Rectangle {
         Text {
             visible: barra.rol === "piloto"
             text: "Misión: Peñaltar"
-            font.pixelSize: Theme.tEtiqueta
+            font.pixelSize: Theme.tNormal
             color: Theme.g5
         }
         Text {
             text: barra.rol === "piloto" ? "Javier · Piloto" : "Elena · Inspectora"
-            font.pixelSize: Theme.tEtiqueta
+            font.pixelSize: Theme.tNormal
             font.weight: Font.Bold
             color: Theme.g5
         }
@@ -107,7 +109,7 @@ Rectangle {
         width: 140; height: 48
         texto: "Cerrar sesión"
         tamTexto: Theme.tMinimo
-        visible: !barra.enVuelo
+        tipo: barra.enVuelo ? "deshabilitado" : "secundario"
         onPulsado: Nav.cerrarSesion()
     }
 }

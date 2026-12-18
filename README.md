@@ -29,4 +29,4 @@ Mientras alguien trabaja, nadie toca su parte.
 Prototipo de baja fidelidad: https://www.figma.com/design/6ByJg2DvFKEdYnrBuQ6hVm/Drones_Interfaz
 
 ## Compilar
-Se añadirá con el prototipo QML (Qt 6, qmake, Qt Creator).
+Abrir `prototipo_qml/PrototipoDron.pro` en Qt Creator (Qt 6, qmake) y ejecutar. Más detalles en `prototipo_qml/README.md`. Qué se puede pulsar: `entrega4/funciones_prototipo.md`.

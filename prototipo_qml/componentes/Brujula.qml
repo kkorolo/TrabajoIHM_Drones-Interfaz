@@ -18,7 +18,7 @@ Rectangle {
             Text {
                 x: modelData[1] - width / 2; y: 6
                 text: modelData[0]
-                font.pixelSize: Theme.tMinimo
+                font.pixelSize: Theme.tEtiqueta
                 font.weight: modelData[2] ? Font.Bold : Font.Normal
                 color: modelData[2] ? Theme.g5 : Theme.g4
             }

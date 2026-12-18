@@ -20,30 +20,27 @@ Item {
         x: 688; y: 296
         width: 544
         text: "Estación de tierra · Dron de inspección"
-        // Una sola línea: si no cabe a 32 px, la letra baja hasta 24 px.
-        fontSizeMode: Text.HorizontalFit
-        minimumPixelSize: 24
-        font.pixelSize: Theme.tTitulo
+        font.pixelSize: 28
         font.weight: Font.DemiBold
         color: Theme.g5
     }
 
     // Se recrea al cambiar de rol para que el usuario cambie de «javier» a «elena».
     Campo {
-        x: 688; y: 400
+        x: 688; y: 420
         etiqueta: "Usuario"
         valor: pantalla.piloto ? "javier" : "elena"
     }
 
     Campo {
-        x: 688; y: 512
+        x: 688; y: 532
         etiqueta: "Contraseña"
         valor: "contraseña"
         contrasena: true
     }
 
     Text {
-        x: 688; y: 600
+        x: 688; y: 608
         text: "Entrar como"
         font.pixelSize: Theme.tEtiqueta
         color: Theme.g4
@@ -51,14 +48,14 @@ Item {
 
     // Selector de rol: el elegido en oscuro.
     Boton {
-        x: 688; y: 632
+        x: 688; y: 636
         width: 264; height: 56
         texto: "Piloto"
         tipo: pantalla.piloto ? "principal" : "secundario"
         onPulsado: if (!pantalla.piloto) Nav.ir("F01")
     }
     Boton {
-        x: 968; y: 632
+        x: 968; y: 636
         width: 264; height: 56
         texto: "Inspector"
         tipo: pantalla.piloto ? "secundario" : "principal"

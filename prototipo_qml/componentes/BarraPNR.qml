@@ -32,11 +32,11 @@ Rectangle {
         x: 16
         anchors.verticalCenter: parent.verticalCenter
         spacing: 12
-        Text { text: "PNR"; font.pixelSize: Theme.tMinimo; font.weight: Font.Bold; color: Theme.g5 }
+        Text { text: "PNR"; font.pixelSize: Theme.tEtiqueta; font.weight: Font.Bold; color: Theme.g5 }
         Text {
             text: pnr.sinMargen ? "Faltan " + pnr.faltan + " % para volver"
                                 : "Margen para volver " + pnr.margen + " %"
-            font.pixelSize: Theme.tMinimo
+            font.pixelSize: Theme.tEtiqueta
             font.weight: Font.DemiBold
             color: Theme.g5
         }

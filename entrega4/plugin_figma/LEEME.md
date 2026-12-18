@@ -1,5 +1,11 @@
 # Plugin local de Figma · wireframes E4
 
+**Desde el 2026-12-18 el plugin ejecuta `cambios_2026-12-18.js`** (línea `main` de `manifest.json`). Corrige los marcos que había, crea las pantallas nuevas (F08, F09, F16) y los estados que faltaban, y pone sus transiciones. Antes guarda una versión del archivo en el historial de Figma. Se puede repetir. Borra y vuelve a crear solo los marcos que crea él.
+
+No hay que volver a ejecutar `code.js`: dibuja otra vez F11, F14 y F15 como estaban el 2026-12-16 y quita los cambios. Lo que sigue describe `code.js`.
+
+El script también envía capturas y textos a `localhost:8765` para compararlos con el QML. Si no hay nadie escuchando, no pasa nada: solo cuenta avisos.
+
 Dibuja en la página «Wireframes» los marcos F11a–F11d, F14a–F14c y F15a–F15d (según `entrega4/wireframes_figma.md`) y crea las transiciones del prototipo y los puntos de inicio de los flujos CU1–CU4. No usa el MCP de Figma, así que no gasta su límite.
 
 ## Cómo usarlo

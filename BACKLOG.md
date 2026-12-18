@@ -29,22 +29,29 @@
 - [x] Revisión de F14 por Kyrylo: subtítulo «Prioridad del hallazgo:» y marcadores negros = entran en el filtro (2026-12-16).
 - [x] Revisión con la teoría (Gestalt, Nielsen, Wickens, ISA-101) y ajustes de Kyrylo como piloto: grupo «Dron» en la telemetría, barra PNR desde la marca, mapa alineado con el vídeo, zoom dentro del mapa, panel del asistente a la derecha del mapa, «Paso 1/2 de 3», «Confirmar destino», navegador en la barra, nombre y misión junto a «Cerrar sesión», modo de vuelo en la telemetría (2026-12-16).
 - [x] Kyrylo recorre CU1–CU4 en el modo Play de Figma. Paso 2 cerrado (2026-12-16).
-- [ ] (opcional) F07c: que la selección cambie al pulsar P1 o «Aterrizar aquí» (variantes de componente con «Change to»). Ahora la selección de P2 es fija.
+- [x] F07c: la selección cambia al pulsar P1 o «Aterrizar aquí» (2026-12-18).
 - [ ] Grupo: revisar los marcos de Figma dibujados por Claude Code.
+- [x] Revisión Gestalt aplicada en todas las pantallas (`wireframes_figma.md`, apartado 10, 2026-12-18).
 - [ ] Documento de E4, apartado «Cambios»: explicar los cambios de «Vuelo» respecto a E2/E3 (tabla en `wireframes_figma.md`, apartado 8). Entre ellos: modo manual en vuelo, hover con la alarma, geovalla como zona permitida (cambia ALM-06), cámara con la emisora, telemetría en grupos y los cambios de la revisión de Kyrylo (barra de estado, inicio de sesión, F02, F11d) y de la revisión con la teoría del 2026-12-16 (navegador, modo en la telemetría, panel del asistente).
 - [ ] En la prueba con usuarios, comprobar dos riesgos: el mapa se mueve al centro cuando sale el panel de la alarma (ISA-101) y el piloto puede salir de «Vuelo» con el navegador durante la misión.
 - [ ] En el QML, un color de acento propio solo para alarmas y acciones principales (regla 60-30-10). En baja fidelidad el negro hace de texto y de acento.
 - [x] Paso 3: borrador del plan de evaluación (`entrega4/plan_evaluacion.md`, 2026-12-16).
-- [ ] **Siguiente:** apuntar los resultados de la prueba y completar en el plan quién hizo la prueba, con qué 3 participantes, cuándo y dónde, y aprobar los objetivos de usabilidad.
+- [ ] **Siguiente:** memoria de E4 en PDF. La escribe otra persona del grupo (`traspaso/2026-12-18_kyrylo.md`).
+- [ ] La prueba con ≥3 usuarios no se ha hecho. Solo hay evaluación simulada (`entrega4/evaluacion_simulada.md`). En la memoria se dice así.
+- [x] «Salir de hover» con la alarma activa: en gris (Kyrylo, 2026-12-18).
+- [ ] Entrega 5: cómo se ve la segunda alarma («+1 alarma»).
+- [x] Cambios del 2026-12-18 en Figma y en el QML. Pantallas F08, F09 y F16 (2026-12-18).
+- [ ] Memoria: incluir las tablas de `entrega4/funciones_prototipo.md`.
 - [ ] Prototipo de baja fidelidad en Figma (navegable), evaluado con ≥3 usuarios.
 - [x] Prototipo navegable en QML sin lógica (`prototipo_qml/`, 2026-12-17). Igual que Figma (24 marcos comparados uno a uno), con color en las alarmas. Prueba de clics CU1–CU4 correcta.
 - [ ] Grupo: abrir el prototipo QML y revisarlo (instrucciones en `prototipo_qml/README.md`).
-- [ ] (si hace falta) «Registro de eventos» e «Histórico de vuelos» (pantallas 8 y 9). Ahora llevan a F00. Kyrylo decidió no hacerlas (2026-12-17).
-- [ ] Apuntar los resultados de la prueba con usuarios en `entrega4/plan_evaluacion.md` (apartado 7). Kyrylo dice que la prueba ya está hecha.
-- [ ] Paso 5: cambios tras la evaluación, en Figma y en el QML.
-- [ ] Poner la etiqueta git `entrega4` cuando el QML tenga los cambios del paso 5.
+- [x] «Registro de eventos» e «Histórico de vuelos» (pantallas 8 y 9). Hechas sin lógica (2026-12-18).
+- [x] Paso 5: cambios en el QML tras la evaluación simulada (2026-12-18).
+- [ ] Poner la etiqueta git `entrega4` cuando la memoria esté terminada.
+- [ ] Comprobar en una ventana de incógnito que el enlace de Figma se abre sin cuenta («Anyone with the link → can view»).
+- [ ] Subir a PoliformaT la memoria en PDF y el ZIP.
 - [ ] Variantes de «Vuelo» modo manual y sin enlace (ALM-03): Kyrylo decidió (2026-12-17) que el QML sea solo como Figma. Pasan a E5.
-- [ ] Lista de cambios tras la evaluación.
+- [x] Lista de cambios tras la evaluación (`entrega4/evaluacion_simulada.md`, apartado 4).
 - [ ] Averiguar la versión de Qt del laboratorio (en casa de Kyrylo, 6.12.0). No usar nada más nuevo.
 - [ ] (para E5) Instalar Qt Location y Qt Positioning con MaintenanceTool.
 

@@ -25,13 +25,13 @@ Item {
 
         Text {
             x: 32; y: 20
-            text: "Inspecciones pendientes y en curso"
+            text: "Trabajo pendiente"
             font.pixelSize: 24
             font.weight: Font.DemiBold
             color: Theme.g5
         }
 
-        // Datos de ejemplo. Las filas no están en la prueba: llevan a F00.
+        // Datos de ejemplo. «Abrir», como en F11a. «Línea MT tramo 3» abre su revisión. Las demás llevan a F00.
         Column {
             x: 32; y: 72
             spacing: 16
@@ -43,22 +43,20 @@ Item {
                 Rectangle {
                     required property string modelData
                     width: 1792; height: 64
-                    color: zona.containsMouse ? Theme.g1 : Theme.g0
-                    border.width: 1
-                    border.color: Theme.g3
+                    color: Theme.g0
                     Text {
                         x: 16
                         anchors.verticalCenter: parent.verticalCenter
                         text: modelData
-                        font.pixelSize: Theme.tNormal
+                        font.pixelSize: Theme.tBoton
                         color: Theme.g5
                     }
-                    MouseArea {
-                        id: zona
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: Nav.ir("F00")
+                    Boton {
+                        x: 1636; y: 8
+                        width: 140; height: 48
+                        texto: "Abrir"
+                        tamTexto: Theme.tEtiqueta
+                        onPulsado: Nav.ir(modelData.indexOf("Línea MT") === 0 ? "F14a" : "F00")
                     }
                 }
             }

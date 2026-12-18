@@ -2,8 +2,17 @@
   "name": "Wireframes E4 · F11, F14, F15 y transiciones",
   "id": "ihm-drone-wireframes-e4",
   "api": "1.0.0",
-  "main": "code.js",
-  "editorType": ["figma"],
+  "main": "cambios_2026-12-18.js",
+  "editorType": [
+    "figma"
+  ],
   "documentAccess": "dynamic-page",
-  "networkAccess": { "allowedDomains": ["none"] }
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ],
+    "devAllowedDomains": [
+      "http://localhost:8765"
+    ]
+  }
 }

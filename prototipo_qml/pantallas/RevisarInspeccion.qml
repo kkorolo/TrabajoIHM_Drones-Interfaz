@@ -9,7 +9,11 @@ Item {
     width: 1920; height: 1080
 
     readonly property string e: Nav.pantalla
-    readonly property bool soloAlta: e === "F14b" || e === "F14c"
+    // F14a y F14b son la misma lista con distinto filtro. F14c abre el hallazgo y mantiene el filtro.
+    function filtrar(prioridad) {
+        Nav.filtro = prioridad
+        Nav.ir(prioridad === "todas" ? "F14a" : "F14b")
+    }
 
     // 12 hallazgos sobre la ruta volada: [x, y] dentro del mapa y prioridad (valores de ejemplo, medidos en Figma).
     // El 4 es «Bloque 4 · junta 4-5 · filtración nueva» (E2). Los de alta son 2, 4, 7 y 10.
@@ -32,7 +36,7 @@ Item {
     // ── Filtro por prioridad del hallazgo ─────────────────
     Text {
         x: 32; y: 175
-        text: "Prioridad del hallazgo:"
+        text: "Filtrar por prioridad:"
         font.pixelSize: Theme.tNormal
         font.weight: Font.DemiBold
         color: Theme.g5
@@ -40,10 +44,16 @@ Item {
     Row {
         x: 288; y: 160
         spacing: 12
-        Boton { width: 180; height: 56; texto: "Todas (12)"; tipo: rev.soloAlta ? "secundario" : "principal"; onPulsado: Nav.ir("F14a") }
-        Boton { width: 180; height: 56; texto: "Alta (4)"; tipo: rev.soloAlta ? "principal" : "secundario"; onPulsado: if (!rev.soloAlta) Nav.ir("F14b") }
-        Boton { width: 180; height: 56; texto: "Media (5)" }
-        Boton { width: 180; height: 56; texto: "Baja (3)" }
+        Repeater {
+            model: [["Todas (12)", "todas"], ["Alta (4)", "alta"], ["Media (5)", "media"], ["Baja (3)", "baja"]]
+            Boton {
+                required property var modelData
+                width: 180; height: 56
+                texto: modelData[0]
+                tipo: Nav.filtro === modelData[1] ? "principal" : "secundario"
+                onPulsado: rev.filtrar(modelData[1])
+            }
+        }
     }
 
     // ── Mapa con la ruta volada y los hallazgos ───────────
@@ -69,9 +79,9 @@ Item {
         }
 
         Text {
-            x: 12; y: 10
+            x: 16; y: 16
             text: "Mapa (ruta volada)"
-            font.pixelSize: Theme.tMinimo
+            font.pixelSize: Theme.tEtiqueta
             color: Theme.g4
         }
 
@@ -85,7 +95,7 @@ Item {
         Text {
             x: rev.casa[0] + 24; y: rev.casa[1] - 10
             text: "Casa"
-            font.pixelSize: Theme.tMinimo; font.weight: Font.DemiBold; color: Theme.g5
+            font.pixelSize: Theme.tEtiqueta; font.weight: Font.DemiBold; color: Theme.g5
         }
 
         Repeater {
@@ -93,7 +103,7 @@ Item {
             Rectangle {
                 id: marcador
                 required property int index
-                readonly property bool entra: !rev.soloAlta || rev.hallazgos[index][2] === "alta"
+                readonly property bool entra: Nav.filtro === "todas" || rev.hallazgos[index][2] === Nav.filtro
                 readonly property bool elegido: rev.e === "F14c" && index === 3
                 x: rev.hallazgos[index][0] - 20
                 y: rev.hallazgos[index][1] - 20
@@ -105,7 +115,7 @@ Item {
                 Text {
                     anchors.centerIn: parent
                     text: marcador.index + 1
-                    font.pixelSize: Theme.tMinimo
+                    font.pixelSize: Theme.tEtiqueta
                     font.weight: Font.Bold
                     color: marcador.entra ? Theme.g0 : Theme.g5
                 }
@@ -122,7 +132,7 @@ Item {
                     anchors.fill: parent
                     anchors.margins: -8      // 56 × 56 para pulsar
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: if (rev.e === "F14b" && marcador.index === 3) Nav.ir("F14c")
+                    onClicked: if (rev.e !== "F14c" && marcador.index === 3 && marcador.entra) Nav.ir("F14c")
                 }
             }
         }
@@ -138,7 +148,7 @@ Item {
             visible: rev.e !== "F14c"
             anchors.centerIn: parent
             text: "Elige un hallazgo en el mapa"
-            font.pixelSize: Theme.tNormal
+            font.pixelSize: Theme.tBoton
             color: Theme.g4
         }
     }
@@ -152,11 +162,11 @@ Item {
 
         Rectangle {
             x: 1140; y: 232; width: 358; height: 202; color: Theme.g2
-            Text { anchors.centerIn: parent; text: "Foto actual · 18-12-2026"; font.pixelSize: Theme.tMinimo; color: Theme.g5 }
+            Text { anchors.centerIn: parent; text: "Foto actual · 18-12-2026"; font.pixelSize: Theme.tEtiqueta; color: Theme.g5 }
         }
         Rectangle {
             x: 1514; y: 232; width: 358; height: 202; color: Theme.g2
-            Text { anchors.centerIn: parent; text: "Revisión anterior"; font.pixelSize: Theme.tMinimo; color: Theme.g5 }
+            Text { anchors.centerIn: parent; text: "Revisión anterior"; font.pixelSize: Theme.tEtiqueta; color: Theme.g5 }
         }
 
         Text { x: 1140; y: 456; text: "Filtración nueva"; font.pixelSize: Theme.tNormal; font.weight: Font.DemiBold; color: Theme.g5 }
@@ -165,21 +175,21 @@ Item {
         Row {
             x: 1396; y: 504
             spacing: 16
-            Boton { width: 140; height: 48; texto: "Alta"; tamTexto: Theme.tEtiqueta; tipo: "principal" }
-            Boton { width: 140; height: 48; texto: "Media"; tamTexto: Theme.tEtiqueta }
-            Boton { width: 140; height: 48; texto: "Baja"; tamTexto: Theme.tEtiqueta }
+            Boton { width: 140; height: 48; texto: "Alta"; tipo: "principal" }
+            Boton { width: 140; height: 48; texto: "Media" }
+            Boton { width: 140; height: 48; texto: "Baja" }
         }
 
         Column {
-            x: 1140; y: 564
-            spacing: 4
-            Text { text: "Coordenadas: 39,48 N · 0,34 O (ejemplo)"; font.pixelSize: Theme.tEtiqueta; color: Theme.g5 }
-            Text { text: "Hora: 10:31 (ejemplo)"; font.pixelSize: Theme.tEtiqueta; color: Theme.g5 }
+            x: 1140; y: 576
+            spacing: 8
+            Text { text: "Coordenadas: 39,48 N · 0,34 O (ejemplo)"; font.pixelSize: Theme.tNormal; color: Theme.g5 }
+            Text { text: "Hora: 10:31 (ejemplo)"; font.pixelSize: Theme.tNormal; color: Theme.g5 }
         }
 
-        Text { x: 1140; y: 628; text: "Comentario"; font.pixelSize: Theme.tEtiqueta; color: Theme.g4 }
+        Text { x: 1140; y: 656; text: "Comentario"; font.pixelSize: Theme.tEtiqueta; color: Theme.g4 }
         Rectangle {
-            x: 1140; y: 656; width: 732; height: 120
+            x: 1140; y: 684; width: 732; height: 120
             color: Theme.g0
             border.width: comentario.activeFocus ? 3 : 2
             border.color: comentario.activeFocus ? Theme.g5 : Theme.g3
@@ -192,14 +202,16 @@ Item {
                 color: Theme.g5
             }
         }
-        Boton { x: 1140; y: 792; width: 296; height: 56; texto: "Guardar comentario"; tamTexto: Theme.tNormal }
+        Boton { x: 1140; y: 820; width: 296; height: 56; texto: "Guardar comentario" }
 
-        Boton {
-            x: 1512; y: 968
-            width: 360; height: 72
-            texto: "Generar informe"
-            tipo: "principal"
-            onPulsado: Nav.ir("F15a")
-        }
+    }
+
+    // Siempre visible: el informe es de toda la inspección, no de un hallazgo.
+    Boton {
+        x: 1512; y: 968
+        width: 360; height: 72
+        texto: "Generar informe"
+        tipo: "principal"
+        onPulsado: Nav.ir("F15a")
     }
 }

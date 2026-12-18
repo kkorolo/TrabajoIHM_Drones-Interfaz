@@ -23,6 +23,8 @@ Window {
         "F02": "InicioPiloto",
         "F07a": "Vuelo", "F07a2": "Vuelo", "F07b": "Vuelo", "F07b2": "Vuelo",
         "F07c": "Vuelo", "F07d": "Vuelo", "F07e": "Vuelo", "F07h": "Vuelo", "F07i": "Vuelo",
+        "F08": "RegistroEventos", "F08-I": "RegistroEventos",
+        "F09": "HistoricoVuelos", "F16": "HistoricoRevisiones",
         "F10": "InicioInspector",
         "F11a": "Inspecciones", "F11b": "Inspecciones", "F11c": "Inspecciones", "F11d": "Inspecciones",
         "F14a": "RevisarInspeccion", "F14b": "RevisarInspeccion", "F14c": "RevisarInspeccion",

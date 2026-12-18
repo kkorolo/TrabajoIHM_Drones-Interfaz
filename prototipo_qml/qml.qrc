@@ -15,12 +15,16 @@
         <file>componentes/MapaVuelo.qml</file>
         <file>componentes/PanelAlarma.qml</file>
         <file>componentes/RectDiscontinuo.qml</file>
+        <file>componentes/Tabla.qml</file>
         <file>componentes/Telemetria.qml</file>
+        <file>pantallas/HistoricoRevisiones.qml</file>
+        <file>pantallas/HistoricoVuelos.qml</file>
         <file>pantallas/Informe.qml</file>
         <file>pantallas/IniciarSesion.qml</file>
         <file>pantallas/InicioInspector.qml</file>
         <file>pantallas/InicioPiloto.qml</file>
         <file>pantallas/Inspecciones.qml</file>
+        <file>pantallas/RegistroEventos.qml</file>
         <file>pantallas/Relleno.qml</file>
         <file>pantallas/RevisarInspeccion.qml</file>
         <file>pantallas/Vuelo.qml</file>

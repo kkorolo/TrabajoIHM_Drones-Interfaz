@@ -58,7 +58,7 @@ Item {
                 x: modelData[0] + 16
                 anchors.verticalCenter: parent.verticalCenter
                 text: modelData[1]
-                font.pixelSize: Theme.tEtiqueta
+                font.pixelSize: Theme.tNormal
                 font.weight: Font.DemiBold
                 color: Theme.g5
             }
@@ -68,7 +68,7 @@ Item {
     // Datos de ejemplo, los mismos que en Figma.
     ListModel {
         id: modelo
-        ListElement { nombre: "Peñaltar"; estado: "Pendiente"; fecha: "21-12-2026"; sector: "Sector 1 (ejemplo)"; pilotos: "—" }
+        ListElement { nombre: "Peñaltar"; estado: "Pendiente"; fecha: "17-12-2026"; sector: "Sector 1 (ejemplo)"; pilotos: "—" }
         ListElement { nombre: "Línea MT tramo 3"; estado: "Completada"; fecha: "18-12-2026"; sector: "Tramo 3"; pilotos: "Javier" }
         ListElement { nombre: "Inspección de ejemplo 3"; estado: "En curso"; fecha: "03-12-2026"; sector: "Sector 3"; pilotos: "—" }
         ListElement { nombre: "Inspección de ejemplo 4"; estado: "Pendiente"; fecha: "04-12-2026"; sector: "Sector 4"; pilotos: "—" }
@@ -117,12 +117,12 @@ Item {
             }
             Boton {
                 x: 1560; y: 8; width: 140; height: 48
-                texto: "Dar acceso"; tamTexto: Theme.tMinimo
+                texto: "Dar acceso"; tamTexto: Theme.tEtiqueta
                 onPulsado: Nav.ir(fila.esPenaltar ? "F11b" : "F00")
             }
             Boton {
                 x: 1716; y: 8; width: 140; height: 48
-                texto: "Abrir"; tamTexto: Theme.tMinimo
+                texto: "Abrir"; tamTexto: Theme.tEtiqueta
                 onPulsado: Nav.ir(fila.nombre === "Línea MT tramo 3" ? "F14a" : "F00")
             }
         }
@@ -160,18 +160,18 @@ Item {
             Item {
                 anchors.fill: parent
                 visible: insp.e === "F11b"
-                Campo { x: 32; y: 132; width: 696; etiqueta: "Usuario"; valor: "Javier"; desplegable: true }
-                Campo { x: 32; y: 236; width: 696; etiqueta: "Rol"; valor: "Piloto"; desplegable: true }
-                Campo { x: 32; y: 340; width: 400; etiqueta: "Caduca el"; valor: "18-12-2026" }
-                Campo { x: 448; y: 340; width: 280; etiqueta: ""; valor: "10:00" }
+                Campo { x: 32; y: 120; width: 696; etiqueta: "Usuario"; valor: "Javier"; desplegable: true }
+                Campo { x: 32; y: 224; width: 696; etiqueta: "Rol"; valor: "Piloto"; desplegable: true }
+                Campo { x: 32; y: 328; width: 400; etiqueta: "Caduca el"; valor: "18-12-2026" }
+                Campo { x: 448; y: 328; width: 280; etiqueta: ""; valor: "10:00" }
                 Text {
-                    x: 32; y: 412
+                    x: 32; y: 400
                     text: "Dentro de 72 h"
                     font.pixelSize: Theme.tEtiqueta
                     color: Theme.g4
                 }
-                Boton { x: 32; y: 464; width: 200; height: 64; texto: "Cancelar"; onPulsado: Nav.ir("F11a") }
-                Boton { x: 528; y: 464; width: 200; height: 64; texto: "Siguiente"; tipo: "principal"; onPulsado: Nav.ir("F11c") }
+                Boton { x: 32; y: 448; width: 200; height: 64; texto: "Cancelar"; onPulsado: Nav.ir("F11a") }
+                Boton { x: 528; y: 448; width: 200; height: 64; texto: "Siguiente"; tipo: "principal"; onPulsado: Nav.ir("F11c") }
             }
 
             // Paso 2: resumen y confirmar
@@ -179,26 +179,26 @@ Item {
                 anchors.fill: parent
                 visible: insp.e === "F11c"
                 Text {
-                    x: 32; y: 100
+                    x: 32; y: 96
                     text: "Revise el acceso antes de concederlo"
-                    font.pixelSize: Theme.tMinimo
+                    font.pixelSize: Theme.tNormal
                     color: Theme.g4
                 }
                 Column {
                     x: 32; y: 144
-                    spacing: 24
                     Repeater {
                         model: ["Piloto: Javier", "Misión: Peñaltar", "Rol: piloto", "Caduca el 18-12-2026 a las 10:00 (72 h)"]
                         Text {
                             required property string modelData
+                            height: 56
                             text: modelData
-                            font.pixelSize: Theme.tBoton
+                            font.pixelSize: 24
                             color: Theme.g5
                         }
                     }
                 }
-                Boton { x: 32; y: 464; width: 200; height: 64; texto: "Atrás"; onPulsado: Nav.ir("F11b") }
-                Boton { x: 528; y: 464; width: 200; height: 64; texto: "Confirmar"; tipo: "principal"; onPulsado: Nav.ir("F11d") }
+                Boton { x: 32; y: 448; width: 200; height: 64; texto: "Atrás"; onPulsado: Nav.ir("F11b") }
+                Boton { x: 528; y: 448; width: 200; height: 64; texto: "Confirmar"; tipo: "principal"; onPulsado: Nav.ir("F11d") }
             }
         }
     }

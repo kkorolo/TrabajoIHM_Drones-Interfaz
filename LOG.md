@@ -147,3 +147,19 @@ Kyrylo preguntó si se habían aplicado las leyes de la Gestalt y el resto de la
 - Comprobación: prueba automática de clics por CU1–CU4, 38 pasos correctos (también que un doble clic en «Confirmar destino» no confirma el paso 3). Capturas de los 24 marcos comparadas con Figma.
 - Asistente: Claude Code (Kyrylo). Borrador del plan de evaluación, código QML y C++ del prototipo, comparación con Figma y pruebas.
 - Cierre de la sesión de Kyrylo (2026-12-17). Prompt de traspaso: `traspaso/2026-12-17_kyrylo.md`.
+
+## 2026-12-18 · Kyrylo · evaluación simulada y cierre del QML
+- **Corrección:** la prueba con 3 usuarios no se ha hecho (la entrada del 2026-12-17 decía que sí). Kyrylo decide no hacerla por falta de tiempo.
+- En su lugar, evaluación simulada por Claude Code sobre el prototipo: `entrega4/evaluacion_simulada.md`. Sin participantes, sin tiempos y sin SUS. En la memoria se llama así.
+- 12 problemas encontrados y corregidos en el QML (apartado 4 de ese archivo). Los más graves: se confirmaba P2 al elegir P1, y la alarma desaparecía al salir a «Inicio».
+- **Figma primero, después el QML** (decisión de Kyrylo). El QML no tiene nada que no esté en Figma.
+- Figma, con el plugin local: cambios de la evaluación, estados que faltaban en «Vuelo» y «Revisar inspección», y tres pantallas nuevas sin lógica: F08 «Registro de eventos», F09 «Histórico de vuelos» y F16 «Histórico de revisiones». En total 60 marcos.
+- QML: las mismas pantallas. Textos, tamaños y posiciones comparados con Figma.
+- `entrega4/funciones_prototipo.md`: qué se puede pulsar y qué no. Va en la memoria.
+- La entrega se prepara en ZIP (decisión de Kyrylo): `entrega4/IHM_E4_PrototipoQML.zip`. La memoria la escribe otra persona del grupo.
+- Botón de la cámara: cambia el título del vídeo, en Figma y en el QML (petición de Kyrylo).
+- Figma: las esperas (alarma a los 5 s, fases de la maniobra) no funcionaban por un error de unidades. Corregido y probado con clics.
+- Revisión de todo el diseño con la Gestalt (Tema 6): `wireframes_figma.md`, apartado 10. Primero se corrigen las pantallas nuevas. Después, con las decisiones de Kyrylo, también las anteriores.
+- Decisiones de Kyrylo en la revisión Gestalt: borde grueso y ✓ solo al elegir destino (los filtros siguen en negro), fases como pasos con línea, «+1 alarma» como texto, «Cerrar sesión» y «Salir de hover» en gris cuando no se pueden usar.
+- Los cambios de la sesión se suben a GitHub con permiso de Kyrylo. La entrega sigue siendo en ZIP.
+- Asistente: Claude Code (Kyrylo). Evaluación simulada, revisión Gestalt, plugin de Figma, cambios en QML, pruebas de clics y documentación.

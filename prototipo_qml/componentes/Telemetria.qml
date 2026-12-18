@@ -7,6 +7,8 @@ Row {
     id: tele
     property bool alarmaBateria: false   // F07b–F07e: batería 30 %
     property string modo: "MANUAL"
+    property string altitud: "62 m"
+    property string velocidad: "8,4 m/s"
 
     spacing: 24
 
@@ -23,17 +25,17 @@ Row {
 
     // ── Vuelo: posición, altitud, velocidad y rumbo ───────
     Grupo {
-        DatoTelemetria { width: 192; nombre: "Posición GPS"; valor: "39,48 N · 0,34 O"; tamValor: 18 }
-        DatoTelemetria { width: 150; nombre: "Altitud"; valor: "62 m" }
-        DatoTelemetria { width: 150; nombre: "Velocidad"; valor: "8,4 m/s" }
+        DatoTelemetria { width: 192; nombre: "Posición GPS"; valor: Nav.posicion; tamValor: Theme.tNormal }
+        DatoTelemetria { width: 150; nombre: "Altitud"; valor: tele.altitud }
+        DatoTelemetria { width: 150; nombre: "Velocidad"; valor: tele.velocidad }
         Brujula { }
     }
 
     // ── Dron: batería y enlace ────────────────────────────
     Grupo {
         DatoTelemetria {
-            nombre: tele.alarmaBateria ? "Batería" : "Batería (14 min)"
-            valor: tele.alarmaBateria ? "30 %" : "64 %"
+            nombre: tele.alarmaBateria || Nav.enDestino ? "Batería" : "Batería (14 min)"
+            valor: Nav.bateria
         }
         DatoTelemetria { nombre: "Enlace"; valor: "98 %" }
     }
@@ -41,6 +43,6 @@ Row {
     // ── Misión: waypoint y modo de vuelo ──────────────────
     Grupo {
         DatoTelemetria { width: 190; nombre: "Misión"; valor: "WP 5 de 12" }
-        DatoTelemetria { width: 250; nombre: "Modo"; valor: tele.modo; tamValor: tele.modo.length > 8 ? 26 : 30 }
+        DatoTelemetria { width: 300; nombre: "Modo"; valor: tele.modo }
     }
 }

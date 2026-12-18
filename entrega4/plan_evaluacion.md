@@ -3,6 +3,8 @@
 Prueba con usuarios sobre el prototipo navegable de Figma (https://www.figma.com/design/6ByJg2DvFKEdYnrBuQ6hVm/Drones_Interfaz, página «Wireframes», modo Play).
 Referencias: Tema7 (evaluación de prototipos) y Tema8 (eficacia, eficiencia y satisfacción según ISO 9241-11, medidas de la operación industrial y SUS).
 
+**Estado (2026-12-18): esta prueba con usuarios no se ha hecho por falta de tiempo.** Las tablas del apartado 7 se quedan vacías. En su lugar hay una evaluación simulada, sin usuarios: `entrega4/evaluacion_simulada.md`.
+
 **Los resultados no se inventan.** Este archivo es el plan y las plantillas. Los datos los apuntan las personas del grupo que hacen la prueba.
 
 ## 1. Objetivo de la prueba

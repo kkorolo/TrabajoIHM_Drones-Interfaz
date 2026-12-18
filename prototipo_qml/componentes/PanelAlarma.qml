@@ -7,6 +7,13 @@ import Prototipo 1.0
 Rectangle {
     id: panel
     property string estado: "F07b"
+    property string estadoManiobra: ""
+
+    // Parar la maniobra. Con la alarma se elige otro destino. Sin alarma, el dron se queda en hover.
+    function abortar() {
+        if (Nav.alarmaActiva) Nav.ir("F07c")
+        else { Nav.esperaFoto = false; Nav.ir("F07h") }
+    }
 
     width: 472
     height: 568
@@ -16,55 +23,56 @@ Rectangle {
 
     // Texto pequeño de arriba («Paso N de 3…») y título del paso
     component Paso: Text {
-        x: 16; y: 14
-        font.pixelSize: Theme.tMinimo
+        x: 16; y: 16
+        font.pixelSize: Theme.tEtiqueta
         color: Theme.g4
     }
     component Titulo: Text {
-        x: 16; y: 38
-        font.pixelSize: 28
+        x: 16; y: 44
+        font.pixelSize: 30
         font.weight: Font.DemiBold
         color: Theme.g5
     }
-    // Caja blanca «Dron parado en hover»
-    component CajaHover: Rectangle {
-        x: 16; y: 46
-        width: 440; height: 54
-        color: Theme.g0
-        border.width: 2; border.color: Theme.g5
-        Text {
-            x: 14; anchors.verticalCenter: parent.verticalCenter
-            text: "Dron parado en hover"
-            font.pixelSize: Theme.tBoton; font.weight: Font.DemiBold; color: Theme.g5
-        }
-    }
-    // Opción de destino de F07c. Solo P2 está elegido (sin lógica).
+    // Opción de destino de F07c. La elegida lleva borde grueso y ✓. El negro es solo para la acción principal.
     component Opcion: Rectangle {
+        property string codigo
         property string texto
         property string detalle: ""
-        property bool elegida: false
+        readonly property bool elegida: viable && Nav.destino === codigo
         property bool viable: true
         width: 440; height: 80
-        color: elegida ? Theme.g5 : (viable ? Theme.g0 : Theme.g1)
-        border.width: 2
+        color: viable ? Theme.g0 : Theme.g1
+        border.width: elegida ? 5 : 2
         border.color: viable ? Theme.g5 : Theme.g3
         Column {
-            x: 14
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 2
+            x: 16; y: 10
+            spacing: 6
             Text {
                 text: parent.parent.texto
-                font.pixelSize: Theme.tNormal
+                font.pixelSize: Theme.tBoton
                 font.weight: Font.DemiBold
-                color: parent.parent.elegida ? Theme.g0 : (parent.parent.viable ? Theme.g5 : Theme.g3)
+                color: parent.parent.viable ? Theme.g5 : Theme.g4
             }
             Text {
                 visible: parent.parent.detalle !== ""
                 text: parent.parent.detalle
-                font.pixelSize: Theme.tMinimo
+                font.pixelSize: Theme.tEtiqueta
                 font.weight: parent.parent.elegida ? Font.Bold : Font.Normal
-                color: parent.parent.elegida ? Theme.g0 : Theme.g3
+                color: Theme.g4
             }
+        }
+        Text {
+            visible: parent.elegida
+            x: 392
+            anchors.verticalCenter: parent.verticalCenter
+            text: "✓"
+            font.pixelSize: 30; font.weight: Font.DemiBold; color: Theme.g5
+        }
+        MouseArea {
+            anchors.fill: parent
+            enabled: parent.viable
+            cursorShape: Qt.PointingHandCursor
+            onClicked: Nav.destino = parent.codigo
         }
     }
 
@@ -73,7 +81,7 @@ Rectangle {
         anchors.fill: parent
         visible: panel.estado === "F07b"
         Paso { text: "Paso 1 de 3" }
-        CajaHover { }
+        Titulo { text: "Dron parado en hover" }
         Boton {
             x: 16; y: 136
             width: 440; height: 96
@@ -88,20 +96,20 @@ Rectangle {
         anchors.fill: parent
         visible: panel.estado === "F07b2"
         Paso { text: "Paso 2 de 3" }
-        CajaHover { }
+        Titulo { text: "Dron parado en hover" }
         Rectangle {
             x: 16; y: 122
             width: 440; height: 104
             color: Theme.g5
-            Text { x: 16; y: 14; text: "ACCIÓN"; font.pixelSize: Theme.tMinimo; color: Theme.g0 }
-            Text { x: 16; y: 44; text: "Elegir dónde aterrizar"; font.pixelSize: 28; font.weight: Font.DemiBold; color: Theme.g0 }
+            Text { x: 16; y: 14; text: "ACCIÓN"; font.pixelSize: Theme.tEtiqueta; color: Theme.g0 }
+            Text { x: 16; y: 44; text: "Elegir dónde aterrizar"; font.pixelSize: 30; font.weight: Font.DemiBold; color: Theme.g0 }
         }
         Text {
-            x: 16; y: 246
+            x: 16; y: 242
             width: 440
             wrapMode: Text.WordWrap
             text: "Batería 30 % · para volver hacen falta 41 %"
-            font.pixelSize: Theme.tBoton
+            font.pixelSize: 24
             font.weight: Font.Bold
             color: Theme.g5
         }
@@ -122,11 +130,11 @@ Rectangle {
         Titulo { text: "Elegir destino" }
         Column {
             x: 16; y: 96
-            spacing: 14
-            Opcion { texto: "P2 · llega con 22 %"; detalle: "RECOMENDADO"; elegida: true }
-            Opcion { texto: "P1 · llega con 15 %" }
-            Opcion { texto: "Casa · no llega"; detalle: "No viable"; viable: false }
-            Opcion { texto: "Aterrizar aquí" }
+            spacing: 12
+            Opcion { codigo: "P2"; texto: "P2 · llega con 22 %"; detalle: "RECOMENDADO · a 0,6 km" }
+            Opcion { codigo: "P1"; texto: "P1 · llega con 15 %"; detalle: "a 0,9 km" }
+            Opcion { codigo: "casa"; texto: "Casa · no llega"; detalle: "No viable · a 1,4 km"; viable: false }
+            Opcion { codigo: "aqui"; texto: "Aterrizar aquí"; detalle: "En la vertical del dron" }
         }
         Boton {
             x: 16; y: 488
@@ -147,24 +155,25 @@ Rectangle {
     Item {
         anchors.fill: parent
         visible: panel.estado === "F07d"
-        Paso { text: "Paso 3 de 3 · dron en hover" }
+        Paso { text: Nav.alarmaActiva ? "Paso 3 de 3 · dron en hover" : "Confirmación" }
         Titulo { text: "Confirmar aterrizaje" }
-        Text { x: 16; y: 130; text: "Destino: P2"; font.pixelSize: Theme.tBoton; font.weight: Font.Bold; color: Theme.g5 }
-        Text { x: 16; y: 178; text: "Distancia: 0,6 km"; font.pixelSize: Theme.tBoton; color: Theme.g5 }
-        Text { x: 16; y: 226; text: "Batería a la llegada: 22 %"; font.pixelSize: Theme.tBoton; font.weight: Font.Bold; color: Theme.g5 }
+        Text { x: 16; y: 130; text: "Destino: " + Nav.datosDestino.nombre; font.pixelSize: 24; font.weight: Font.Bold; color: Theme.g5 }
+        Text { x: 16; y: 178; text: "Distancia: " + Nav.datosDestino.distancia; font.pixelSize: 24; color: Theme.g5 }
+        Text { x: 16; y: 226; text: Nav.destino === "aqui" ? "Batería actual: " + (Nav.alarmaActiva ? "30 %" : "64 %")
+                                       : "Batería a la llegada: " + Nav.datosDestino.llegada; font.pixelSize: 24; font.weight: Font.Bold; color: Theme.g5 }
         // «Confirmar» en otro sitio que «Confirmar destino», para que un doble clic no confirme dos pasos.
         Boton {
             x: 16; y: 360
             width: 440; height: 72
             texto: "Confirmar"
             tipo: "principal"
-            onPulsado: Nav.ir("F07e")
+            onPulsado: Nav.empezarManiobra()
         }
         Boton {
             x: 16; y: 488
             width: 212; height: 64
             texto: "Cancelar"
-            onPulsado: Nav.ir("F07c")
+            onPulsado: Nav.ir(Nav.alarmaActiva ? "F07c" : Nav.antesDeConfirmar)
         }
     }
 
@@ -172,43 +181,59 @@ Rectangle {
     Item {
         anchors.fill: parent
         visible: panel.estado === "F07e"
-        Titulo { y: 22; text: "Maniobra en curso" }
-        Row {
+        Titulo { y: 24; text: Nav.fase === 2 ? "Maniobra terminada" : "Maniobra en curso" }
+        // Pasos con línea: no parecen botones. Hecho: ✓. Actual: negro y en negrita.
+        Item {
             x: 16; y: 86
-            spacing: 12
+            width: 440; height: 60
+            Rectangle { x: 69; y: 15; width: 300; height: 2; color: Theme.g5 }
             Repeater {
                 model: ["Regreso", "Aterrizando", "Aterrizado"]
-                Rectangle {
+                Item {
+                    id: paso
                     required property string modelData
                     required property int index
-                    width: 138; height: 56
-                    color: index === 0 ? Theme.g5 : Theme.g0
-                    border.width: 2; border.color: Theme.g5
+                    readonly property bool actual: index === Nav.fase
+                    x: 69 + index * 150
+                    Rectangle {
+                        x: -16; width: 32; height: 32; radius: 16
+                        color: paso.actual ? Theme.g5 : Theme.g0
+                        border.width: 2; border.color: Theme.g5
+                        Text {
+                            anchors.centerIn: parent
+                            text: paso.index < Nav.fase ? "✓" : paso.index + 1
+                            font.pixelSize: Theme.tEtiqueta; font.weight: Font.DemiBold
+                            color: paso.actual ? Theme.g0 : Theme.g5
+                        }
+                    }
                     Text {
-                        anchors.centerIn: parent
-                        text: modelData
-                        font.pixelSize: Theme.tMinimo
-                        font.weight: Font.DemiBold
-                        color: index === 0 ? Theme.g0 : Theme.g5
+                        x: -width / 2; y: 36
+                        text: paso.modelData
+                        font.pixelSize: Theme.tEtiqueta
+                        font.weight: paso.actual ? Font.DemiBold : Font.Normal
+                        color: Theme.g5
                     }
                 }
             }
         }
-        Text { x: 16; y: 178; text: "Orden enviada: ir a P2 y aterrizar · 10:44"; font.pixelSize: Theme.tNormal; color: Theme.g5 }
-        Text { x: 16; y: 242; text: "Estado confirmado: volando a P2"; font.pixelSize: Theme.tNormal; font.weight: Font.Bold; color: Theme.g5 }
+        Text { x: 16; y: 168; text: "Orden enviada: " + Nav.datosDestino.orden + (Nav.alarmaActiva ? " · 10:44" : " · 10:30"); font.pixelSize: Theme.tBoton; color: Theme.g5 }
+        Text { x: 16; y: 232; text: "Estado confirmado: " + panel.estadoManiobra; font.pixelSize: Theme.tBoton; font.weight: Font.Bold; color: Theme.g5 }
         Text {
             x: 16; y: 296
             width: 440
             wrapMode: Text.WordWrap
-            text: "Última posición válida: 39,47 N · 0,35 O · 10:45"
-            font.pixelSize: Theme.tNormal
+            text: "Última posición válida: " + Nav.posicion + (Nav.alarmaActiva ? " · 10:45" : " · 10:31")
+            font.pixelSize: Theme.tBoton
             color: Theme.g5
         }
+        Text { visible: Nav.fase === 2; x: 16; y: 376; text: "Guardado en el registro de eventos (ejemplo)"; font.pixelSize: Theme.tNormal; color: Theme.g5 }
         Boton {
             x: 16; y: 488
             width: 440; height: 64
-            texto: "Abortar y elegir otro destino"
-            onPulsado: Nav.ir("F07c")
+            texto: Nav.fase === 2 ? "Terminar e ir a Inicio"
+                 : Nav.alarmaActiva ? "Abortar y elegir otro destino" : "Abortar y quedar en hover"
+            tipo: Nav.fase === 2 ? "principal" : "secundario"
+            onPulsado: Nav.fase === 2 ? Nav.terminarVuelo() : panel.abortar()
         }
     }
 }

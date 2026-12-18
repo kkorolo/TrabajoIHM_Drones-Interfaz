@@ -39,7 +39,7 @@ Rectangle {
         Text {
             anchors.centerIn: parent
             text: "ALTA"
-            font.pixelSize: Theme.tBoton
+            font.pixelSize: 24
             font.weight: Font.DemiBold
             color: Theme.textoAlta
         }
@@ -56,20 +56,14 @@ Rectangle {
     }
 
     // Cuántas alarmas activas más hay. Con la alarma reconocida deja sitio a «RECONOCIDA».
-    Rectangle {
+    // Texto sin recuadro: solo informa, no es un botón (Gestalt, similitud).
+    Text {
         visible: banda.hayAlarma
-        x: banda.estado === "reconocida" ? 1476 : 1688
-        y: 12
-        width: 200; height: 48
-        color: "transparent"
-        border.width: 2
-        border.color: Theme.textoAlta
-        Text {
-            anchors.centerIn: parent
-            text: "+1 alarma"
-            font.pixelSize: Theme.tEtiqueta
-            color: Theme.textoAlta
-        }
+        x: (banda.estado === "reconocida" ? 1644 : 1888) - width
+        anchors.verticalCenter: parent.verticalCenter
+        text: "+1 alarma"
+        font.pixelSize: Theme.tNormal
+        color: Theme.textoAlta
     }
 
     Text {

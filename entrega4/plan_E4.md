@@ -17,10 +17,10 @@ Cada paso empieza solo con el permiso de la persona que trabaja. Tras cada paso:
 | 0 | Lectura de enunciado, E1–E3, Tema6–8 y prácticas. Resumen en `CLAUDE.md` | Hecho |
 | 1 | Mapa de pantallas: `entrega4/mapa_pantallas.md` | Hecho |
 | 2 | Wireframes: especificación (`entrega4/wireframes_figma.md`) y dibujo en Figma | Hecho: 24 marcos y transiciones (plugin `entrega4/plugin_figma/`). Verificación de las transiciones hecha. Revisión de F14 y recorrido de CU1–CU4 en Play (2026-12-16). Falta la revisión del grupo |
-| 3 | Plan de evaluación: `entrega4/plan_evaluacion.md` | Prueba hecha (Kyrylo, 2026-12-17). Faltan los resultados en las tablas del plan |
+| 3 | Plan de evaluación: `entrega4/plan_evaluacion.md` | La prueba con usuarios no se ha hecho (corregido el 2026-12-18). En su lugar, evaluación simulada: `entrega4/evaluacion_simulada.md` |
 | 4 | Prototipo QML: `prototipo_qml/` | Hecho (2026-12-17): 24 marcos de Figma y sus transiciones, color en las alarmas. Probado: compila y CU1–CU4 llegan. Falta la etiqueta `entrega4` |
-| 5 | Cambios tras la evaluación | Pendiente |
-| 6 | Documento de la entrega | Pendiente |
+| 5 | Cambios tras la evaluación | Hecho en Figma y en el QML (2026-12-18) con la evaluación simulada |
+| 6 | Documento de la entrega (memoria) | Lo hace otra persona del grupo. Datos en `traspaso/2026-12-18_kyrylo.md` |
 
 **Paso 2. Wireframes para Figma.** Archivo `entrega4/wireframes_figma.md`. Para cada pantalla, una especificación que se pueda dibujar rápido en Figma: marco de 1920x1080, rejilla, bloques con tamaño y posición, textos de ejemplo en español, solo grises (baja fidelidad). Aparte, la lista de transiciones del prototipo de Figma (qué elemento → a qué marco), para probar con usuarios sobre un prototipo navegable. Después **Claude Code dibuja en Figma** los 24 marcos y las transiciones según la especificación (decisión de Kyrylo, 2026-12-15). El grupo revisa el dibujo y lo corrige si hace falta. Se declara en el uso de IA.
 

@@ -11,7 +11,7 @@ QtObject {
     readonly property color g1: "#EEEEEE"   // paneles y tarjetas
     readonly property color g2: "#CCCCCC"   // sitio para mapa, vídeo y fotos
     readonly property color g3: "#999999"   // bordes, deshabilitado
-    readonly property color g4: "#555555"   // texto secundario
+    readonly property color g4: "#3A3A3A"   // texto secundario (contraste ≥ 7:1 sobre g0, g1 y g2, RNF02)
     readonly property color g5: "#111111"   // texto principal y botón principal
 
     // Botón principal. E3 reserva el color para las alarmas, por eso es el mismo gris oscuro.
