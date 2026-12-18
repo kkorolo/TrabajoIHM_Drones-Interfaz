@@ -36,19 +36,21 @@
 - [ ] En la prueba con usuarios, comprobar dos riesgos: el mapa se mueve al centro cuando sale el panel de la alarma (ISA-101) y el piloto puede salir de «Vuelo» con el navegador durante la misión.
 - [ ] En el QML, un color de acento propio solo para alarmas y acciones principales (regla 60-30-10). En baja fidelidad el negro hace de texto y de acento.
 - [x] Paso 3: borrador del plan de evaluación (`entrega4/plan_evaluacion.md`, 2026-12-16).
-- [ ] **Siguiente:** memoria de E4 en PDF. La escribe otra persona del grupo (`traspaso/2026-12-18_kyrylo.md`).
+- [ ] **Siguiente:** completar los `[Por confirmar]` de la memoria (`entrega4/IHM_E4_Prototipos.docx`) y volver a exportar el PDF.
+- [x] Memoria de E4 escrita, con huecos por confirmar (Isaac, 2026-12-18).
+- [ ] Figma: F07h no pasa solo a F07i («Foto guardada»). Poner la espera de 5 s. Después, quitar el fallo conocido de la memoria (apartados 3 y 6.4).
 - [ ] La prueba con ≥3 usuarios no se ha hecho. Solo hay evaluación simulada (`entrega4/evaluacion_simulada.md`). En la memoria se dice así.
 - [x] «Salir de hover» con la alarma activa: en gris (Kyrylo, 2026-12-18).
 - [ ] Entrega 5: cómo se ve la segunda alarma («+1 alarma»).
 - [x] Cambios del 2026-12-18 en Figma y en el QML. Pantallas F08, F09 y F16 (2026-12-18).
-- [ ] Memoria: incluir las tablas de `entrega4/funciones_prototipo.md`.
+- [x] Memoria: incluir las tablas de `entrega4/funciones_prototipo.md`.
 - [ ] Prototipo de baja fidelidad en Figma (navegable), evaluado con ≥3 usuarios.
 - [x] Prototipo navegable en QML sin lógica (`prototipo_qml/`, 2026-12-17). Igual que Figma (24 marcos comparados uno a uno), con color en las alarmas. Prueba de clics CU1–CU4 correcta.
 - [ ] Grupo: abrir el prototipo QML y revisarlo (instrucciones en `prototipo_qml/README.md`).
 - [x] «Registro de eventos» e «Histórico de vuelos» (pantallas 8 y 9). Hechas sin lógica (2026-12-18).
 - [x] Paso 5: cambios en el QML tras la evaluación simulada (2026-12-18).
 - [ ] Poner la etiqueta git `entrega4` cuando la memoria esté terminada.
-- [ ] Comprobar en una ventana de incógnito que el enlace de Figma se abre sin cuenta («Anyone with the link → can view»).
+- [x] Comprobar en una ventana de incógnito que el enlace de Figma se abre sin cuenta («Anyone with the link → can view»).
 - [ ] Subir a PoliformaT la memoria en PDF y el ZIP.
 - [ ] Variantes de «Vuelo» modo manual y sin enlace (ALM-03): Kyrylo decidió (2026-12-17) que el QML sea solo como Figma. Pasan a E5.
 - [x] Lista de cambios tras la evaluación (`entrega4/evaluacion_simulada.md`, apartado 4).

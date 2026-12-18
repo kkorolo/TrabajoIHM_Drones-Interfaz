@@ -163,3 +163,11 @@ Kyrylo preguntó si se habían aplicado las leyes de la Gestalt y el resto de la
 - Decisiones de Kyrylo en la revisión Gestalt: borde grueso y ✓ solo al elegir destino (los filtros siguen en negro), fases como pasos con línea, «+1 alarma» como texto, «Cerrar sesión» y «Salir de hover» en gris cuando no se pueden usar.
 - Los cambios de la sesión se suben a GitHub con permiso de Kyrylo. La entrega sigue siendo en ZIP.
 - Asistente: Claude Code (Kyrylo). Evaluación simulada, revisión Gestalt, plugin de Figma, cambios en QML, pruebas de clics y documentación.
+
+## 2026-12-18 (tarde) · Isaac · memoria de E4
+- Memoria de la entrega 4: `entrega4/IHM_E4_Prototipos.docx` y `entrega4/IHM_E4_Prototipos.pdf`. Sigue los 8 apartados del traspaso y dice que la prueba con usuarios no se ha hecho.
+- Comprobado sin cuenta de Figma: el enlace se abre en solo lectura. El botón de presentar pide registrarse, pero el enlace `/proto/` funciona. Los dos enlaces están en la memoria.
+- Recorridos CU1–CU4 repetidos con clics en Figma y en el QML. En el QML todo llega al final. En Figma falla un paso de CU2: F07h no pasa solo a F07i («Foto guardada»), ni esperando más de 20 s. Apuntado en la memoria como fallo conocido.
+- `evaluacion_simulada.md`, P10, dice que el hallazgo 4 se abre con cualquier filtro. En el programa solo se abre con «Todas» y «Alta», como dice `funciones_prototipo.md`. En la memoria está corregido.
+- Falta: contribuciones y uso de IA de Alejandra y Luisa, contribución de Isaac y versión de Qt del laboratorio (`[Por confirmar]` en amarillo).
+- Asistente: Claude (Isaac). Redacción de la memoria y capturas de los dos prototipos.
