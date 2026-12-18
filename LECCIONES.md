@@ -128,3 +128,4 @@
 - La teoría se comprueba en todas las pantallas a la vez, puestas una al lado de la otra. Así se ven las diferencias entre pantallas parecidas.
 - Lo que funciona y lo que no se escribe en la memoria. Quien evalúa va a pulsar en todas partes.
 - Antes de decir que algo es nuevo en GitHub, se mira `origin/main`. El enlace de Figma ya estaba.
+- E4. Comprobar la selección del destino con P1 y P2. Aceptar solo la opción inicial puede ocultar un error de confirmación.

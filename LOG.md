@@ -171,3 +171,8 @@ Kyrylo preguntó si se habían aplicado las leyes de la Gestalt y el resto de la
 - `evaluacion_simulada.md`, P10, dice que el hallazgo 4 se abre con cualquier filtro. En el programa solo se abre con «Todas» y «Alta», como dice `funciones_prototipo.md`. En la memoria está corregido.
 - Falta: contribuciones y uso de IA de Alejandra y Luisa, contribución de Isaac y versión de Qt del laboratorio (`[Por confirmar]` en amarillo).
 - Asistente: Claude (Isaac). Redacción de la memoria y capturas de los dos prototipos.
+
+## 2026-12-18 · Alejandra Franco Vicente · Revisión de la memoria E4
+- PDF de 12 páginas en entrega4/IHM_E4_Prototipos.pdf. Se conserva el DOCX de Isaac como borrador anterior.
+- Revisión de la evaluación, las ampliaciones para E5 y las conclusiones. Retirada la referencia a la versión de Qt del laboratorio. El código y el ZIP no cambian.
+- Asistente utilizado: ChatGPT (Codex) para la revisión, propuestas de interacción, redacción y maquetación del PDF.
