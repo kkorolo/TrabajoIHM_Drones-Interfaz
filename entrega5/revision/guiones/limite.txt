@@ -1,0 +1,18 @@
+entrar piloto
+despegar 120
+pulsar simular
+pulsar situacion_bateria
+pasar 3
+pulsar reconocerBanda
+pulsar mando_hover
+eco hover hasta que el margen llega a 0
+vigilar 400 ALM-01
+vigilar 40
+pulsar reconocer
+pulsar botonAsistente
+ver opc
+vigilar 5
+pulsar opcion_P2
+pulsar botonAsistente
+pulsar confirmar
+vigilar 100 terminada

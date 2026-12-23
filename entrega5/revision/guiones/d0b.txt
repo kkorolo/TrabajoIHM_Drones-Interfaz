@@ -1,0 +1,15 @@
+entrar inspectora
+pulsar pestana_inspecciones
+pulsar nuevaInspeccion
+escribir campoNombre Segunda
+escribir campoFecha 24-12-2026
+pulsar campoSector
+pulsar Tramo 3
+pulsar vincularRuta
+pulsar ruta_0
+pulsar usarRuta
+pulsar guardar
+pulsar accion_0
+pulsar seguirAcceso
+pulsar seguirAcceso
+pagina

@@ -1,0 +1,16 @@
+entrar inspectora
+pulsar fila_0
+pulsar accion_0
+pulsar hallazgo_4
+pulsar prioridad_Baja
+escribir campoComentario El comentario del cuatro es muy largo. Se repite para ver el salto de página. El comentario del cuatro es muy largo. Se repite para ver el salto de página. El comentario del cuatro es muy largo. Se repite para ver el salto de página. El comentario del cuatro es muy largo. Se repite para ver el salto de página.
+pulsar guardarComentario
+pulsar filtro_Alta
+captura H10
+textos
+pulsar filtro_Todas
+pulsar hallazgo_12
+pulsar anadirFoto
+captura H11
+textos
+pagina

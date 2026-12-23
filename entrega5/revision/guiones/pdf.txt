@@ -1,0 +1,34 @@
+entrar inspectora
+pulsar pestana_inspecciones
+pulsar fila_0
+pulsar accion_1
+pulsar generarInforme
+pagina
+captura I01
+textos
+pulsar bajar_1
+pulsar subir_3
+captura I02
+nombres
+textos
+pulsar pasarAFirmar
+pagina
+captura I03
+textos
+activo exportar
+trazar
+captura I04
+textos
+nombres
+carpeta /private/tmp/claude-501/s/797408145703/scratchpad/prueba/salidaH/cerrada
+captura I05
+textos
+carpeta /private/tmp/claude-501/s/797408145703/scratchpad/prueba/salidaH/Informes
+captura I06
+textos
+doble exportar
+esperar 2
+pagina
+captura I07
+textos
+nombres

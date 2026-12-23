@@ -1,0 +1,22 @@
+entrar inspectora
+esperar 14
+textos
+captura P01
+pulsar fila_0
+textos
+nombres
+pulsar accion_0
+pagina
+textos
+captura P02
+esperar 20
+textos
+captura P03
+nombres
+esperar 20
+textos
+captura P04
+esperar 25
+textos
+pagina
+captura P05

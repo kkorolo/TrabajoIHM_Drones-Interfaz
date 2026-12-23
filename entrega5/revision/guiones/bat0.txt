@@ -1,0 +1,17 @@
+entrar piloto
+despegar 120
+pulsar simular
+pulsar situacion_noAlcanza
+eco ALM-01 sin hacer nada hasta agotar
+vigilar 400
+ver bat0
+captura y_a
+pulsar reconocer
+vigilar 5
+ver tras
+captura y_b
+pulsar botonAsistente
+pulsar botonAsistente
+ver fin
+eco segundo vuelo
+despegar 60 Misión de ejemplo

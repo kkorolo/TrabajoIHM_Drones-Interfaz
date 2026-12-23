@@ -1,0 +1,19 @@
+entrar piloto
+captura P00
+textos
+pulsar elegirMision
+pulsar Peñaltar
+pulsar accion_0
+pulsar descargarMapa
+pulsar descargar
+esperar 5
+pulsar volverALaMision
+pulsar seguir
+pulsar iniciarMision
+pulsar confirmarInicio
+esperar 45
+pulsar botonFoto
+nombres
+pulsar mando_casa
+esperar 45
+pagina

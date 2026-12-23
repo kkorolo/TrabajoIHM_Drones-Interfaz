@@ -1,0 +1,103 @@
+entrar piloto
+pulsar nuevaMision
+pulsar dibujarRuta
+captura C01
+escribir campoNombre Peñaltar
+escribir campoFecha 24-12-2026
+textos
+pulsar guardarYPreparar
+pulsar herramienta_waypoint
+pulsarEn mapa 500 560
+pulsarEn mapa 420 380
+pulsarEn mapa 700 300
+pulsarEn mapa 860 480
+pulsar herramienta_geovalla
+pulsarEn mapa 250 150
+pulsarEn mapa 1050 150
+textos
+captura C02
+pulsarEn mapa 1050 760
+pulsarEn mapa 250 760
+pulsar herramienta_emergencia
+pulsarEn mapa 340 640
+pulsarEn mapa 340 240
+pulsarEn mapa 1150 840
+textos
+captura C03
+arrastrar waypoint_2 -300 0
+textos
+captura C04
+arrastrar waypoint_2 200 0
+arrastrar vertice_1 200 200
+textos
+captura C05
+arrastrar vertice_1 -200 -200
+pulsar waypoint_3
+captura C06
+escribir campoAltitud -5
+pulsar aceptarWaypoint
+textos
+escribir campoAltitud 5000
+pulsar aceptarWaypoint
+textos
+captura C07
+pulsar waypoint_3
+pulsar borrarWaypoint
+textos
+pulsar guardarPlantilla
+escribir nombrePlantilla Mi ruta
+pulsar guardarDialogo
+textos
+pulsar volver
+pagina
+captura C08
+textos
+pulsar Peñaltar
+pulsar accion_0
+textos
+pulsar seguir
+captura C09
+textos
+pulsar descargarMapa
+captura C10
+textos
+arrastrar zona 150 100
+captura C11
+textos
+arrastrar tirador_0 400 300
+textos
+arrastrar tirador_0 -2000 -1500
+textos
+captura C12
+pulsar descargar
+esperar 1
+captura C13
+pulsar cancelarDescarga
+textos
+pulsar descargar
+esperar 12
+captura C14
+textos
+pulsar volverALaMision
+pulsar seguir
+textos
+captura C15
+pulsar iniciarMision
+captura C16
+textos
+pulsar confirmarInicio
+vigilar 400 WP 3 de 3
+vigilar 30
+pulsar mando_casa
+vigilar 200 terminada
+pulsar botonAsistente
+pagina
+captura C17
+pulsar pestana_vuelos
+captura C18
+textos
+pulsar fila_0
+captura C19
+pulsar accion_1
+captura C20
+textos

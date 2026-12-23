@@ -1,0 +1,14 @@
+entrar inspectora
+pulsar fila_0
+pulsar accion_0
+sql SELECT h.numero,h.prioridad,length(h.comentario) l,h.comentario FROM hallazgos h WHERE numero=4
+pulsar hallazgo_5
+escribir campoComentario abc
+pulsar guardarComentario
+sql SELECT numero,comentario FROM hallazgos WHERE numero=5
+escribir campoComentario  
+pulsar guardarComentario
+sql SELECT numero,comentario FROM hallazgos WHERE numero=5
+pulsar pestana_inspecciones
+pulsar fila_0
+textos

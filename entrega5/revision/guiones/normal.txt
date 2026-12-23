@@ -1,0 +1,15 @@
+entrar piloto
+despegar 0
+eco vuelo completo sin tocar nada
+vigilar 1500 WP 12 de 12
+vigilar 900
+ver fin
+captura fin_normal
+pulsar mando_aterrizar
+pulsar confirmar
+vigilar 60
+captura fin_aterrizado
+pulsar botonAsistente
+ver tras_terminar
+sql SELECT * FROM vuelos ORDER BY id DESC LIMIT 1
+sql SELECT nombre, estado FROM misiones

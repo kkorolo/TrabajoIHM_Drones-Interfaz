@@ -1,0 +1,51 @@
+entrar piloto
+despegar 90
+pulsar simular
+pulsar situacion_doble
+pasar 2
+pulsar verAlarmas
+captura d_1
+pulsar cerrarAlarmas
+pulsar verAlarmas
+pulsar simular
+captura d_2
+tecla Esc
+pulsar reconocer
+captura d_3
+pulsar simular
+pulsar situacion_normal
+eco lista abierta y las alarmas se cierran
+vigilar 5
+captura d_4
+ver x
+pulsar simular
+pulsar situacion_viento
+vigilar 3
+doble reconocerBanda
+captura d_5
+pulsar simular
+pulsar situacion_altitud
+vigilar 40 ALM-08
+pulsar simular
+pulsar situacion_viento
+eco altitud+viento, dos medias
+vigilar 1
+captura d_6
+vigilar 30
+pulsar simular
+pulsar situacion_ruta
+vigilar 30 ALM-07
+captura d_7
+doble mando_hover
+vigilar 3
+doble mando_casa
+vigilar 3
+doble mando_hover
+vigilar 3
+doble mando_aterrizar
+doble confirmar
+vigilar 5
+captura d_8
+doble botonAsistente
+vigilar 5
+captura d_9

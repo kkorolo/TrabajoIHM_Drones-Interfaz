@@ -1,0 +1,24 @@
+entrar piloto
+pulsar nuevaMision
+escribir campoNombre Larga
+escribir campoFecha 24-12-2026
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/larga.geojson
+imagen /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/mapa.png
+pulsar guardarYPreparar
+pulsar herramienta_geovalla
+pulsarEn mapa 100 200
+pulsarEn mapa 1000 200
+pulsarEn mapa 1000 790
+pulsarEn mapa 100 790
+pulsar herramienta_emergencia
+pulsarEn mapa 600 400
+textos
+captura D01
+pulsar herramienta_geovalla
+arrastrar vertice_3 -300 -300
+textos
+captura D03
+pulsar seguir
+textos
+captura D04
+activo iniciarMision

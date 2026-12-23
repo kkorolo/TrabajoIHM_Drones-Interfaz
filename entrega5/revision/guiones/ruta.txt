@@ -1,0 +1,42 @@
+entrar piloto
+despegar 90
+pulsar simular
+pulsar situacion_ruta
+eco fuera de ruta
+vigilar 40 ALM-07
+vigilar 6
+ver ruta
+captura g_ruta1
+pulsar reconocerBanda
+pulsar mando_ruta
+vigilar 30
+captura g_ruta2
+pulsar simular
+pulsar situacion_ruta
+eco ruta y hover y salir de hover
+vigilar 40 ALM-07
+pasar 5
+pulsar mando_hover
+vigilar 5
+ver hover
+pulsar mando_hover
+vigilar 30
+pulsar simular
+pulsar situacion_altitud
+eco altitud: hover, todo normal
+vigilar 40 ALM-08
+pasar 3
+ver alt
+captura g_alt
+pulsar reconocerBanda
+pulsar mando_hover
+vigilar 10
+pulsar mando_hover
+vigilar 20
+ver alt2
+pulsar simular
+pulsar situacion_altitud
+vigilar 40 ALM-08
+pulsar mando_casa
+vigilar 200 terminada
+captura g_alt_casa

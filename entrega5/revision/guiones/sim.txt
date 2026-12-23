@@ -1,0 +1,64 @@
+entrar piloto
+pulsar Vuelo
+captura s_0
+despegar 60
+pulsar simular
+captura s_1
+nombres
+pulsar mando_hover
+pasar 1
+ver hover_con_dialogo
+captura s_2
+tecla Esc
+pasar 1
+captura s_3
+pulsar simular
+pulsar situacion_geovalla
+captura s_4
+tecla Esc
+pulsar mando_hover
+pasar 1
+pulsar simular
+pulsar situacion_viento
+vigilar 5
+captura s_5
+pulsar simular
+captura s_6
+pulsar situacion_viento
+eco viento pulsado otra vez
+vigilar 5
+pulsar simular
+pulsar situacion_viento
+pasar 1
+pulsar simular
+pulsar situacion_geovalla
+eco viento cambia a geovalla
+vigilar 40 ALM-06
+pasar 3
+pulsar simular
+pulsar situacion_viento
+eco con ALM-06 sin reconocer se elige viento
+vigilar 30
+captura s_7
+pulsar simular
+pulsar situacion_geovalla
+vigilar 40 ALM-06
+pasar 3
+pulsar reconocer
+pulsar opcion_aqui
+pulsar botonAsistente
+pulsar simular
+pulsar situacion_enlace
+eco enlace cae con el paso 3 de ALM-06 abierto
+vigilar 14
+captura s_8
+pulsar simular
+pulsar situacion_normal
+vigilar 20
+ver final
+captura s_9
+pulsar simular
+pulsar Registro de eventos
+captura s_10
+pulsar Vuelo
+captura s_11

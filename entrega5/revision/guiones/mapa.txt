@@ -1,0 +1,36 @@
+entrar piloto
+despegar 60
+eco zoom maximo con rueda y vuelo
+rueda 40 400 280
+ver zoommax
+captura m_a
+vigilar 60
+pulsar simular
+pulsar situacion_geovalla
+vigilar 40 ALM-06
+vigilar 5
+captura m_b
+pulsar reconocer
+pulsar botonAsistente
+pulsar confirmar
+vigilar 20
+rueda -60 100 100
+eco zoom minimo
+vigilar 30
+captura m_c
+arrastrarMapa 400 280 3000 0
+ver arrastrado_lejos
+arrastrarMapa 400 280 380 200
+vigilar 60
+pulsar centrar
+ver centrado
+pulsar acercar
+pulsar acercar
+pulsar acercar
+pulsar acercar
+pulsar acercar
+arrastrarMapa 200 280 150 100
+ver arrastrado
+captura m_d
+vigilar 30
+captura m_e

@@ -1,0 +1,34 @@
+// Dialogo.qml · recuadro sobre una capa oscura. Lo de detrás no se puede pulsar hasta que se cierra. Escape lo cierra.
+import QtQuick
+import "."
+
+FocusScope {
+    id: raiz
+    property alias titulo: cabecera.text
+    property alias caja: caja
+    property real ancho: 760
+    property real alto: 400
+    property real arriba: (1080 - alto) / 2
+    default property alias contenido: caja.data
+    signal cerrado()
+
+    anchors.fill: parent
+    z: 200
+    focus: true
+    Component.onCompleted: forceActiveFocus()
+    Keys.onEscapePressed: cerrado()
+
+    Rectangle { anchors.fill: parent; color: Paleta.velo }
+    MouseArea { anchors.fill: parent; hoverEnabled: true; onWheel: (rueda) => rueda.accepted = true }
+    Rectangle {
+        id: caja
+        x: (parent.width - width) / 2
+        y: raiz.arriba
+        width: raiz.ancho
+        height: raiz.alto
+        color: Paleta.fondo
+        border.width: 2
+        border.color: Paleta.borde
+        Texto { id: cabecera; x: 32; y: 32; tam: 28; fuerte: true }
+    }
+}

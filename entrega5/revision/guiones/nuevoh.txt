@@ -1,0 +1,36 @@
+entrar inspectora
+pulsar fila_0
+pulsar accion_0
+foto /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/falsa.jpg
+captura K01
+textos
+foto /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/foto.jpg
+captura K02
+nombres
+textos
+activo guardarHallazgo
+escribir campoElemento Poste con un nombre de elemento extraordinariamente largo para comprobar qué pasa cuando no cabe en una sola línea del informe ni en el panel
+escribir campoDescripcion Una descripción también bastante larga que habla de corrosión en la base y de un tornillo que falta en la parte de arriba del poste
+textos
+captura K03
+pulsar prioridad_Alta
+pulsarEn mapa 400 200
+textos
+captura K04
+pulsar guardarHallazgo
+textos
+captura K05
+pulsar hallazgo_13
+captura K06
+textos
+pulsar generarInforme
+captura K07
+pulsar bajar_12
+pulsar pasarAFirmar
+trazar
+carpeta /private/tmp/claude-501/s/797408145703/scratchpad/prueba/salidaH
+pulsar exportar
+esperar 1
+pulsar cerrarDialogo
+pagina
+sql SELECT numero,elemento FROM hallazgos WHERE numero>12

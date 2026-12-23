@@ -1,0 +1,45 @@
+entrar piloto
+despegar 90
+pulsar simular
+pulsar situacion_geovalla
+eco geovalla, ruta
+vigilar 30 reconocer/
+vigilar 4
+ver fuera
+captura g_geo1
+pulsar reconocer
+pulsar botonAsistente
+ver confirmar
+pulsar confirmar
+vigilar 40
+pulsar simular
+pulsar situacion_geovalla
+eco geovalla, manual con emisora
+vigilar 30 reconocer/
+pasar 3
+pulsar reconocer
+pulsar opcion_manual
+pulsar botonAsistente
+pulsar confirmar
+vigilar 30
+captura g_geo_manual
+pulsar simular
+pulsar situacion_geovalla
+eco geovalla, volver a ruta y parar en hover todavia fuera
+vigilar 30 reconocer/
+pasar 6
+pulsar reconocer
+pulsar opcion_ruta
+pulsar botonAsistente
+pulsar confirmar
+pasar 1.5
+pulsar botonAsistente
+vigilar 3
+ver parado
+captura g_geo_parado
+pulsar opcion_casa
+pulsar botonAsistente
+captura g_geo_casa
+pulsar confirmar
+vigilar 100 terminada
+captura g_geo_casa_fin

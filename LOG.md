@@ -184,3 +184,16 @@ Kyrylo preguntó si se habían aplicado las leyes de la Gestalt y el resto de la
 ## 2026-12-18 · Alejandra Franco Vicente · Cierre de la memoria
 - ChatGPT (Codex) ayudó a revisar la declaración de uso de IA y a sincronizar PDF y Word. Comprobado que el PDF coincide con la copia del ZIP de entrega.
 - Alejandra revisó con ChatGPT (Codex) su entrada de la tabla 16 para reflejar la revisión de la interfaz y el apoyo en la elaboración de la documentación. Se actualizaron el PDF y el Word.
+
+## 2026-12-23 · Kyrylo · Entrega 5: diseño completo y primera versión de la aplicación
+- **Forma de trabajar:** cuatro agentes en `.claude/agents/`: diseñador, desarrollador, probador y coordinador. Kyrylo habla solo con el coordinador. El tablero es `entrega5/coordinacion.md`.
+- **Decisiones D1–D28** de la entrega 5 en `entrega5/coordinacion.md`. Las D1–D24 salen de lo que pidió Kyrylo. Las D25–D28 las tomó el coordinador y Kyrylo todavía no las ha revisado.
+- **Diseño:** paleta A «Azul técnico» (`entrega5/paleta.md`). Página «E5 · Alta fidelidad» en el mismo archivo de Figma, hecha con el plugin 3.1: 286 marcos, 0 errores y 0 avisos. La página «Wireframes» de E4 no ha cambiado. La página «E5 · anterior» se borró a petición de Kyrylo.
+- La versión 3.0 del plugin cerró la pestaña de Figma dos veces. La 3.1 trabaja en 6 partes con pausas y termina bien. La causa exacta no está confirmada.
+- Probado con clics en Figma: acceso del piloto y de la inspectora, salida de la geovalla con vuelta a la ruta, y dos de los 12 hallazgos. El resto de la versión 3.1 no se ha recorrido a mano.
+- **Aplicación** (`entrega5/app/`): lógica en C++ con SQLite y todas las pantallas en QML. Compila sin avisos. Vuela con un dron de demostración propio, porque el simulador del profesor no está en el repositorio.
+- **Prueba, ronda 1** (acceso, vuelo, alarmas): 17 fallos, 1 grave, 9 medios y 7 leves. Lista en `entrega5/revision/fallos.md`.
+- **La sesión se cortó a medias.** El desarrollador había corregido parte de la lógica, incluido el fallo grave, pero no las pantallas ni el sonido. El probador había empezado las partes 4 a 7 y no llegó a apuntar los resultados.
+- Estado comprobado al cerrar: la aplicación compila, pasan 98 pruebas de lógica y 11 de interfaz. Ninguna corrección está comprobada por el probador.
+- Fotos de ejemplo: de Kyrylo, de XtraChallenge 2025 y 2026, reducidas y sin personas (`entrega5/fotos/`).
+- Asistente: Claude Code (Kyrylo). Paleta, plugin de Figma y especificación, código C++ y QML, pruebas y documentación.

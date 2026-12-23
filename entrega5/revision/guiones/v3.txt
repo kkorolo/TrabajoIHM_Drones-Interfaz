@@ -1,0 +1,11 @@
+entrar inspectora
+textos
+captura M06
+pulsar pestana_inspecciones
+captura M07
+textos
+pulsar pestana_revisiones
+captura M08
+textos
+pulsar pestana_registro
+captura M09

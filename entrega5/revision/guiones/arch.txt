@@ -1,0 +1,55 @@
+entrar piloto
+captura A01
+pulsar nuevaMision
+captura A02
+textos
+escribir campoFecha 31-02-2027
+escribir campoNombre Prueba con un nombre larguísimo de misión para ver si cabe en la tabla y en la barra de estado sin cortarse nunca
+pulsar guardarYPreparar
+captura A03
+escribir campoFecha 24-12-2026
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/vacio.geojson
+captura B_vacio
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/texto.geojson
+captura B_texto
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/truncado.geojson
+captura B_truncado
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/nulo.geojson
+captura B_nulo
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/sin_ruta.geojson
+captura B_sin_ruta
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/coord.geojson
+captura B_coord
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/coordtexto.geojson
+captura B_coordtexto
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/dos.geojson
+captura B_dos
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/uno.geojson
+captura B_uno
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/repetidos.geojson
+captura B_repetidos
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/sola_linea.geojson
+captura B_sola_linea
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/altitud.geojson
+captura B_altitud
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/muchos.geojson
+captura B_muchos
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/japon.geojson
+captura B_japon
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/larga.geojson
+captura B_larga
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/no_existe.geojson
+imagen /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/falsa.jpg
+imagen /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/enorme.jpg
+captura A04
+imagen /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/mapa.png
+captura A05
+pulsar guardarYSalir
+pagina
+captura A06
+textos
+pulsar accion_0
+captura A07
+textos
+pulsar seguir
+pagina

@@ -1,0 +1,113 @@
+{
+  "type": "FeatureCollection",
+  "nombre": "Misión desde archivo (ejemplo)",
+  "mapa": {
+    "imagen": "mapa_ejemplo.png",
+    "norte": 39.47557,
+    "sur": 39.468473,
+    "este": -0.348945,
+    "oeste": -0.361978
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Ruta"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -0.36,
+            39.47,
+            60
+          ],
+          [
+            -0.358254,
+            39.471078,
+            60
+          ],
+          [
+            -0.35616,
+            39.470808,
+            60
+          ],
+          [
+            -0.354414,
+            39.472336,
+            60
+          ],
+          [
+            -0.352436,
+            39.472066,
+            60
+          ],
+          [
+            -0.351156,
+            39.473593,
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Geovalla"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.361396,
+              39.468922
+            ],
+            [
+              -0.349527,
+              39.468922
+            ],
+            [
+              -0.349527,
+              39.474851
+            ],
+            [
+              -0.361396,
+              39.474851
+            ],
+            [
+              -0.361396,
+              39.468922
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "P1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.357091,
+          39.472875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "P2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.353018,
+          39.470539
+        ]
+      }
+    }
+  ]
+}

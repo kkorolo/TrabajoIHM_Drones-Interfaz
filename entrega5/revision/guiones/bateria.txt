@@ -1,0 +1,65 @@
+entrar piloto
+pulsar nuevaMision
+escribir campoNombre Larga
+escribir campoFecha 24-12-2026
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/larga.geojson
+pulsar guardarYPreparar
+pulsar herramienta_geovalla
+pulsarEn mapa 60 70
+pulsarEn mapa 1180 70
+pulsarEn mapa 1180 800
+pulsarEn mapa 60 800
+pulsar herramienta_emergencia
+pulsarEn mapa 600 400
+textos
+captura D01
+pulsar herramienta_geovalla
+captura D02
+arrastrar vertice_3 -300 -300
+textos
+captura D03
+pulsar seguir
+textos
+captura D04
+pulsar volverAEditar
+pulsar pestana_inicio
+pulsar nuevaMision
+escribir campoNombre Altitud
+escribir campoFecha 24-12-2026
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/altitud.geojson
+pulsar guardarYPreparar
+textos
+pulsar waypoint_1
+textos
+pulsar aceptarWaypoint
+pulsar waypoint_2
+textos
+captura D05
+pulsar cancelar
+pulsar pestana_inicio
+pulsar nuevaMision
+escribir campoNombre Muchos
+escribir campoFecha 24-12-2026
+importar /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/muchos.geojson
+captura D06
+pulsar cancelar
+pulsar nuevaMision
+pulsar usarPlantilla
+captura D07
+pulsar ruta_0
+pulsar usarRuta
+escribir campoNombre Con plantilla
+escribir campoFecha 24-12-2026
+doble guardarYPreparar
+pagina
+sql SELECT id,nombre,estado FROM misiones
+captura D08
+pulsar cargarRuta
+textos
+captura D09
+pulsar cancelarDialogo
+pulsar guardarPlantilla
+escribir nombrePlantilla 
+pulsar guardarDialogo
+captura D10
+textos

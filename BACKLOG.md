@@ -15,7 +15,7 @@
 - [ ] El PDF final de E1 no tiene ID de requisitos (RF-01…). Añadirlos en «Cambios respecto a entregas anteriores» para que las referencias a RF se puedan comprobar.
 - [ ] Las alarmas de altitud y desviación de la ruta no están en E1 y el simulador no las provoca. Citarlas en «Cambios».
 
-## Entrega 4. Prototipos (15 %) — en curso, fecha límite viernes 2026-12-18. Coordinadora: Alejandra Franco
+## Entrega 4. Prototipos (15 %) — entregada. Coordinadora: Alejandra Franco
 - [ ] Kyrylo: compartir el archivo de Figma con todo el grupo (permiso de edición).
 - [ ] Todos los textos de Figma y QML en español.
 - [ ] Kyrylo: mandar al grupo `guia/Guia_rapida.pdf` y `traspaso/2026-12-16_kyrylo_2.md`.
@@ -50,20 +50,44 @@
 - [ ] Grupo: abrir el prototipo QML y revisarlo (instrucciones en `prototipo_qml/README.md`).
 - [x] «Registro de eventos» e «Histórico de vuelos» (pantallas 8 y 9). Hechas sin lógica (2026-12-18).
 - [x] Paso 5: cambios en el QML tras la evaluación simulada (2026-12-18).
-- [ ] Poner la etiqueta git `entrega4` cuando la memoria esté terminada.
+- [x] Etiqueta git `entrega4` puesta y publicada. Apunta a la versión final de la memoria, `16139dd` (comprobado 2026-12-21).
 - [x] Comprobar en una ventana de incógnito que el enlace de Figma se abre sin cuenta («Anyone with the link → can view»).
-- [ ] Subir a PoliformaT la memoria en PDF y el ZIP.
+- [x] Entrega 4 subida a PoliformaT (confirmado por Kyrylo, 2026-12-21).
 - [ ] Variantes de «Vuelo» modo manual y sin enlace (ALM-03): Kyrylo decidió (2026-12-17) que el QML sea solo como Figma. Pasan a E5.
 - [x] Lista de cambios tras la evaluación (`entrega4/evaluacion_simulada.md`, apartado 4).
 - [ ] Averiguar la versión de Qt del laboratorio (en casa de Kyrylo, 6.12.0). No usar nada más nuevo.
 - [ ] (para E5) Instalar Qt Location y Qt Positioning con MaintenanceTool.
 
-## Entrega 5. Aplicación (30 %)
-- [ ] Qt Quick + C++ conectada al simulador (el simulador no se modifica).
-- [ ] Histórico de alarmas y eventos en fichero o SQLite.
+## Entrega 5. Aplicación (30 %) — en curso
+Estado y decisiones: `entrega5/coordinacion.md`. Fecha límite: `[Por confirmar]`.
+
+Siguiente, por este orden:
+- [ ] Terminar las correcciones de los fallos 1 a 17 (`entrega5/revision/fallos.md`). La lógica está empezada y sin comprobar. Faltan las pantallas.
+- [ ] Sonido de las alarmas (D28).
+- [ ] F15a: punto suelto y hallazgos que faltan en el mapa pequeño. F14: quitar la línea de vuelta a casa. F08: «—» en lo que no es alarma. Mirar si ya está hecho.
+- [ ] Probar otra vez las partes 1 a 3.
+- [ ] Probar las partes 4 a 7 (misiones, mapas offline, prevuelo, inspectora, hallazgos, informe e históricos). Se empezó, pero no hay resultados.
+- [ ] Prueba completa de todo el programa, también con ratón y teclado y con los diálogos de archivos del sistema.
+- [ ] Figma: poner el orden de la telemetría como en E4 (D25), si Kyrylo está de acuerdo.
+- [ ] Diseño que falta: borrar la firma, borrar la geovalla o un punto de emergencia, crear un sector y avisar de un comentario sin guardar.
+- [ ] Conectar el simulador del profesor (no se modifica). **Bloqueado: no está en el repositorio.**
+- [ ] Fuente de los mapas offline. Ahora se guarda un terreno de ejemplo. `[Por confirmar]`
+- [ ] Umbrales de `entrega5/app/logica/Umbrales.h`. `[Por confirmar]`
 - [ ] Manual de usuario breve.
 - [ ] Demostración con fallos provocados (pérdida de enlace, batería, viento, GPS, geovalla).
-- [ ] Etiqueta git de la entrega.
+- [ ] Apartado «Cambios respecto a entregas anteriores» y declaración de uso de IA.
+- [ ] Etiqueta git `entrega5`.
+
+Preguntas para Kyrylo:
+- [ ] ¿Vale el orden Batería, Enlace, Misión y Modo?
+- [ ] Al acabar la ruta, ¿el dron espera al piloto (ahora) o vuelve solo?
+- [ ] ¿Las alarmas bajas suenan? Ahora se propone que no.
+- [ ] «Añadir imagen del mapa»: ¿se usa una foto aérea del PNOA (IGN)?
+
+Hecho:
+- [x] Diseño en alta fidelidad en Figma, con el plugin 3.1 (2026-12-23).
+- [x] Lógica en C++ con SQLite y todas las pantallas en QML, primera versión (2026-12-23).
+- [x] Histórico de alarmas y eventos en SQLite (2026-12-23).
 
 ## Defensa (10 %)
 - [ ] Reflexión de 1 página «qué haría distinto».

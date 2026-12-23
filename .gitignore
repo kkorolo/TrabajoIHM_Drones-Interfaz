@@ -4,3 +4,6 @@ build*/
 docs/teoria/
 .qtcreator/
 CMakeLists.txt.user*
+.claude/scheduled_tasks.lock
+entrega5/plugin_figma/simulador/salida/
+entrega5/plugin_figma/simulador/chrome*/

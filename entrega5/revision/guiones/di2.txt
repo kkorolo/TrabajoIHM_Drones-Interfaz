@@ -1,0 +1,31 @@
+entrar inspectora
+esperar 14
+pulsar fila_0
+pulsar accion_0
+esperar 26
+captura Q01
+textos
+nombres
+pulsar prioridad_Alta
+escribir etiquetaElemento Poste 3
+escribir etiquetaDescripcion roto
+captura Q02
+pulsar guardarEtiqueta
+esperar 1
+captura Q03
+textos
+esperar 12
+captura Q04
+textos
+pulsar volverInspecciones
+captura Q05
+textos
+esperar 35
+textos
+captura Q06
+pulsar pestana_inicio
+pulsar fila_0
+pulsar accion_0
+pagina
+captura Q07
+textos

@@ -1,0 +1,10 @@
+entrar piloto
+pulsar elegirMision
+pulsar En curso
+captura N01
+textos
+pulsar pestana_registro
+captura N02
+pulsar filtro_severidad
+captura N03
+textos

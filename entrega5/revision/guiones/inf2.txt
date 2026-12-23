@@ -1,0 +1,16 @@
+entrar inspectora
+pulsar fila_0
+pulsar accion_0
+pulsar hallazgo_4
+textos
+pulsar nuevoHallazgo
+captura H20
+nombres
+textos
+foto /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/falsa.jpg
+textos
+captura H21
+foto /private/tmp/claude-501/s/797408145703/scratchpad/prueba/gj/foto.jpg
+captura H22
+textos
+nombres

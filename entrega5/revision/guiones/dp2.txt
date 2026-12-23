@@ -1,0 +1,22 @@
+entrar piloto
+pulsar elegirMision
+pulsar Peñaltar
+pulsar accion_0
+pulsar descargarMapa
+pulsar descargar
+esperar 5
+pulsar volverALaMision
+pulsar seguir
+pulsar iniciarMision
+pulsar confirmarInicio
+esperar 32
+pulsar simular
+nombres
+pulsar situacion_foto
+esperar 8
+pulsar simular
+pulsar situacion_bateria
+esperar 20
+pulsar simular
+pulsar situacion_foto
+esperar 12

@@ -1,0 +1,44 @@
+entrar piloto
+despegar 90
+pulsar mando_hover
+pasar 3
+captura q_i
+pulsar mando_aterrizar
+captura q_dS
+pulsar volverAsistente
+pulsar mando_hover
+pasar 1
+pulsar simular
+pulsar situacion_geovalla
+vigilar 40 ALM-06
+pasar 4
+pulsar reconocer
+captura q_6b
+pulsar volverAsistente
+pulsar mando_casa
+ver casa_por_mando
+captura q_6cC
+pulsar volverAsistente
+pulsar opcion_ruta
+pulsar botonAsistente
+pulsar confirmar
+pasar 1
+captura q_6d
+pulsar Registro de eventos
+captura q_reg
+pulsar pestana_vuelo
+captura q_vuelta
+vigilar 20 MANUAL
+pulsar simular
+pulsar situacion_geovalla
+vigilar 40 ALM-06
+pasar 1
+pulsar mando_casa
+pulsar confirmar
+eco casa desde fuera
+vigilar 100 terminada
+captura q_e3
+pulsar pestana_inicio
+captura q_ini
+pulsar pestana_vuelo
+pulsar botonAsistente

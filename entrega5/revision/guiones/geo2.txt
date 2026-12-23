@@ -1,0 +1,31 @@
+entrar piloto
+despegar 90
+pulsar simular
+pulsar situacion_geovalla
+eco geovalla sin reconocer nunca + todo normal
+vigilar 30 reconocer/
+pasar 10
+pulsar simular
+pulsar situacion_normal
+vigilar 40
+pulsar simular
+pulsar situacion_geovalla
+eco geovalla: Aterrizar aqui
+vigilar 30 reconocer/
+pasar 3
+pulsar reconocer
+pulsar opcion_aqui
+pulsar botonAsistente
+ver confirmar_aqui
+captura g_geo_aqui
+pulsar volverAsistente
+ver cancelado
+pulsar volverAsistente
+ver volver2
+captura g_geo_repaso
+pulsar reconocer
+pulsar opcion_aqui
+pulsar botonAsistente
+pulsar confirmar
+vigilar 60 terminada
+captura g_geo_aqui_fin

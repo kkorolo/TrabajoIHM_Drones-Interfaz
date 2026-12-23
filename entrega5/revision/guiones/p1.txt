@@ -1,0 +1,11 @@
+entrar piloto
+despegar 90
+pulsar simular
+pulsar situacion_enlace
+pasar 100
+pulsar simular
+pulsar situacion_normal
+pasar 20
+pulsar reconocer
+pasar 20
+ver atascado

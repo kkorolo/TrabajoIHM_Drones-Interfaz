@@ -1,0 +1,16 @@
+{
+  "name": "IHM Drones · Entrega 5 (alta fidelidad)",
+  "id": "ihm-drones-entrega5-alta-fidelidad",
+  "api": "1.0.0",
+  "main": "e5_final.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] },
+  "menu": [
+    { "name": "Continuar", "command": "seguir" },
+    { "name": "Ver estado (no cambia nada)", "command": "estado" },
+    { "name": "Volver a poner las fotos", "command": "fotos" },
+    { "separator": true },
+    { "name": "Empezar de nuevo (rehace la página E5)", "command": "nuevo" }
+  ]
+}

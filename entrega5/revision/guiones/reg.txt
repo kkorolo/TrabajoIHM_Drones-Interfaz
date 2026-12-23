@@ -1,0 +1,8 @@
+entrar piloto
+pulsar pestana_registro
+captura L01
+nombres
+textos
+pulsar filtro_tipo
+captura L02
+textos

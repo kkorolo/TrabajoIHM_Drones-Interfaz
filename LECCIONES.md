@@ -130,3 +130,17 @@
 - Antes de decir que algo es nuevo en GitHub, se mira `origin/main`. El enlace de Figma ya estaba.
 - E4. Comprobar la selección del destino con P1 y P2. Aceptar solo la opción inicial puede ocultar un error de confirmación.
 - En las revisiones de la memoria, comprobar que el Word y el PDF conservan los mismos apartados y la numeración de las tablas.
+
+## 2026-12-23 — Entrega 5: diseño y aplicación
+- El coordinador reparte y revisa. No hace el trabajo de los agentes (corrección de Kyrylo).
+- Quien programa no encuentra sus propios fallos. 65 pruebas correctas no vieron que un vuelo no se podía terminar. Lo encontró el probador usando el programa.
+- Se programa y se prueba por partes pequeñas. Al final, una prueba completa desde cero.
+- Los avisos a un agente llegan tarde. Si el encargo es grande, puede acabarlo entero antes de leer el cambio. El tamaño de la parte se decide al principio.
+- El probador apunta cada fallo cuando lo ve, no al final. Al cortar la sesión se perdió lo de la segunda ronda.
+- Un simulador de Figma no reproduce la memoria de Figma. «0 errores» en el simulador no quiere decir que termine en Figma.
+- Un plugin largo de Figma necesita pausas de verdad (`setTimeout`), trabajar por partes y poder seguir donde se cortó.
+- `setBoundVariableForPaint` pierde la opacidad en Figma. Hay que volver a ponerla.
+- Antes de decir que el programa no es igual que el diseño, se mira también E4. El orden de la telemetría estaba bien en el programa y al revés en la página nueva de Figma.
+- Una captura puede salir después de mover el mapa. Antes de apuntar un fallo se repite desde el principio.
+- El fondo de la pantalla necesita más contraste que las tarjetas. Con todo en blanco, los bloques se leen como uno solo.
+- El mapa y la geovalla son dos cosas. El mapa llena su caja y el dron nunca sale de él.

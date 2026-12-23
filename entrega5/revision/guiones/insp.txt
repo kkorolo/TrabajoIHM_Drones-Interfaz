@@ -1,0 +1,52 @@
+entrar inspectora
+captura E01
+textos
+pulsar pestana_inspecciones
+captura E02
+pulsar nuevaInspeccion
+captura E03
+escribir campoNombre Peñaltar con un nombre muy largo que no cabe en la columna de la tabla de inspecciones
+escribir campoFecha 01-01-2020
+pulsar campoSector
+captura E04
+pulsar Tramo 3
+escribir campoElementos Línea uno
+pulsar editarRuta
+captura E05
+textos
+pulsar cargarRuta
+pulsar ruta_0
+pulsar usarRuta
+captura E06
+textos
+arrastrar waypoint_3 40 40
+nombres
+pulsar seguir
+pagina
+captura E07
+textos
+pulsar guardar
+captura E08
+textos
+escribir campoFecha 24-12-2026
+pulsar guardar
+pagina
+captura E09
+textos
+sql SELECT nombre,estado,sector,elementos FROM inspecciones
+pulsar accion_1
+pagina
+captura E10
+textos
+pulsar volverInspecciones
+pagina
+pulsar fila_0
+pulsar accion_0
+captura E11
+textos
+pulsar usuarioAcceso
+captura E12
+textos
+pulsar rolAcceso
+captura E13
+textos

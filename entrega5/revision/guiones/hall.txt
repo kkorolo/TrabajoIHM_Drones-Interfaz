@@ -1,0 +1,25 @@
+entrar inspectora
+captura H01
+pulsar fila_0
+captura H02
+nombres
+textos
+pulsar accion_0
+pagina
+captura H03
+textos
+nombres
+pulsar hallazgo_4
+captura H04
+textos
+pulsar prioridad_Baja
+captura H05
+textos
+escribir campoComentario Comentario de prueba del cuatro
+pulsar guardarComentario
+textos
+pulsar volver
+pagina
+pulsar hallazgo_12
+captura H06
+textos

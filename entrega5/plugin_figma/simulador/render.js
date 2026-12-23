@@ -1,0 +1,7 @@
+const fs=require('fs'),cp=require('child_process');const m=require('./mock.js');
+const CH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const FF=['Regular:400','Medium:500','SemiBold:600','Bold:700'].map(q=>{const z=q.split(':');return`@font-face{font-family:Inter;font-weight:${z[1]};src:url(file://${__dirname}/../../app/letra/Inter-${z[0]}.ttf)}`;}).join('');
+// Hoja de contactos: n marcos por hoja, a escala
+module.exports=function(marcos,dir,cols,esc){fs.mkdirSync(dir,{recursive:true});const W=1920*esc,H=1080*esc,filas=Math.ceil(marcos.length/cols);
+ const b=marcos.map((n,i)=>`<div style="position:absolute;left:${(i%cols)*(W+12)}px;top:${Math.floor(i/cols)*(H+30)}px"><div style="font:14px Inter;height:20px;white-space:nowrap;overflow:hidden;width:${W}px">${n.name}</div><div style="position:absolute;top:22px;width:${W}px;height:${H}px;overflow:hidden"><div style="transform:scale(${esc});transform-origin:0 0;position:absolute;width:1920px;height:1080px">${m.html(n,true)}</div></div></div>`).join('');
+ return(nom)=>{const h=`${dir}/${nom}.html`,p=`${dir}/${nom}.png`;fs.writeFileSync(h,`<meta charset=utf8><style>${FF}body{margin:0;background:#fff}</style>${b}`);cp.spawnSync(CH,['--headless','--disable-gpu','--user-data-dir='+__dirname+'/chrome'+nom,'--allow-file-access-from-files','--hide-scrollbars','--virtual-time-budget=2000',`--window-size=${Math.ceil(cols*(W+12))},${Math.ceil(filas*(H+30))}`,'--screenshot='+p,'file://'+h],{stdio:'ignore',timeout:60000});return p;};};

@@ -1,0 +1,14 @@
+entrarcomo piloto luis luis-2026
+pulsar elegirMision
+pulsar fila_0
+captura E22
+textos
+activo accion_0
+pulsar accion_0
+pagina
+pulsar pestana_vuelos
+pulsar fila_0
+captura E23
+textos
+pulsar accion_1
+pagina

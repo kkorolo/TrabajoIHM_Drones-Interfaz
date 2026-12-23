@@ -1,0 +1,6 @@
+entrar piloto
+sql SELECT id,estado,fin IS NOT NULL AS cerrado FROM vuelos
+sql SELECT nombre,estado FROM misiones
+pulsar elegirMision
+pulsar Misión de ejemplo
+nombres

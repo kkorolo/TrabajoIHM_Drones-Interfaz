@@ -1,0 +1,34 @@
+entrar inspectora
+textos
+pulsar pestana_revisiones
+captura J01
+textos
+pulsar fila_0
+captura J02
+textos
+nombres
+pulsar accion_0
+pagina
+captura J03
+textos
+pulsar pestana_inspecciones
+pulsar fila_0
+pulsar accion_1
+pulsar hallazgo_2
+pulsar prioridad_Baja
+textos
+sql SELECT numero,prioridad FROM hallazgos WHERE numero=2
+sql SELECT * FROM informes
+pulsar generarInforme
+textos
+pulsar pasarAFirmar
+captura J04
+activo exportar
+trazar
+carpeta /private/tmp/claude-501/s/797408145703/scratchpad/prueba/salidaH/Informes
+pulsar exportar
+esperar 1
+captura J05
+pulsar irAlHistorico
+textos
+captura J06

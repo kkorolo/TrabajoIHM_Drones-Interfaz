@@ -56,8 +56,8 @@ Este archivo vale para cualquier asistente. Codex llega aquí desde `AGENTS.md`.
 1. Especificación de requisitos, 15 % (entrevistas, ≥2 personas, Volere reducida, competencia). **Entregada.**
 2. Escenarios y tareas, 15 % (≥4 escenarios, 1 anómalo, HTA + tabla de errores, casos de uso concretos). **Entregada.**
 3. Diseño conceptual, 15 % (objetos de tarea, diagrama de contenidos según Stone et al. 2005, asignación de funciones, diseño de alarmas). **Entregada.**
-4. Prototipos, 15 %. **En curso (baja fidelidad en Figma).** Prototipo de baja fidelidad evaluado con ≥3 usuarios, prototipo navegable en QML sin lógica, cambios tras la evaluación. Fecha límite: viernes 2026-12-18. Coordinadora: Alejandra Franco. No hay plantilla ni rúbrica. Referencia: Tema7 y Tema8. Un solo archivo de Figma para todo el grupo.
-5. Aplicación Qt Quick + C++ con el simulador, 30 % (el simulador no se modifica, histórico de alarmas en fichero o SQLite, manual, demo con fallos, etiqueta git).
+4. Prototipos, 15 %. **Entregada.** Prototipo de baja fidelidad evaluado con ≥3 usuarios, prototipo navegable en QML sin lógica, cambios tras la evaluación. Fecha límite: viernes 2026-12-18. Coordinadora: Alejandra Franco. No hay plantilla ni rúbrica. Referencia: Tema7 y Tema8. Un solo archivo de Figma para todo el grupo.
+5. Aplicación Qt Quick + C++ con el simulador, 30 %. **En curso.** (el simulador no se modifica, histórico de alarmas en fichero o SQLite, manual, demo con fallos, etiqueta git).
 - Defensa individual, 10 %.
 - Se puede usar IA, pero hay que declararlo (herramienta y partes del código).
 
@@ -70,12 +70,18 @@ Este archivo vale para cualquier asistente. Codex llega aquí desde `AGENTS.md`.
 ## Archivos
 - Raíz: `CLAUDE.md`, `LOG.md`, `LECCIONES.md`, `BACKLOG.md`, `README.md`.
 - `entrega4/`: documentos de E4. `plan_E4.md` (pasos 0–6 y su estado), `mapa_pantallas.md` (paso 1).
+- `entrega5/`: `coordinacion.md` (tablero), `paleta.md` (colores), `especificacion_diseno.md` (marcos y órdenes de cada botón).
+- `entrega5/app/`: aplicación (C++ y QML). Su `README.md` dice cómo compilar y probar.
+- `entrega5/revision/`: fallos encontrados, capturas y guiones de prueba.
+- `entrega5/plugin_figma/`: plugin que dibuja la página de E5. En `simulador/` se prueba sin abrir Figma.
+- `.claude/agents/`: agentes `disenador`, `desarrollador`, `probador` y `coordinador`. Claude Code los carga solo. En Codex se pueden leer como instrucciones.
 - `traspaso/`: prompts de traspaso entre sesiones.
 - `docs/`: enunciado del proyecto, PDF de E1–E3, `practicas/sesi_n_1`…`sesi_n_9` (prácticas de Qt: PDF y código). `docs/teoria/` (Tema4–Tema8) no se sube a GitHub.
-- `prototipo_qml/`: código del prototipo QML de E4 (vacía por ahora).
+- `prototipo_qml/`: código del prototipo QML de E4 (entregado).
 - Figma baja fidelidad: https://www.figma.com/design/6ByJg2DvFKEdYnrBuQ6hVm/Drones_Interfaz (marco `mainScreen` 1920x1080).
 
 ## Qt
+- **Entrega 5: la lógica va en C++ y el QML solo es interfaz** (Kyrylo, 2026-12-23. El enunciado pide «la interfaz en Qt Quick (QML) y la lógica en C++»). El QML enseña datos con bindings y manda órdenes. No calcula ni decide.
 - Equipo de Kyrylo: Qt 6.12.0 (macOS arm64), Qt Creator 20.0.2, Qt Design Studio. Faltan Qt Location y Qt Positioning (hacen falta para E5).
 - Compilación como en las prácticas: qmake (`.pro` + `.qrc`).
 - Versión de Qt del laboratorio: `[Por confirmar]`. No usar nada más nuevo que esa versión.

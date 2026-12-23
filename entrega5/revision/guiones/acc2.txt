@@ -1,0 +1,26 @@
+entrar piloto
+pulsar elegirMision
+captura E18
+textos
+pulsar salir
+entrarcomo piloto luis luis-2026
+textos
+captura E19
+pulsar elegirMision
+textos
+pulsar pestana_vuelos
+textos
+captura E21
+pulsar pestana_registro
+textos
+sql SELECT id,estado,caduca_en FROM accesos
+exec UPDATE accesos SET caduca_en='2026-12-23T10:00:00.000Z' WHERE id>1
+caducidad
+pulsar pestana_inicio
+textos
+pulsar elegirMision
+textos
+captura E22
+activo accion_0
+pulsar accion_0
+pagina

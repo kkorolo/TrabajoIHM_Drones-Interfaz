@@ -1,0 +1,55 @@
+entrar inspectora
+alta luis piloto luis-2026
+alta ana inspector ana-2026
+pulsar pestana_inspecciones
+pulsar nuevaInspeccion
+escribir campoNombre Peñaltar
+escribir campoFecha 24-12-2026
+pulsar campoSector
+pulsar Tramo 3
+pulsar vincularRuta
+captura E20
+pulsar ruta_0
+pulsar usarRuta
+pulsar guardar
+pagina
+captura E09
+esperar 1
+textos
+pulsar accion_0
+captura E11
+textos
+pulsar rolAcceso
+captura E12
+pulsar Inspector
+textos
+pulsar rolAcceso
+pulsar Piloto
+pulsar usuarioAcceso
+captura E13
+pulsar luis
+textos
+escribir fechaAcceso 31-02-2027
+pulsar seguirAcceso
+textos
+captura E14
+escribir fechaAcceso 01-01-2020
+pulsar seguirAcceso
+textos
+escribir fechaAcceso 24-12-2026
+escribir horaAcceso 25:00
+pulsar seguirAcceso
+textos
+escribir horaAcceso 23:59
+pulsar seguirAcceso
+captura E15
+textos
+sql SELECT * FROM accesos
+pulsar seguirAcceso
+pagina
+captura E16
+textos
+sql SELECT * FROM accesos
+pulsar salir
+captura E17
+textos

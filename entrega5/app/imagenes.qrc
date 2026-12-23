@@ -1,0 +1,20 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <!-- Fotos y dibujos que van dentro del programa. Las fotos son las de entrega5/fotos/. -->
+    <qresource prefix="/">
+        <file alias="fotos/h1.jpg">../fotos/h1.jpg</file>
+        <file alias="fotos/h1b.jpg">../fotos/h1b.jpg</file>
+        <file alias="fotos/h2.jpg">../fotos/h2.jpg</file>
+        <file alias="fotos/h2b.jpg">../fotos/h2b.jpg</file>
+        <file alias="fotos/h3.jpg">../fotos/h3.jpg</file>
+        <file alias="fotos/h3b.jpg">../fotos/h3b.jpg</file>
+        <file alias="fotos/h5.jpg">../fotos/h5.jpg</file>
+        <file alias="fotos/h5b.jpg">../fotos/h5b.jpg</file>
+        <file alias="fotos/video_fija.jpg">../fotos/video_fija.jpg</file>
+        <file alias="fotos/video_fija_p.jpg">../fotos/video_fija_p.jpg</file>
+        <file alias="fotos/video_grabacion.jpg">../fotos/video_grabacion.jpg</file>
+        <file alias="fotos/video_grabacion_p.jpg">../fotos/video_grabacion_p.jpg</file>
+        <file>imagenes/bloque4.png</file>
+        <file>imagenes/bloque4_anterior.png</file>
+    </qresource>
+</RCC>

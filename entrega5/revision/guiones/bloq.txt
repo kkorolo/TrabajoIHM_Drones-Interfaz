@@ -1,0 +1,25 @@
+entrar piloto
+despegar 170
+pulsar mando_aterrizar
+pulsar confirmar
+pasar 2
+pulsar simular
+pulsar situacion_enlace
+eco enlace perdido mientras aterriza, vuelve ya en tierra
+vigilar 30
+pulsar simular
+pulsar situacion_normal
+vigilar 10
+captura x_a
+pulsar reconocer
+vigilar 5
+ver atascado
+captura x_b
+nombres
+pulsar Inicio
+captura x_c
+pulsar salir
+pulsar Vuelo
+pulsar mando_hover
+pulsar simular
+captura x_d

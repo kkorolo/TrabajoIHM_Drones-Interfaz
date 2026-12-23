@@ -1,0 +1,36 @@
+entrar piloto
+despegar 90
+eco doble clic en Hover, 0,2 s
+pulsar mando_hover
+pasar 0.2
+pulsar mando_hover
+vigilar 2
+pulsar simular
+pulsar situacion_geovalla
+vigilar 40 ALM-06
+pasar 1
+pulsar reconocer
+pulsar botonAsistente
+pulsar confirmar
+pasar 3
+captura k_1
+pasar 3
+captura k_2
+pulsar simular
+pulsar situacion_geovalla
+vigilar 40 ALM-06
+pasar 4
+pulsar mando_casa
+ver casa_por_mando
+captura k_3
+pulsar confirmar
+vigilar 100 terminada
+captura k_4
+pulsar botonAsistente
+captura k_5
+sql SELECT codigo, reconocida_en IS NOT NULL AS rec, resuelta_en IS NOT NULL AS res FROM alarmas ORDER BY id DESC LIMIT 4
+eco segundo vuelo en la misma sesion
+pulsar Vuelo
+captura k_6
+pulsar elegirMision
+captura k_7

@@ -1,0 +1,144 @@
+#include "Simulacion.h"
+
+#include <algorithm>
+
+namespace {
+struct Situacion
+{
+    QString codigo, nombre, corto, detalle;
+    QList<Fallo> fallos;      // vacío: «Todo normal»
+};
+
+const QList<Situacion> &tabla()
+{
+    static const QList<Situacion> filas = {
+        {"bateria", "Batería baja", "batería baja", "Alarma de prioridad media", {Fallo::BateriaBaja}},
+        {"noAlcanza", "La batería no alcanza para volver", "batería insuficiente", "Alarma de prioridad alta", {Fallo::BateriaNoAlcanza}},
+        {"enlace", "Pérdida de enlace y recuperación", "sin enlace", "Alarma de prioridad alta", {Fallo::Enlace}},
+        {"gps", "Pérdida de GPS y recuperación", "sin GPS", "Alarma de prioridad alta", {Fallo::Gps}},
+        {"viento", "Viento fuerte", "viento fuerte", "Alarma de prioridad media", {Fallo::Viento}},
+        {"geovalla", "Salida de la geovalla", "fuera de la geovalla", "Alarma de prioridad alta", {Fallo::Geovalla}},
+        {"ruta", "Fuera de la ruta", "fuera de la ruta", "Alarma de prioridad baja", {Fallo::Ruta}},
+        {"altitud", "Altitud máxima superada", "altitud máxima", "Alarma de prioridad media", {Fallo::Altitud}},
+        // El viento va primero: la batería que falta depende de él.
+        {"doble", "Viento fuerte y batería que no alcanza", "viento y batería", "Dos alarmas a la vez", {Fallo::Viento, Fallo::BateriaNoAlcanza}},
+        {"normal", "Todo normal", "", "Quita la alarma simulada", {}},
+    };
+    return filas;
+}
+}
+
+Simulacion::Simulacion(BaseDatos &db, Sesion &sesion, Registro &registro, Vuelo &vuelo, FuenteDron &fuente,
+                       bool encendida, QObject *parent)
+    : Gestor(db, sesion, registro, parent), m_vuelo(vuelo), m_fuente(fuente), m_encendida(encendida),
+      m_situaciones({"codigo", "nombre", "detalle", "activa", "disponible", "motivo"})
+{
+    connect(&m_vuelo, &Vuelo::estadoCambiado, this, &Simulacion::actualizar);
+    // La situación también puede acabar sola: el dron vuelve a entrar en la zona o llega a la ruta.
+    connect(&m_vuelo, &Vuelo::datosCambiados, this, [this] {
+        if (m_fuente.fallosActivos() != m_fallosVistos)
+            actualizar();
+    });
+    connect(&m_vuelo, &Vuelo::terminado, this, [this] {
+        quitarFallos();
+        actualizar();
+    });
+    actualizar();
+}
+
+void Simulacion::quitarFallos()
+{
+    const auto activos = m_fuente.fallosActivos();
+    for (Fallo f : activos)
+        m_fuente.provocar(f, false);
+}
+
+// Solo hay una situación a la vez. La doble va al final de la tabla y sustituye a las dos simples que la forman.
+QString Simulacion::actual() const
+{
+    const auto activos = m_fuente.fallosActivos();
+    QString codigo = "normal";
+    for (const Situacion &s : tabla()) {
+        const bool todos = std::all_of(s.fallos.begin(), s.fallos.end(), [&](Fallo f) { return activos.contains(f); });
+        if (!s.fallos.isEmpty() && todos)
+            codigo = s.codigo;
+    }
+    return codigo;
+}
+
+QString Simulacion::motivoNo(const QList<Fallo> &fallos) const
+{
+    for (Fallo f : fallos) {
+        if (!m_fuente.fallosPosibles().contains(f))
+            return "este simulador no lo puede provocar";
+    }
+    if (!m_vuelo.enVuelo() || m_vuelo.aterrizado())
+        return "solo en vuelo";
+    // Estas tres mueven el dron: solo tienen sentido si está siguiendo la ruta.
+    const auto activos = m_fuente.fallosActivos();
+    const bool mueve = fallos.contains(Fallo::Geovalla) || fallos.contains(Fallo::Ruta) || fallos.contains(Fallo::Altitud);
+    if (mueve && !activos.contains(fallos.first()) && m_vuelo.estado() != EstadoDron::EnVuelo)
+        return "el dron no está en vuelo manual";
+    return QString();
+}
+
+void Simulacion::actualizar()
+{
+    if (!m_encendida)
+        return;
+    m_fallosVistos = m_fuente.fallosActivos();
+    const QString codigo = actual();
+    QList<QVariantMap> filas;
+    for (const Situacion &s : tabla()) {
+        const QString motivo = motivoNo(s.fallos);
+        filas.append({{"codigo", s.codigo}, {"nombre", s.nombre}, {"detalle", s.detalle}, {"activa", s.codigo == codigo},
+                      {"disponible", motivo.isEmpty()}, {"motivo", motivo}});
+    }
+    m_situaciones.poner(filas);
+    QString texto = "Simular situación";
+    for (const Situacion &s : tabla()) {
+        if (s.codigo == codigo && !s.corto.isEmpty())
+            texto = "Simulando: " + s.corto;
+    }
+    if (texto != m_texto) {
+        m_texto = texto;
+        emit textoCambiado();
+    }
+}
+
+bool Simulacion::pulsar(const QString &codigo)
+{
+    if (!m_encendida)
+        return fallo("El modo de demostración está apagado.");
+    if (codigo == "normal")
+        return todoNormal();
+    for (const Situacion &s : tabla()) {
+        if (s.codigo != codigo)
+            continue;
+        const QString motivo = motivoNo(s.fallos);
+        if (!motivo.isEmpty())
+            return fallo("No disponible (" + motivo + ").");
+        borrarError();
+        const bool provocar = actual() != s.codigo;
+        m_registro.anotar("Simulación", "Información",
+                          (provocar ? "Fallo provocado en la demostración: " : "Fallo de la demostración quitado: ") + s.nombre);
+        quitarFallos();                 // solo hay una situación a la vez
+        if (provocar) {
+            for (Fallo f : s.fallos)
+                m_fuente.provocar(f, true);
+        }
+        actualizar();
+        return true;
+    }
+    return false;
+}
+
+bool Simulacion::todoNormal()
+{
+    if (!m_encendida)
+        return fallo("El modo de demostración está apagado.");
+    quitarFallos();
+    m_registro.anotar("Simulación", "Información", "Demostración: todo normal");
+    actualizar();
+    return true;
+}

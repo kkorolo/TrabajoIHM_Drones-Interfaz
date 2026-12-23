@@ -1,0 +1,12 @@
+entrar inspectora
+pulsar pestana_inspecciones
+pulsar Pendiente
+captura N04
+textos
+pulsar pestana_revisiones
+pulsar Pendiente
+captura N05
+textos
+pulsar pestana_registro
+captura N06
+textos

@@ -1,0 +1,18 @@
+entrar piloto
+captura M01
+textos
+pulsar elegirMision
+captura M02
+textos
+activo filtro_Planificada
+pulsar pestana_vuelo
+captura M03
+textos
+pulsar pestana_vuelos
+captura M04
+textos
+pulsar pestana_inicio
+pulsar nuevaMision
+pulsar usarPlantilla
+textos
+captura M05

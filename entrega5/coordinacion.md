@@ -1,0 +1,108 @@
+# Entrega 5 · Coordinación
+
+Tablero del coordinador. El diseñador y el desarrollador lo leen antes de empezar.
+
+## Orden
+Diseño en Figma → la persona lo aprueba → código QML y C++ → el probador lo compara con el diseño y prueba cada botón → correcciones → la persona lo revisa.
+
+## Diseño
+| Pantalla | Marcos | Estado |
+|---|---|---|
+| Color en todos los marcos de E4 | todos | Hecho en Figma (plugin 3.1) |
+| Icono de puerta en lugar de «Cerrar sesión» (profesor, presentación de E4) | todos con barra | Hecho en Figma (plugin 3.1) |
+| 3 Seleccionar misión | F03 | Hecho en Figma (plugin 3.1) |
+| 4 Preparar misión | F04 | Hecho en Figma (plugin 3.1) |
+| 5 Mapas offline | F05 | Hecho en Figma (plugin 3.1) |
+| 6 Comprobación prevuelo | F06 | Hecho en Figma (plugin 3.1) |
+| 12 Planificar inspección | F12 | Hecho en Figma (plugin 3.1) |
+| 13 Seguir vuelo (inspectora) | F13 | Hecho en Figma (plugin 3.1) |
+| 7 Vuelo: modo manual, sin enlace, sin GPS, viento, geovalla, batería baja y dos alarmas | F07 | Hecho en Figma (plugin 3.1) |
+
+## Decisiones de Kyrylo (2026-12-23)
+| N.º | Decisión |
+|---|---|
+| D1 | **Inicio de sesión en tres pasos.** 1: solo «Piloto» o «Inspector». 2: solo el usuario. 3: la contraseña, si el usuario existe en ese rol. Si no existe, sale un error y el campo de la contraseña no aparece. Siempre se puede volver atrás |
+| D2 | **Las acciones no se repiten en cada fila.** Se pulsa una fila, queda elegida y entonces salen sus botones («Dar acceso», «Abrir»). Igual en todas las listas con botones |
+| D3 | **«+1 alarma» tiene que parecer un botón.** Ahora se lee como texto |
+| D4 | El vuelo empieza en modo MANUAL |
+| D5 | **Todo funciona de verdad:** crear misiones e inspecciones, dar acceso a pilotos, filtros, históricos y registro que se actualizan solos, y fotos reales cargadas del disco en los hallazgos y en el informe |
+| D6 | **Un solo dato de ejemplo por lista.** Lo demás lo crean los usuarios. Hacen falta los estados «lista vacía» |
+| D7 | La lógica va en C++. El QML solo es interfaz |
+| D8 | **Botón «Simulación»** con un menú para provocar situaciones de emergencia en la demostración. Lista abajo |
+| D9 | **Ningún botón de adorno.** Todo lo que parece pulsable hace algo de verdad: los 12 puntos de F14, los filtros, las flechas del informe, el mapa y los desplegables. Si algo no se puede usar, sale deshabilitado con el motivo |
+| D10 | **El dron se mueve por el mapa** y deja su trayectoria. La ruta prevista y el camino volado se distinguen sin depender solo del color |
+| D11 | **La telemetría sale del movimiento:** posición, altitud, velocidad, rumbo, batería, enlace, waypoint y PNR cambian según dónde está el dron. Nada de números sueltos al azar. Como mucho, una variación pequeña con semilla fija, para que la demostración se pueda repetir |
+| D12 | **Fuera de la zona permitida (ALM-06):** la geovalla se pone en rojo, con trazo más grueso y texto. Es una alarma alta, así que el rojo cumple E3. El dron para en hover y el piloto elige la salida (E3): **volver a la ruta** (recomendada), volver a casa, aterrizar aquí o salir con la emisora |
+| D13 | **Fuera de la ruta (ALM-07):** orden «Volver a la ruta». El dron vuelve al punto más cercano y sigue. La manda el piloto, no va sola, porque se vuela en MANUAL. La alarma se cierra al llegar |
+| D14 | **«Nueva misión» es del piloto** (F03 e Inicio). La inspectora crea inspecciones con su ruta y da acceso. Las dos cosas acaban en la misma lista de misiones del piloto |
+| D15 | **Cargar la misión desde un archivo:** ruta, geovalla y puntos de emergencia en GeoJSON, y si se quiere, una imagen del mapa de la zona. También se puede dibujar todo a mano. Un archivo no válido dice qué le pasa |
+| D16 | **Todo se guarda en SQLite** y sale en las demás pantallas sin reiniciar: misiones, vuelos con su trayectoria y telemetría, alarmas, eventos, fotos e informes |
+| D17 | **En «Vuelo», el mapa solo se ve dentro de la geovalla.** El resto del fondo es liso. Antes el mapa del fondo se confundía con el vídeo (Kyrylo, 2026-12-23) |
+| D18 | **Hay mapa y hay geovalla, y no son lo mismo.** La geovalla rodea la ruta y los puntos de aterrizaje con un margen, y no cambia. El mapa es más grande y se puede mover y ampliar. El dron nunca sale del mapa: si sale de la geovalla se ve fuera de ella, pero dentro del mapa, y el mapa se mueve para seguirlo. Sustituye a D17: el mapa se ve en todo su recuadro, no detrás del vídeo (Kyrylo, 2026-12-23) |
+| D19 | **Más aire y más contraste.** Cabecera algo más alta. Fondo de la pantalla distinto del blanco de las tarjetas, la banda de alarmas, la telemetría, el PNR y el vídeo. Márgenes mayores entre bloques que no son del mismo grupo (Gestalt, proximidad) (Kyrylo, 2026-12-23) |
+| D20 | **«Simulación» se tiene que entender sola.** El menú no ocupa el sitio del vídeo ni deja un hueco. El botón dice qué se está simulando (Kyrylo, 2026-12-23) |
+| D21 | **Los errores de los formularios van en rojo**, con icono y texto (Kyrylo, 2026-12-23) |
+| D22 | **Fotos reales de Kyrylo** (Xtra Challenge) en lugar de los dibujos. Sin caras y sin datos de ubicación (Kyrylo, 2026-12-23) |
+| D23 | **Inicio de sesión centrado y con botones más pequeños** (Kyrylo, 2026-12-23) |
+| D24 | **«Dato obsoleto» se sustituye por palabras claras**, por ejemplo «hace 4 s» (Kyrylo, 2026-12-23) |
+| D25 | **Orden de la telemetría:** vuelo, dron (Batería, Enlace) y misión (Misión, Modo), como en E4. En la página de Figma de E5 los dos últimos grupos salen al revés y hay que corregirlo (coordinador, `[Por confirmar]` por Kyrylo) |
+| D26 | **Banda con varias alarmas:** una alarma sin reconocer va antes que otra ya reconocida de la misma prioridad (coordinador) |
+| D27 | **Doble pulsación en un mando:** el mando no acepta otra orden hasta que se confirma la primera (coordinador) |
+| D28 | **Sonido de las alarmas:** quedó pendiente en la evaluación de E4 (R02). Suena hasta «Reconocer». La inspectora no lo oye (E3) |
+
+### Menú «Simulación» (D8)
+Es una herramienta de la demostración, no un mando del dron. No va junto a los mandos ni usa los colores de alarma. Solo provoca el fallo. La alarma la detecta la lógica normal, igual que en un vuelo real.
+
+| Situación | Alarma | Origen |
+|---|---|---|
+| Batería baja | ALM-02 | Enunciado |
+| La batería no alcanza para volver | ALM-01 | Encargo del cliente |
+| Pérdida de enlace y recuperación | ALM-03 | Enunciado |
+| Pérdida de GPS y recuperación | ALM-04 | Enunciado |
+| Viento fuerte | ALM-05 | Enunciado |
+| Salida de la geovalla | ALM-06 | Enunciado |
+| Fuera de la ruta | ALM-07 | E3 |
+| Altitud máxima superada | ALM-08 | E3 |
+| Viento fuerte y batería que no alcanza | ALM-05 y ALM-01 | Dos alarmas a la vez |
+| Todo normal | — | Quita los fallos provocados |
+
+`[Por confirmar]` ALM-07 y ALM-08 no están entre los fallos del simulador del profesor. Con él quizá no se puedan provocar.
+
+Quién crea qué (E3): el piloto planifica e inicia misiones. La inspectora crea inspecciones y puede crear o editar su ruta, pero no iniciar la misión.
+
+## Reparto de archivos
+| Agente | Escribe en |
+|---|---|
+| Diseñador | `entrega5/plugin_figma/`, `entrega5/especificacion_diseno.md` |
+| Desarrollador | `entrega5/app/` |
+| Probador | `entrega5/revision/` |
+| Coordinador | `entrega5/coordinacion.md` y los .md de la raíz |
+
+## Desarrollo
+| Parte | Estado |
+|---|---|
+| Lógica y base de datos en C++, con pruebas | Hecha. Corrigiendo fallos |
+| Pantallas en QML | Primera versión de todas hecha (2026-12-23) |
+| Prueba de las pantallas contra el diseño | Ronda 1 hecha (partes 1 a 3) |
+| Conexión con el simulador del profesor | Bloqueada. El simulador no está en el repositorio |
+
+## Partes de la interfaz
+Cada parte: el desarrollador la termina → el probador prueba solo esa parte → correcciones. Al final, prueba completa de todo el programa.
+
+| Parte | Qué incluye | Programada | Probada |
+|---|---|---|---|
+| 1 | Ventana, componentes comunes y acceso por pasos | Sí | Con fallos. Correcciones a medias, sin comprobar |
+| 2 | Vuelo normal: telemetría, PNR, vídeo, mapa y mandos | Sí | Con fallos. Correcciones a medias, sin comprobar |
+| 3 | Alarmas, asistentes de emergencia y simulación | Sí | Con fallos. Correcciones a medias, sin comprobar |
+| 4 | Piloto: inicio, elegir y crear misión | Sí | Empezada, sin resultados. Hay que repetirla |
+| 5 | Mapas offline y comprobación prevuelo | Sí | Empezada, sin resultados. Hay que repetirla |
+| 6 | Inspectora: inicio, inspecciones, dar acceso y seguir vuelo | Sí | Empezada, sin resultados. Hay que repetirla |
+| 7 | Hallazgos, informe en PDF, históricos y registro | Sí | Empezada, sin resultados. Hay que repetirla |
+| Final | Prueba completa de todo el programa | — | — |
+
+## Avance del plugin 3.1 (diseñador, 2026-12-23)
+- La 3.0 cerraba la pestaña de Figma. La causa no está confirmada. La 3.1 hace pausas, trabaja en 6 partes y guarda el avance en la página.
+- Se ejecuta «Continuar» 6 veces, hasta que pone «Hecho». Si Figma se cierra, se recarga y se ejecuta «Continuar» otra vez. «Ver estado» dice dónde se cortó.
+- «Empezar de nuevo» rehace la página E5 desde «Wireframes» y borra lo que se haya cambiado a mano en ella. La página «E5 · anterior» ya no existe: se borró tras revisar la nueva.
+- Probada en el simulador, también cortándola a medias. Ejecutada en Figma el 2026-12-23: 6 partes, «Hecho», 0 errores y 0 avisos.
+- Figma abre `e5_final.js`, que se genera con `python3 plugin_figma/generar.py` (añade las fotos). Solo se edita `e5.js`.
