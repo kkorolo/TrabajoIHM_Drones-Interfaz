@@ -1043,6 +1043,85 @@ private slots:
         QVERIFY(e.alarmas.activa("ALM-05"));
     }
 
+    void lasBajasNoSuenanYLaInspectoraNoOye()                // D28 y decisión de Isaac
+    {
+        Banco b;
+        Estacion &e = *b.e;
+        Sonido sonido(e.alarmas);
+        b.inspectora();
+        const int plantilla = e.db.valor("SELECT id FROM rutas WHERE plantilla = 1").toInt();
+        const int inspeccion = e.inspecciones.crear("Peñaltar", "Tramo 3", dentroDe(0), "", plantilla);
+        QVERIFY(e.accesos.preparar(inspeccion, e.accesos.usuarios()->fila(0)["id"].toInt(), dentroDe(1), "10:00"));
+        QVERIFY(e.accesos.confirmar());
+        b.piloto();
+        const int mision = e.db.valor("SELECT id FROM misiones WHERE nombre = 'Peñaltar'").toInt();
+        QVERIFY(e.prevuelo.comprobar(mision) && e.prevuelo.pedirInicio() && e.prevuelo.confirmarInicio());
+        b.pasar(60);
+
+        // ALM-07 es de prioridad baja: sale en la banda, pero no suena.
+        QVERIFY(e.simulacion.pulsar("ruta"));
+        QVERIFY(b.hasta([&] { return e.alarmas.fueraDeRuta(); }, 60));
+        QCOMPARE(e.alarmas.principal()["prioridad"].toString(), "Baja");
+        QCOMPARE(e.alarmas.sonido(), "");
+        QCOMPARE(sonido.sonando(), "");
+
+        // La inspectora sigue el vuelo en otra ventana, con una alarma media sin reconocer. Ella no la oye.
+        QVERIFY(e.simulacion.pulsar("viento"));
+        QVERIFY(b.hasta([&] { return e.alarmas.activa("ALM-05"); }, 60));
+        QCOMPARE(sonido.sonando(), "media");
+        FuenteDronDemo otroDron;
+        QString error;
+        auto otra = Estacion::crear(b.carpeta.path() + "/datos", b.carpeta.path() + "/salida", otroDron, true, error, 1000);
+        QVERIFY2(otra, qPrintable(error));
+        Sonido suyo(otra->alarmas);
+        otra->sesion.elegirRol("inspector");
+        otra->sesion.comprobarUsuario("elena");
+        otra->sesion.entrar("inspectora-2026");
+        b.pasar(1);
+        QVERIFY(otra->navegacion.abrirInspeccion(inspeccion));
+        otra->pasarTiempo(1);
+        QCOMPARE(otra->tablero.datos()["banda"].toMap()["codigo"].toString(), "ALM-05");   // la ve…
+        QCOMPARE(otra->alarmas.sonido(), "");                                              // …pero no suena
+        QCOMPARE(suyo.sonando(), "");
+        QCOMPARE(sonido.sonando(), "media");
+    }
+
+    void laMasNuevaSinReconocerVaEnLaBanda()                 // fallo 3 (decisión de Isaac)
+    {
+        // Las dos altas sin reconocer: la banda enseña la que acaba de saltar, que es la que el piloto no ha visto.
+        Banco b;
+        Estacion &e = *b.e;
+        b.despegar(60);
+        QVERIFY(e.simulacion.pulsar("geovalla"));
+        QVERIFY(b.hasta([&] { return e.alarmas.fueraDeZona(); }, 60));
+        b.pasar(1);
+        QCOMPARE(e.alarmas.principal()["codigo"].toString(), "ALM-06");
+        b.dron.provocar(Fallo::Enlace, true);
+        b.pasar(1);
+        QCOMPARE(b.alarmas(), QStringList({"ALM-03", "ALM-06"}));
+        QCOMPARE(e.alarmas.principal()["codigo"].toString(), "ALM-03");
+        QCOMPARE(e.asistente.codigo(), "ALM-03");            // la banda y el panel enseñan la misma
+    }
+
+    void alAcabarLaRutaEsperaEnHover()                       // decisión de Isaac
+    {
+        Banco b;
+        Vuelo &v = b.e->vuelo;
+        b.despegar(1);
+        QVERIFY(b.hasta([&] { return v.rutaTerminada(); }));
+        QCOMPARE(v.estado(), EstadoDron::EnVuelo);           // todavía vuelve a la casa
+        QVERIFY(b.hasta([&] { return v.estado() == EstadoDron::Hover; }, 300));
+        QVERIFY(v.distanciaCasa() < 1);
+        QCOMPARE(v.estadoTexto(), "en vuelo estacionario");
+        b.pasar(30);
+        QCOMPARE(v.estado(), EstadoDron::Hover);             // espera: no aterriza solo
+        QVERIFY(!v.aterrizado());
+        QVERIFY(v.pedirAterrizaje() && v.confirmarOrden());  // aterriza cuando lo pide el piloto
+        QVERIFY(b.hasta([&] { return v.aterrizado(); }));
+        QVERIFY(v.terminar());
+        QCOMPARE(b.e->historicos.vuelos()->fila(0)["estado"].toString(), "Completado");
+    }
+
     void dosAltasSinReconocerSePuedenCallar()
     {
         // El enlace se pierde antes de reconocer la primera: las dos se reconocen, una detrás de otra, en el panel.

@@ -9,8 +9,12 @@ Item {
     readonly property bool conClave: Sesion.paso === "contrasena"
     property string usuario
     property string escritoMal               // lo que había al fallar. Al escribir otra cosa, el error se va
+    // Con el campo vacío, «Continuar» no se puede pulsar. Se lee «paso» para repetir la pregunta al cambiar de paso.
+    readonly property string falta: Sesion.paso !== "" ? Sesion.falta(campo.texto) : ""
 
     function continuar() {
+        if (falta !== "")
+            return                           // Intro hace lo mismo que el botón, y el botón está deshabilitado
         if (conClave) {
             if (!Sesion.entrar(campo.texto)) {
                 campo.texto = ""
@@ -101,7 +105,18 @@ Item {
         x: 996; y: 692
         width: 296; height: 64
         principal: true
+        enabled: raiz.falta === ""
         texto: raiz.conClave ? "Entrar" : "Continuar"
         onPulsado: raiz.continuar()
+    }
+    Texto {
+        objectName: "faltaAcceso"
+        visible: !raiz.primero && raiz.falta !== ""
+        x: 996; y: 768
+        width: 296
+        horizontalAlignment: Text.AlignRight
+        tam: 18
+        color: Paleta.textoSecundario
+        text: raiz.falta
     }
 }

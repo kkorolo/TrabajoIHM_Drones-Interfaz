@@ -13,6 +13,7 @@ Rectangle {
     property alias destino: vista.destino
     property alias centro: vista.centro
     property var etiquetas: ({})             // {P1: "P1: 15 %"}
+    property var fotos: []                   // dónde ha hecho el dron cada foto: [{latitud, longitud}] (F07i)
     property bool fuera: false
     property int hechos: 0                   // waypoints ya volados: van rellenos
     property bool numeros: true              // enseña los waypoints
@@ -162,33 +163,27 @@ Rectangle {
         border.color: Paleta.texto
         Texto { id: suTramo; x: 8; y: 4; tam: 18; fuerte: true; text: raiz.tramoFuera }
     }
-    Item { id: capa; anchors.fill: parent }
-
-    Item {
-        id: marcaDron
-        objectName: "dron"
-        visible: raiz.dron?.latitud !== undefined
-        readonly property point sitio: visible ? raiz.punto(raiz.dron) : Qt.point(0, 0)
-        x: sitio.x; y: sitio.y
-        Dibujo {
-            rotation: raiz.dron?.rumbo ?? 0
-            transformOrigin: Item.TopLeft
-            relleno: Paleta.acento
-            linea: Paleta.fondo
-            trazo: "M 0 -20 L 17 22 L 0 13 L -17 22 Z"
-        }
-        Texto {
-            // A la izquierda del dron, o a la derecha si no cabe
-            x: marcaDron.sitio.x > width + 36 ? -28 - width : 28
-            y: -30
-            tam: 18
-            fuerte: true
-            text: raiz.dron?.rotulo ?? ""
+    Repeater {
+        // Marca de cada foto hecha en el vuelo (F07i, fallo 9)
+        model: raiz.fotos
+        Rectangle {
+            required property int index
+            required property var modelData
+            readonly property point sitio: raiz.punto(modelData)
+            objectName: "foto_" + (index + 1)
+            x: sitio.x - 12; y: sitio.y - 12
+            width: 24; height: 24
+            color: Paleta.fondo
+            border.width: 2
+            border.color: Paleta.acento
+            Rectangle { x: 7; y: 7; width: 10; height: 10; radius: 5; color: Paleta.acento }
         }
     }
+    Item { id: capa; anchors.fill: parent }
 
     Rectangle {
         id: nombreGeovalla
+        objectName: "rotuloGeovalla"
         readonly property point esquina: visible ? vista.esquinaGeovalla(vista.vista) : Qt.point(0, 0)
         visible: vista.geovalla.length > 2     // se lee de «vista» para recolocarlo también al mover un vértice
         x: Math.max(8, Math.min(esquina.x, raiz.width - width - 8))
@@ -206,14 +201,44 @@ Rectangle {
         }
     }
     Rectangle {
+        // A 140 px del borde derecho, como en el diseño (x = 430 en un mapa de 820). Así no tapa el rótulo
+        // de la geovalla cuando el mapa es más ancho (fallo 16).
+        objectName: "leyendaMapa"
         visible: raiz.leyenda
-        x: 430; y: 26
+        x: raiz.width - 390; y: 26
         width: 250; height: 26
         color: Paleta.fondo
         Rectangle { x: 8; y: 12; width: 26; height: 3; color: Paleta.acento }
         Texto { x: 42; y: 2; tam: 18; text: "Prevista" }
         Rectangle { x: 134; y: 9; width: 26; height: 8; color: Paleta.texto }
         Texto { x: 168; y: 2; tam: 18; text: "Volada" }
+    }
+
+    Item {
+        // Va encima de los rótulos de la geovalla y de la leyenda: el dron y su nombre siempre se ven (fallo 11).
+        id: marcaDron
+        objectName: "dron"
+        visible: raiz.dron?.latitud !== undefined
+        readonly property point sitio: visible ? raiz.punto(raiz.dron) : Qt.point(0, 0)
+        x: sitio.x; y: sitio.y
+        Dibujo {
+            rotation: raiz.dron?.rumbo ?? 0
+            transformOrigin: Item.TopLeft
+            relleno: Paleta.acento
+            linea: Paleta.fondo
+            trazo: "M 0 -20 L 17 22 L 0 13 L -17 22 Z"
+        }
+        Rectangle {
+            // A la izquierda del dron, o a la derecha si no cabe. Con fondo, como los demás rótulos del mapa,
+            // para que se lea encima de la ruta, de un waypoint o de la geovalla.
+            objectName: "rotuloDron"
+            visible: suRotulo.text !== ""
+            x: marcaDron.sitio.x > width + 36 ? -28 - width : 28
+            y: -32
+            width: suRotulo.width + 12; height: 26
+            color: Paleta.fondo
+            Texto { id: suRotulo; x: 6; y: 2; tam: 18; fuerte: true; text: raiz.dron?.rotulo ?? "" }
+        }
     }
 
     Column {

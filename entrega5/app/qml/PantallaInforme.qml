@@ -47,8 +47,10 @@ Item {
                     Repeater {
                         model: Informes.hallazgos
                         Rectangle {
+                            required property int index
                             required property var model
                             readonly property point sitio: mapa.punto(model)
+                            objectName: "puntoInforme_" + (index + 1)
                             x: sitio.x - 7; y: sitio.y - 7
                             width: 14; height: 14; radius: 7
                             color: Paleta.acento

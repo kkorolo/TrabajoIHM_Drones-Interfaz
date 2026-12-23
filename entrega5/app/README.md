@@ -91,7 +91,7 @@ Las que tienen nombre en QML se usan con `import Estacion 1.0`. Las órdenes dev
 
 | Clase | Qué hace | Qué enseña al QML |
 |---|---|---|
-| `Sesion` | Entrada en tres pasos y permisos de cada rol | `paso`, `rol`, `nombre`, `puedeCerrar`. `elegirRol`, `comprobarUsuario`, `entrar`, `atras`, `cerrar` |
+| `Sesion` | Entrada en tres pasos y permisos de cada rol | `paso`, `rol`, `nombre`, `puedeCerrar`. `elegirRol`, `comprobarUsuario`, `falta`, `entrar`, `atras`, `cerrar` |
 | `Misiones` | Lista de misiones del piloto | `lista`, `drones`, `siguiente`. `filtrar`, `falta`, `crear`, `editar` |
 | `Inspecciones` | Lista de inspecciones. Cada una crea su misión | `lista`, `pendientes`, `sectores`. `filtrar`, `falta`, `crear`, `editar`, `cambiarEstado` |
 | `Accesos` | «Dar acceso» en dos pasos y caducidad | `usuarios`, `resumen`. `elegirRol`, `falta`, `preparar`, `confirmar`, `cancelar` |

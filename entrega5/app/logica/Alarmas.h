@@ -13,7 +13,7 @@ class Alarmas : public Gestor
     Q_PROPERTY(int cuenta READ cuenta NOTIFY cambiado)
     Q_PROPERTY(int otras READ otras NOTIFY cambiado)               // el número de «+1 alarma»
     Q_PROPERTY(QVariantMap principal READ principal NOTIFY cambiado)   // la de la banda. Vacía = sin alarmas
-    // Lo que suena hasta «Reconocer» (D28): "alta", "media" o "". Las bajas no suenan [Por confirmar].
+    // Lo que suena hasta «Reconocer» (D28): "alta", "media" o "". Las bajas no suenan (Isaac, 2026-12-23).
     Q_PROPERTY(QString sonido READ sonido NOTIFY cambiado)
     Q_PROPERTY(bool fueraDeZona READ fueraDeZona NOTIFY cambiado)  // la geovalla se pinta en rojo (D12)
     Q_PROPERTY(bool fueraDeRuta READ fueraDeRuta NOTIFY cambiado)

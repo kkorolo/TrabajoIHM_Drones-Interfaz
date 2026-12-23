@@ -215,14 +215,20 @@ QString Alarmas::motivoNoReconocer(const Activa &alarma) const
     return altaSinReconocer ? "Primero, la de prioridad alta" : QString();
 }
 
-// Primero la prioridad. Si es la misma, la que está sin reconocer (D26). Y después, la que saltó antes.
+// Primero la prioridad. Si es la misma, la que está sin reconocer (D26).
+// Entre dos sin reconocer, la más nueva: es la que todavía no se ha visto (Isaac, fallo 3).
+// Entre dos ya reconocidas, la que saltó antes.
 void Alarmas::ordenar()
 {
     static const QStringList orden = {"Alta", "Media", "Baja"};
     std::stable_sort(m_activas.begin(), m_activas.end(), [](const Activa &a, const Activa &b) {
         const int pa = orden.indexOf(a.ficha.prioridad), pb = orden.indexOf(b.ficha.prioridad);
         const bool ra = !a.reconocida.isEmpty(), rb = !b.reconocida.isEmpty();
-        return pa != pb ? pa < pb : ra != rb ? rb : a.id < b.id;
+        if (pa != pb)
+            return pa < pb;
+        if (ra != rb)
+            return rb;
+        return ra ? a.id < b.id : a.id > b.id;
     });
     QList<QVariantMap> filas;
     for (const Activa &a : m_activas) {

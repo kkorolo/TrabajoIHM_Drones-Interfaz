@@ -52,6 +52,7 @@ void FuenteDronDemo::iniciarMision(const PlanVuelo &plan)
     m_posicion = plan.casa;
     m_posicion.alt = 0;
     m_siguiente = 0;
+    m_esperando = false;
     m_velocidad = 0;
     m_estado = EstadoDron::EnVuelo;
 }
@@ -256,7 +257,13 @@ void FuenteDronDemo::avanzar(double segundos)
             if (irHacia(m_plan.ruta[m_siguiente], segundos, maxima))
                 ++m_siguiente;
         } else if (irHacia(m_plan.casa, segundos, maxima)) {
-            m_velocidad = 0;   // ruta terminada: el piloto lo lleva a casa y lo deja encima. Aterriza cuando él lo pide
+            // Ruta terminada y el dron encima de la casa. Espera al piloto en hover (Isaac): aterriza cuando él lo pide.
+            // Solo una vez: si el piloto sale de hover, el dron es suyo.
+            m_velocidad = 0;
+            if (!m_esperando) {
+                m_esperando = true;
+                m_estado = EstadoDron::Hover;
+            }
         }
         cambiarAltitud(!m_corrigiendo && tiene(Fallo::Altitud) ? Umbrales::ALTITUD_MAXIMA + 6 : altitud, segundos);
         break;

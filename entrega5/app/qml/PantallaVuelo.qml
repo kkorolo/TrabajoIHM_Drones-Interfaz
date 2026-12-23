@@ -11,6 +11,15 @@ Item {
     property bool listaAbierta: false        // «Ver N alarmas»
     property bool simulacionAbierta: false
 
+    // Sin alarmas, la lista se cierra sola y vuelve el vídeo (fallo 6).
+    Connections {
+        target: Alarmas
+        function onCambiado() {
+            if (Alarmas.cuenta === 0)
+                raiz.listaAbierta = false
+        }
+    }
+
     // ── Sin vuelo ──
     Texto { visible: !Tablero.hayVuelo; x: 32; y: 184; tam: 32; fuerte: true; text: "Vuelo" }
     Vacio {
@@ -80,6 +89,7 @@ Item {
             dron: raiz.datos.dron
             destino: raiz.datos.destino ?? {}
             etiquetas: raiz.datos.etiquetas ?? {}
+            fotos: raiz.datos.fotos ?? []
             fuera: raiz.datos.fuera === true
             hechos: raiz.datos.hechos ?? 0
             leyenda: true

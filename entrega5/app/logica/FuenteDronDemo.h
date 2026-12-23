@@ -62,6 +62,7 @@ private:
     Punto m_posicion;            // alt = altitud actual
     Punto m_destino;             // de la orden o del fallo que lo saca de su sitio
     int m_siguiente = 0;         // waypoint al que va
+    bool m_esperando = false;    // ruta terminada y el dron ya en casa, parado en hover hasta que mande el piloto
     double m_velocidad = 0;
     double m_rumbo = 0;
     double m_bateria = 100;      // %

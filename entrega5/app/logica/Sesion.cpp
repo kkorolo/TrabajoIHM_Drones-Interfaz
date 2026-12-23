@@ -66,6 +66,15 @@ bool Sesion::comprobarUsuario(const QString &usuario)
     return true;
 }
 
+QString Sesion::falta(const QString &texto) const
+{
+    if (m_paso == "usuario" && texto.trimmed().isEmpty())
+        return "Falta: usuario";
+    if (m_paso == "contrasena" && texto.isEmpty())
+        return "Falta: contraseña";
+    return QString();
+}
+
 bool Sesion::entrar(const QString &contrasena)
 {
     if (m_paso != "contrasena")

@@ -45,10 +45,15 @@ Diseño en Figma → la persona lo aprueba → código QML y C++ → el probador
 | D22 | **Fotos reales de Kyrylo** (Xtra Challenge) en lugar de los dibujos. Sin caras y sin datos de ubicación (Kyrylo, 2026-12-23) |
 | D23 | **Inicio de sesión centrado y con botones más pequeños** (Kyrylo, 2026-12-23) |
 | D24 | **«Dato obsoleto» se sustituye por palabras claras**, por ejemplo «hace 4 s» (Kyrylo, 2026-12-23) |
-| D25 | **Orden de la telemetría:** vuelo, dron (Batería, Enlace) y misión (Misión, Modo), como en E4. En la página de Figma de E5 los dos últimos grupos salen al revés y hay que corregirlo (coordinador, `[Por confirmar]` por Kyrylo) |
+| D25 | **Orden de la telemetría:** vuelo, dron (Batería, Enlace) y misión (Misión, Modo), como en E4. En la página de Figma de E5 los dos últimos grupos salen al revés y hay que corregirlo (confirmado por Isaac, 2026-12-23) |
 | D26 | **Banda con varias alarmas:** una alarma sin reconocer va antes que otra ya reconocida de la misma prioridad (coordinador) |
 | D27 | **Doble pulsación en un mando:** el mando no acepta otra orden hasta que se confirma la primera (coordinador) |
 | D28 | **Sonido de las alarmas:** quedó pendiente en la evaluación de E4 (R02). Suena hasta «Reconocer». La inspectora no lo oye (E3) |
+| D29 | **Al acabar la ruta, el dron espera al piloto en hover.** No vuelve solo (Isaac, 2026-12-23) |
+| D30 | **Las alarmas de prioridad baja no suenan.** Solo se ven en la banda (Isaac, 2026-12-23) |
+| D31 | **«Añadir imagen del mapa» sin foto aérea de ejemplo por ahora.** Si se añade, una foto del PNOA (IGN) citando la fuente (Isaac, 2026-12-23) |
+| D32 | **Botones que faltan en el diseño** (borrar la firma, la geovalla o un punto, crear un sector, aviso de comentario sin guardar): no se programan todavía (Kyrylo, 2026-12-23) |
+| D33 | **Simulador:** el del profesor no existe (Kyrylo). Se usa el dron de demostración propio (`FuenteDronDemo`). No se presenta como el simulador del profesor (Kyrylo, 2026-12-23) |
 
 ### Menú «Simulación» (D8)
 Es una herramienta de la demostración, no un mando del dron. No va junto a los mandos ni usa los colores de alarma. Solo provoca el fallo. La alarma la detecta la lógica normal, igual que en un vuelo real.

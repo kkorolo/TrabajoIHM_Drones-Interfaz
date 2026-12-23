@@ -28,6 +28,8 @@ public:
     Q_INVOKABLE bool comprobarUsuario(const QString &usuario);
     Q_INVOKABLE bool entrar(const QString &contrasena);
     Q_INVOKABLE void atras();
+    // Regla común de los formularios: con el campo vacío, el botón principal sale deshabilitado (fallo 8).
+    Q_INVOKABLE QString falta(const QString &texto) const;
     Q_INVOKABLE bool cerrar();
 
     QString paso() const { return m_paso; }
