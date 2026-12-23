@@ -40,13 +40,18 @@ Rectangle {
 
     function punto(p) { return vista.aPantalla(p.latitud, p.longitud, vista.vista) }
     // Dónde va el rótulo del dron (ancho a, alto h): arriba a la izquierda, arriba a la derecha, abajo a la izquierda
-    // o abajo a la derecha. El primero que cabe en el mapa y no pisa el rótulo de la geovalla.
-    function sitioRotulo(a, h, d, hayOtro, otro) {
+    // o abajo a la derecha. El primero que cabe en el mapa y no pisa el rótulo de la geovalla («otro», o null)
+    // ni un waypoint («marcas»). Si no hay ninguno así, el primero que no pisa el rótulo de la geovalla (fallo 11).
+    function sitioRotulo(a, h, d, otro, marcas) {
         const lados = [Qt.point(d.x - 28 - a, d.y - 32), Qt.point(d.x + 28, d.y - 32),
                        Qt.point(d.x - 28 - a, d.y + 26), Qt.point(d.x + 28, d.y + 26)]
         const cabe = (p) => p.x >= 0 && p.x + a <= width
-        const libre = (p) => !hayOtro || p.x + a <= otro.x || p.x >= otro.x + otro.width
-                             || p.y + h <= otro.y || p.y >= otro.y + otro.height
+        const pisa = (p, r) => p.x + a > r.x && p.x < r.x + r.width && p.y + h > r.y && p.y < r.y + r.height
+        const libre = (p) => otro === null || !pisa(p, otro)
+        const sinMarcas = (p) => !marcas.some((r) => pisa(p, r))
+        for (const p of lados)
+            if (cabe(p) && libre(p) && sinMarcas(p))
+                return p
         for (const p of lados)
             if (cabe(p) && libre(p))
                 return p
@@ -55,6 +60,10 @@ Rectangle {
                 return p
         return cabe(lados[0]) ? lados[0] : lados[1]
     }
+    // Sitio de cada waypoint, con algo de margen, para que el rótulo del dron no los tape (fallo 11)
+    readonly property var marcasRuta: raiz.numeros
+                                      ? (raiz.datos.ruta ?? []).map((w) => { const p = raiz.punto(w); return Qt.rect(p.x - 16, p.y - 16, 32, 32) })
+                                      : []
 
     color: Paleta.tonosMapa[0]
     clip: true
@@ -208,7 +217,14 @@ Rectangle {
         objectName: "rotuloGeovalla"
         readonly property point esquina: visible ? vista.esquinaGeovalla(vista.vista) : Qt.point(0, 0)
         visible: vista.geovalla.length > 2     // se lee de «vista» para recolocarlo también al mover un vértice
-        x: Math.max(8, Math.min(esquina.x, raiz.width - width - 8))
+        readonly property real xEsquina: Math.max(8, Math.min(esquina.x, raiz.width - width - 8))
+        // El icono del dron no pisa el rótulo (fallo 11). Si caen juntos, el rótulo se corre por el borde
+        // hasta quedar a la izquierda del dron, o a su derecha si a la izquierda no cabe.
+        readonly property point d: marcaDron.sitio
+        readonly property bool pisado: marcaDron.visible && d.x + 32 > xEsquina && d.x - 32 < xEsquina + width
+                                       && d.y + 32 > y && d.y - 32 < y + height
+        x: !pisado ? xEsquina
+                   : d.x - 32 - width >= 8 ? d.x - 32 - width : Math.min(d.x + 32, raiz.width - width - 8)
         y: Math.max(26, Math.min(raiz.rotuloDentro ? esquina.y + 8 : esquina.y - 34, raiz.height - height - 8))
         width: rotulo.width + 12
         height: 26
@@ -253,12 +269,15 @@ Rectangle {
         Rectangle {
             // A la izquierda del dron, o a la derecha si no cabe. Con fondo, como los demás rótulos del mapa,
             // para que se lea encima de la ruta, de un waypoint o de la geovalla.
-            // Si así tapa el rótulo de la geovalla, prueba los otros lados del dron (fallo 11).
+            // Si así tapa el rótulo de la geovalla o un waypoint, prueba los otros lados del dron (fallo 11).
             id: rotuloDron
             objectName: "rotuloDron"
-            readonly property point sitio: raiz.sitioRotulo(width, height, marcaDron.sitio, nombreGeovalla.visible,
-                                                            Qt.rect(nombreGeovalla.x, nombreGeovalla.y,
-                                                                    nombreGeovalla.width, nombreGeovalla.height))
+            readonly property point sitio: raiz.sitioRotulo(width, height, marcaDron.sitio,
+                                                            nombreGeovalla.visible
+                                                                ? Qt.rect(nombreGeovalla.x, nombreGeovalla.y,
+                                                                          nombreGeovalla.width, nombreGeovalla.height)
+                                                                : null,
+                                                            raiz.marcasRuta)
             visible: suRotulo.text !== ""
             x: sitio.x - marcaDron.sitio.x
             y: sitio.y - marcaDron.sitio.y

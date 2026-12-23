@@ -1415,6 +1415,88 @@ private slots:
         QCOMPARE(e.tablero.trayectoria().size(), t.size());  // en tierra no se añade nada más
     }
 
+    // ── Fallos de la ronda 4 del probador ─────────────────
+
+    void conAlm06ElEnlaceRecuperadoNoMandaElDron()           // fallo 49 (D12, D35)
+    {
+        Banco b;
+        Estacion &e = *b.e;
+        b.despegar(60);
+        QVERIFY(e.simulacion.pulsar("geovalla"));
+        QVERIFY(b.hasta([&] { return e.alarmas.fueraDeZona(); }, 60));
+        b.pasar(2);                                          // ALM-06 sin reconocer, dron en hover fuera
+        const QPointF antes(e.vuelo.latitud(), e.vuelo.longitud());
+        QVERIFY(e.simulacion.pulsar("enlace"));
+        b.pasar(8);                                          // menos de 10 s: no vuelve solo
+        QCOMPARE(e.alarmas.principal()["codigo"].toString(), e.asistente.codigo());
+        QVERIFY(e.simulacion.pulsar("normal"));              // vuelve el enlace y se cierra ALM-03
+        b.pasar(5);
+        QCOMPARE(b.alarmas(), QStringList{"ALM-06"});
+        // La banda y el panel enseñan la misma: ALM-06, no el paso 3 de la ALM-03 ya cerrada.
+        QCOMPARE(e.asistente.codigo(), "ALM-06");
+        QCOMPARE(e.alarmas.principal()["codigo"].toString(), "ALM-06");
+        QCOMPARE(e.asistente.tipo(), "reconocer");
+        QCOMPARE(e.asistente.opciones()->cuenta(), 0);
+        QVERIFY(!e.asistente.elegir("manual"));              // «Continuar el vuelo» ya no está
+        QCOMPARE(e.simulacion.texto(), "Simulando: fuera de la geovalla");
+        b.pasar(10);                                         // nadie elige: sigue parado fuera, con la alarma
+        QCOMPARE(e.vuelo.estado(), EstadoDron::Hover);
+        QVERIFY(QLineF(antes, QPointF(e.vuelo.latitud(), e.vuelo.longitud())).length() < 1e-6);
+        QVERIFY(e.alarmas.activa("ALM-06") && !e.alarmas.reconocida("ALM-06"));
+        // El piloto reconoce y elige una de las cuatro salidas de ALM-06.
+        QVERIFY(e.asistente.reconocer());
+        QStringList salidas;
+        for (const auto &o : e.asistente.opciones()->filas())
+            salidas << o["opcion"].toString();
+        QCOMPARE(salidas, QStringList({"ruta", "casa", "aqui", "manual"}));
+        QVERIFY(e.asistente.elegir("manual") && e.asistente.confirmarOpcion() && e.asistente.confirmar());
+        QVERIFY(b.hasta([&] { return !e.alarmas.activa("ALM-06"); }, 30));
+        QVERIFY(e.vuelo.dentroDeZona());
+    }
+
+    void sinElegirSalidaAlm06NoSeCierra()                    // fallo 49: ninguna otra orden saca al dron
+    {
+        Banco b;
+        Estacion &e = *b.e;
+        b.despegar(60);
+        QVERIFY(e.simulacion.pulsar("geovalla"));
+        QVERIFY(b.hasta([&] { return e.alarmas.fueraDeZona(); }, 60));
+        b.pasar(1);
+        QVERIFY(!e.vuelo.pulsarHover());                     // «Salir de hover» deshabilitado con la alarma
+        QVERIFY(e.asistente.mandoCasa());                    // el mando lleva al paso 3 de ALM-06…
+        QVERIFY(e.alarmas.reconocida("ALM-06"));             // …y quien manda el dron ya ha visto la alarma
+        QCOMPARE(e.asistente.codigo(), "ALM-06");
+        QCOMPARE(e.vuelo.estado(), EstadoDron::Hover);       // hasta confirmar no se mueve
+        e.asistente.volver();
+        b.pasar(5);
+        QCOMPARE(e.vuelo.estado(), EstadoDron::Hover);
+        QVERIFY(e.alarmas.activa("ALM-06"));
+    }
+
+    void elBotonSigueFueraMientrasDuraLaAlarma()             // fallo 13 (F07-06d)
+    {
+        Banco b;
+        Estacion &e = *b.e;
+        b.despegar(60);
+        QVERIFY(e.simulacion.pulsar("geovalla"));
+        QVERIFY(b.hasta([&] { return e.alarmas.fueraDeZona(); }, 60));
+        b.pasar(1);
+        QVERIFY(e.asistente.reconocer() && e.asistente.elegir("ruta") && e.asistente.confirmarOpcion()
+                && e.asistente.confirmar());
+        // El botón, la geovalla en rojo y el dron fuera cambian a la vez: ni una décima antes ni después.
+        int fuera = 0;
+        for (int i = 0; i < 300 && e.vuelo.estado() != EstadoDron::EnVuelo; ++i) {
+            b.pasar(0.1);
+            const bool simulando = e.simulacion.texto() == "Simulando: fuera de la geovalla";
+            QCOMPARE(simulando, e.alarmas.fueraDeZona());
+            QCOMPARE(e.alarmas.fueraDeZona(), !e.vuelo.dentroDeZona());
+            fuera += simulando;
+        }
+        QVERIFY(fuera > 0);
+        QCOMPARE(e.simulacion.texto(), "Simular situación");
+        QCOMPARE(b.alarmas(), QStringList());
+    }
+
     // ── Fallos de la ronda 2 del probador ─────────────────
 
     void elEspacioNoCambiaYElAvanceCuadra()                  // fallo 21

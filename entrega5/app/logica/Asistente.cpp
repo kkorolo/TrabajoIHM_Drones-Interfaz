@@ -27,8 +27,21 @@ void Asistente::revisar()
             m_atendidas.remove(codigo);
     }
 
+    const QStringList altas = m_alarmas.altas();
+    // Otra alta activa que todavía no se ha decidido. Si la hay, al volver el enlace manda ella (fallo 49).
+    QString otraAlta;
+    for (const QString &codigo : altas) {
+        if (codigo != "ALM-03" && !m_atendidas.contains(codigo) && otraAlta.isEmpty())
+            otraAlta = codigo;
+    }
+
     if (abierto() && !m_alarmas.activa(m_codigo)) {
-        if (m_codigo == "ALM-03" && !m_recuperado) {
+        if (m_codigo == "ALM-03" && !otraAlta.isEmpty()) {
+            // Enlace recuperado con ALM-06 (u otra alta) activa: el panel no enseña el paso 3 de una alarma ya
+            // cerrada. Enseña la que sigue, como la banda (D35), y el piloto elige su salida (D12).
+            // Así «Continuar el vuelo» no saca al dron del hover fuera de la zona.
+            cerrar();
+        } else if (m_codigo == "ALM-03" && !m_recuperado) {
             m_recuperado = true;             // paso 3: elegir qué hacer con el enlace recuperado
             m_paso = 3;
         } else if (!m_maniobra && !m_recuperado) {
@@ -44,7 +57,6 @@ void Asistente::revisar()
 
     // Sin enlace no se puede mandar nada, así que ALM-03 pasa por delante de las demás.
     // Durante una maniobra ya decidida, una alarma alta nueva también se atiende.
-    const QStringList altas = m_alarmas.altas();
     // Si ALM-03 ya está reconocida y salta o queda otra alta sin reconocer, se enseña un momento para reconocerla (D26).
     // Al reconocerla vuelve ALM-03. Si no, sonaría sin poder pararla.
     const bool otraPrimero = !altas.isEmpty() && altas.contains("ALM-03") && m_alarmas.reconocida("ALM-03")

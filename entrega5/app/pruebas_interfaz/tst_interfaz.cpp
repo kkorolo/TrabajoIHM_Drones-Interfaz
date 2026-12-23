@@ -568,6 +568,56 @@ private slots:
         p.captura("F07-06a-rotulos");
     }
 
+    // ── Fallos de la ronda 4 del probador ─────────────────
+
+    void elDronNoPisaElRotuloRojo()                          // fallo 11, F07-06a
+    {
+        Programa p;
+        p.piloto();
+        p.despegar(60);
+        QVERIFY(p.pulsar("simular") && p.pulsar("situacion_geovalla"));
+        QVERIFY(p.hasta([&] { return p.e->alarmas.fueraDeZona(); }, 60));
+        for (int i = 0; i < 20; ++i) {                       // parado fuera, en hover
+            p.pasar(0.5);
+            QQuickItem *dron = p.buscar("dron"), *geovalla = p.buscar("rotuloGeovalla");
+            QVERIFY(dron && geovalla);
+            const QPointF centro = dron->mapToScene({0, 0});
+            const QRectF icono(centro.x() - 20, centro.y() - 20, 40, 40);
+            QVERIFY2(!icono.intersects(Programa::enVentana(geovalla)), "el icono del dron pisa «Fuera de la zona permitida»");
+            QVERIFY(!Programa::enVentana(p.buscar("rotuloDron")).intersects(Programa::enVentana(geovalla)));
+        }
+        QVERIFY(p.seLee("Fuera de la zona permitida"));
+        p.captura("F07-06a-icono");
+    }
+
+    void elRotuloDelDronNoTapaUnWaypoint()                   // fallo 11, F07-03a
+    {
+        Programa p;
+        p.piloto();
+        p.despegar(40);
+        auto mirar = [&](const char *cuando) {
+            QQuickItem *rotulo = p.buscar("rotuloDron");
+            QVERIFY(rotulo);
+            for (int n = 1; n <= p.e->vuelo.totalWaypoints(); ++n) {
+                QQuickItem *wp = p.buscar("waypoint_" + QString::number(n));
+                QVERIFY(wp);
+                QVERIFY2(!Programa::enVentana(rotulo).intersects(Programa::enVentana(wp)),
+                         qPrintable(QString("%1: el rótulo del dron tapa el waypoint %2").arg(cuando).arg(n)));
+            }
+        };
+        for (int i = 0; i < 120; ++i) {                      // vuelo normal por la mitad de la ruta: «DRN-01»
+            mirar("en vuelo");
+            p.pasar(0.5);
+        }
+        QVERIFY(p.pulsar("simular") && p.pulsar("situacion_enlace"));
+        p.pasar(3);
+        p.captura("F07-03a-rotulo");
+        for (int i = 0; i < 12; ++i) {                       // «DRN-01 · hace 3 s» y siguientes
+            mirar("sin enlace");
+            p.pasar(0.5);
+        }
+    }
+
     void conUnaAlarmaNoQuedaLaLista()                        // fallo 46
     {
         Programa p;

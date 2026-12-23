@@ -150,9 +150,13 @@ void Alarmas::revisar(double segundos)
             m_activas[posicion].sinCondicion += segundos;
             const bool sustituida = (ficha.codigo == "ALM-02" && activa("ALM-01"))
                                     || (ficha.codigo == "ALM-07" && activa("ALM-06"));
-            // De vuelta en la ruta, ALM-07 se cierra en el momento de llegar. ALM-06 ya se habrá cerrado antes, al entrar.
-            const bool enLaRuta = (ficha.codigo == "ALM-07" || ficha.codigo == "ALM-06") && haLlegado;
-            if (sustituida || enLaRuta || m_activas[posicion].sinCondicion >= Umbrales::SEGUNDOS_PARA_RESOLVER) {
+            // De vuelta en la ruta, ALM-07 se cierra en el momento de llegar (D13).
+            const bool enLaRuta = ficha.codigo == "ALM-07" && haLlegado;
+            // ALM-06 se cierra en el momento de entrar en la zona, como dice el panel. Así la geovalla roja,
+            // la alarma y el botón «Simulando: fuera de la geovalla» cambian a la vez (fallo 13).
+            const bool alEntrar = ficha.codigo == "ALM-06";
+            if (sustituida || enLaRuta || alEntrar
+                || m_activas[posicion].sinCondicion >= Umbrales::SEGUNDOS_PARA_RESOLVER) {
                 cerrar(posicion);
                 cambios = true;
             }
