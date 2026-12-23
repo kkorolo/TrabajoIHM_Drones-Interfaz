@@ -3,6 +3,7 @@
 //            --datos <carpeta>  usa otra carpeta de datos (para probar sin tocar la de siempre)
 #include "Estacion.h"
 #include "FuenteDronDemo.h"
+#include "Sonido.h"
 
 #include <QCommandLineParser>
 #include <QGuiApplication>
@@ -37,6 +38,7 @@ int main(int argc, char *argv[])
         return 1;
     }
     estacion->registrarEnQml();
+    Sonido sonido(estacion->alarmas);
 
     QQmlApplicationEngine motor;
     motor.load(QUrl("qrc:/Main.qml"));

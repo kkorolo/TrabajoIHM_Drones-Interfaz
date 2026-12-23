@@ -63,7 +63,7 @@ Estado y decisiones: `entrega5/coordinacion.md`. Fecha límite: hoy, 2026-12-23,
 
 Siguiente, por este orden:
 - [ ] Terminar las correcciones de los fallos 1 a 17 (`entrega5/revision/fallos.md`). La lógica está empezada y sin comprobar. Faltan las pantallas.
-- [ ] Sonido de las alarmas (D28).
+- [x] Sonido de las alarmas (D28) (Luisa, 2026-12-23). Falta oírlo en un ordenador con altavoces e instalar Qt Multimedia donde no esté.
 - [ ] F15a: punto suelto y hallazgos que faltan en el mapa pequeño. F14: quitar la línea de vuelta a casa. F08: «—» en lo que no es alarma. Mirar si ya está hecho.
 - [ ] Probar otra vez las partes 1 a 3.
 - [ ] Probar las partes 4 a 7 (misiones, mapas offline, prevuelo, inspectora, hallazgos, informe e históricos). Se empezó, pero no hay resultados.

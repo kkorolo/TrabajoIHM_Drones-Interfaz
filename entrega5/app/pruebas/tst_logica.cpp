@@ -5,6 +5,7 @@
 #include "Formato.h"
 #include "FuenteDronDemo.h"
 #include "Imagenes.h"
+#include "Sonido.h"
 
 #include <QImage>
 #include <QJsonArray>
@@ -1017,6 +1018,29 @@ private slots:
         QCOMPARE(e.alarmas.principal()["codigo"].toString(), "ALM-06");
         QCOMPARE(e.alarmas.sonido(), "");
         QCOMPARE(e.asistente.codigo(), "ALM-03");
+    }
+
+    void elSonidoSigueALasAlarmas()                          // D28
+    {
+        Banco b;
+        Estacion &e = *b.e;
+        Sonido sonido(e.alarmas);
+        b.despegar(60);
+        QCOMPARE(sonido.sonando(), "");                      // sin alarmas, silencio
+
+        b.dron.provocar(Fallo::Viento, true);
+        QVERIFY(b.hasta([&] { return e.alarmas.activa("ALM-05"); }, 60));
+        QCOMPARE(sonido.sonando(), "media");
+        b.dron.provocar(Fallo::Enlace, true);                // salta otra más grave: manda la alta
+        QVERIFY(b.hasta([&] { return e.alarmas.activa("ALM-03"); }, 60));
+        QCOMPARE(sonido.sonando(), "alta");
+
+        QVERIFY(e.asistente.reconocer());                    // calla la alta y queda la media
+        QCOMPARE(sonido.sonando(), "media");
+        QVERIFY(e.alarmas.reconocer("ALM-05"));
+        QCOMPARE(sonido.sonando(), "");
+        QVERIFY(e.alarmas.activa("ALM-03"));                 // reconocer no es resolver: siguen a la vista
+        QVERIFY(e.alarmas.activa("ALM-05"));
     }
 
     void dosAltasSinReconocerSePuedenCallar()

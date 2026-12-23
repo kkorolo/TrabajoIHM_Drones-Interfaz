@@ -3,7 +3,7 @@
 Toda la lógica está en C++ (`logica/`). El QML solo enseña datos y manda órdenes. La ventana está en `Main.qml` y las pantallas en `qml/`. Los colores salen solo de `qml/Paleta.qml`.
 
 ## Compilar, ejecutar y probar
-Hace falta Qt 6 con los módulos Quick y Sql. No se usa nada fuera de Qt. Probado con Qt 6.12.0 en macOS.
+Hace falta Qt 6 con los módulos Quick y Sql. Para que suenen las alarmas hace falta también Qt Multimedia, que se instala con MaintenanceTool. Sin él, el programa compila y funciona, pero sin sonido. No se usa nada fuera de Qt. Probado con Qt 6.12.0 en macOS.
 
 En Qt Creator se abre `EstacionTierra.pro`, `pruebas/pruebas.pro` o `pruebas_interfaz/pruebas_interfaz.pro` y se pulsa Ejecutar. En el terminal, desde esta carpeta:
 
@@ -98,7 +98,8 @@ Las que tienen nombre en QML se usan con `import Estacion 1.0`. Las órdenes dev
 | `Planificador` | Ruta, geovalla, puntos de emergencia, plantillas y archivos | `waypoints`, `geovalla`, `puntosEmergencia`, `plantillas`, `longitud`, `duracion`, `consumo`, `tramosFuera`, `falta`, `imagenMapa`. Poner, mover y borrar cada cosa, `nuevaRuta`, `cargarRuta`, `guardar`, `guardarPlantilla`, `crearMision`, `importar`, `exportar`, `ponerImagen` |
 | `Prevuelo` | Cinco comprobaciones e inicio confirmado | `comprobaciones`, `fallidas`, `puedeIniciar`, `bateriaAlVolver`, `resumen`. `comprobar`, `pedirInicio`, `confirmarInicio`, `cancelar` |
 | `Vuelo` | Datos del dron, margen para volver, mandos y trayectoria. Separa la orden enviada del estado confirmado | Telemetría, `modo`, `estado`, `margen`, `mandoHover`, `mandoCasa`, `mandoAterrizar`, `mandoRuta`, `trayectoria`. `pulsarHover`, `volverACasa`, `volverALaRuta`, `pedirAterrizaje`, `confirmarOrden`, `cancelarOrden`, `cambiarCamara`, `terminar` |
-| `Alarmas` | Detecta ALM-01 a ALM-08, las ordena por prioridad y las cierra | `lista`, `principal`, `cuenta`, `otras`, `sonar`, `fueraDeZona`, `fueraDeRuta`. `reconocer` |
+| `Alarmas` | Detecta ALM-01 a ALM-08, las ordena por prioridad y las cierra | `lista`, `principal`, `cuenta`, `otras`, `sonido`, `fueraDeZona`, `fueraDeRuta`. `reconocer` |
+| `Sonido` | Hace sonar lo que dice `Alarmas::sonido()` hasta «Reconocer». Los tonos son propios (`sonidos/generar.py`) | Nada. Se crea en `main.cpp` |
 | `Asistente` | Pasos de las alarmas altas, con la viabilidad de cada salida | `abierto`, `paso`, `titulo`, `lineas`, `opciones`, `elegida`, `puedeConfirmar`. `reconocer`, `elegir`, `confirmarOpcion`, `confirmar`, `volver`, `abortar` |
 | `Simulacion` | Menú de la demostración. Solo provoca el fallo, no la alarma | `encendida`, `situaciones`. `pulsar`, `todoNormal` |
 | `Hallazgos` | Mapa de la revisión, fotos, prioridad y comentario | `lista`, `totales`, `elegido`, `rutaVolada`, `nuevo`. `abrir`, `filtrar`, `elegir`, `cambiarPrioridad`, `guardarComentario`, `importarFoto`, `elegirFotoNueva`, `ponerPosicionNueva`, `guardarNuevo` |

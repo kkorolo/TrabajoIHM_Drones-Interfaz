@@ -199,3 +199,10 @@ Kyrylo preguntó si se habían aplicado las leyes de la Gestalt y el resto de la
 - Kyrylo: el simulador del profesor no existe. Se sigue con el dron de demostración propio. Las cuatro preguntas abiertas de E5 las decide Isaac.
 - Isaac continúa el trabajo con los agentes. Prompt: `traspaso/2026-12-23_para_isaac.md`.
 - Asistente: Claude Code (Kyrylo). Paleta, plugin de Figma y especificación, código C++ y QML, pruebas y documentación.
+
+## 2026-12-23 · Luisa · Sonido de las alarmas (D28)
+- Las alarmas suenan hasta «Reconocer». Alta: tres pitidos agudos cada segundo. Media: dos notas más graves cada dos segundos y medio. Con varias suena solo la más grave. La inspectora no oye nada (E3).
+- Las bajas no suenan. Es la respuesta provisional de Kyrylo, `[Por confirmar]` por Isaac.
+- Clase nueva `Sonido` en C++, con QSoundEffect. No cambian el diseño, el QML ni la detección de las alarmas. Los dos WAV son propios (`entrega5/app/sonidos/generar.py`).
+- Hace falta Qt Multimedia. Sin ese módulo el programa compila igual, pero no suena.
+- Probado con Qt 6.12.1 en Linux, sin altavoces: el audio de salida se grabó y se comprobó que cambia con cada alarma y con «Reconocer». Pasan las 99 pruebas de lógica (una nueva) y 10 de las 11 de interfaz. La otra, `historicoYRegistroDelPiloto`, ya fallaba antes en Linux: busca la carpeta `registros` y el programa la llama `Registros`.

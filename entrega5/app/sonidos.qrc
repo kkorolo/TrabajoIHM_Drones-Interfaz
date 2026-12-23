@@ -1,0 +1,8 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <!-- Sonidos de las alarmas. Son propios: los crea sonidos/generar.py. -->
+    <qresource prefix="/">
+        <file>sonidos/alta.wav</file>
+        <file>sonidos/media.wav</file>
+    </qresource>
+</RCC>
