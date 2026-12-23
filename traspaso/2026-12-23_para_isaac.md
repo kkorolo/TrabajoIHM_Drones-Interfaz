@@ -28,13 +28,14 @@ Los agentes empiezan sin contexto. En cada encargo di qué archivos leer, qué h
 
 Para ver un marco del diseño sin abrir Figma: `entrega5/plugin_figma/simulador/README.md`. No ejecutes el plugin en Figma ni cambies la página.
 
-**4. Dudas que siguen abiertas**
-Trabaja con estas respuestas provisionales y déjalas como `[Por confirmar]`:
+**4. Preguntas para mí**
+Kyrylo deja estas decisiones en mis manos. Hazme las cuatro primeras juntas al empezar y sigue trabajando sin esperar. Si no contesto, usa la respuesta provisional y déjala como `[Por confirmar]`:
 - Orden de la telemetría: Batería, Enlace, Misión y Modo.
 - Al acabar la ruta, el dron espera al piloto.
 - Las alarmas de prioridad baja no suenan.
+- «Añadir imagen del mapa»: por ahora sin foto aérea de ejemplo. La opción es una foto del PNOA (IGN), citando la fuente.
 - Los botones que faltan en el diseño (borrar la firma, la geovalla o un punto, crear un sector) no se programan todavía.
-- El simulador del profesor no está en el repositorio. No lo inventes. Si yo lo tengo, te lo daré.
+- Simulador del profesor: Kyrylo dice que no existe. El programa se queda con el dron de demostración propio (`FuenteDronDemo`). No lo presentes como el simulador del profesor.
 
 **5. Reglas**
 - La lógica va en C++. El QML solo es interfaz. Nada en el programa que no esté en el diseño.

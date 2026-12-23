@@ -59,7 +59,7 @@
 - [ ] (para E5) Instalar Qt Location y Qt Positioning con MaintenanceTool.
 
 ## Entrega 5. Aplicación (30 %) — en curso
-Estado y decisiones: `entrega5/coordinacion.md`. Fecha límite: `[Por confirmar]`.
+Estado y decisiones: `entrega5/coordinacion.md`. Fecha límite: hoy, 2026-12-23, según Kyrylo, que dice que no es importante.
 
 Siguiente, por este orden:
 - [ ] Terminar las correcciones de los fallos 1 a 17 (`entrega5/revision/fallos.md`). La lógica está empezada y sin comprobar. Faltan las pantallas.
@@ -70,7 +70,7 @@ Siguiente, por este orden:
 - [ ] Prueba completa de todo el programa, también con ratón y teclado y con los diálogos de archivos del sistema.
 - [ ] Figma: poner el orden de la telemetría como en E4 (D25), si Kyrylo está de acuerdo.
 - [ ] Diseño que falta: borrar la firma, borrar la geovalla o un punto de emergencia, crear un sector y avisar de un comentario sin guardar.
-- [ ] Conectar el simulador del profesor (no se modifica). **Bloqueado: no está en el repositorio.**
+- [ ] Simulador: Kyrylo dice que el del profesor no existe (2026-12-23). Se usa el dron de demostración propio. Explicarlo en la memoria, porque el enunciado habla de un simulador.
 - [ ] Fuente de los mapas offline. Ahora se guarda un terreno de ejemplo. `[Por confirmar]`
 - [ ] Umbrales de `entrega5/app/logica/Umbrales.h`. `[Por confirmar]`
 - [ ] Manual de usuario breve.
@@ -78,7 +78,7 @@ Siguiente, por este orden:
 - [ ] Apartado «Cambios respecto a entregas anteriores» y declaración de uso de IA.
 - [ ] Etiqueta git `entrega5`.
 
-Preguntas para Kyrylo:
+Preguntas para Isaac (Kyrylo se las deja, 2026-12-23):
 - [ ] ¿Vale el orden Batería, Enlace, Misión y Modo?
 - [ ] Al acabar la ruta, ¿el dron espera al piloto (ahora) o vuelve solo?
 - [ ] ¿Las alarmas bajas suenan? Ahora se propone que no.

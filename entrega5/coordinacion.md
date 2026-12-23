@@ -84,7 +84,7 @@ Quién crea qué (E3): el piloto planifica e inicia misiones. La inspectora crea
 | Lógica y base de datos en C++, con pruebas | Hecha. Corrigiendo fallos |
 | Pantallas en QML | Primera versión de todas hecha (2026-12-23) |
 | Prueba de las pantallas contra el diseño | Ronda 1 hecha (partes 1 a 3) |
-| Conexión con el simulador del profesor | Bloqueada. El simulador no está en el repositorio |
+| Conexión con el simulador del profesor | No se hace. Kyrylo dice que no existe (2026-12-23). Se usa el dron de demostración propio |
 
 ## Partes de la interfaz
 Cada parte: el desarrollador la termina → el probador prueba solo esa parte → correcciones. Al final, prueba completa de todo el programa.
