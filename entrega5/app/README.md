@@ -84,6 +84,8 @@ GUION=guion.txt CAPTURAS=/tmp/capturas QT_QPA_PLATFORM=offscreen ./tst_interfaz.
 | `nombres` | Escribe el nombre de todo lo que se ve |
 | `captura <nombre>` | Guarda la imagen en la carpeta `CAPTURAS` |
 
+Un botón que sale donde se acaba de pulsar otro no acepta la pulsación siguiente hasta que pasan 0,5 s de la estación (D27). En un guion el tiempo solo avanza con `pasar`: entre dos `pulsar` en el mismo sitio que no son un doble clic, se pone `pasar 1`.
+
 El programa devuelve cuántas órdenes han fallado, más los avisos del QML. `DATOS` pone la carpeta de datos. Sin ella se usa una temporal, que se borra al salir. Los diálogos de ficheros del sistema no se pueden pulsar desde el guion.
 
 ## Clases

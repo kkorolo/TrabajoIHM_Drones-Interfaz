@@ -76,7 +76,6 @@ private:
     QVariantList m_tonos;
     QString m_destino;                              // carpeta de esta descarga
     int m_hechas = 0;
-    qint64 m_bytes = 0;
 };
 
 #endif

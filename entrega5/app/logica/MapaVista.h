@@ -30,6 +30,8 @@ class MapaVista : public QQuickPaintedItem
     Q_PROPERTY(QVariantMap destino READ destino WRITE ponerDestino NOTIFY contenidoCambiado)   // línea a donde va
     Q_PROPERTY(QVariantMap imagen READ imagen WRITE ponerImagen NOTIFY contenidoCambiado)
     Q_PROPERTY(double margenArriba MEMBER m_margenArriba)            // sitio para los botones de arriba, en píxeles
+    // Puntos que se pintan en el QML (puntos de emergencia, hallazgos) y que también tienen que verse al encuadrar
+    Q_PROPERTY(QVariantList otros READ otros WRITE ponerOtros NOTIFY contenidoCambiado)
     Q_PROPERTY(QVariantMap centro READ centro WRITE ponerCentro NOTIFY contenidoCambiado)   // si no hay nada que enseñar
     Q_PROPERTY(QVariantList resaltados READ resaltados WRITE ponerResaltados NOTIFY contenidoCambiado)   // [[punto, punto], …]
     Q_PROPERTY(bool fuera READ fuera WRITE ponerFuera NOTIFY contenidoCambiado)       // ALM-06
@@ -69,6 +71,7 @@ public:
     QVariantMap destino() const { return m_destino; }
     QVariantMap imagen() const { return m_imagen; }
     QVariantMap centro() const { return m_centroInicial; }
+    QVariantList otros() const { return m_otros; }
     bool fuera() const { return m_fuera; }
     QVariant clave() const { return m_clave; }
     QVariantList tonos() const { return m_tonos; }
@@ -88,6 +91,7 @@ public:
     QVariantList resaltados() const { return m_resaltados; }
     void ponerResaltados(const QVariantList &v);
     void ponerCentro(const QVariantMap &v);
+    void ponerOtros(const QVariantList &v);
     void ponerFuera(bool v);
     void ponerClave(const QVariant &v);
     void ponerTonos(const QVariantList &v);
@@ -112,7 +116,7 @@ private:
     void seguirDron();
     QPolygonF linea(const QVariantList &puntos) const;
 
-    QVariantList m_ruta, m_geovalla, m_trayectoria, m_resaltados, m_tonos;
+    QVariantList m_ruta, m_geovalla, m_trayectoria, m_resaltados, m_tonos, m_otros;
     QVariantMap m_casa, m_dron, m_destino, m_imagen, m_centroInicial, m_colores;
     QVariant m_clave;
     QImage m_foto;                    // la imagen de la misión, ya leída

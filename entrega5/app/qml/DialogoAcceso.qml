@@ -6,16 +6,15 @@ import "."
 Dialogo {
     id: raiz
     property var inspeccion: ({})
-    property int usuarioId: Accesos.usuarios.cuenta > 0 ? Accesos.usuarios.fila(0).id : 0
     property bool revisado: false
     readonly property bool confirmando: Accesos.resumen.lineas !== undefined
-    readonly property string falta: Accesos.falta(usuarioId, fecha.texto, hora.texto)
+    readonly property string falta: Accesos.falta(Accesos.usuarioId, fecha.texto, hora.texto)
 
     titulo: "Dar acceso · " + (inspeccion?.nombre ?? "")
     alto: 560
     arriba: 268
     Component.onCompleted: {
-        Accesos.elegirRol("piloto")
+        Accesos.empezar()
         const propuesta = Accesos.propuesta()
         fecha.texto = propuesta.fecha
         hora.texto = propuesta.hora
@@ -30,6 +29,7 @@ Dialogo {
     }
     Item {
         visible: !raiz.confirmando
+        enabled: !raiz.confirmando           // sin él, la casilla oculta sigue con el foco y un segundo Intro confirmaría
         Campo {
             id: fecha
             objectName: "fechaAcceso"
@@ -37,6 +37,7 @@ Dialogo {
             width: 400
             nombre: "Caduca el"
             ayuda: "dd-mm-aaaa"
+            boton: seguir
             onTextoChanged: raiz.revisado = false
         }
         Campo {
@@ -45,6 +46,7 @@ Dialogo {
             x: 448; y: 328
             width: 280
             ayuda: "hh:mm"
+            boton: seguir
             onTextoChanged: raiz.revisado = false
         }
         Texto {
@@ -71,9 +73,9 @@ Dialogo {
             width: 696; height: 64
             tam: 22
             nombre: "Usuario"
-            opciones: Accesos.usuarios.columna("nombre")
-            actual: Accesos.usuarios.cuenta > 0 ? opciones[Accesos.usuarios.posicionDe(raiz.usuarioId)] ?? "" : ""
-            onElegido: (posicion) => raiz.usuarioId = Accesos.usuarios.fila(posicion).id
+            opciones: Accesos.nombres
+            actual: Accesos.usuario
+            onElegido: (posicion) => { raiz.revisado = false; Accesos.elegirUsuario(Accesos.usuarios.fila(posicion).id) }
         }
     }
     Item {
@@ -92,6 +94,7 @@ Dialogo {
         onPulsado: raiz.confirmando ? Accesos.cancelar() : raiz.cerrado()
     }
     Boton {
+        id: seguir
         objectName: "seguirAcceso"
         x: 528; y: 448
         width: 200; height: 64
@@ -101,7 +104,7 @@ Dialogo {
         onPulsado: {
             if (!raiz.confirmando) {
                 raiz.revisado = true
-                Accesos.preparar(raiz.inspeccion.id, raiz.usuarioId, fecha.texto, hora.texto)
+                Accesos.preparar(raiz.inspeccion.id, Accesos.usuarioId, fecha.texto, hora.texto)
             } else if (Accesos.confirmar()) {
                 const id = raiz.inspeccion.id
                 Navegacion.accesoDado(Accesos.concedido, id)

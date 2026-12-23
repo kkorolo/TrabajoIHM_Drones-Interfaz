@@ -59,7 +59,9 @@ Item {
         width: 1068; height: 824
         botones: false
         numeros: false
-        datos: ({ clave: Hallazgos.inspeccionId, ruta: Hallazgos.rutaVolada })
+        // Se encuadra otra vez al añadir un hallazgo: puede quedar lejos de la ruta (fallo 39).
+        datos: ({ clave: Hallazgos.inspeccionId + "·" + Hallazgos.lista.cuenta, ruta: Hallazgos.rutaVolada })
+        encuadrarTambien: Hallazgos.posiciones
         centro: Hallazgos.lista.cuenta > 0 ? Hallazgos.lista.fila(0) : {}
         onPulsado: (latitud, longitud) => { if (raiz.creando) Hallazgos.ponerPosicionNueva(latitud, longitud) }
 

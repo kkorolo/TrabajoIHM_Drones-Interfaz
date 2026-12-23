@@ -87,7 +87,10 @@ bool Prevuelo::evaluar(int misionId)
     if (mapa.isEmpty())
         arreglos << "descargue el mapa";
     m_fallidas = arreglos.size();
-    if (arreglos.isEmpty()) {
+    if (m_vuelo.enVuelo()) {
+        m_consejo = "«Iniciar misión» no está disponible. Ya hay un vuelo en curso: «" + m_vuelo.mision()
+                    + "». Termínelo antes de iniciar otro.";
+    } else if (arreglos.isEmpty()) {
         m_consejo = "El dron sale en modo MANUAL: lo pilota usted con la emisora.";
     } else if (m_fallidas == 1 && mapa.isEmpty()) {
         m_consejo = "«Iniciar misión» no está disponible hasta que descargue el mapa.";
@@ -113,6 +116,8 @@ void Prevuelo::revisar()
 
 QString Prevuelo::titulo() const
 {
+    if (m_vuelo.enVuelo())
+        return "Hay un vuelo en curso";
     return m_fallidas == 0 ? QString("Todo superado")
            : m_fallidas == 1 ? QString("Falta 1 comprobación") : QString("Faltan %1 comprobaciones").arg(m_fallidas);
 }
@@ -144,7 +149,7 @@ bool Prevuelo::confirmarInicio()
     // Entre los dos pasos ha podido cambiar algo: la batería, el enlace o el acceso.
     if (!evaluar(m_misionId))
         return false;
-    if (m_fallidas > 0) {
+    if (!puedeIniciar()) {
         m_registro.anotar("Prevuelo", "Media", "Inicio de misión rechazado por la comprobación prevuelo", "Rechazado", true);
         return fallo("«Iniciar misión» no está disponible.");
     }

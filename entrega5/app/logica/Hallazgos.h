@@ -16,6 +16,8 @@ class Hallazgos : public Gestor
     Q_PROPERTY(QVariantMap totales READ totales NOTIFY cambiado)     // {todas, Alta, Media, Baja}
     Q_PROPERTY(QVariantMap elegido READ elegido NOTIFY cambiado)     // vacío = «Elige un hallazgo en el mapa»
     Q_PROPERTY(QVariantList rutaVolada READ rutaVolada NOTIFY cambiado)
+    // Dónde está cada hallazgo. El mapa encuadra la ruta volada y todos ellos: todos se ven y se pulsan (fallo 39).
+    Q_PROPERTY(QVariantList posiciones READ posiciones NOTIFY cambiado)
     Q_PROPERTY(QVariantMap nuevo READ nuevo NOTIFY cambiado)         // hallazgo que se está creando
 
 public:
@@ -43,6 +45,7 @@ public:
     QVariantMap totales() const { return m_totales; }
     QVariantMap elegido() const;
     QVariantList rutaVolada() const { return m_rutaVolada; }
+    QVariantList posiciones() const { return m_posiciones; }
     QVariantMap nuevo() const { return m_nuevo; }
 
     // Filas de una inspección con todas sus fotos («fotos», la más nueva primero). También las usa el informe.
@@ -69,6 +72,7 @@ private:
     QString m_filtro;
     QVariantMap m_totales;
     QVariantList m_rutaVolada;
+    QVariantList m_posiciones;
     QVariantMap m_nuevo;
     ListaDatos m_lista;
 };

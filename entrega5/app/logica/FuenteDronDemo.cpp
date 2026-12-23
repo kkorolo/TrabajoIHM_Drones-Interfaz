@@ -188,15 +188,13 @@ void FuenteDronDemo::provocar(Fallo fallo, bool activo)
         m_fallos.insert(fallo);
         return;
     }
+    // Quitar la situación del menú no mueve el dron (D8, D12, fallos 13 y 40). Si se ha apartado de la zona o de la
+    // ruta, sigue allí hasta que el piloto lo trae: la situación acaba sola al volver (quitarCorregidos).
+    if ((fallo == Fallo::Geovalla || fallo == Fallo::Ruta) && volando())
+        return;
     m_fallos.remove(fallo);
     if (deBateria)
         m_bateria = m_bateriaAntes;
-    // Al quitar la salida, el dron vuelve volando a la ruta. No salta de un sitio a otro.
-    if ((fallo == Fallo::Geovalla || fallo == Fallo::Ruta)
-        && (m_estado == EstadoDron::EnVuelo || m_estado == EstadoDron::Hover)) {
-        m_destino = Geo::masCercanoEnRuta(m_posicion, camino());
-        m_estado = EstadoDron::VolviendoRuta;
-    }
     // Parado en hover no cambiaría de altitud: se le deja seguir.
     if (fallo == Fallo::Altitud && m_estado == EstadoDron::Hover)
         m_estado = EstadoDron::EnVuelo;

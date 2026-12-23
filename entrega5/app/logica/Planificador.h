@@ -102,7 +102,7 @@ public:
     QString contenido() const;
     QString imagenNombre() const { return m_imagenNombre; }
     bool hayRuta() const { return !m_ruta.waypoints.isEmpty(); }
-    QString nota() const { return m_nota; }
+    QString nota() const;
     QString resumen() const { return resumenDe(m_ruta); }
     QString geovallaTexto() const;
     QString emergenciaTexto() const;
@@ -127,6 +127,9 @@ private:
     DatosRuta m_antes;                      // la ruta antes de «Editar ruta»
     QString m_origen = "dibujar";
     QString m_archivo, m_cargada, m_imagenNombre, m_nota;
+    // «Ruta cargada: …» de cada misión, para que siga al volver a abrirla (F04-L, fallo 23).
+    // Solo mientras el programa está abierto: la base no guarda de dónde salió la ruta.
+    QHash<int, QString> m_notas;
     int m_clave = 0;
     Dron m_dron;
     bool m_abierto = false;

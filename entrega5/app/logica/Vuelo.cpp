@@ -234,7 +234,9 @@ void Vuelo::pasarTiempo(double segundos)
         }
     }
     m_desdeMuestra += segundos;
-    if (m_desdeMuestra >= Umbrales::SEGUNDOS_ENTRE_MUESTRAS && !aterrizado()) {
+    // En tierra ya no se guarda nada, salvo el primer punto tras recuperar el enlace: el tramo que no se vio
+    // llega hasta donde ha aterrizado y va en línea discontinua (fallo 41).
+    if (m_desdeMuestra >= Umbrales::SEGUNDOS_ENTRE_MUESTRAS && (!aterrizado() || m_hueco)) {
         m_desdeMuestra = 0;
         guardarMuestra();
     }

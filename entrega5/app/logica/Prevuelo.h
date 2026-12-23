@@ -33,7 +33,8 @@ public:
     QString consejo() const { return m_consejo; }
     ListaDatos *comprobaciones() { return &m_comprobaciones; }
     int fallidas() const { return m_fallidas; }
-    bool puedeIniciar() const { return m_misionId > 0 && m_fallidas == 0; }
+    // Con un vuelo en curso no se inicia otro, aunque se superen las cinco comprobaciones (fallo 28, D9).
+    bool puedeIniciar() const { return m_misionId > 0 && m_fallidas == 0 && !m_vuelo.enVuelo(); }
     double bateriaAlVolver() const { return m_bateriaAlVolver; }
     QVariantMap resumen() const { return m_resumen; }
 

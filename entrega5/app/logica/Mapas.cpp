@@ -96,9 +96,10 @@ QString Mapas::tamano() const
     return Formato::numero(ancho / 1000, 1) + " × " + Formato::numero(alto / 1000, 1) + " km";
 }
 
+// Lo que se calcula antes de descargar. No cambia durante la descarga ni al terminar (F05-D, F05-T, fallo 21).
 QString Mapas::espacio() const
 {
-    return m_estado == "terminada" ? bytes(m_bytes) : bytes(contar() * BYTES_TESELA);
+    return bytes(contar() * BYTES_TESELA);
 }
 
 QString Mapas::libre() const
@@ -130,9 +131,11 @@ QString Mapas::guardado() const
     return "Guardado el " + QDate::currentDate().toString("dd-MM-yyyy") + ". Se puede volar sin Internet";
 }
 
+// La barra, el porcentaje y este texto salen de la misma parte hecha: dicen lo mismo (fallo 21).
 QString Mapas::avance() const
 {
-    return bytes(m_bytes) + " de " + bytes(m_teselas.size() * BYTES_TESELA);
+    const double total = m_teselas.size() * BYTES_TESELA;
+    return bytes(total * parte()) + " de " + bytes(total);
 }
 
 // ── Descarga ──────────────────────────────────────────────
@@ -170,7 +173,6 @@ bool Mapas::descargar(const QVariantList &tonos)
     m_tonos = tonos;
     m_teselas = listar();
     m_hechas = 0;
-    m_bytes = 0;
     m_estado = "descargando";
     borrarError();
     // Unas pocas teselas cada vez: así la pantalla no se queda parada.
@@ -195,7 +197,6 @@ bool Mapas::guardarTesela(const Tesela &t)
     QFile archivo(QString("%1/%2_%3_%4.png").arg(m_destino).arg(t.z).arg(t.x).arg(t.y));
     if (!archivo.open(QIODevice::WriteOnly) || archivo.write(datos) != datos.size())
         return false;
-    m_bytes += datos.size();
     return true;
 }
 

@@ -11,11 +11,12 @@ Item {
     property bool listaAbierta: false        // «Ver N alarmas»
     property bool simulacionAbierta: false
 
-    // Sin alarmas, la lista se cierra sola y vuelve el vídeo (fallo 6).
+    // La lista es para dos alarmas o más («Ver N alarmas»). Si queda una o ninguna, se cierra sola y vuelve
+    // el vídeo (fallos 6 y 46). Con una sola, se ve y se reconoce en la banda: un solo «Reconocer».
     Connections {
         target: Alarmas
         function onCambiado() {
-            if (Alarmas.cuenta === 0)
+            if (Alarmas.cuenta < 2)
                 raiz.listaAbierta = false
         }
     }

@@ -49,6 +49,7 @@
         <file>qml/SelectorPrioridad.qml</file>
         <file>qml/Telemetria.qml</file>
         <file>qml/Texto.qml</file>
+        <file>qml/Toque.qml</file>
         <file>qml/Vacio.qml</file>
         <file>qml/Video.qml</file>
         <file>qml/qmldir</file>

@@ -41,6 +41,7 @@ Simulacion::Simulacion(BaseDatos &db, Sesion &sesion, Registro &registro, Vuelo 
     });
     connect(&m_vuelo, &Vuelo::terminado, this, [this] {
         quitarFallos();
+        m_elegida.clear();
         actualizar();
     });
     actualizar();
@@ -57,6 +58,13 @@ void Simulacion::quitarFallos()
 QString Simulacion::actual() const
 {
     const auto activos = m_fuente.fallosActivos();
+    // La que se ha pedido, mientras siga. Si no, la que quede: el dron puede seguir fuera de la zona aunque se haya
+    // pedido otra, porque el menú no lo mueve (fallos 13 y 40).
+    for (const Situacion &s : tabla()) {
+        if (s.codigo == m_elegida && !s.fallos.isEmpty()
+            && std::all_of(s.fallos.begin(), s.fallos.end(), [&](Fallo f) { return activos.contains(f); }))
+            return s.codigo;
+    }
     QString codigo = "normal";
     for (const Situacion &s : tabla()) {
         const bool todos = std::all_of(s.fallos.begin(), s.fallos.end(), [&](Fallo f) { return activos.contains(f); });
@@ -123,6 +131,7 @@ bool Simulacion::pulsar(const QString &codigo)
         m_registro.anotar("Simulación", "Información",
                           (provocar ? "Fallo provocado en la demostración: " : "Fallo de la demostración quitado: ") + s.nombre);
         quitarFallos();                 // solo hay una situación a la vez
+        m_elegida = provocar ? s.codigo : QString();
         if (provocar) {
             for (Fallo f : s.fallos)
                 m_fuente.provocar(f, true);
@@ -138,6 +147,7 @@ bool Simulacion::todoNormal()
     if (!m_encendida)
         return fallo("El modo de demostración está apagado.");
     quitarFallos();
+    m_elegida.clear();
     m_registro.anotar("Simulación", "Información", "Demostración: todo normal");
     actualizar();
     return true;

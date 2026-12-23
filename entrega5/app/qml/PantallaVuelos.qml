@@ -4,6 +4,8 @@ import Estacion 1.0
 import "."
 
 Item {
+    Component.onCompleted: if (tabla.hayElegida) tabla.forceActiveFocus()      // Intro abre la fila elegida
+
     Texto { x: 32; y: 184; tam: 32; fuerte: true; text: "Histórico de vuelos" }
     AvisoError { x: 640; y: 190; width: 860; texto: Navegacion.error }
     Texto { x: 1532; y: 264; text: "Dron" }
@@ -16,6 +18,7 @@ Item {
         onElegido: (posicion) => Historicos.filtrarVuelos(posicion > 0 ? Misiones.drones.fila(posicion - 1).id : 0)
     }
     Lista {
+        id: tabla
         y: 328
         alto: 720
         elegida: Navegacion.elegida

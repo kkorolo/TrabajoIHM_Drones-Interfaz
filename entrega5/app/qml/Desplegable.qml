@@ -18,6 +18,12 @@ Item {
     z: abierto ? 100 : 0                     // la lista se ve por encima de lo demás
     onEnabledChanged: abierto = false
     onVisibleChanged: abierto = false
+    // Abierto, tiene el foco: Escape cierra solo la lista, no el diálogo ni la pantalla (fallo 34).
+    onAbiertoChanged: if (abierto) forceActiveFocus()
+    Keys.onEscapePressed: (tecla) => {
+        tecla.accepted = abierto
+        abierto = false
+    }
 
     // Pulsar fuera la cierra
     MouseArea {

@@ -40,6 +40,7 @@ private:
     const bool m_encendida;
     ListaDatos m_situaciones;
     QList<Fallo> m_fallosVistos;
+    QString m_elegida;                // la última que se ha pedido en el menú
     QString m_texto = "Simular situación";
 };
 

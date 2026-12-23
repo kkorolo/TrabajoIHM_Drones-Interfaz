@@ -70,6 +70,7 @@ void Estacion::pasarTiempo(double segundos)
 {
     vuelo.pasarTiempo(segundos);
     tablero.pasarTiempo(segundos);
+    navegacion.pasarTiempo(segundos);
     m_desdeCaducidad += segundos;
     if (m_desdeCaducidad >= 1) {
         m_desdeCaducidad = 0;

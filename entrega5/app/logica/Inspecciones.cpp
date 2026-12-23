@@ -119,20 +119,33 @@ bool Inspecciones::validar(int id, const QString &nombre, const QString &sector,
     const QString incompleto = falta(nombre, sector, fecha, true);
     if (!incompleto.isEmpty())
         return fallo(incompleto);
-    // El nombre pasa a la misión, así que tampoco puede repetirse allí.
+    const QString malNombre = errorNombre(id, nombre);
+    if (!malNombre.isEmpty())
+        return fallo(malNombre, "nombre");
+    dia = Formato::leerFecha(fecha);
+    const QString malFecha = errorFecha(id, fecha);
+    return malFecha.isEmpty() ? true : fallo(malFecha, "fecha");
+}
+
+QString Inspecciones::errorNombre(int id, const QString &nombre) const
+{
     if (m_db.valor("SELECT COUNT(*) FROM inspecciones WHERE nombre = ? COLLATE NOCASE AND id <> ?",
                    {nombre.trimmed(), id}).toInt() > 0)
-        return fallo("Ya hay una inspección con ese nombre.", "nombre");
+        return "Ya hay una inspección con ese nombre.";
+    // El nombre pasa a la misión, así que tampoco puede repetirse allí.
     if (m_db.valor("SELECT COUNT(*) FROM misiones WHERE nombre = ? COLLATE NOCASE"
                    " AND (inspeccion_id IS NULL OR inspeccion_id <> ?)", {nombre.trimmed(), id}).toInt() > 0)
-        return fallo("Ya hay una misión con ese nombre.", "nombre");
+        return "Ya hay una misión con ese nombre.";
+    return QString();
+}
+
+QString Inspecciones::errorFecha(int id, const QString &fecha) const
+{
     // Al editar se acepta la fecha que ya tenía, aunque haya pasado.
     if (id > 0 && Formato::fecha(m_db.valor("SELECT fecha FROM inspecciones WHERE id = ?", {id}).toString())
-                      == fecha.trimmed()) {
-        dia = Formato::leerFecha(fecha);
-        return true;
-    }
-    return comprobarFecha(fecha, dia);
+                      == fecha.trimmed())
+        return QString();
+    return Formato::errorFecha(fecha);
 }
 
 bool Inspecciones::comprobar(int id, const QString &nombre, const QString &sector, const QString &fecha)

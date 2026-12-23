@@ -45,7 +45,8 @@ QList<QVariantMap> Hallazgos::leer(BaseDatos &db, int inspeccionId, const QStrin
                                   " JOIN inspecciones i ON i.id = h.inspeccion_id"
                                   " WHERE h.inspeccion_id = ? ORDER BY " + columna, {inspeccionId})) {
         const Punto aqui{f["latitud"].toDouble(), f["longitud"].toDouble()};
-        const QString fecha = Formato::fecha(f["fechaInspeccion"].toString());
+        // La foto del hallazgo es de su hora, no de la fecha prevista de la inspección (fallo 35).
+        const QString fecha = Formato::deBase(f["hora"].toString()).toString("dd-MM-yyyy");
         QVariantList fotos;
         QStringList pies;         // lo que se lee debajo de cada foto
         const auto propias = db.filas("SELECT archivo, original, ejemplo FROM fotos WHERE hallazgo_id = ? AND anterior = 0"
@@ -85,30 +86,19 @@ QList<QVariantMap> Hallazgos::leer(BaseDatos &db, int inspeccionId, const QStrin
     return resultado;
 }
 
-// El camino de la revisión, sin la vuelta a casa: taparía los hallazgos (F14 y F15).
+// El camino volado entero, hasta la casa, igual que en el histórico (F09-V, fallo 37).
 QVariantList Hallazgos::leerRutaVolada(BaseDatos &db, int inspeccionId)
 {
-    const auto vuelos = db.filas("SELECT v.id, (SELECT COUNT(*) FROM waypoints w WHERE w.ruta_id = v.ruta_id) AS total"
-                                 " FROM vuelos v JOIN misiones m ON m.id = v.mision_id WHERE m.inspeccion_id = ?"
-                                 " ORDER BY v.id DESC LIMIT 1", {inspeccionId});
-    if (vuelos.isEmpty())
-        return {};
-    QVariantList camino = Rutas::leerTrayectoria(db, vuelos.first()["id"].toInt());
-    const int total = vuelos.first()["total"].toInt();
-    for (int i = 0; i < camino.size(); ++i) {
-        if (total > 0 && camino[i].toMap()["waypoint"].toInt() >= total)
-            return camino.mid(0, i + 1);         // ruta entera: acaba en el último waypoint
-    }
-    // Ruta sin terminar: se quita el final, desde que el dron deja de ir en MANUAL para volver o aterrizar.
-    while (!camino.isEmpty() && camino.last().toMap()["modo"] != "MANUAL")
-        camino.removeLast();
-    return camino;
+    const QVariant vuelo = db.valor("SELECT v.id FROM vuelos v JOIN misiones m ON m.id = v.mision_id"
+                                    " WHERE m.inspeccion_id = ? ORDER BY v.id DESC LIMIT 1", {inspeccionId});
+    return vuelo.isNull() ? QVariantList() : Rutas::leerTrayectoria(db, vuelo.toInt());
 }
 
 void Hallazgos::recargar()
 {
     QList<QVariantMap> filas;
     m_titulo.clear();
+    m_posiciones.clear();
     m_totales = {{"todas", 0}, {"Alta", 0}, {"Media", 0}, {"Baja", 0}};
     if (m_inspeccionId > 0) {
         const auto i = m_db.filas("SELECT nombre, estado FROM inspecciones WHERE id = ?", {m_inspeccionId});
@@ -120,6 +110,7 @@ void Hallazgos::recargar()
             f["entra"] = m_filtro.isEmpty() || p == m_filtro;
             m_totales["todas"] = m_totales["todas"].toInt() + 1;
             m_totales[p] = m_totales[p].toInt() + 1;
+            m_posiciones.append(QVariantMap{{"latitud", f["latitud"]}, {"longitud", f["longitud"]}});
         }
     }
     m_lista.poner(filas);

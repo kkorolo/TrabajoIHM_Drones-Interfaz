@@ -53,6 +53,9 @@ bool Planificador::abrirMision(int misionId)
     if (!m["inspeccion_id"].isNull()) {
         m_nota = "Ruta creada por " + m["nombre"].toString() + " · Inspectora";
         emit cambiado();
+    } else if (m_notas.contains(misionId)) {
+        m_nota = m_notas.value(misionId);
+        emit cambiado();
     }
     return true;
 }
@@ -285,6 +288,8 @@ bool Planificador::cargarRuta(int rutaId)
     m_imagenNombre.clear();
     m_cargada = origen;
     m_nota = "Ruta cargada: " + origen;
+    if (m_misionId > 0)
+        m_notas.insert(m_misionId, m_nota);
     ++m_clave;
     borrarError();
     emit cambiado();
@@ -372,6 +377,8 @@ bool Planificador::importar(const QUrl &archivo)
     m_origen = "archivo";
     m_archivo = archivo.fileName();
     m_nota = "Ruta cargada: " + m_archivo;
+    if (m_misionId > 0)
+        m_notas.insert(m_misionId, m_nota);
     ++m_clave;
     borrarError();
     emit cambiado();
@@ -404,6 +411,8 @@ int Planificador::crearMision(const QString &nombre, int dronId, const QString &
     }
     const QString nota = m_nota;
     m_db.avisar();
+    if (nota.startsWith("Ruta cargada: "))
+        m_notas.insert(id, nota);
     abrirMision(id);
     m_nota = nota;
     emit cambiado();
@@ -527,6 +536,13 @@ QString Planificador::mapaTexto() const
 }
 
 Rectangulo Planificador::contornoRuta() const { return m_ruta.contorno(); }
+
+QString Planificador::nota() const
+{
+    if (m_nota.isEmpty() && !hayRuta())
+        return "Pulse en el mapa para poner el primer waypoint";      // F04
+    return m_nota;
+}
 
 QString Planificador::falta() const
 {

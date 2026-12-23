@@ -335,10 +335,14 @@ bool Informes::escribirPdf(const QString &archivo)
         p.setFont(QFont("Helvetica", 10));
         const double altoComentario = p.boundingRect(QRectF(0, 0, ancho - LADO - 20, alto), Qt::TextWordWrap,
                                                      h["comentario"].toString()).height();
-        pasarPagina(qMin(qMax(LADO, 200 + altoComentario) + 20, alto));
+        // Las demás fotos van debajo, de tres en tres. Se cuentan también: una foto no pasa sola a la página
+        // siguiente, sin su hallazgo (fallo 38). Si el hallazgo entero no cabe en una página, se corta entre filas.
+        const QVariantList fotos = h["fotos"].toList();
+        const double lado = (ancho - 40) / 3;
+        const int filas = (qMax(0, int(fotos.size()) - 1) + 2) / 3;
+        pasarPagina(qMin(qMax(LADO, 200 + altoComentario) + 20 + filas * (lado * 0.75 + 20), alto));
         const double arriba = y;
         const QRectF marco(0, arriba, LADO, LADO * 0.75);
-        const QVariantList fotos = h["fotos"].toList();
         dibujarFoto(p, marco, fotos.isEmpty() ? QString() : fotos.first().toUrl().toLocalFile());
         const double x = LADO + 20, w = ancho - x;
         escribir(QString("%1. %2").arg(i + 1).arg(h["elemento"].toString()), x, w, 13, true);
@@ -350,8 +354,6 @@ bool Informes::escribirPdf(const QString &archivo)
         if (!h["comentario"].toString().isEmpty())
             escribir(h["comentario"].toString(), x, w, 10);
         y = qMax(y, arriba + marco.height()) + 20;
-        // Las demás fotos, de tres en tres.
-        const double lado = (ancho - 40) / 3;
         for (int k = 1; k < fotos.size(); ++k) {
             const int columna = (k - 1) % 3;
             if (columna == 0)

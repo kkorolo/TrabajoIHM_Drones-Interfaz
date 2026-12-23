@@ -7,7 +7,12 @@ Item {
     id: raiz
     property var conAcceso: null             // la inspección a la que se da acceso
 
-    Component.onCompleted: tabla.elegida = Navegacion.elegida
+    // La fila que llega elegida (la nueva, tras guardar) tiene el foco: Intro la abre (fallo 27).
+    Component.onCompleted: {
+        tabla.elegida = Navegacion.elegida
+        if (tabla.hayElegida)
+            tabla.forceActiveFocus()
+    }
 
     Texto { x: 32; y: 112; tam: 32; fuerte: true; text: "Inspecciones" }
     AvisoLista { y: 104; texto: Navegacion.aviso }

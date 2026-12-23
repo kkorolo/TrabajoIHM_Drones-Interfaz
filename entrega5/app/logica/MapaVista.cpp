@@ -83,6 +83,7 @@ void MapaVista::ponerTrayectoria(const QVariantList &v) { m_trayectoria = v; con
 void MapaVista::ponerDestino(const QVariantMap &v) { m_destino = v; contenido(); }
 void MapaVista::ponerResaltados(const QVariantList &v) { m_resaltados = v; contenido(); }
 void MapaVista::ponerCentro(const QVariantMap &v) { m_centroInicial = v; contenido(); }
+void MapaVista::ponerOtros(const QVariantList &v) { m_otros = v; contenido(); }
 void MapaVista::ponerTonos(const QVariantList &v) { m_tonos = v; contenido(); }
 void MapaVista::ponerColores(const QVariantMap &v) { m_colores = v; contenido(); }
 
@@ -152,7 +153,8 @@ void MapaVista::encuadrar()
 {
     if (width() < 1 || height() < 1)
         return;
-    QVariantList puntos = m_ruta + m_geovalla;
+    // Todo lo que se dibuja: ruta, geovalla, casa, puntos de emergencia y hallazgos (fallos 20 y 39).
+    QVariantList puntos = m_ruta + m_geovalla + m_otros;
     if (!m_casa.isEmpty())
         puntos.append(m_casa);
     if (puntos.isEmpty()) {

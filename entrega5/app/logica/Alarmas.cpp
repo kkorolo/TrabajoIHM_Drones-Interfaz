@@ -217,7 +217,7 @@ QString Alarmas::motivoNoReconocer(const Activa &alarma) const
 
 // Primero la prioridad. Si es la misma, la que está sin reconocer (D26).
 // Entre dos sin reconocer, la más nueva: es la que todavía no se ha visto (Isaac, fallo 3).
-// Entre dos ya reconocidas, la que saltó antes.
+// Entre dos ya reconocidas, la que saltó antes. Si son altas, primero ALM-03 (fallo 44).
 void Alarmas::ordenar()
 {
     static const QStringList orden = {"Alta", "Media", "Baja"};
@@ -228,6 +228,10 @@ void Alarmas::ordenar()
             return pa < pb;
         if (ra != rb)
             return rb;
+        // Dos altas ya reconocidas: sin enlace no se puede mandar nada, así que ALM-03 va delante, igual que en
+        // el panel del asistente. Así la banda y el panel enseñan la misma alarma (fallo 44).
+        if (ra && pa == 0 && (a.ficha.codigo == "ALM-03") != (b.ficha.codigo == "ALM-03"))
+            return a.ficha.codigo == "ALM-03";
         return ra ? a.id < b.id : a.id > b.id;
     });
     QList<QVariantMap> filas;

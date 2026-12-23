@@ -13,6 +13,7 @@ Rectangle {
     property alias destino: vista.destino
     property alias centro: vista.centro
     property var etiquetas: ({})             // {P1: "P1: 15 %"}
+    property var encuadrarTambien: []        // otros puntos que se tienen que ver al encuadrar: [{latitud, longitud}]
     property var fotos: []                   // dónde ha hecho el dron cada foto: [{latitud, longitud}] (F07i)
     property bool fuera: false
     property int hechos: 0                   // waypoints ya volados: van rellenos
@@ -38,6 +39,22 @@ Rectangle {
     default property alias capa: capa.data   // lo que cada pantalla quiera poner encima
 
     function punto(p) { return vista.aPantalla(p.latitud, p.longitud, vista.vista) }
+    // Dónde va el rótulo del dron (ancho a, alto h): arriba a la izquierda, arriba a la derecha, abajo a la izquierda
+    // o abajo a la derecha. El primero que cabe en el mapa y no pisa el rótulo de la geovalla.
+    function sitioRotulo(a, h, d, hayOtro, otro) {
+        const lados = [Qt.point(d.x - 28 - a, d.y - 32), Qt.point(d.x + 28, d.y - 32),
+                       Qt.point(d.x - 28 - a, d.y + 26), Qt.point(d.x + 28, d.y + 26)]
+        const cabe = (p) => p.x >= 0 && p.x + a <= width
+        const libre = (p) => !hayOtro || p.x + a <= otro.x || p.x >= otro.x + otro.width
+                             || p.y + h <= otro.y || p.y >= otro.y + otro.height
+        for (const p of lados)
+            if (cabe(p) && libre(p))
+                return p
+        for (const p of lados)
+            if (libre(p))
+                return p
+        return cabe(lados[0]) ? lados[0] : lados[1]
+    }
 
     color: Paleta.tonosMapa[0]
     clip: true
@@ -54,6 +71,7 @@ Rectangle {
         imagen: raiz.datos.imagen ?? {}
         dron: raiz.dron ?? {}
         resaltados: raiz.datos.fuera ?? []
+        otros: (raiz.datos.puntos ?? []).concat(raiz.encuadrarTambien)
         fuera: raiz.fuera
     }
     MouseArea {
@@ -127,6 +145,7 @@ Rectangle {
         Rectangle {
             id: lugar
             required property var modelData
+            objectName: "lugar_" + modelData.nombre
             readonly property point sitio: raiz.punto(modelData)
             readonly property bool esCasa: modelData.nombre === "casa"
             readonly property string etiqueta: raiz.etiquetas[modelData.nombre] ?? ""
@@ -170,8 +189,11 @@ Rectangle {
             required property int index
             required property var modelData
             readonly property point sitio: raiz.punto(modelData)
+            // Con el dron encima (en hover, justo después de la foto), la marca va a su lado, como en F07i (fallo 47)
+            readonly property bool tapada: marcaDron.visible
+                                           && Math.abs(sitio.x - marcaDron.sitio.x) < 36 && Math.abs(sitio.y - marcaDron.sitio.y) < 36
             objectName: "foto_" + (index + 1)
-            x: sitio.x - 12; y: sitio.y - 12
+            x: sitio.x - 12 + (tapada ? 34 : 0); y: sitio.y - 12 + (tapada ? 22 : 0)
             width: 24; height: 24
             color: Paleta.fondo
             border.width: 2
@@ -231,10 +253,15 @@ Rectangle {
         Rectangle {
             // A la izquierda del dron, o a la derecha si no cabe. Con fondo, como los demás rótulos del mapa,
             // para que se lea encima de la ruta, de un waypoint o de la geovalla.
+            // Si así tapa el rótulo de la geovalla, prueba los otros lados del dron (fallo 11).
+            id: rotuloDron
             objectName: "rotuloDron"
+            readonly property point sitio: raiz.sitioRotulo(width, height, marcaDron.sitio, nombreGeovalla.visible,
+                                                            Qt.rect(nombreGeovalla.x, nombreGeovalla.y,
+                                                                    nombreGeovalla.width, nombreGeovalla.height))
             visible: suRotulo.text !== ""
-            x: marcaDron.sitio.x > width + 36 ? -28 - width : 28
-            y: -32
+            x: sitio.x - marcaDron.sitio.x
+            y: sitio.y - marcaDron.sitio.y
             width: suRotulo.width + 12; height: 26
             color: Paleta.fondo
             Texto { id: suRotulo; x: 6; y: 2; tam: 18; fuerte: true; text: raiz.dron?.rotulo ?? "" }

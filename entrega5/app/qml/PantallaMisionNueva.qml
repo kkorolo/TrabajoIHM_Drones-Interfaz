@@ -35,6 +35,7 @@ Item {
             width: 696
             nombre: "Nombre *"
             error: raiz.revisado ? Misiones.errorNombre(texto) : ""
+            boton: guardarYPreparar
             onTextoChanged: raiz.revisado = false
         }
         Campo {
@@ -45,6 +46,7 @@ Item {
             nombre: "Fecha *"
             ayuda: "dd-mm-aaaa"
             error: raiz.revisado ? Misiones.errorFecha(texto) : ""
+            boton: guardarYPreparar
             onTextoChanged: raiz.revisado = false
         }
         Desplegable {
@@ -86,20 +88,37 @@ Item {
                 onPulsado: Planificador.dibujar()
             }
         }
-        AvisoError { x: 32; y: 532; width: 696; texto: Planificador.campoError === "archivo" ? Planificador.error : "" }
+        // Si el archivo no vale, el error va debajo de los botones de la ruta y lo demás baja.
+        // La misión que había no cambia: sigue su línea «Archivo: …» (fallo 25).
+        AvisoError {
+            id: errorArchivo
+            objectName: "errorArchivo"
+            x: 32; y: 532
+            width: 696
+            texto: Planificador.campoError === "archivo" ? Planificador.error : ""
+        }
         Texto {
-            visible: Planificador.campoError !== "archivo"
-            x: 32; y: 538
+            id: origen
+            objectName: "origenRuta"
+            x: 32; y: errorArchivo.visible ? errorArchivo.y + errorArchivo.height + 4 : 538
             width: 696
             elide: Text.ElideRight
             fuerte: !raiz.dibujar
             text: Planificador.origenTexto
         }
-        Texto { x: 32; y: 568; width: 696; elide: Text.ElideRight; text: Planificador.contenido }
+        Texto {
+            id: contenido
+            objectName: "contenidoRuta"
+            x: 32; y: origen.y + (errorArchivo.visible ? 28 : 30)
+            width: 696
+            elide: Text.ElideRight
+            text: Planificador.contenido
+        }
         Boton {
+            id: botonImagen
             objectName: "ponerImagen"
             visible: Planificador.hayRuta
-            x: 32; y: 608
+            x: 32; y: contenido.y + (errorArchivo.visible ? 32 : 40)
             width: 340; height: 56
             tam: 20
             texto: Planificador.imagenNombre === "" ? "Añadir imagen del mapa" : "Cambiar imagen del mapa"
@@ -107,7 +126,7 @@ Item {
         }
         Texto {
             visible: Planificador.hayRuta
-            x: 388; y: 624
+            x: 388; y: botonImagen.y + 16
             width: 340
             elide: Text.ElideMiddle
             fuerte: Planificador.imagenNombre !== ""
@@ -128,6 +147,7 @@ Item {
             onPulsado: raiz.guardar(false)
         }
         Boton {
+            id: guardarYPreparar
             objectName: "guardarYPreparar"
             x: 440; y: 728
             width: 288; height: 64

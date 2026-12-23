@@ -492,10 +492,8 @@ private slots:
         QCOMPARE(e.db.valor("SELECT estado FROM inspecciones WHERE id = ?", {inspeccion}).toString(), "Completada");
         QVERIFY(e.hallazgos.abrir(inspeccion));
         QCOMPARE(e.hallazgos.lista()->cuenta(), 0);
-        // En la revisión va el camino hasta el último waypoint, sin la vuelta a casa (F14).
-        const int volados = e.hallazgos.rutaVolada().size();
-        QVERIFY(volados > 50 && volados < puntos);
-        QCOMPARE(e.hallazgos.rutaVolada().last().toMap()["waypoint"].toInt(), 12);
+        // En la revisión va el camino entero, con la vuelta a casa, igual que en el histórico (F14, fallo 37).
+        QCOMPARE(e.hallazgos.rutaVolada(), e.historicos.trayectoria(vuelo["id"].toInt()));
     }
 
     void vueloSinTerminarLaRuta()
@@ -639,6 +637,19 @@ private slots:
                                  {esperadas[0], b.e->vuelo.vueloId()}).toInt(), 1);
 
         QVERIFY(b.e->simulacion.todoNormal());
+        if (situacion == "geovalla" || situacion == "ruta") {
+            // El menú no mueve el dron: sigue apartado, con su alarma, hasta que el piloto lo trae (fallos 13 y 40).
+            b.pasar(10);                                     // acaba de apartarse
+            const QPointF antes(b.e->vuelo.latitud(), b.e->vuelo.longitud());
+            b.pasar(10);
+            QCOMPARE(b.alarmas(), esperadas);
+            QVERIFY(QLineF(antes, QPointF(b.e->vuelo.latitud(), b.e->vuelo.longitud())).length() < 1e-6);
+            QVERIFY(b.e->simulacion.texto().startsWith("Simulando: fuera de la"));
+            if (situacion == "geovalla")
+                QVERIFY(b.e->asistente.reconocer() && b.e->asistente.confirmarOpcion() && b.e->asistente.confirmar());
+            else
+                QVERIFY(b.e->vuelo.volverALaRuta());
+        }
         QVERIFY2(b.hasta([&] { return b.alarmas().isEmpty(); }, 60), qPrintable(b.alarmas().join(",")));
         QCOMPARE(b.e->db.valor("SELECT COUNT(*) FROM alarmas WHERE resuelta_en IS NULL").toInt(), 0);
         for (const auto &s : b.e->simulacion.situaciones()->filas())
@@ -1014,10 +1025,13 @@ private slots:
         QCOMPARE(b.alarmas(), QStringList({"ALM-03", "ALM-06"}));
         QCOMPARE(e.alarmas.principal()["codigo"].toString(), "ALM-03");
         QCOMPARE(e.alarmas.sonido(), "alta");
-        QVERIFY(e.asistente.reconocer());                    // ya reconocidas las dos: manda la que saltó antes
-        QCOMPARE(e.alarmas.principal()["codigo"].toString(), "ALM-06");
+        QVERIFY(e.asistente.reconocer());
+        // Ya reconocidas las dos: banda y panel con la misma, ALM-03, porque sin enlace no se manda nada (fallo 44)
+        QCOMPARE(e.alarmas.principal()["codigo"].toString(), "ALM-03");
         QCOMPARE(e.alarmas.sonido(), "");
         QCOMPARE(e.asistente.codigo(), "ALM-03");
+        b.pasar(3);
+        QCOMPARE(e.alarmas.principal()["codigo"].toString(), e.asistente.codigo());
     }
 
     void elSonidoSigueALasAlarmas()                          // D28
@@ -1314,7 +1328,7 @@ private slots:
         QCOMPARE(b.e->registro.lista()->cuenta(), 1);
     }
 
-    void laRutaVoladaNoTraeLaVueltaACasa()                   // F14 y F15
+    void laRutaVoladaVuelveACasa()                           // fallo 37: F14 y F15 como F09-V
     {
         Banco b;
         b.inspectora();
@@ -1323,9 +1337,224 @@ private slots:
         const QVariantList ruta = b.e->hallazgos.rutaVolada();
         QVERIFY(ruta.size() > 12);
         const auto p = [&](int i) { return Punto{ruta[i].toMap()["latitud"].toDouble(), ruta[i].toMap()["longitud"].toDouble()}; };
-        QVERIFY(Geo::distancia(p(0), p(ruta.size() - 1)) > 100);          // empieza en casa y acaba en el último waypoint
+        QVERIFY(Geo::distancia(p(0), p(ruta.size() - 1)) < 1);            // sale de casa y vuelve a ella
+        const int vuelo = b.e->db.valor("SELECT v.id FROM vuelos v JOIN misiones m ON m.id = v.mision_id"
+                                        " WHERE m.inspeccion_id = ?", {id}).toInt();
+        QCOMPARE(ruta, b.e->historicos.trayectoria(vuelo));                 // la misma que en el histórico
         QVERIFY(b.e->informes.preparar(id));
+        QCOMPARE(b.e->informes.datos()["ruta"].toList(), ruta);
         QVERIFY(b.e->informes.hallazgos()->fila(0)["latitud"].toDouble() > 39);
+    }
+
+    // ── Fallos de la ronda 3 del probador ─────────────────
+
+    void elMenuNoMueveElDron()                               // fallos 13 y 40 (D8, D12)
+    {
+        for (const char *otra : {"viento", "enlace", "normal"}) {
+            Banco b;
+            Estacion &e = *b.e;
+            b.despegar(60);
+            QVERIFY(e.simulacion.pulsar("geovalla"));
+            QVERIFY(b.hasta([&] { return e.alarmas.fueraDeZona(); }, 60));
+            b.pasar(1);
+            QCOMPARE(e.vuelo.estado(), EstadoDron::Hover);
+            const QPointF antes(e.vuelo.latitud(), e.vuelo.longitud());
+            QVERIFY(e.simulacion.pulsar(otra));               // otra situación o «Todo normal», sin elegir salida
+            // Sin enlace, a los 10 s el dron vuelve solo a casa (E3, protección a bordo). Aquí vuelve antes.
+            b.pasar(QString(otra) == "enlace" ? 5 : 20);
+            if (QString(otra) == "enlace") {
+                QVERIFY(e.simulacion.pulsar("normal"));       // vuelve el enlace
+                b.pasar(5);
+            }
+            QVERIFY2(e.alarmas.activa("ALM-06"), otra);       // la alarma no se cierra sola
+            QVERIFY(!e.vuelo.dentroDeZona());
+            QCOMPARE(e.vuelo.estado(), EstadoDron::Hover);    // sigue parado fuera
+            QVERIFY(QLineF(antes, QPointF(e.vuelo.latitud(), e.vuelo.longitud())).length() < 1e-6);
+            if (QString(otra) != "viento")
+                QCOMPARE(e.simulacion.texto(), "Simulando: fuera de la geovalla");
+            // El piloto elige «Volver a la ruta»: el botón sigue así mientras el dron está fuera (F07-06d).
+            // Con el enlace, el panel pasa antes por «Enlace recuperado · Elija qué hacer».
+            for (int i = 0; i < 3 && e.vuelo.estado() == EstadoDron::Hover; ++i) {
+                e.asistente.reconocer();
+                if (e.asistente.opciones()->cuenta() > 0)
+                    e.asistente.elegir(e.asistente.opciones()->fila(0)["opcion"].toString());   // la recomendada
+                e.asistente.confirmarOpcion();
+                e.asistente.confirmar();
+                b.pasar(0.5);
+            }
+            QVERIFY2(e.vuelo.estado() != EstadoDron::Hover, otra);
+            while (!e.vuelo.dentroDeZona()) {
+                QVERIFY(e.alarmas.activa("ALM-06"));
+                if (QString(otra) != "viento")
+                    QCOMPARE(e.simulacion.texto(), "Simulando: fuera de la geovalla");
+                b.pasar(0.1);
+            }
+            QVERIFY(b.hasta([&] { return !e.alarmas.activa("ALM-06"); }, 10));
+        }
+    }
+
+    void elTramoSinEnlaceVaDiscontinuo()                     // fallo 41
+    {
+        Banco b;
+        Estacion &e = *b.e;
+        b.despegar(60);
+        QVERIFY(e.simulacion.pulsar("enlace"));
+        b.pasar(200);                                        // vuelve solo a casa y aterriza sin enlace
+        QVERIFY(e.simulacion.pulsar("normal"));
+        b.pasar(5);
+        const QVariantList t = e.tablero.trayectoria();
+        int saltos = 0;
+        for (const QVariant &v : t)
+            saltos += v.toMap()["salto"].toBool();
+        QCOMPARE(saltos, 1);                                 // el tramo sin datos, uno solo
+        const QVariantMap ultimo = t.last().toMap();
+        QVERIFY(ultimo["salto"].toBool());                   // acaba donde ha aterrizado, en discontinua
+        QVERIFY(Geo::distancia({ultimo["latitud"].toDouble(), ultimo["longitud"].toDouble()},
+                               {e.vuelo.latitud(), e.vuelo.longitud()}) < 1);
+        b.pasar(5);
+        QCOMPARE(e.tablero.trayectoria().size(), t.size());  // en tierra no se añade nada más
+    }
+
+    // ── Fallos de la ronda 2 del probador ─────────────────
+
+    void elEspacioNoCambiaYElAvanceCuadra()                  // fallo 21
+    {
+        Banco b;
+        Estacion &e = *b.e;
+        b.piloto();
+        e.db.ejecutar("DELETE FROM mapas_offline");
+        QVERIFY(e.navegacion.abrirMision(b.misionEjemplo()));
+        e.navegacion.abrirMapaOffline();
+        e.mapas.ponerNivel(1);
+        const QString antes = e.mapas.espacio();
+        // «336 kB» o «1,5 MB» en bytes
+        const auto bytes = [](const QString &t) {
+            const double n = QString(t.section(' ', 0, 0)).replace(',', '.').toDouble();
+            return t.endsWith("MB") ? n * 1e6 : t.endsWith("GB") ? n * 1e9 : n * 1e3;
+        };
+        QVERIFY(e.mapas.descargar({"#EAF0E4", "#E0E9D8", "#D2E0CB", "#D3E4F0", "#FAFBF8"}));
+        QTRY_VERIFY_WITH_TIMEOUT(e.mapas.parte() > 0.2, 20000);
+        QCOMPARE(e.mapas.espacio(), antes);                  // durante
+        const QString avance = e.mapas.avance();
+        const double hecho = bytes(avance.section(" de ", 0, 0)), total = bytes(avance.section(" de ", 1));
+        const double porcentaje = e.mapas.porcentaje().section(' ', 1, 1).toDouble();
+        QVERIFY2(qAbs(hecho / total * 100 - porcentaje) < 3, qPrintable(avance + " · " + e.mapas.porcentaje()));
+        QCOMPARE(total, bytes(antes));                       // el total es el espacio necesario
+        QTRY_COMPARE_WITH_TIMEOUT(e.mapas.estado(), "terminada", 20000);
+        QCOMPARE(e.mapas.espacio(), antes);                  // y al terminar (F05-T)
+        QCOMPARE(e.mapas.parte(), 1.0);
+    }
+
+    void losTextosDeAyudaDePrepararMision()                  // fallo 23
+    {
+        Banco b;
+        b.piloto();
+        Planificador &p = b.e->planificador;
+        const int sinRuta = b.e->misiones.crear("Sin ruta", 1, dentroDe(1));
+        QVERIFY(p.abrirMision(sinRuta));
+        QCOMPARE(p.nota(), "Pulse en el mapa para poner el primer waypoint");      // F04
+        QVERIFY(p.nuevaRuta());
+        QVERIFY(p.importar(QUrl::fromLocalFile(EJEMPLOS "/mision_ejemplo.geojson")));
+        const int id = p.crearMision("Con archivo", 1, dentroDe(1));                 // «Guardar y salir»
+        QVERIFY(id > 0);
+        QVERIFY(p.abrirMision(b.misionEjemplo()));
+        QCOMPARE(p.nota(), "");
+        QVERIFY(p.abrirMision(id));                          // se vuelve a abrir desde la lista
+        QCOMPARE(p.nota(), "Ruta cargada: mision_ejemplo.geojson");                  // F04-L
+    }
+
+    void conUnVueloEnCursoNoSeIniciaOtro()                   // fallo 28
+    {
+        Banco b;
+        b.piloto();
+        Planificador &p = b.e->planificador;
+        const int id = b.e->misiones.crear("Otra", 1, dentroDe(1));
+        QVERIFY(p.abrirMision(id));
+        QVERIFY(p.cargarRuta(b.e->db.valor("SELECT ruta_id FROM misiones WHERE id = ?", {b.misionEjemplo()}).toInt()));
+        QVERIFY(b.e->prevuelo.comprobar(id));
+        QVERIFY(b.e->prevuelo.puedeIniciar());               // sin vuelo, sí
+        b.despegar(30);
+        QVERIFY(b.e->prevuelo.comprobar(id));
+        QCOMPARE(b.e->prevuelo.fallidas(), 0);
+        QVERIFY(!b.e->prevuelo.puedeIniciar());
+        QCOMPARE(b.e->prevuelo.titulo(), "Hay un vuelo en curso");
+        QCOMPARE(b.e->prevuelo.consejo(), "«Iniciar misión» no está disponible. Ya hay un vuelo en curso: "
+                                          "«Misión de ejemplo». Termínelo antes de iniciar otro.");
+        QVERIFY(!b.e->prevuelo.pedirInicio());
+        QCOMPARE(b.e->vuelo.mision(), "Misión de ejemplo");
+    }
+
+    void nuevaInspeccionConLosDosErrores()                   // fallos 29 y 31
+    {
+        Banco b;
+        b.inspectora();
+        Inspecciones &i = b.e->inspecciones;
+        QCOMPARE(i.errorNombre(0, "Línea MT tramo 3"), "Ya hay una inspección con ese nombre.");
+        QCOMPARE(i.errorNombre(0, "misión de ejemplo"), "Ya hay una misión con ese nombre.");
+        QCOMPARE(i.errorNombre(0, "Peñaltar"), "");
+        QCOMPARE(i.errorFecha(0, "32-13-2026"), "Escriba la fecha como dd-mm-aaaa.");
+        QCOMPARE(i.errorFecha(0, dentroDe(-3)), "La fecha ya ha pasado.");
+        QCOMPARE(i.errorFecha(0, dentroDe(1)), "");
+        // Al editar, el nombre propio y la fecha que ya tenía valen.
+        const int id = i.lista()->fila(0)["id"].toInt();
+        QCOMPARE(i.errorNombre(id, "Línea MT tramo 3"), "");
+        QCOMPARE(i.errorFecha(id, "18-12-2026"), "");
+    }
+
+    void elUsuarioElegidoTieneElRol()                        // fallo 32
+    {
+        Banco b;
+        b.inspectora();
+        Accesos &a = b.e->accesos;
+        a.empezar();
+        QCOMPARE(a.rol(), "piloto");
+        QCOMPARE(a.usuario(), "Javier");
+        QCOMPARE(a.nombres(), QStringList{"Javier"});
+        const int javier = a.usuarioId();
+        a.elegirRol("inspector");
+        QCOMPARE(a.nombres(), QStringList{"Elena"});         // la lista cambia con el rol
+        QCOMPARE(a.usuarioId(), 0);                          // Javier no es inspector: se borra
+        QCOMPARE(a.usuario(), "");
+        QVERIFY(!a.elegirUsuario(javier));                   // y no se puede elegir
+        const int id = b.e->inspecciones.lista()->fila(0)["id"].toInt();
+        QVERIFY(!a.preparar(id, a.usuarioId(), dentroDe(2), "10:00"));
+        QCOMPARE(a.error(), "Falta: usuario");
+        QVERIFY(a.elegirUsuario(a.usuarios()->fila(0)["id"].toInt()));
+        a.elegirRol("inspector");                            // el mismo rol: no se borra
+        QCOMPARE(a.usuario(), "Elena");
+        b.e->db.ejecutar("UPDATE inspecciones SET estado = 'Pendiente' WHERE id = ?", {id});
+        QVERIFY2(a.preparar(id, a.usuarioId(), dentroDe(2), "10:00"), qPrintable(a.error()));
+        QCOMPARE(a.resumen()["lineas"].toStringList().first(), "Inspector: Elena");   // lo elegido y el resumen
+    }
+
+    void elPieDiceLaFechaDeLaFoto()                          // fallo 35
+    {
+        Banco b;
+        b.inspectora();
+        const int id = b.e->inspecciones.lista()->fila(0)["id"].toInt();     // fecha prevista 18-12-2026
+        const QDateTime hecha(QDate(2026, 12, 23), QTime(17, 52));
+        QVERIFY(Hallazgos::insertar(b.e->db, id, "Apoyo", "", "Media",
+                                    {{"archivo", "dron.jpg"}, {"rotulo", "Foto de ejemplo"}, {"latitud", 39.46},
+                                     {"longitud", -0.345}, {"hora", Formato::aBase(hecha)}}) > 0);
+        QVERIFY(b.e->hallazgos.abrir(id));
+        const QVariantMap nuevo = b.e->hallazgos.lista()->fila(b.e->hallazgos.lista()->cuenta() - 1);
+        QCOMPARE(nuevo["pies"].toStringList().first(), "Foto de ejemplo · 23-12-2026");
+        QCOMPARE(b.e->hallazgos.lista()->fila(0)["pies"].toStringList().first(), "Foto de ejemplo · 18-12-2026");
+    }
+
+    void elMapaDeLaRevisionTieneTodosLosHallazgos()           // fallo 39
+    {
+        Banco b;
+        b.inspectora();
+        const int id = b.e->inspecciones.lista()->fila(0)["id"].toInt();
+        QVERIFY(b.e->hallazgos.abrir(id));
+        QCOMPARE(b.e->hallazgos.posiciones().size(), 12);
+        QVERIFY(Hallazgos::insertar(b.e->db, id, "Lejos", "", "Media",
+                                    {{"archivo", "x.jpg"}, {"original", "x.jpg"}, {"latitud", 39.46},
+                                     {"longitud", -0.35}, {"hora", Formato::ahora()}}) > 0);
+        b.e->db.avisar();
+        QCOMPARE(b.e->hallazgos.posiciones().size(), 13);
+        QCOMPARE(b.e->hallazgos.posiciones().last().toMap()["longitud"].toDouble(), -0.35);
     }
 
     // ── Mapa offline ──────────────────────────────────────

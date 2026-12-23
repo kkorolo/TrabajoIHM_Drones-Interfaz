@@ -7,7 +7,7 @@ Accesos::Accesos(BaseDatos &db, Sesion &sesion, Registro &registro, QObject *par
     : Gestor(db, sesion, registro, parent), m_usuarios({"id", "nombre", "usuario"})
 {
     connect(&m_db, &BaseDatos::cambio, this, &Accesos::recargar);
-    connect(&m_sesion, &Sesion::entrada, this, [this] { m_rol = "piloto"; cancelar(); recargar(); });
+    connect(&m_sesion, &Sesion::entrada, this, [this] { m_rol = "piloto"; m_usuarioId = 0; cancelar(); recargar(); });
 }
 
 void Accesos::recargar()
@@ -15,6 +15,33 @@ void Accesos::recargar()
     m_usuarios.poner(m_sesion.puede(Permiso::GestionarInspecciones)
                          ? m_db.filas("SELECT id, nombre, usuario FROM usuarios WHERE rol = ? ORDER BY nombre", {m_rol})
                          : QList<QVariantMap>());
+    if (m_usuarios.posicionDe(m_usuarioId) < 0)
+        m_usuarioId = 0;
+    emit cambiado();
+}
+
+void Accesos::empezar()
+{
+    m_usuarioId = 0;
+    cancelar();
+    elegirRol("piloto");
+    if (m_usuarios.cuenta() > 0)
+        elegirUsuario(m_usuarios.fila(0)["id"].toInt());
+}
+
+bool Accesos::elegirUsuario(int usuarioId)
+{
+    if (m_usuarios.posicionDe(usuarioId) < 0)
+        return fallo("No hay ningún usuario con ese rol.", "usuario");
+    m_usuarioId = usuarioId;
+    borrarError();
+    emit cambiado();
+    return true;
+}
+
+QString Accesos::usuario() const
+{
+    return m_usuarios.fila(m_usuarios.posicionDe(m_usuarioId))["nombre"].toString();
 }
 
 void Accesos::elegirRol(const QString &rol)
@@ -22,7 +49,7 @@ void Accesos::elegirRol(const QString &rol)
     if (rol != "piloto" && rol != "inspector")
         return;
     m_rol = rol;
-    recargar();
+    recargar();                    // el elegido se borra si no tiene este rol
     if (m_usuarios.cuenta() == 0)
         fallo("No hay ningún usuario con ese rol.", "usuario");
     else

@@ -35,6 +35,16 @@ FocusScope {
         elegida = modelo.fila(posicion).id
         lista.positionViewAtIndex(posicion, ListView.Contain)
     }
+    // Al cambiar el filtro, la fila elegida deja de estarlo si ya no está en la lista (fallo 18).
+    function revisarElegida() {
+        if (elegida > 0 && modelo && modelo.posicionDe(elegida) < 0)
+            elegida = 0
+    }
+    Connections {
+        target: raiz.modelo
+        function onModelReset() { raiz.revisarElegida() }
+        function onDataChanged() { raiz.revisarElegida() }
+    }
     Keys.onDownPressed: mover(1)
     Keys.onUpPressed: mover(-1)
     Keys.onReturnPressed: if (hayElegida) abrir(modelo.posicionDe(elegida))

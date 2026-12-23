@@ -12,6 +12,7 @@
 #include "Planificador.h"
 #include "Prevuelo.h"
 #include "Tablero.h"
+#include "Umbrales.h"
 
 class Navegacion : public Gestor
 {
@@ -26,11 +27,19 @@ class Navegacion : public Gestor
     Q_PROPERTY(bool puedeExportar READ puedeExportar NOTIFY cambiada)   // el registro no se exporta con una alarma alta (F08-A)
     Q_PROPERTY(QString titulo READ titulo NOTIFY cambiada)             // F12: «Nueva inspección» o «Peñaltar · Pendiente»
     Q_PROPERTY(QVariantMap borrador READ borrador NOTIFY cambiada)     // formulario a medias, al ir a dibujar la ruta
+    // Doble clic (D27, fallos 22, 33 y 36): un botón que sale donde se acaba de pulsar otro no acepta la
+    // pulsación que llega antes de este tiempo. Es el mismo de los mandos del vuelo.
+    Q_PROPERTY(double esperaDobleClic READ esperaDobleClic CONSTANT)  // s
 
 public:
     Navegacion(BaseDatos &db, Sesion &sesion, Registro &registro, Misiones &misiones, Inspecciones &inspecciones,
                Planificador &planificador, Mapas &mapas, Prevuelo &prevuelo, Vuelo &vuelo, Alarmas &alarmas,
                Tablero &tablero, Hallazgos &hallazgos, Informes &informes, QObject *parent = nullptr);
+
+    // Segundos de la estación. Avanza con pasarTiempo, igual que el vuelo. Las pruebas lo adelantan a mano.
+    Q_INVOKABLE double reloj() const { return m_reloj; }
+    void pasarTiempo(double segundos) { m_reloj += segundos; }
+    double esperaDobleClic() const { return Umbrales::SEGUNDOS_DOBLE_PULSACION; }
 
     Q_INVOKABLE void ir(const QString &pagina);
     Q_INVOKABLE void volver();
@@ -86,6 +95,7 @@ private:
     QString m_aviso;
     QVariantMap m_borrador;
     bool m_volando = false;
+    double m_reloj = 0;
 };
 
 #endif

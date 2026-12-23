@@ -11,6 +11,9 @@ Item {
     property bool variasLineas: false
     property int tam: 22
     property alias texto: linea.text
+    // Botón principal del formulario. Intro hace lo mismo que él, si se puede pulsar (Formularios, regla común).
+    property Item boton: null
+    readonly property real altoError: aviso.visible ? aviso.height + 6 : 0   // lo que baja lo de debajo
     signal aceptado()
 
     function escribir() { (variasLineas ? parrafo : linea).forceActiveFocus() }
@@ -45,8 +48,17 @@ Item {
         font.pixelSize: raiz.tam
         echoMode: raiz.oculto ? TextInput.Password : TextInput.Normal
         maximumLength: 200
-        onTextChanged: if (parrafo.text !== text) parrafo.text = text
-        onAccepted: raiz.aceptado()
+        onTextChanged: {
+            if (parrafo.text !== text)
+                parrafo.text = text
+            if (activeFocus)
+                Toque.olvidar()
+        }
+        onAccepted: {
+            raiz.aceptado()
+            if (raiz.boton && raiz.boton.enabled && raiz.boton.visible)
+                raiz.boton.pulsado()
+        }
     }
     Flickable {
         id: hueco
@@ -69,7 +81,12 @@ Item {
             color: Paleta.texto
             font.family: "Inter"
             font.pixelSize: raiz.tam
-            onTextChanged: if (linea.text !== text && raiz.variasLineas) linea.text = text
+            onTextChanged: {
+                if (linea.text !== text && raiz.variasLineas)
+                    linea.text = text
+                if (activeFocus)
+                    Toque.olvidar()
+            }
             // Que se vea siempre la línea en la que se escribe
             onCursorRectangleChanged: {
                 if (cursorRectangle.y < hueco.contentY)
@@ -87,5 +104,5 @@ Item {
         tam: raiz.tam
         color: Paleta.textoSecundario
     }
-    AvisoError { y: raiz.height + 6; width: raiz.width; texto: raiz.error }
+    AvisoError { id: aviso; y: raiz.height + 6; width: raiz.width; texto: raiz.error }
 }
