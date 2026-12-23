@@ -54,6 +54,10 @@ Diseño en Figma → la persona lo aprueba → código QML y C++ → el probador
 | D31 | **«Añadir imagen del mapa» sin foto aérea de ejemplo por ahora.** Si se añade, una foto del PNOA (IGN) citando la fuente (Isaac, 2026-12-23) |
 | D32 | **Botones que faltan en el diseño** (borrar la firma, la geovalla o un punto, crear un sector, aviso de comentario sin guardar): no se programan todavía (Kyrylo, 2026-12-23) |
 | D33 | **Simulador:** el del profesor no existe (Kyrylo). Se usa el dron de demostración propio (`FuenteDronDemo`). No se presenta como el simulador del profesor (Kyrylo, 2026-12-23) |
+| D34 | **Doble pulsación en cualquier botón de paso.** D27 se amplía: un botón que aparece donde se acaba de pulsar otro no acepta la pulsación durante 0,5 s (fallos 22, 33 y 36) (Isaac como coordinador, 2026-12-23) |
+| D35 | **Orden en la banda.** Entre dos alarmas de la misma prioridad sin reconocer, va la más nueva. Entre dos altas reconocidas, va antes «Sin enlace» (ALM-03), porque sin enlace no se puede mandar nada. La banda y el panel enseñan siempre la misma. `[Por confirmar]` con el diseño (fallos 3 y 44) |
+| D36 | **Detalles sin marco en el diseño**, hechos así hasta que el diseño diga otra cosa: «Falta: …» va debajo del botón principal (fallo 8). El rótulo DRN-01 lleva fondo blanco como los demás rótulos (fallo 11). Con un vuelo en curso, el prevuelo dice «Hay un vuelo en curso» y deja «Iniciar misión» deshabilitado (fallo 28). `[Por confirmar]` |
+| D37 | **Sin cambiar por ahora:** punto de emergencia fuera de la geovalla (fallo 24), ALM-07 que salta antes de salir de la geovalla (fallo 42, hay que cambiar una regla), aviso de fin de ruta (fallo 45, no está en el diseño) y la batería al quitar una situación (fallo 48). Doble clic en una fila no abre nada (fallo 26, D2). `[Por confirmar]` por el grupo |
 
 ### Menú «Simulación» (D8)
 Es una herramienta de la demostración, no un mando del dron. No va junto a los mandos ni usa los colores de alarma. Solo provoca el fallo. La alarma la detecta la lógica normal, igual que en un vuelo real.
@@ -86,9 +90,9 @@ Quién crea qué (E3): el piloto planifica e inicia misiones. La inspectora crea
 ## Desarrollo
 | Parte | Estado |
 |---|---|
-| Lógica y base de datos en C++, con pruebas | Hecha. Corrigiendo fallos |
+| Lógica y base de datos en C++, con pruebas | Hecha. 111 pruebas de lógica y 27 de interfaz (2026-12-23, Isaac) |
 | Pantallas en QML | Primera versión de todas hecha (2026-12-23) |
-| Prueba de las pantallas contra el diseño | Ronda 1 hecha (partes 1 a 3) |
+| Prueba de las pantallas contra el diseño | Rondas 1 a 3 hechas (partes 1 a 7). Ronda 4, prueba completa, en marcha |
 | Conexión con el simulador del profesor | No se hace. Kyrylo dice que no existe (2026-12-23). Se usa el dron de demostración propio |
 
 ## Partes de la interfaz
@@ -96,13 +100,13 @@ Cada parte: el desarrollador la termina → el probador prueba solo esa parte �
 
 | Parte | Qué incluye | Programada | Probada |
 |---|---|---|---|
-| 1 | Ventana, componentes comunes y acceso por pasos | Sí | Con fallos. Correcciones a medias, sin comprobar |
-| 2 | Vuelo normal: telemetría, PNR, vídeo, mapa y mandos | Sí | Con fallos. Correcciones a medias, sin comprobar |
-| 3 | Alarmas, asistentes de emergencia y simulación | Sí | Con fallos. Correcciones a medias, sin comprobar |
-| 4 | Piloto: inicio, elegir y crear misión | Sí | Empezada, sin resultados. Hay que repetirla |
-| 5 | Mapas offline y comprobación prevuelo | Sí | Empezada, sin resultados. Hay que repetirla |
-| 6 | Inspectora: inicio, inspecciones, dar acceso y seguir vuelo | Sí | Empezada, sin resultados. Hay que repetirla |
-| 7 | Hallazgos, informe en PDF, históricos y registro | Sí | Empezada, sin resultados. Hay que repetirla |
+| 1 | Ventana, componentes comunes y acceso por pasos | Sí | Corregida y comprobada (ronda 3) |
+| 2 | Vuelo normal: telemetría, PNR, vídeo, mapa y mandos | Sí | Corregida y comprobada (ronda 3) |
+| 3 | Alarmas, asistentes de emergencia y simulación | Sí | Corregida y comprobada (ronda 3) |
+| 4 | Piloto: inicio, elegir y crear misión | Sí | Probada (ronda 2). Corregida (2026-12-23) |
+| 5 | Mapas offline y comprobación prevuelo | Sí | Probada (ronda 2). Corregida (2026-12-23) |
+| 6 | Inspectora: inicio, inspecciones, dar acceso y seguir vuelo | Sí | Probada (ronda 2). Corregida (2026-12-23) |
+| 7 | Hallazgos, informe en PDF, históricos y registro | Sí | Probada (ronda 2). Corregida (2026-12-23) |
 | Final | Prueba completa de todo el programa | — | — |
 
 ## Avance del plugin 3.1 (diseñador, 2026-12-23)
