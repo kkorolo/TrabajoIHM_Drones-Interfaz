@@ -144,3 +144,13 @@
 - Una captura puede salir después de mover el mapa. Antes de apuntar un fallo se repite desde el principio.
 - El fondo de la pantalla necesita más contraste que las tarjetas. Con todo en blanco, los bloques se leen como uno solo.
 - El mapa y la geovalla son dos cosas. El mapa llena su caja y el dron nunca sale de él.
+
+## 2026-12-23 (tarde) — Entrega 5: correcciones con agentes (Isaac)
+- Antes de corregir se comprueba el punto de partida en la máquina donde se trabaja. Una prueba que pasaba en macOS fallaba en Linux por una mayúscula en el nombre de una carpeta.
+- El QML puede usar funciones de una versión de Qt más nueva que la del laboratorio. Hay que saber pronto qué Qt hay allí.
+- Dos probadores a la vez solo si escriben en archivos distintos. El coordinador junta los resultados después.
+- Cada corrección lleva una prueba que falla sin ella. Así se ve que la prueba mira lo que tiene que mirar.
+- Arreglar un fallo puede crear otro cerca (el rótulo DRN-01 dejó de tapar la ruta y pasó a tapar el de la geovalla). Por eso se vuelve a probar lo de alrededor.
+- Un botón que aparece en el mismo sitio que el anterior recibe el segundo clic de un doble clic. La protección vale para todos los botones de paso, no solo para los mandos.
+- La prueba completa encuentra lo que las pruebas por partes no ven: dos alarmas que se cruzan (fallo 49).
+

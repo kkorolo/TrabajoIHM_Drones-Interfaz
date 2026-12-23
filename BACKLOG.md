@@ -62,12 +62,15 @@
 Estado y decisiones: `entrega5/coordinacion.md`. Fecha límite: hoy, 2026-12-23, según Kyrylo, que dice que no es importante.
 
 Siguiente, por este orden:
-- [ ] Terminar las correcciones de los fallos 1 a 17 (`entrega5/revision/fallos.md`). La lógica está empezada y sin comprobar. Faltan las pantallas.
+- [x] Fallos 1 a 49 corregidos y comprobados, salvo los que se dejan sin cambiar (Isaac, 2026-12-23).
 - [x] Sonido de las alarmas (D28) (Luisa, 2026-12-23). Falta oírlo en un ordenador con altavoces e instalar Qt Multimedia donde no esté.
-- [ ] F15a: punto suelto y hallazgos que faltan en el mapa pequeño. F14: quitar la línea de vuelta a casa. F08: «—» en lo que no es alarma. Mirar si ya está hecho.
-- [ ] Probar otra vez las partes 1 a 3.
-- [ ] Probar las partes 4 a 7 (misiones, mapas offline, prevuelo, inspectora, hallazgos, informe e históricos). Se empezó, pero no hay resultados.
-- [ ] Prueba completa de todo el programa, también con ratón y teclado y con los diálogos de archivos del sistema.
+- [x] F15a, F14 y F08: ya estaban hechos (comprobado, 2026-12-23).
+- [x] Probar otra vez las partes 1 a 3 (ronda 3, 2026-12-23).
+- [x] Probar las partes 4 a 7 (ronda 2, 2026-12-23).
+- [x] Prueba completa con Qt Test, sin pantalla (ronda 4, 2026-12-23).
+- [ ] **Siguiente:** probar en un ordenador de verdad con ratón, teclado, sonido y los diálogos de archivos del sistema. Compilar con el Qt del laboratorio.
+- [ ] Fallos leves abiertos 50 a 53 (`entrega5/revision/fallos.md`).
+- [ ] Decidir en el grupo (D37): punto de emergencia fuera de la geovalla (24), ALM-07 antes de ALM-06 (42), aviso de fin de ruta (45), batería al quitar una situación (48). Confirmar con el diseño D35 y D36.
 - [ ] Figma: poner el orden de la telemetría como en E4 (D25), si Kyrylo está de acuerdo.
 - [ ] Diseño que falta: borrar la firma, borrar la geovalla o un punto de emergencia, crear un sector y avisar de un comentario sin guardar.
 - [ ] Simulador: Kyrylo dice que el del profesor no existe (2026-12-23). Se usa el dron de demostración propio. Explicarlo en la memoria, porque el enunciado habla de un simulador.
@@ -79,10 +82,10 @@ Siguiente, por este orden:
 - [ ] Etiqueta git `entrega5`.
 
 Preguntas para Isaac (Kyrylo se las deja, 2026-12-23):
-- [ ] ¿Vale el orden Batería, Enlace, Misión y Modo?
-- [ ] Al acabar la ruta, ¿el dron espera al piloto (ahora) o vuelve solo?
-- [ ] ¿Las alarmas bajas suenan? Ahora se propone que no.
-- [ ] «Añadir imagen del mapa»: ¿se usa una foto aérea del PNOA (IGN)?
+- [x] ¿Vale el orden Batería, Enlace, Misión y Modo? Sí (Isaac).
+- [x] Al acabar la ruta, el dron espera en hover (Isaac).
+- [x] Las alarmas bajas no suenan (Isaac).
+- [x] «Añadir imagen del mapa»: sin foto aérea por ahora (Isaac).
 
 Hecho:
 - [x] Diseño en alta fidelidad en Figma, con el plugin 3.1 (2026-12-23).

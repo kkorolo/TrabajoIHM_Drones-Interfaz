@@ -206,3 +206,15 @@ Kyrylo preguntó si se habían aplicado las leyes de la Gestalt y el resto de la
 - Clase nueva `Sonido` en C++, con QSoundEffect. No cambian el diseño, el QML ni la detección de las alarmas. Los dos WAV son propios (`entrega5/app/sonidos/generar.py`).
 - Hace falta Qt Multimedia. Sin ese módulo el programa compila igual, pero no suena.
 - Probado con Qt 6.12.1 en Linux, sin altavoces: el audio de salida se grabó y se comprobó que cambia con cada alarma y con «Reconocer». Pasan las 99 pruebas de lógica (una nueva) y 10 de las 11 de interfaz. La otra, `historicoYRegistroDelPiloto`, ya fallaba antes en Linux: busca la carpeta `registros` y el programa la llama `Registros`.
+
+## 2026-12-23 (tarde) · Isaac · Entrega 5: correcciones y prueba completa
+- Isaac coordina con agentes (desarrollador y probador) en Claude. Trabajo en Linux, fuera de su ordenador: se compila con Qt 6.4 y se ejecuta con Qt 6.12 (el de Isaac es 6.12 en Windows). Para eso hay una pieza solo local que no está en el repositorio.
+- Respuestas de Isaac a las preguntas de Kyrylo: telemetría Batería, Enlace, Misión y Modo (D25). Al acabar la ruta, el dron espera en hover (D29). Las alarmas bajas no suenan (D30). Sin foto aérea de ejemplo por ahora (D31). Decisiones del coordinador D34–D37 en `entrega5/coordinacion.md`.
+- Corregidos 43 de los 53 fallos y comprobados usando el programa. Los fallos 1–17 los repasó el desarrollador y los comprobó otro probador. Las partes 4 a 7 se probaron por primera vez (fallos 18–39). Hubo dos vueltas de corrección y una prueba completa desde cero (ronda 4, fallos 49–53). La última corrección (49, 11 y 13) la comprobó Isaac como coordinador.
+- Pruebas: 114 de lógica y 29 de interfaz, todas correctas. Sin avisos de QML. Dos avisos de C++ de antes (`Navegacion.cpp`, dangling-reference).
+- La prueba de interfaz ya compila con cualquier Qt 6 (`Q_ARG`) y busca bien la carpeta `Registros`.
+- Quedan abiertos 10 fallos, ninguno grave. 24, 26, 42, 43, 45 y 48 se dejan sin cambiar a propósito (D37). 50–53 son leves y nuevos.
+- Sin probar: ratón y teclado de una persona, sonido real y diálogos de archivos del sistema.
+- No se pudo hacer `git push` desde la sesión: GitHub bloquea las subidas. Los commits se pasan al ordenador de Isaac en un paquete y él los sube.
+- Asistente: Claude (Isaac), con agentes desarrollador y probador. Código C++ y QML de las correcciones, pruebas automáticas, pruebas del programa y documentación.
+

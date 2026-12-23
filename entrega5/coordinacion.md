@@ -90,9 +90,9 @@ Quién crea qué (E3): el piloto planifica e inicia misiones. La inspectora crea
 ## Desarrollo
 | Parte | Estado |
 |---|---|
-| Lógica y base de datos en C++, con pruebas | Hecha. 111 pruebas de lógica y 27 de interfaz (2026-12-23, Isaac) |
+| Lógica y base de datos en C++, con pruebas | Hecha. 114 pruebas de lógica y 29 de interfaz (2026-12-23, Isaac) |
 | Pantallas en QML | Primera versión de todas hecha (2026-12-23) |
-| Prueba de las pantallas contra el diseño | Rondas 1 a 3 hechas (partes 1 a 7). Ronda 4, prueba completa, en marcha |
+| Prueba de las pantallas contra el diseño | Rondas 1 a 4 hechas, con la prueba completa (2026-12-23). Quedan 10 fallos abiertos de 53, ninguno grave |
 | Conexión con el simulador del profesor | No se hace. Kyrylo dice que no existe (2026-12-23). Se usa el dron de demostración propio |
 
 ## Partes de la interfaz
@@ -103,11 +103,11 @@ Cada parte: el desarrollador la termina → el probador prueba solo esa parte �
 | 1 | Ventana, componentes comunes y acceso por pasos | Sí | Corregida y comprobada (ronda 3) |
 | 2 | Vuelo normal: telemetría, PNR, vídeo, mapa y mandos | Sí | Corregida y comprobada (ronda 3) |
 | 3 | Alarmas, asistentes de emergencia y simulación | Sí | Corregida y comprobada (ronda 3) |
-| 4 | Piloto: inicio, elegir y crear misión | Sí | Probada (ronda 2). Corregida (2026-12-23) |
-| 5 | Mapas offline y comprobación prevuelo | Sí | Probada (ronda 2). Corregida (2026-12-23) |
-| 6 | Inspectora: inicio, inspecciones, dar acceso y seguir vuelo | Sí | Probada (ronda 2). Corregida (2026-12-23) |
-| 7 | Hallazgos, informe en PDF, históricos y registro | Sí | Probada (ronda 2). Corregida (2026-12-23) |
-| Final | Prueba completa de todo el programa | — | — |
+| 4 | Piloto: inicio, elegir y crear misión | Sí | Corregida y comprobada (ronda 4) |
+| 5 | Mapas offline y comprobación prevuelo | Sí | Corregida y comprobada (ronda 4) |
+| 6 | Inspectora: inicio, inspecciones, dar acceso y seguir vuelo | Sí | Corregida y comprobada (ronda 4) |
+| 7 | Hallazgos, informe en PDF, históricos y registro | Sí | Corregida y comprobada (ronda 4) |
+| Final | Prueba completa de todo el programa | — | Hecha con Qt Test, sin pantalla (ronda 4). Falta con ratón, teclado y sonido en un ordenador de verdad |
 
 ## Avance del plugin 3.1 (diseñador, 2026-12-23)
 - La 3.0 cerraba la pestaña de Figma. La causa no está confirmada. La 3.1 hace pausas, trabaja en 6 partes y guarda el avance en la página.
