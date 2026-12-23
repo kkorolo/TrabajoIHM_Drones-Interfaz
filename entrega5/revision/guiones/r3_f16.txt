@@ -1,0 +1,36 @@
+# Fallo 16 y dos alarmas sin alta: ALM-07 (baja) y ALM-08 (media) a la vez, lista abierta sin panel
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_ruta
+vigilar 30 ALM-07
+pasar 1
+pulsar simular
+pulsar situacion_altitud
+vigilar 40 ALM-08
+pasar 1
+ver dos
+captura a_dos_bajas
+textos
+pulsar verAlarmas
+pasar 1
+captura b_lista_sin_panel
+rect leyendaMapa
+rect rotuloGeovalla
+rect rotuloDron
+textos
+pulsar reconocer_ALM-08
+pasar 1
+ver tras_reconocer_08
+textos
+pulsar reconocer_ALM-07
+pasar 1
+ver tras_reconocer_07
+pulsar cerrarAlarmas
+pasar 1
+captura c_tras_cerrar
+textos
+pulsar mando_ruta
+vigilar 40
+ver final
+textos

@@ -1,0 +1,37 @@
+# Dos altas (enlace y GPS), un vuelo terminado y otro vuelo seguido sin cerrar el programa
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_gps
+vigilar 20 ALM-04
+pasar 1
+pulsar simular
+pulsar situacion_enlace
+pasar 1
+ver gps_y_enlace
+vigilar 6
+ver gps_y_enlace_6s
+captura a_gps_enlace
+textos
+pulsar simular
+pulsar situacion_normal
+vigilar 20
+ver tras_normal
+textos
+pulsar mando_casa
+vigilar 300
+ver en_casa
+pulsar botonAsistente
+pasar 1
+ver en_inicio
+sql SELECT id, estado, mision_id FROM vuelos ORDER BY id DESC LIMIT 3
+despegar 60
+pasar 1
+ver segundo_vuelo
+captura b_segundo_vuelo
+pulsar simular
+pulsar situacion_doble
+vigilar 40 ALM-01
+pasar 600
+ver largo
+captura c_largo

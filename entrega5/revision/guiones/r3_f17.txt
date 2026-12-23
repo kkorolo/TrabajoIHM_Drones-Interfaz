@@ -1,0 +1,21 @@
+# Fallo 17: ALM-06, «Aterrizar aquí»
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_geovalla
+vigilar 40 ALM-06
+pasar 2
+pulsar reconocer
+pulsar opcion_aqui
+captura a_opcion_aqui
+pulsar botonAsistente
+pasar 1
+captura b_F07-06cA
+textos
+pulsar confirmar
+pasar 3
+captura c_F07-06e
+ver aterrizando
+vigilar 60
+captura d_F07-06g
+textos

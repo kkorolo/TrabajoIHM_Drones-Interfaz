@@ -1,0 +1,50 @@
+# Fallos 9 y 10, D29 (fin de ruta en hover) y D30 (las bajas no suenan)
+entrar piloto
+despegar 60
+eco fallo 10: doble clic en Hover con 0,2 s entre clics
+doble mando_hover
+pasar 1
+ver tras_doble_hover
+textos
+pasar 3
+captura a_F07i_foto
+nombres
+rect foto_1
+rect dron
+pulsar mando_hover
+pasar 5
+captura b_foto_se_queda
+eco D30: fuera de la ruta (baja)
+pulsar simular
+pulsar situacion_ruta
+vigilar 30 ALM-07
+pasar 1
+ver alm07
+captura c_alm07
+pulsar simular
+pulsar situacion_normal
+vigilar 30
+pulsar simular
+pulsar situacion_bateria
+vigilar 30 ALM-02
+ver alm02
+pulsar reconocerBanda
+pasar 1
+ver alm02_reconocida
+pulsar simular
+pulsar situacion_altitud
+vigilar 40 ALM-08
+pasar 1
+ver alm08
+captura d_alm08
+pulsar simular
+pulsar situacion_normal
+vigilar 30
+eco D29: hasta el final de la ruta
+vigilar 400
+ver fin_ruta
+captura e_fin_ruta
+textos
+vigilar 60
+ver fin_ruta_60s
+captura f_fin_ruta_60

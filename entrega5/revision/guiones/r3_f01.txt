@@ -1,0 +1,26 @@
+# Fallos 1 y 15: ALM-03 sin tocar nada hasta que el dron vuelve solo y aterriza
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_enlace
+pasar 3
+ver tras_cortar
+captura a_enlace
+vigilar 200
+ver en_tierra_sin_enlace
+captura b_tierra_sin_enlace
+pulsar simular
+pulsar situacion_normal
+vigilar 8
+ver tras_normal
+captura c_tras_normal
+textos
+pulsar reconocer
+pasar 1
+ver tras_reconocer
+captura d_tras_reconocer
+textos
+pulsar botonAsistente
+pasar 1
+ver terminar
+captura e_inicio

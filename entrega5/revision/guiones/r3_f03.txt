@@ -1,0 +1,24 @@
+# Fallo 3: ALM-06 reconocida y despues ALM-03 nueva
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_geovalla
+vigilar 40 ALM-06
+pasar 2
+pulsar reconocer
+pasar 1
+ver geovalla_reconocida
+captura a_geo_reconocida
+pulsar simular
+captura b_menu_con_geovalla
+pulsar situacion_enlace
+pasar 3
+ver tras_enlace
+captura c_enlace_nueva
+textos
+eco reconozco la de enlace
+pulsar reconocer
+pasar 1
+ver tras_reconocer_enlace
+captura d_dos_reconocidas
+textos

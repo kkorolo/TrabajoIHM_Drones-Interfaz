@@ -1,0 +1,25 @@
+# Fallos 2, 11, 12 y 13: salida de la geovalla y vuelta a la ruta
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_geovalla
+vigilar 40 ALM-06
+pasar 2
+rect dron
+rect rotuloDron
+rect rotuloGeovalla
+captura a_F07-06a
+pulsar reconocer
+captura b_F07-06b
+pulsar opcion_ruta
+pulsar botonAsistente
+captura c_F07-06c
+textos
+pulsar confirmar
+pasar 1
+captura d_F07-06d
+ver tras_confirmar
+textos
+vigilar 30
+captura e_final
+textos

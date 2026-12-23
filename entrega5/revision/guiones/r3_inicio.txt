@@ -1,0 +1,44 @@
+# Volver a Inicio con alarma, enlace que vuelve en el aire y ALM-06 interrumpida por ALM-03
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_enlace
+vigilar 5 ALM-03
+pasar 2
+pulsar Inicio
+pasar 1
+captura a_F02-A0
+textos
+activo nuevaMision
+activo elegirMision
+pulsar salir
+ver tras_salir
+pulsar volverAlVuelo
+pasar 1
+pulsar simular
+pulsar situacion_enlace
+vigilar 5
+ver enlace_vuelve
+captura b_F07-03c
+textos
+pulsar opcion_manual
+pasar 1
+pulsar botonAsistente
+pasar 2
+ver tras_manual
+textos
+eco ALM-06 y luego ALM-03, y vuelve el enlace
+pulsar simular
+pulsar situacion_geovalla
+vigilar 40 ALM-06
+pasar 2
+pulsar reconocer
+pulsar simular
+pulsar situacion_enlace
+vigilar 4
+pulsar simular
+pulsar situacion_enlace
+vigilar 6
+ver geovalla_tras_enlace
+captura c_06_tras_03
+textos

@@ -1,0 +1,39 @@
+# Doble clic en los botones del asistente y de los mandos (D27)
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_geovalla
+vigilar 40 ALM-06
+pasar 2
+eco doble clic en Reconocer
+doble reconocer
+pasar 1
+captura a_doble_reconocer
+textos
+eco doble clic en Confirmar opcion
+doble botonAsistente
+pasar 1
+captura b_doble_confirmar_opcion
+textos
+ver tras_doble
+eco doble clic en Confirmar
+pulsar botonAsistente
+doble confirmar
+pasar 1
+ver tras_doble_confirmar
+captura c_doble_confirmar
+textos
+vigilar 30
+eco doble clic en Volver a casa
+doble mando_casa
+pasar 1
+ver tras_doble_casa
+textos
+pulsar mando_hover
+pasar 2
+eco doble clic en Aterrizar ya
+doble mando_aterrizar
+pasar 1
+ver tras_doble_aterrizar
+textos
+captura d_doble_aterrizar

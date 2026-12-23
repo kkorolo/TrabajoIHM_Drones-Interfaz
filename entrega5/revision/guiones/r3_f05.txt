@@ -1,0 +1,34 @@
+# Fallo 5: un solo «Reconocer» en cada alarma alta
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_noAlcanza
+vigilar 40 ALM-01
+pasar 2
+eco ALM-01
+activo reconocerBanda
+activo reconocer
+captura a_ALM01
+pulsar simular
+pulsar situacion_normal
+vigilar 15
+pulsar mando_hover
+pasar 2
+pulsar simular
+pulsar situacion_gps
+vigilar 20 ALM-04
+pasar 2
+eco ALM-04
+activo reconocerBanda
+activo reconocer
+captura b_ALM04
+textos
+pulsar reconocer
+pasar 1
+captura c_ALM04_paso2
+textos
+pulsar simular
+pulsar situacion_normal
+vigilar 15
+ver tras_gps
+textos

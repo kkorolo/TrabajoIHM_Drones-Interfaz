@@ -1,0 +1,27 @@
+# Fallo 8: acceso con el campo vacío
+pulsar rol_piloto
+activo continuar
+captura a_F01-U_vacio
+textos
+tecla Return
+textos
+teclear
+escribir campoAcceso   
+activo continuar
+textos
+escribir campoAcceso javier
+activo continuar
+doble continuar
+pasar 0.5
+activo continuar
+captura b_F01-P_vacio
+textos
+tecla Return
+textos
+escribir campoAcceso mala
+pulsar continuar
+captura c_F01-PX
+textos
+pulsar Atrás
+textos
+captura d_atras

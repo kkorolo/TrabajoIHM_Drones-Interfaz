@@ -1,0 +1,7 @@
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_doble
+pasar 15
+ver
+nombres

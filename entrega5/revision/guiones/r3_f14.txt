@@ -1,0 +1,14 @@
+# Fallo 14: ALM-01 sin tocar nada hasta que la batería se acaba
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_noAlcanza
+vigilar 40 ALM-01
+vigilar 400
+ver fin
+captura a_sin_tocar
+textos
+pulsar reconocer
+pasar 1
+captura b_tras_reconocer
+textos

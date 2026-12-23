@@ -1,0 +1,31 @@
+# Fallo 2, segunda parte: ALM-07 sola. ¿Se cierra al llegar a la ruta o antes?
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_ruta
+vigilar 30 ALM-07
+pasar 3
+captura a_F07-07
+textos
+pulsar reconocerBanda
+pasar 1
+captura b_F07-07r
+pulsar mando_ruta
+pasar 1
+captura c_F07-07v
+textos
+vigilar 4
+captura d_4s
+vigilar 1
+captura d_5s
+vigilar 1
+captura d_6s
+vigilar 1
+captura d_7s
+vigilar 1
+captura d_8s
+vigilar 2
+captura d_10s
+vigilar 10
+captura e_final
+textos

@@ -1,0 +1,34 @@
+# Fallo 16: ALM-06 y ALM-05 a la vez, lista abierta. Al cerrarse ALM-06 queda la lista sin panel
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_geovalla
+vigilar 40 ALM-06
+pasar 2
+pulsar simular
+pulsar situacion_viento
+vigilar 20 ALM-05
+pasar 1
+ver dos
+captura a_06_y_05
+pulsar verAlarmas
+pasar 1
+captura b_lista
+textos
+pulsar reconocer
+pasar 1
+textos
+pulsar opcion_ruta
+pulsar botonAsistente
+pulsar confirmar
+pasar 1
+ver volviendo
+captura c_volviendo_lista
+textos
+vigilar 30
+ver final
+captura d_final
+rect leyendaMapa
+rect rotuloGeovalla
+rect mapaVuelo
+textos
