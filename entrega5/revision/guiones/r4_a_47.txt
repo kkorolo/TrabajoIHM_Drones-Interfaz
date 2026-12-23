@@ -1,0 +1,12 @@
+# Fallos 9, 10, 47: foto al pulsar Hover
+entrar piloto
+despegar 60
+doble mando_hover
+pasar 1
+ver tras_doble
+pasar 3
+captura a_F07i_foto
+rect foto_1
+rect dron
+rect rotuloDron
+textos

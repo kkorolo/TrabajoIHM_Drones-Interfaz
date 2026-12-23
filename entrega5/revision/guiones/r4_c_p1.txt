@@ -1,0 +1,8 @@
+# Piloto (carpeta i1): ve Peñaltar tras el acceso
+entrar piloto
+captura F02
+textos
+pulsar elegirMision
+pasar 1
+captura F03-A
+textos

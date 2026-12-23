@@ -1,0 +1,30 @@
+# Fallo 46 y 16: ALM-06 y ALM-05 con la lista abierta. Se cierra ALM-06
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_geovalla
+vigilar 40 ALM-06
+pasar 2
+pulsar simular
+pulsar situacion_viento
+vigilar 20 ALM-05
+pasar 1
+ver dos
+pulsar verAlarmas
+pasar 1
+captura b_lista
+pulsar reconocer
+pasar 1
+pulsar opcion_ruta
+pasar 1
+pulsar botonAsistente
+pasar 1
+pulsar confirmar
+pasar 1
+ver volviendo
+captura c_volviendo
+vigilar 30
+ver final
+captura d_final
+textos
+nombres

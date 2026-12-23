@@ -1,0 +1,31 @@
+# Fase 6: descarga hasta el final (21) y prevuelo (F06)
+entrar piloto
+pulsar elegirMision
+pulsar Dibujada
+pasar 1
+pulsar accion_0
+pasar 1
+pulsar descargarMapa
+pasar 1
+pulsar nivel
+pasar 1
+pulsar Hasta 18
+pasar 1
+leer valor_Espacio necesario
+pulsar descargar
+esperar 3
+leer valor_Espacio necesario
+textos
+esperar 25
+captura F05-T
+textos
+pulsar volver
+pasar 1
+pagina
+textos
+pulsar seguir
+pasar 1
+pagina
+captura F06
+textos
+nombres

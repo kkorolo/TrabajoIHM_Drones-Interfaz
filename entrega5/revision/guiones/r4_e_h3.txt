@@ -1,0 +1,35 @@
+# Inspectora (carpeta i1): hallazgo nuevo lejos (39) con doble clic en Guardar (36)
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar Peñaltar
+pasar 1
+pulsar accion_1
+pasar 1
+# El botón abre el diálogo del sistema, que bloquea el guion: se da la foto directamente
+pasar 1
+foto /home/claude/r4-trabajo/archivos/falsa.jpg
+pasar 1
+foto /home/claude/r4-trabajo/archivos/foto_lejos.jpg
+pasar 1
+captura F14n
+rect marcaNueva
+rect campoElemento
+activo campoElemento
+activo prioridad_Media
+escribir campoElemento Apoyo 9
+pasar 1
+leer campoElemento
+pulsar prioridad_Media
+pasar 1
+textos
+captura F14n_lleno
+doble guardarHallazgo
+pasar 1
+pagina
+captura F14n-G
+textos
+nombres
+rect hallazgo_2
+rect mapa
+sql SELECT id,numero,elemento,prioridad,latitud,longitud FROM hallazgos WHERE inspeccion_id=2

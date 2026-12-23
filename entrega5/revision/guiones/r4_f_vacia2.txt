@@ -1,0 +1,54 @@
+# Base vacía (carpeta vacia), segunda apertura: listas vacías del piloto y de la inspectora
+sql SELECT COUNT(*) AS misiones FROM misiones
+entrar piloto
+captura F02-V0
+textos
+pulsar elegirMision
+pasar 1
+captura F03-0
+textos
+activo filtro_Planificada
+activo filtroDron
+pulsar pestana_vuelos
+pasar 1
+captura F09-0
+textos
+activo filtroDron
+pulsar pestana_registro
+pasar 1
+captura F08
+textos
+pulsar nuevaMision
+pulsar pestana_inicio
+pasar 1
+pulsar nuevaMision
+pasar 1
+pulsar usarPlantilla
+pasar 1
+captura F03-N_plantillas_vacio
+textos
+tecla Esc
+pasar 1
+pulsar salir
+pasar 1
+entrar inspectora
+captura F10-0
+textos
+pulsar pestana_inspecciones
+pasar 1
+captura F11-0
+textos
+activo filtro_Pendiente
+pulsar pestana_revisiones
+pasar 1
+captura F16-0
+textos
+pulsar nuevaInspeccion
+pulsar pestana_inspecciones
+pasar 1
+pulsar nuevaInspeccion
+pasar 1
+pulsar vincularRuta
+pasar 1
+captura F12_vincular_vacio
+textos

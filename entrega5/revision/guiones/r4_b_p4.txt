@@ -1,0 +1,13 @@
+# Fase 4: Mapas offline (21, 22) y prevuelo con la misión Dibujada
+entrar piloto
+pulsar elegirMision
+pulsar Dibujada
+pasar 1
+pulsar accion_0
+pasar 1
+pulsar descargarMapa
+pasar 1
+pagina
+captura F05
+textos
+nombres

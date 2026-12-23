@@ -1,0 +1,56 @@
+# Dos ventanas, 1 de 2 (piloto). Misma carpeta que r4_d_dos_inspectora. Peñaltar por la interfaz, fotos, fin de ruta, casa
+entrar piloto
+pulsar elegirMision
+pasar 1
+pulsar Peñaltar
+pasar 1
+pulsar accion_0
+pasar 1
+pulsar descargarMapa
+pasar 1
+pulsar descargar
+esperar 25
+pulsar volverALaMision
+pasar 1
+pulsar seguir
+pasar 1
+textos
+pulsar iniciarMision
+pasar 1
+pulsar confirmarInicio
+esperar 12
+eco foto 1
+pulsar mando_hover
+esperar 5
+captura dos_piloto_foto1
+pulsar mando_hover
+esperar 10
+eco foto 2
+pulsar mando_hover
+esperar 5
+pulsar mando_hover
+esperar 20
+eco alarma durante el seguimiento: viento
+pulsar simular
+pulsar situacion_viento
+esperar 8
+captura dos_piloto_viento
+pulsar reconocerBanda
+esperar 2
+pulsar simular
+pulsar situacion_normal
+esperar 120
+ver fin_ruta
+captura dos_piloto_fin_ruta
+textos
+pulsar mando_casa
+esperar 2
+pulsar confirmar
+esperar 60
+ver en_tierra
+captura dos_piloto_en_tierra
+textos
+pulsar botonAsistente
+pasar 1
+pagina
+textos

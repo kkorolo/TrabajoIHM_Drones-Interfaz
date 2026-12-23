@@ -1,0 +1,5 @@
+# Tras cerrar el programa a la fuerza (queda estacion.lock): ¿la siguiente apertura puede volar?
+entrar piloto
+despegar 20
+ver tras_despegar
+textos

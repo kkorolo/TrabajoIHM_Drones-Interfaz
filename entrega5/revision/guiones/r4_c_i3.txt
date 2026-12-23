@@ -1,0 +1,42 @@
+# Inspectora (carpeta i1): Dar acceso. Rol inspector (32), Escape en el desplegable (34), doble clic en Siguiente (33), Intro (30)
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar Peñaltar
+pasar 1
+pulsar Dar acceso
+pasar 1
+pulsar rolAcceso
+pasar 1
+pulsar Inspector
+pasar 1
+textos
+pulsar usuarioAcceso
+pasar 1
+captura F11b_usuarios_inspector
+textos
+eco Escape con el desplegable abierto (34)
+tecla Esc
+pasar 1
+textos
+pulsar rolAcceso
+pasar 1
+pulsar Piloto
+pasar 1
+pulsar usuarioAcceso
+pasar 1
+textos
+pulsar Javier
+pasar 1
+eco hora mala e Intro
+escribir horaAcceso 25:99
+tecla Return
+pasar 1
+textos
+escribir horaAcceso 10:00
+eco doble clic en Siguiente (33)
+doble seguirAcceso
+pasar 1
+captura F11c_tras_doble
+textos
+sql SELECT * FROM accesos

@@ -1,0 +1,20 @@
+# Fallos 3 y 44: ALM-06 reconocida, después ALM-03; reconocer ALM-03
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_geovalla
+vigilar 40 ALM-06
+pasar 2
+pulsar reconocer
+pasar 1
+ver geo_reconocida
+pulsar simular
+pulsar situacion_enlace
+pasar 3
+ver tras_enlace
+captura a_enlace_nueva
+pulsar reconocer
+pasar 1
+ver dos_reconocidas
+captura b_dos_reconocidas
+textos

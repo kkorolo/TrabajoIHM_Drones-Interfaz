@@ -1,0 +1,48 @@
+# Inspectora (carpeta i1): segunda foto en el último hallazgo, prioridad y comentario, informe en PDF (38)
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar Peñaltar
+pasar 1
+pulsar accion_1
+pasar 1
+pulsar hallazgo_2
+pasar 1
+# «Añadir foto» abre el diálogo del sistema: se da la foto directamente
+foto /home/claude/r4-trabajo/archivos/foto_grande.jpg
+pasar 1
+captura F14c-F
+textos
+escribir campoComentario Revisar el anclaje.
+pulsar guardarComentario
+pasar 1
+textos
+pulsar generarInforme
+pasar 1
+pagina
+captura F15a
+textos
+nombres
+# sin cambiar el orden: el hallazgo con dos fotos queda el último (fallo 38)
+pasar 1
+textos
+pulsar pasarAFirmar
+pasar 1
+pagina
+captura F15b
+textos
+nombres
+activo exportar
+carpeta /proc/1
+pasar 1
+textos
+carpeta /home/claude/r4-trabajo/informes
+arrastrar cajaFirma 150 -30
+pasar 1
+captura F15c
+activo exportar
+doble exportar
+pasar 1
+captura F15d
+textos
+salidaLs

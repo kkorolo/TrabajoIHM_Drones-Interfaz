@@ -1,0 +1,39 @@
+# Dos ventanas, 2 de 2 (inspectora). Sigue Peñaltar, etiqueta la foto 1, ve la alarma y el final
+entrar inspectora
+esperar 34
+pulsar pestana_inspecciones
+pasar 1
+textos
+pulsar Peñaltar
+pasar 1
+textos
+pulsar accion_1
+esperar 10
+pagina
+captura dos_insp_F13
+textos
+nombres
+esperar 6
+captura dos_insp_foto1
+textos
+escribir etiquetaElemento Apoyo 3
+pulsar prioridad_Alta
+doble guardarEtiqueta
+pasar 1
+captura dos_insp_F13-G
+textos
+esperar 20
+captura dos_insp_foto2
+textos
+pulsar ahoraNo
+esperar 14
+captura dos_insp_alarma
+textos
+esperar 200
+pagina
+captura dos_insp_final
+textos
+sql SELECT id,inspeccion_id,numero,elemento,prioridad,hora FROM hallazgos WHERE inspeccion_id=2
+sql SELECT id,nombre,estado FROM inspecciones
+sql SELECT id,nombre,estado FROM misiones
+sql SELECT id,mision_id,estado,inicio,fin FROM vuelos

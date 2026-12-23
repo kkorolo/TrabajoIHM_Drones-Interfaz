@@ -1,0 +1,46 @@
+# Fase 2: Nueva misión. Intro (19), errores, archivo (25), Guardar y salir + Intro (27)
+entrar piloto
+pulsar nuevaMision
+pagina
+captura F03-N
+textos
+nombres
+activo guardarYPreparar
+escribir campoNombre Misión de ejemplo
+escribir campoFecha 32-13-2026
+tecla Return
+pasar 1
+captura F03-NX
+textos
+escribir campoNombre Peñaltar
+escribir campoFecha 24-12-2026
+importar /home/claude/r4-trabajo/archivos/mision_ejemplo.geojson
+pasar 1
+captura F03-NF
+textos
+importar /home/claude/r4-trabajo/archivos/dos_rutas.geojson
+pasar 1
+captura F03-NFX
+textos
+importar /home/claude/r4-trabajo/archivos/texto.geojson
+pasar 1
+textos
+importar /home/claude/r4-trabajo/archivos/mision_ejemplo.geojson
+pasar 1
+imagen /home/claude/r4-trabajo/archivos/falsa.jpg
+pasar 1
+textos
+imagen /home/claude/r4-trabajo/archivos/mapa_ejemplo.png
+pasar 1
+captura F03-NFI
+textos
+pulsar campoFecha
+tecla Return
+pasar 1
+pagina
+captura F03-AG
+textos
+tecla Return
+pasar 1
+pagina
+textos

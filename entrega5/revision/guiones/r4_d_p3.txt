@@ -1,0 +1,18 @@
+# Piloto (carpeta i1): histórico de vuelos, detalle del vuelo completo de Peñaltar (37, F09-V) y doble clic en fila (26)
+entrar piloto
+pulsar pestana_vuelos
+pasar 1
+dclic fila_0
+pasar 1
+pagina
+pulsar fila_0
+pasar 1
+captura F09-S
+textos
+nombres
+pulsar accion_1
+pasar 1
+pagina
+captura F09-V
+textos
+nombres

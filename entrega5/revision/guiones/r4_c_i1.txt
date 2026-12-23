@@ -1,0 +1,25 @@
+# Inspectora (base de ejemplo, carpeta i1): Inicio, Inspecciones, Nueva inspección (29, 30, 31), Dar acceso (32, 33, 34)
+entrar inspectora
+pagina
+captura F10
+textos
+nombres
+pulsar pestana_inspecciones
+pasar 1
+captura F11a
+textos
+nombres
+pulsar Línea MT tramo 3
+pulsar filtro_Pendiente
+pulsar filtro_Todas
+textos
+pulsar nuevaInspeccion
+pasar 1
+captura F12
+textos
+nombres
+escribir campoNombre Línea MT tramo 3
+escribir campoFecha 32-13-2026
+pulsar campoSector
+pasar 1
+textos

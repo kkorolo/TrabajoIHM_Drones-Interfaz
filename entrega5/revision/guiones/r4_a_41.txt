@@ -1,0 +1,21 @@
+# Fallos 1, 15 y 41: ALM-03 sin tocar nada; tramo sin enlace discontinuo
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_enlace
+pasar 3
+captura a_enlace
+vigilar 200
+ver en_tierra
+pulsar simular
+pulsar situacion_normal
+vigilar 8
+ver tras_normal
+captura c_tras_normal
+textos
+pulsar reconocer
+pasar 1
+captura d_tras_reconocer
+pulsar botonAsistente
+pasar 1
+pagina

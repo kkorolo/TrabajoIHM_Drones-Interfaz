@@ -1,0 +1,79 @@
+# Todas las situaciones de «Simular situación», una tras otra, con captura de cada marco
+entrar piloto
+despegar 40
+captura F07a
+pulsar simular
+pasar 1
+captura F07-D0
+textos
+nombres
+tecla Esc
+pasar 1
+eco === batería baja
+pulsar simular
+pulsar situacion_bateria
+vigilar 30 ALM-02
+pasar 2
+ver bateria
+captura F07-02
+pulsar reconocerBanda
+pasar 1
+ver bateria_rec
+pulsar simular
+pulsar situacion_normal
+vigilar 10
+eco === no alcanza
+pulsar simular
+pulsar situacion_noAlcanza
+vigilar 30 ALM-01
+pasar 2
+ver noAlcanza
+captura F07-01
+textos
+pulsar reconocer
+pasar 1
+captura F07-01b
+textos
+pulsar simular
+pulsar situacion_normal
+vigilar 15
+ver tras_noalcanza
+textos
+eco === GPS
+pulsar simular
+pulsar situacion_gps
+vigilar 30 ALM-04
+pasar 2
+ver gps
+captura F07-04a
+textos
+pulsar reconocer
+pasar 1
+captura F07-04b
+textos
+pulsar simular
+pulsar situacion_normal
+vigilar 15
+ver tras_gps
+captura F07-04_recuperado
+textos
+eco === viento
+pulsar simular
+pulsar situacion_viento
+vigilar 30 ALM-05
+pasar 2
+ver viento
+captura F07-05
+textos
+pulsar simular
+pulsar situacion_normal
+vigilar 15
+eco === ruta
+pulsar simular
+pulsar situacion_ruta
+vigilar 40 ALM-07
+pasar 2
+ver ruta
+captura F07-07
+textos
+nombres

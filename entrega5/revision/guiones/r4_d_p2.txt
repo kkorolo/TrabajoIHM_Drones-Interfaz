@@ -1,0 +1,41 @@
+# Piloto (carpeta i1): Peñaltar Interrumpida; volver a volarla entera y volver a casa (para 37)
+entrar piloto
+captura F02_tras_interrumpida
+textos
+pulsar elegirMision
+pasar 1
+textos
+pulsar Peñaltar
+pasar 1
+textos
+pulsar accion_0
+pasar 1
+pagina
+pulsar seguir
+pasar 1
+pagina
+pulsar iniciarMision
+pasar 1
+pulsar confirmarInicio
+pasar 2
+pagina
+vigilar 400
+ver fin_ruta
+captura F07_fin_ruta
+textos
+pulsar mando_casa
+pasar 1
+vigilar 120
+ver en_tierra
+captura F07e3
+textos
+pulsar botonAsistente
+pasar 1
+pagina
+captura F02_tras_completar
+textos
+pulsar pestana_vuelos
+pasar 1
+captura F09
+textos
+nombres

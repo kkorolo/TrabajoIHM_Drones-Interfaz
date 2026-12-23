@@ -1,0 +1,36 @@
+# Registro de eventos (piloto e inspectora) e histórico de revisiones, carpeta i1 con dos vuelos
+entrar piloto
+pulsar pestana_registro
+pasar 1
+captura F08
+pulsar filtro_tipo
+pasar 1
+pulsar Alarma
+pasar 1
+captura F08-T
+textos
+pulsar filtro_mision
+pasar 1
+textos
+tecla Esc
+pasar 1
+pulsar exportar
+pasar 1
+textos
+salidaLs
+pulsar Cerrar
+pasar 1
+pulsar salir
+pasar 1
+entrar inspectora
+pulsar pestana_revisiones
+pasar 1
+captura F16
+textos
+pulsar Peñaltar
+pasar 1
+textos
+nombres
+pulsar pestana_registro
+pasar 1
+captura F08-I

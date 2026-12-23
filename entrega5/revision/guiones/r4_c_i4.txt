@@ -1,0 +1,16 @@
+# Inspectora (carpeta i1): conceder el acceso a Javier para Peñaltar
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar Peñaltar
+pasar 1
+pulsar Dar acceso
+pasar 1
+pulsar seguirAcceso
+pasar 1
+captura F11c
+pulsar Confirmar
+pasar 1
+captura F11d
+textos
+sql SELECT * FROM accesos

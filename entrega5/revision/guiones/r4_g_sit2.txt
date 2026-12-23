@@ -1,0 +1,65 @@
+# Situaciones que piden vuelo manual: fuera de la ruta, altitud, la doble y enlace; también «Ver 2 alarmas»
+entrar piloto
+despegar 40
+eco === ruta
+pulsar simular
+pulsar situacion_ruta
+vigilar 40 ALM-07
+pasar 2
+ver ruta
+captura F07-07
+textos
+pulsar mando_ruta
+pasar 1
+captura F07-07c
+textos
+vigilar 30
+ver ruta_fin
+pulsar simular
+pulsar situacion_normal
+vigilar 5
+eco === altitud
+pulsar simular
+pulsar situacion_altitud
+vigilar 40 ALM-08
+pasar 2
+ver altitud
+captura F07-08
+textos
+pulsar simular
+pulsar situacion_normal
+vigilar 20
+ver tras_altitud
+eco === doble
+pulsar simular
+pulsar situacion_doble
+vigilar 40
+ver doble
+captura F07b
+textos
+pulsar verAlarmas
+pasar 1
+captura F07-2A
+textos
+pulsar simular
+pasar 1
+captura F07-D9
+pulsar Cerrar
+pasar 1
+pulsar simular
+pulsar situacion_normal
+vigilar 30
+ver tras_doble
+captura tras_doble
+eco === enlace
+pulsar Salir de hover
+pasar 1
+pulsar simular
+pulsar situacion_enlace
+pasar 3
+ver enlace
+captura F07-03a
+textos
+vigilar 6
+captura F07-03a_9s
+textos

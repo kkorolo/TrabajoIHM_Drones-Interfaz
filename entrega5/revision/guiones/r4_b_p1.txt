@@ -1,0 +1,26 @@
+# Prueba completa, fase 1: piloto con la base de ejemplo. Inicio, Elegir misión, filtros (18), Intro (27)
+entrar piloto
+pagina
+captura F02
+textos
+nombres
+pulsar elegirMision
+pagina
+captura F03
+textos
+nombres
+pulsar Misión de ejemplo
+captura F03-S
+textos
+pulsar filtro_En curso
+captura F03-AE
+textos
+pulsar filtro_Todas
+captura F03_tras_filtro
+textos
+pulsar filtroDron
+captura F03_dron_abierto
+textos
+tecla Esc
+pasar 1
+textos

@@ -1,0 +1,31 @@
+# Fase 5: Mapas offline: tamaño antes/durante/después (21), doble clic en Descargar (22)
+entrar piloto
+pulsar elegirMision
+pulsar Dibujada
+pasar 1
+pulsar accion_0
+pasar 1
+pulsar descargarMapa
+pasar 1
+pulsar nivel
+pasar 1
+textos
+pulsar Hasta 19
+pasar 1
+leer valor_Espacio necesario
+eco doble clic en Descargar
+doble descargar
+pasar 0.5
+captura F05-D_doble
+textos
+pasar 0.5
+textos
+captura F05-D
+pasar 1
+textos
+pasar 3
+textos
+vigilar 30
+captura F05-T
+textos
+pagina

@@ -1,0 +1,54 @@
+# Fase 3: Guardar y salir + Intro (27). Misión dibujada (20, 23)
+entrar piloto
+pulsar nuevaMision
+escribir campoNombre Sierra
+escribir campoFecha 26-12-2026
+importar /home/claude/r4-trabajo/archivos/mision_ejemplo.geojson
+pasar 1
+pulsar guardarYSalir
+pasar 1
+pagina
+captura F03-AG
+textos
+tecla Return
+pasar 1
+pagina
+pulsar volver
+pasar 1
+pulsar nuevaMision
+escribir campoNombre Dibujada
+escribir campoFecha 27-12-2026
+pulsar dibujarRuta
+pasar 1
+textos
+pulsar guardarYPreparar
+pasar 1
+pagina
+captura F04
+textos
+nombres
+pulsar herramienta_waypoint
+pulsarEn mapa 500 560
+pulsarEn mapa 420 380
+pulsarEn mapa 700 300
+pulsarEn mapa 860 480
+pulsar herramienta_geovalla
+pulsarEn mapa 250 150
+pulsarEn mapa 1050 150
+pulsarEn mapa 1050 600
+pulsarEn mapa 250 600
+pulsar herramienta_emergencia
+pulsarEn mapa 340 520
+pasar 1
+captura F04_dibujada
+textos
+pulsar volver
+pasar 1
+pulsar Dibujada
+pasar 1
+pulsar accion_0
+pasar 1
+pagina
+captura F04_reabierta
+rect mapa
+textos

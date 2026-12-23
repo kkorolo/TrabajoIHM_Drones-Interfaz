@@ -1,0 +1,14 @@
+# Inspectora (carpeta i1): hallazgo 1 (35), hallazgo nuevo lejos (39) con doble clic en Guardar (36)
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar Peñaltar
+pasar 1
+pulsar accion_1
+pasar 1
+pulsar hallazgo_1
+pasar 1
+captura F14c
+textos
+nombres
+sql SELECT * FROM fotos

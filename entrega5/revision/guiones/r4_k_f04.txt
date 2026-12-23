@@ -1,0 +1,34 @@
+# Ronda 4, copia de r3_f04: Fallos 4, 5, 6, 7 y 16: dos alarmas a la vez
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_doble
+vigilar 40 ALM-01
+pasar 3
+ver doble
+captura a_F07b
+activo verAlarmas
+textos
+pulsar simular
+captura b_menu_doble
+textos
+tecla Esc
+pasar 1
+pulsar verAlarmas
+captura c_F07-2A
+textos
+pulsar reconocer
+pasar 1
+pasar 1
+captura d_F07-2B
+textos
+pulsar reconocer_ALM-05
+pasar 1
+captura e_F07-2C
+ver reconocidas
+pulsar simular
+pulsar situacion_normal
+vigilar 10
+ver tras_normal
+captura f_lista_sin_alarmas
+textos

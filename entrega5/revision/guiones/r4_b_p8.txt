@@ -1,0 +1,38 @@
+# Fase 8: iniciar Dibujada con doble clic en confirmar; 28 (otra misión con vuelo en curso)
+entrar piloto
+pulsar elegirMision
+pulsar Dibujada
+pasar 1
+pulsar accion_0
+pasar 1
+pulsar seguir
+pasar 1
+pulsar iniciarMision
+pasar 1
+doble confirmarInicio
+pasar 2
+pagina
+sql SELECT id, mision_id, estado FROM vuelos
+captura F07a
+textos
+pulsar pestana_inicio
+pasar 1
+captura F02-V
+textos
+pulsar elegirMision
+pasar 1
+captura F03_en_vuelo
+textos
+pulsar Peñaltar
+pasar 1
+textos
+pulsar accion_0
+pasar 1
+pagina
+textos
+pulsar seguir
+pasar 1
+pagina
+captura F06_con_vuelo
+textos
+activo iniciarMision

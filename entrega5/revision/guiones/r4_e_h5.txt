@@ -1,0 +1,14 @@
+# Informe de Peñaltar (carpeta i1): ¿se ven los dos hallazgos en el mapa de la vista previa?
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar Peñaltar
+pasar 1
+pulsar accion_1
+pasar 1
+pulsar generarInforme
+pasar 1
+captura F15a
+rect vistaPrevia
+rect puntoInforme_1
+rect puntoInforme_2

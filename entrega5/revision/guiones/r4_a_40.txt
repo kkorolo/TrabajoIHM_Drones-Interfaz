@@ -1,0 +1,25 @@
+# Fallo 40: con ALM-06 en hover, otra situación no debe mover el dron
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_geovalla
+vigilar 40 ALM-06
+pasar 2
+ver alm06
+pulsar simular
+pulsar situacion_viento
+vigilar 15
+ver tras_viento
+captura a_tras_viento
+textos
+pulsar simular
+pulsar situacion_enlace
+vigilar 10
+ver tras_enlace
+captura b_tras_enlace
+pulsar simular
+pulsar situacion_normal
+vigilar 15
+ver tras_normal
+captura c_tras_normal
+textos

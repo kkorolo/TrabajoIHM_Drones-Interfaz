@@ -1,0 +1,23 @@
+# ALM-03 a mitad de vuelo: 20 s sin enlace (el dron vuelve solo), «Todo normal», F07-03c y «Continuar el vuelo»
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_enlace
+pasar 3
+pulsar reconocer
+pasar 1
+captura F07-03b
+vigilar 17
+pulsar simular
+pulsar situacion_normal
+vigilar 6
+ver recuperado
+captura F07-03c
+textos
+pulsar Continuar el vuelo
+pasar 1
+ver tras_continuar
+textos
+captura F07-03c_continuar
+vigilar 10
+ver final

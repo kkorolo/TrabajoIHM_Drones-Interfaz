@@ -1,0 +1,7 @@
+# Inspecciones con Peñaltar completada: botón «Dar acceso» deshabilitado con motivo
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar Peñaltar
+pasar 1
+captura F11a-S_completada

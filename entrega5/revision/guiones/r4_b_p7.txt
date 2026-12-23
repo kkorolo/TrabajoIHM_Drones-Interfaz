@@ -1,0 +1,18 @@
+# Fase 7: prevuelo de Dibujada, iniciar con doble clic, y 28 (otra misión con vuelo en curso)
+entrar piloto
+pulsar elegirMision
+pulsar Dibujada
+pasar 1
+pulsar accion_0
+pasar 1
+pulsar seguir
+pasar 1
+pagina
+captura F06
+textos
+nombres
+pulsar iniciarMision
+pasar 1
+captura F06-C
+textos
+nombres

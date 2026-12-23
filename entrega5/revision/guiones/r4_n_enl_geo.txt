@@ -1,0 +1,27 @@
+# Nuevo: ALM-06 sin reconocer, después pérdida de enlace y Todo normal
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_geovalla
+vigilar 40 ALM-06
+pasar 2
+pulsar simular
+pulsar situacion_enlace
+vigilar 10
+pulsar simular
+pulsar situacion_normal
+vigilar 8
+ver tras_normal
+captura a_panel_enlace_banda_geo
+pulsar Continuar el vuelo
+pasar 1
+textos
+pulsar botonAsistente
+pasar 1
+ver tras_continuar
+textos
+captura b_tras_continuar
+vigilar 20
+ver final
+captura c_final
+textos

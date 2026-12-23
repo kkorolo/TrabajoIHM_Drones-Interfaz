@@ -1,0 +1,15 @@
+# Inspectora (carpeta i1): revisar Peñaltar (F14), ruta volada (37), pie de foto (35), hallazgo nuevo (36, 39)
+entrar inspectora
+captura F10_tras_vuelo
+textos
+pulsar pestana_inspecciones
+pasar 1
+pulsar Peñaltar
+pasar 1
+textos
+pulsar accion_1
+pasar 1
+pagina
+captura F14
+textos
+nombres

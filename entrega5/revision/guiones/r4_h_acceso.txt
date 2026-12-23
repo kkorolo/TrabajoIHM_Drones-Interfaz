@@ -1,0 +1,48 @@
+# Acceso (F01): rol, usuario que no existe, usuario del otro rol, contraseña mala, Atrás, doble clic en Continuar
+captura F01
+textos
+nombres
+pulsar rol_piloto
+pasar 1
+captura F01-U
+textos
+nombres
+escribir campoAcceso nadie
+tecla Return
+pasar 1
+captura F01-UX
+textos
+escribir campoAcceso elena
+tecla Return
+pasar 1
+textos
+escribir campoAcceso javier
+tecla Return
+pasar 1
+captura F01-P
+textos
+nombres
+escribir campoAcceso mala
+tecla Return
+pasar 1
+captura F01-PX
+textos
+pulsar atras
+pasar 1
+textos
+pulsar atras
+pasar 1
+textos
+pulsar rol_inspector
+pasar 1
+escribir campoAcceso javier
+tecla Return
+pasar 1
+captura F01-IX
+textos
+pulsar atras
+pasar 1
+eco contraseña buena tras una mala
+entrar piloto
+pasar 1
+pagina

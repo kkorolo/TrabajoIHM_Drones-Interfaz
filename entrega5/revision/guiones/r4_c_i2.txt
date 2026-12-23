@@ -1,0 +1,47 @@
+# Inspectora (carpeta i1): Nueva inspección con errores (29, 31), Intro (30)
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar nuevaInspeccion
+pasar 1
+escribir campoNombre Línea MT tramo 3
+escribir campoFecha 32-13-2026
+pulsar campoSector
+pasar 1
+pulsar Sector 1
+pasar 1
+escribir campoElementos Aisladores y apoyos
+pulsar vincularRuta
+pasar 1
+captura F12-V
+textos
+nombres
+pulsar ruta_0
+pasar 1
+textos
+nombres
+pulsar usarRuta
+pasar 1
+captura F12-VS
+eco Guardar con nombre repetido y fecha imposible
+pulsar guardar
+pasar 1
+captura F12-errores
+textos
+rectTexto Ya hay una inspección con ese nombre.
+rectTexto Sector *
+escribir campoNombre Peñaltar
+escribir campoFecha 20-12-2026
+pulsar guardar
+pasar 1
+captura F12-pasada
+textos
+escribir campoFecha 24-12-2026
+eco Intro en Nombre (30)
+pulsar campoNombre
+tecla Return
+pasar 1
+pagina
+captura F11-N
+textos
+sql SELECT id,nombre,estado FROM inspecciones

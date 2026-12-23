@@ -1,0 +1,33 @@
+# Varios: cerrar sesión en vuelo, flechas e Intro en la lista, rueda y centrar el mapa
+entrar piloto
+pulsar elegirMision
+pasar 1
+pulsar Misión de ejemplo
+pasar 1
+tecla Down
+pasar 1
+textos
+tecla Up
+pasar 1
+tecla Return
+pasar 1
+pagina
+pulsar pestana_inicio
+pasar 1
+despegar 30
+activo salir
+pulsar salir
+pasar 1
+pagina
+textos
+rect dron
+rueda mapaVuelo 240
+pasar 1
+rect dron
+arrastrar mapaVuelo 300 200
+pasar 5
+rect dron
+pulsar centrar
+pasar 1
+rect dron
+rect mapaVuelo
