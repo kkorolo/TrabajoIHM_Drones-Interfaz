@@ -1,0 +1,16 @@
+# Ventana 1 de 2 (piloto). Misma carpeta que r2_p6_dos_inspectora.txt. Empezar las dos a la vez.
+entrar piloto
+despegar 1 Peñaltar
+esperar 20
+pulsar mando_hover
+esperar 8
+captura P6_dos_piloto_hover
+pulsar mando_hover
+esperar 12
+pulsar simular
+pulsar situacion_geovalla
+esperar 20
+captura P6_dos_piloto_alarma
+leer bandaTexto
+esperar 25
+captura P6_dos_piloto_fin

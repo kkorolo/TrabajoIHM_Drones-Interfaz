@@ -1,0 +1,14 @@
+# Cancelar un hallazgo nuevo (carpeta p7c: copia de p7a)
+entrar inspectora
+pulsar pestana_inspecciones
+pulsar Peñaltar
+pulsar accion_1
+foto /home/claude/r2-trabajo/archivos/foto_con_gps.jpg
+captura P7_antes_de_cancelar
+activo cancelarHallazgo
+pulsar cancelarHallazgo
+captura P7_tras_cancelar
+textos
+pulsar Cancelar
+captura P7_tras_cancelar_texto
+textos

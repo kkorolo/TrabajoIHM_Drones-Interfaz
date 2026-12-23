@@ -1,0 +1,21 @@
+entrar piloto
+pulsar elegirMision
+pulsar Misión de ejemplo
+captura P4_F03-S
+textos
+nombres
+pulsar filtro_Planificada
+textos
+pulsar filtro_En curso
+captura P4_F03-AE
+textos
+pulsar filtro_Todas
+pulsar filtroDron
+captura P4_dron_abierto
+textos
+tecla Esc
+pulsar nuevaMision
+pagina
+captura P4_F03-N
+textos
+nombres

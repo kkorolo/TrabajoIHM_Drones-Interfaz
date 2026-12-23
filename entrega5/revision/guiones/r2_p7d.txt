@@ -1,0 +1,13 @@
+# Guardar un hallazgo nuevo con doble clic (carpeta p7c)
+entrar inspectora
+pulsar pestana_inspecciones
+pulsar Peñaltar
+pulsar accion_1
+foto /home/claude/r2-trabajo/archivos/foto_con_gps.jpg
+escribir campoElemento Apoyo 7
+pulsar prioridad_Media
+captura P7_F14n
+dosclics guardarHallazgo
+captura P7_F14n-G
+textos
+sql SELECT id,numero,elemento,prioridad,latitud,longitud,hora FROM hallazgos WHERE inspeccion_id=2

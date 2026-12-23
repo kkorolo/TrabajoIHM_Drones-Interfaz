@@ -1,0 +1,25 @@
+# El piloto antes y después del acceso (carpeta p6f: inspección Peñaltar sin acceso)
+entrar piloto
+pulsar elegirMision
+captura P6_piloto_sin_acceso
+textos
+pulsar salir
+entrar inspectora
+pulsar pestana_inspecciones
+pulsar Peñaltar
+pulsar accion_0
+pulsar usuarioAcceso
+pulsar opcion_Javier
+pulsar seguirAcceso
+pulsar seguirAcceso
+pulsar salir
+entrar piloto
+captura P6_F02-M
+textos
+pulsar elegirMision
+pulsar Peñaltar
+captura P6_F03-AS
+textos
+pulsar accion_0
+captura P6_F04-A
+textos

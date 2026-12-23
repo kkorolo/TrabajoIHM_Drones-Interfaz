@@ -1,0 +1,54 @@
+# Mapas offline y prevuelo con la misión Peñaltar dibujada (sigue en la carpeta p4e)
+entrar piloto
+pulsar elegirMision
+pulsar Peñaltar
+pulsar accion_0
+pulsar herramienta_geovalla
+pulsarEn mapa 100 120
+pulsarEn mapa 1100 120
+pulsarEn mapa 1100 800
+pulsarEn mapa 100 800
+textos
+captura P5_F04-M_sin_mapa
+pulsar seguir
+pagina
+captura P5_F06-F
+textos
+nombres
+pulsar descargarMapa
+pagina
+captura P5_F05
+textos
+nombres
+pulsar nivel
+textos
+pulsar Hasta 18
+leer valorEspacio
+textos
+dosclics descargar
+esperar 1
+captura P5_F05-D
+textos
+pulsar cancelarDescarga
+textos
+captura P5_F05_cancelada
+sql SELECT * FROM mapas_offline
+pulsar descargar
+esperar 15
+captura P5_F05-T
+textos
+sql SELECT * FROM mapas_offline
+pulsar volverALaMision
+pagina
+textos
+pulsar seguir
+pagina
+captura P5_F06
+textos
+nombres
+dosclics iniciarMision
+captura P5_F06-C
+textos
+pulsar cancelarInicio
+pagina
+textos

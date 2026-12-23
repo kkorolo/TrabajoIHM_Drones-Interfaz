@@ -1,0 +1,22 @@
+entrar piloto
+pulsar nuevaMision
+escribir campoNombre Desde archivo
+escribir campoFecha 24-12-2026
+importar /home/claude/r2-trabajo/gj/sin_altitud.geojson
+textos
+captura P4_sin_altitud
+imagen /home/claude/r2-trabajo/gj/falsa.jpg
+textos
+captura P4_imagen_falsa
+imagen /home/claude/r2-trabajo/gj/zona.png
+textos
+captura P4_F03-NFI
+dosclics guardarYSalir
+pagina
+captura P4_F03-AG
+textos
+sql SELECT id,nombre,estado FROM misiones
+tecla Return
+pagina
+captura P4_F04-L_sin_altitud
+textos

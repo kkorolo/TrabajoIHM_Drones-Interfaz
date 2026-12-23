@@ -1,0 +1,8 @@
+entrar piloto
+pulsar elegirMision
+pulsar Desde archivo
+pulsar accion_0
+pagina
+captura P4_F04-L_sin_altitud
+textos
+nombres

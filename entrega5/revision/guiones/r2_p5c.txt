@@ -1,0 +1,39 @@
+# Confirmar inicio con doble clic, Esc en el diálogo y abrir otra misión en vuelo (carpeta p5c: copia de p4e, mapa descargado)
+entrar piloto
+pulsar elegirMision
+pulsar Peñaltar
+pulsar accion_0
+pulsar seguir
+pulsar iniciarMision
+tecla Esc
+eco tras Esc
+textos
+pulsar iniciarMision
+dosclics Iniciar misión
+pasar 5
+pagina
+sql SELECT id,mision,estado,inicio,fin FROM vuelos
+sql SELECT id,nombre,estado FROM misiones
+pulsar pestana_inicio
+pagina
+captura P5_F02_en_vuelo
+textos
+pulsar elegirMision
+pagina
+textos
+pulsar Misión de ejemplo
+pulsar accion_0
+pagina
+captura P5_otra_mision_en_vuelo
+textos
+pulsar seguir
+pagina
+captura P5_prevuelo_en_vuelo
+textos
+pulsar iniciarMision
+pulsar Iniciar misión
+pasar 2
+pagina
+sql SELECT id,mision,estado,inicio,fin FROM vuelos
+sql SELECT id,nombre,estado FROM misiones
+textos

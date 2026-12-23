@@ -1,0 +1,10 @@
+# Ventana 1 de 2 (piloto), tercera vuelta: vuelo corto que se interrumpe
+entrar piloto
+despegar 1 Peñaltar
+esperar 12
+pulsar mando_casa
+esperar 30
+textos
+pulsar botonAsistente
+pagina
+esperar 15

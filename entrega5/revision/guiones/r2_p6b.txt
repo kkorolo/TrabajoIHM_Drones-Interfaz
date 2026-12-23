@@ -1,0 +1,45 @@
+# Nueva inspección con errores, crear ruta propia y dar acceso
+entrar inspectora
+pulsar pestana_inspecciones
+pulsar nuevaInspeccion
+escribir campoNombre Línea MT tramo 3
+escribir campoFecha 32-13-2026
+pulsar campoSector
+pulsar Sector 1
+escribir campoElementos Aisladores y apoyos
+pulsar editarRuta
+pagina
+captura P6_F04-I
+textos
+nombres
+pulsar herramienta_waypoint
+pulsarEn mapa 500 560
+pulsarEn mapa 420 380
+pulsarEn mapa 700 300
+pulsar herramienta_geovalla
+pulsarEn mapa 150 120
+pulsarEn mapa 1000 120
+pulsarEn mapa 1000 780
+pulsarEn mapa 150 780
+pulsar herramienta_emergencia
+pulsarEn mapa 340 640
+textos
+captura P6_F04-I_dibujada
+pulsar seguir
+pagina
+captura P6_F12_con_ruta
+textos
+pulsar guardar
+captura P6_F12-X
+textos
+escribir campoNombre Peñaltar
+escribir campoFecha 20-12-2026
+pulsar guardar
+textos
+escribir campoFecha 24-12-2026
+dosclics guardar
+pagina
+captura P6_F11-N
+textos
+sql SELECT * FROM inspecciones
+sql SELECT id,nombre,estado FROM misiones

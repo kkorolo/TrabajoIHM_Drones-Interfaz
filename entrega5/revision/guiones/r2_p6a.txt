@@ -1,0 +1,33 @@
+entrar inspectora
+pagina
+captura P6_F10
+textos
+nombres
+pulsar fila_0
+captura P6_F10-S
+textos
+pulsar pestana_inspecciones
+pagina
+captura P6_F11a
+textos
+nombres
+pulsar Línea MT tramo 3
+textos
+pulsar filtro_Pendiente
+captura P6_F11-P
+textos
+pulsar filtro_Todas
+captura P6_F11_vuelta
+textos
+pulsar nuevaInspeccion
+pagina
+captura P6_F12
+textos
+nombres
+pulsar guardar
+textos
+escribir campoNombre Línea MT tramo 3
+escribir campoFecha 32-13-2026
+pulsar campoSector
+textos
+captura P6_sector_abierto

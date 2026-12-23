@@ -1,0 +1,18 @@
+# Exportar el registro con filas y sin filas (carpeta p7j)
+entrar piloto
+pulsar pestana_registro
+pulsar filtro_tipo
+pulsar opcion_Orden
+pulsar filtro_severidad
+pulsar opcion_Alta
+activo exportar
+pulsar exportar
+captura P7_exportar_vacio
+textos
+salidaLs
+pulsar filtro_severidad
+pulsar opcion_Todas
+dosclics exportar
+captura P7_F08-X
+textos
+salidaLs

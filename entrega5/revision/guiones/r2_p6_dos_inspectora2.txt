@@ -1,0 +1,25 @@
+# Ventana 2 de 2 (inspectora), segunda vuelta: etiquetar fotos y ver el final del vuelo
+entrar inspectora
+esperar 5
+pulsar pestana_inspecciones
+pulsar Peñaltar
+pulsar accion_1
+esperar 15
+textos
+escribir etiquetaElemento Apoyo 3
+pulsar prioridad_Alta
+dosclics guardarEtiqueta
+captura P6_dos2_F13-G
+textos
+esperar 12
+textos
+captura P6_dos2_segunda_foto
+pulsar ahoraNo
+textos
+esperar 150
+pagina
+captura P6_dos2_F13_tras_aterrizar
+textos
+sql SELECT id,inspeccion_id,numero,elemento,prioridad FROM hallazgos
+sql SELECT id,nombre,estado FROM inspecciones
+sql SELECT id,mision_id,estado FROM vuelos

@@ -1,0 +1,34 @@
+# Informe de «Peñaltar»: orden, firma, carpeta mala, exportar dos veces (carpeta p7c)
+entrar inspectora
+pulsar pestana_inspecciones
+pulsar Peñaltar
+pulsar accion_1
+pulsar generarInforme
+captura P7_F15a
+nombres
+activo subir_0
+activo bajar_1
+pulsar bajar_0
+textos
+pulsar pasarAFirmar
+pagina
+captura P7_F15b
+textos
+nombres
+activo exportar
+carpeta /proc/1
+captura P7_carpeta_mala
+textos
+carpeta /home/claude/r2-trabajo/informes
+arrastrar cajaFirma 150 -30
+captura P7_F15c
+textos
+activo exportar
+dosclics exportar
+captura P7_F15d
+textos
+salidaLs
+pulsar irAlHistorico
+pagina
+captura P7_F16
+textos

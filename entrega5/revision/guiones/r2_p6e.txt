@@ -1,0 +1,11 @@
+# Doble clic en «Siguiente» del paso 1 de Dar acceso (carpeta p6e: Peñaltar Pendiente, sin accesos)
+entrar inspectora
+pulsar pestana_inspecciones
+pulsar Peñaltar
+pulsar accion_0
+pulsar usuarioAcceso
+pulsar opcion_Javier
+dosclics seguirAcceso
+captura P6_doble_siguiente
+textos
+sql SELECT id,mision_id,rol,usuario_id,estado FROM accesos

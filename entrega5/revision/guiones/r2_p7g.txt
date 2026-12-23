@@ -1,0 +1,22 @@
+# Después de exportar: Inicio, histórico de revisiones y registro de la inspectora (carpeta p7c)
+entrar inspectora
+captura P7_F10_tras_informe
+textos
+pulsar pestana_revisiones
+pagina
+pulsar Peñaltar
+captura P7_F16-S
+textos
+nombres
+pulsar accion_0
+pagina
+textos
+pulsar filtro_Pendiente
+captura P7_F16-P
+textos
+pulsar filtro_Todas
+pulsar pestana_registro
+pagina
+captura P7_F08-I
+textos
+nombres

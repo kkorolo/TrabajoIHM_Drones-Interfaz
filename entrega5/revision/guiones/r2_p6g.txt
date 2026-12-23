@@ -1,0 +1,12 @@
+# Acceso caducado (carpeta p6g: copia de p6f, se adelanta la caducidad)
+exec UPDATE accesos SET caduca_en='2026-12-23T08:00:00.000Z' WHERE id=2
+entrar piloto
+captura P6_F02_caducado
+textos
+pulsar elegirMision
+pulsar Peñaltar
+captura P6_F03-C
+textos
+activo accion_0
+pulsar accion_0
+pagina

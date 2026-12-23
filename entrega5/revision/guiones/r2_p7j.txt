@@ -1,0 +1,24 @@
+# Registro de eventos del piloto: filtros que se suman y exportar (carpeta p7j: copia de p7c)
+entrar piloto
+pulsar pestana_registro
+captura P7_F08
+pulsar filtro_fecha
+textos
+pulsar opcion_Todas
+pulsar filtro_mision
+textos
+pulsar opcion_Peñaltar
+pulsar filtro_tipo
+textos
+pulsar opcion_Orden
+captura P7_F08_filtros
+textos
+pulsar filtro_severidad
+textos
+pulsar opcion_Alta
+captura P7_F08_vacio_por_filtro
+textos
+dosclics exportar
+captura P7_F08-X
+textos
+salidaLs

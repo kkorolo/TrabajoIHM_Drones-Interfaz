@@ -1,0 +1,10 @@
+# Misión interrumpida en la lista del piloto (carpeta p6j)
+entrar piloto
+captura P4_F02_tras_interrumpida
+textos
+pulsar elegirMision
+pulsar Peñaltar
+captura P4_F03_interrumpida
+textos
+pulsar accion_0
+pagina

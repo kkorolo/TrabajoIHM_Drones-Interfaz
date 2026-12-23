@@ -1,0 +1,32 @@
+# Hallazgos de «Peñaltar» (carpeta p7a: copia de p6i, vuelo terminado y un hallazgo etiquetado en vuelo)
+entrar inspectora
+captura P7_F10
+textos
+pulsar fila_0
+pulsar accion_0
+pagina
+captura P7_F14a
+textos
+nombres
+pulsar hallazgo_1
+captura P7_F14c_1
+textos
+pulsar filtro_Media
+captura P7_filtro_media_vacio
+textos
+pulsar filtro_Todas
+pulsar hallazgo_1
+escribir campoComentario Comentario sin guardar
+pulsar prioridad_Baja
+pulsar Inspecciones
+pulsar Peñaltar
+pulsar accion_1
+pagina
+pulsar hallazgo_1
+eco tras salir y volver sin guardar el comentario
+textos
+foto /home/claude/r2-trabajo/archivos/notas.txt
+textos
+foto /home/claude/r2-trabajo/archivos/foto_con_gps.jpg
+captura P7_foto_con_gps
+textos

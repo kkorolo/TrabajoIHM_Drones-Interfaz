@@ -1,0 +1,19 @@
+# Ventana 1 de 2 (piloto), segunda vuelta: foto, fin de ruta y aterrizaje
+entrar piloto
+despegar 1 Peñaltar
+esperar 15
+pulsar mando_hover
+esperar 6
+pulsar mando_hover
+esperar 6
+pulsar mando_hover
+esperar 6
+pulsar mando_hover
+esperar 120
+captura P6_dos2_piloto_fin_ruta
+pulsar mando_casa
+esperar 40
+captura P6_dos2_piloto_en_tierra
+textos
+pulsar botonAsistente
+pagina

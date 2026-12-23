@@ -1,0 +1,39 @@
+# Dar acceso (carpeta p6b, con Peñaltar Pendiente) e Intro en los formularios
+entrar inspectora
+pulsar pestana_inspecciones
+pulsar Peñaltar
+pulsar accion_0
+captura P6_F11b
+textos
+nombres
+pulsar usuarioAcceso
+textos
+captura P6_usuario_abierto
+pulsar Javier
+pulsar rolAcceso
+textos
+pulsar opcion_Inspector
+textos
+captura P6_rol_inspector
+pulsar rolAcceso
+pulsar opcion_Piloto
+escribir fechaAcceso 01-01-2026
+escribir horaAcceso 10:00
+pulsar seguirAcceso
+captura P6_F11b_pasada
+textos
+escribir fechaAcceso 24-12-2026
+escribir horaAcceso 25:99
+pulsar seguirAcceso
+textos
+escribir horaAcceso 10:00
+tecla Return
+eco tras Intro en la hora
+textos
+pulsar seguirAcceso
+captura P6_F11c
+textos
+dosclics seguirAcceso
+captura P6_F11d
+textos
+sql SELECT * FROM accesos

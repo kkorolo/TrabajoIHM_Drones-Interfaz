@@ -1,0 +1,23 @@
+entrar piloto
+pulsar nuevaMision
+captura P4_F03-N
+textos
+nombres
+activo guardarYPreparar
+activo guardarYSalir
+escribir campoNombre Peñaltar
+textos
+escribir campoFecha 31-02-2027
+pulsar guardarYPreparar
+captura P4_fecha_imposible
+textos
+escribir campoFecha 2027-01-05
+pulsar guardarYPreparar
+textos
+escribir campoFecha 22-12-2026
+pulsar guardarYPreparar
+textos
+escribir campoFecha 23-12-2026
+pulsar guardarYPreparar
+pagina
+textos

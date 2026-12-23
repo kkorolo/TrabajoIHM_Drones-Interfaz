@@ -1,0 +1,14 @@
+entrar piloto
+pulsar elegirMision
+pulsar Misión de ejemplo
+pulsar filtro_En curso
+pulsar filtro_Todas
+captura P4_filtro_vuelta
+pulsar filtroDron
+tecla Esc
+eco tras Esc
+textos
+pulsar nuevaMision
+pagina
+pulsar nuevaMision
+pagina

@@ -1,0 +1,36 @@
+# Misión dibujada: casos difíciles en Preparar misión y persistencia
+entrar piloto
+pulsar nuevaMision
+escribir campoNombre Peñaltar
+escribir campoFecha 24-12-2026
+tecla Return
+pagina
+pulsar guardarYPreparar
+pagina
+pulsar herramienta_waypoint
+pulsarEn mapa 500 560
+pulsarEn mapa 420 380
+pulsarEn mapa 700 300
+pulsarEn mapa 860 480
+pulsar herramienta_geovalla
+pulsarEn mapa 250 150
+pulsarEn mapa 1050 150
+captura P4_geovalla_2puntos
+textos
+activo seguir
+pulsar herramienta_emergencia
+pulsarEn mapa 340 640
+textos
+activo seguir
+captura P4_geovalla_abierta_con_P1
+pulsar volver
+pagina
+textos
+sql SELECT id,nombre,estado FROM misiones
+sql SELECT * FROM rutas
+pulsar Peñaltar
+textos
+pulsar accion_0
+pagina
+captura P4_reabrir
+textos

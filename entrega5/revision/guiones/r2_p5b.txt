@@ -1,0 +1,27 @@
+# Descarga con un clic, cancelar, y doble clic en confirmar inicio (carpeta p5b: copia de p4e)
+exec DELETE FROM mapas_offline
+entrar piloto
+pulsar elegirMision
+pulsar Peñaltar
+pulsar accion_0
+pulsar descargarMapa
+pulsar nivel
+pulsar Hasta 19
+textos
+pulsar descargar
+esperar 1
+captura P5_F05-D_19
+textos
+nombres
+pulsar cancelarDescarga
+captura P5_F05_cancelada
+textos
+pulsar descargar
+pasar 1
+eco dos clics en descargar
+pulsar volver
+pagina
+textos
+pulsar descargarMapa
+pagina
+textos

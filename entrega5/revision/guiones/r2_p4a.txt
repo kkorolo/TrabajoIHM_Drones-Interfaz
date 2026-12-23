@@ -1,0 +1,13 @@
+entrar piloto
+pagina
+captura P4_F02
+textos
+nombres
+pulsar elegirMision
+pagina
+captura P4_F03
+textos
+nombres
+tecla Down
+captura P4_F03_flecha
+textos

@@ -1,0 +1,30 @@
+# Iniciar otra misión con un vuelo en curso (carpeta p5d: copia de p4e)
+entrar piloto
+pulsar elegirMision
+pulsar Peñaltar
+pulsar accion_0
+pulsar seguir
+pulsar iniciarMision
+pulsar Iniciar misión
+pasar 20
+pulsar pestana_inicio
+pulsar elegirMision
+pulsar Misión de ejemplo
+pulsar accion_0
+pulsar descargarMapa
+pulsar descargar
+esperar 14
+pulsar volverALaMision
+pulsar seguir
+pagina
+captura P5_prevuelo_con_vuelo_en_curso
+textos
+pulsar iniciarMision
+captura P5_confirmar_con_vuelo_en_curso
+pulsar Iniciar misión
+pasar 2
+pagina
+captura P5_segundo_vuelo
+sql SELECT * FROM vuelos
+sql SELECT id,nombre,estado FROM misiones
+textos

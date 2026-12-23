@@ -1,0 +1,16 @@
+# Doble clic en filas de otras listas (carpeta p7c)
+entrar inspectora
+pulsar pestana_inspecciones
+doble Peñaltar
+pagina
+pulsar pestana_revisiones
+doble Peñaltar
+pagina
+pulsar pestana_inicio
+doble Línea MT tramo 3
+pagina
+pulsar salir
+entrar piloto
+pulsar pestana_vuelos
+doble Peñaltar
+pagina

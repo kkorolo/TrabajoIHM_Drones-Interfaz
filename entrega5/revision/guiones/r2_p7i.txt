@@ -1,0 +1,46 @@
+# Base sin datos: listas vacías y filtros (carpeta p7i, nueva)
+exec PRAGMA foreign_keys=OFF
+exec DELETE FROM fotos
+exec DELETE FROM hallazgos
+exec DELETE FROM informes
+exec DELETE FROM muestras
+exec DELETE FROM alarmas
+exec DELETE FROM accesos
+exec DELETE FROM vuelos
+exec DELETE FROM inspecciones
+exec DELETE FROM misiones
+exec DELETE FROM rutas
+exec DELETE FROM plantillas
+exec DELETE FROM eventos
+sql SELECT COUNT(*) AS eventos FROM eventos
+entrar piloto
+captura P7_F02-V0
+pulsar elegirMision
+captura P7_F03-0
+textos
+activo filtro_Planificada
+activo filtroDron
+pulsar pestana_vuelos
+captura P7_F09-0
+textos
+activo filtroDron
+pulsar pestana_registro
+captura P7_F08-0
+textos
+activo filtro_tipo
+activo exportar
+pulsar salir
+entrar inspectora
+captura P7_F10-0
+textos
+pulsar pestana_inspecciones
+captura P7_F11-0
+textos
+activo filtro_Pendiente
+pulsar pestana_revisiones
+captura P7_F16-0
+textos
+activo filtro_Pendiente
+pulsar pestana_registro
+captura P7_F08-I0
+textos

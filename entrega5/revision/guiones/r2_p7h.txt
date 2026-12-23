@@ -1,0 +1,12 @@
+# Hallazgo nuevo fuera del encuadre del mapa (carpeta p7c)
+entrar inspectora
+pulsar pestana_inspecciones
+pulsar Peñaltar
+pulsar accion_1
+captura P7_hallazgo_fuera
+nombres
+pulsar hallazgo_2
+textos
+pulsar alejar
+pulsar alejar
+captura P7_hallazgo_fuera_alejado

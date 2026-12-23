@@ -1,0 +1,12 @@
+# Teclado y doble clic en la lista de misiones (carpeta p4g, con dos misiones)
+entrar piloto
+pulsar elegirMision
+pulsar Misión de ejemplo
+tecla Down
+eco tras clic y flecha abajo
+textos
+tecla Return
+pagina
+pulsar elegirMision
+doble Desde archivo
+pagina

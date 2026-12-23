@@ -1,0 +1,15 @@
+# Histórico de vuelos del piloto (carpeta p7c, con el vuelo de Peñaltar)
+entrar piloto
+pulsar pestana_vuelos
+pagina
+captura P7_F09
+textos
+nombres
+pulsar Peñaltar
+captura P7_F09-S
+textos
+pulsar accion_1
+pagina
+captura P7_F09-V
+textos
+nombres

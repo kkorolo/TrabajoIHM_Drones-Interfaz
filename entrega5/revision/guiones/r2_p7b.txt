@@ -1,0 +1,23 @@
+# Hallazgo nuevo desde una foto con posición y sin ella; cancelar; doble clic en Guardar (carpeta p7a)
+entrar inspectora
+pulsar pestana_inspecciones
+pulsar Peñaltar
+pulsar accion_1
+pulsar nuevoHallazgo
+pagina
+captura P7_F14h
+textos
+nombres
+foto /home/claude/r2-trabajo/archivos/foto_con_gps.jpg
+captura P7_F14n_con_gps
+textos
+pulsar cancelarHallazgo
+textos
+pulsar nuevoHallazgo
+foto /home/claude/r2-trabajo/archivos/foto_con_gps.jpg
+escribir campoElemento Apoyo 7
+pulsar prioridad_Media
+dosclics guardarHallazgo
+captura P7_F14n-G
+textos
+sql SELECT id,inspeccion_id,numero,elemento,prioridad,latitud,longitud,hora FROM hallazgos WHERE inspeccion_id=2

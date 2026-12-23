@@ -1,0 +1,22 @@
+# Rol Inspector en Dar acceso y doble clic en Siguiente (carpeta p6d: copia de p6b antes del acceso)
+entrar inspectora
+pulsar pestana_inspecciones
+pulsar Peñaltar
+pulsar accion_0
+pulsar rolAcceso
+pulsar opcion_Inspector
+pulsar usuarioAcceso
+captura P6_usuarios_rol_inspector
+textos
+pulsar opcion_Javier
+pulsar seguirAcceso
+captura P6_inspector_javier
+textos
+pulsar cancelarAcceso
+pulsar Cancelar
+pulsar Peñaltar
+pulsar accion_0
+dosclics seguirAcceso
+captura P6_doble_siguiente
+textos
+sql SELECT * FROM accesos

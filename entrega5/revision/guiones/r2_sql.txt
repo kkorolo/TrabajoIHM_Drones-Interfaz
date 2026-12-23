@@ -1,0 +1,4 @@
+sql SELECT id,nombre,estado FROM inspecciones
+sql SELECT id,nombre,estado FROM misiones
+sql SELECT id,mision_id,estado,fin FROM vuelos
+sql SELECT COUNT(*) AS n FROM fotos

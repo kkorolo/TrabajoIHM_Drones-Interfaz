@@ -1,0 +1,13 @@
+# Doble clic en una fila y misión sin altitud (carpeta p4g)
+entrar piloto
+pulsar elegirMision
+doble Desde archivo
+pagina
+captura P4_F04-L_sin_altitud
+textos
+pulsar waypoint_2
+textos
+captura P4_W2_sin_altitud
+pulsar seguir
+pagina
+textos

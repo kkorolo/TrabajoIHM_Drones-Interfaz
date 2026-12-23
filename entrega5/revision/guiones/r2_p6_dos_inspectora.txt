@@ -1,0 +1,27 @@
+# Ventana 2 de 2 (inspectora). Sigue el vuelo del piloto.
+entrar inspectora
+esperar 8
+captura P6_dos_F10
+textos
+pulsar pestana_inspecciones
+pulsar Peñaltar
+captura P6_dos_F11-V
+textos
+pulsar accion_1
+pagina
+captura P6_dos_F13
+textos
+nombres
+esperar 12
+captura P6_dos_F13-F
+textos
+esperar 15
+captura P6_dos_F13_b
+textos
+esperar 20
+captura P6_dos_F13-A
+textos
+nombres
+esperar 15
+captura P6_dos_F13_fin
+textos

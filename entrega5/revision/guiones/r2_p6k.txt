@@ -1,0 +1,15 @@
+# Intro en Nueva inspección (carpeta p7c)
+entrar inspectora
+pulsar pestana_inspecciones
+pulsar nuevaInspeccion
+escribir campoNombre Prueba Intro
+escribir campoFecha 31-12-2026
+pulsar campoSector
+pulsar opcion_Sector 1
+pulsar vincularRuta
+pulsar ruta_0
+pulsar usarRuta
+activo guardar
+pulsar campoNombre
+tecla Return
+pagina

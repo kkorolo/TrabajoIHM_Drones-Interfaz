@@ -1,0 +1,14 @@
+# Ventana 2 de 2 (inspectora), tercera vuelta: qué ve al terminar el vuelo
+entrar inspectora
+esperar 4
+pulsar pestana_inspecciones
+pulsar Peñaltar
+pulsar accion_1
+pagina
+esperar 50
+pagina
+captura P6_dos3_tras_terminar
+textos
+sql SELECT id,nombre,estado FROM inspecciones
+sql SELECT id,nombre,estado FROM misiones
+sql SELECT id,mision_id,estado FROM vuelos

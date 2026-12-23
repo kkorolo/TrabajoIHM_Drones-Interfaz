@@ -1,0 +1,60 @@
+entrar piloto
+pulsar nuevaMision
+escribir campoNombre Archivo
+escribir campoFecha 24-12-2026
+eco ==== vacio
+importar /home/claude/r2-trabajo/gj/vacio.geojson
+textos
+captura P4_gj_vacio
+eco ==== texto
+importar /home/claude/r2-trabajo/gj/texto.geojson
+textos
+captura P4_gj_texto
+eco ==== truncado
+importar /home/claude/r2-trabajo/gj/truncado.geojson
+textos
+captura P4_gj_truncado
+eco ==== array
+importar /home/claude/r2-trabajo/gj/array.geojson
+textos
+captura P4_gj_array
+eco ==== feature_sola
+importar /home/claude/r2-trabajo/gj/feature_sola.geojson
+textos
+captura P4_gj_feature_sola
+eco ==== sin_ruta
+importar /home/claude/r2-trabajo/gj/sin_ruta.geojson
+textos
+captura P4_gj_sin_ruta
+eco ==== dos_rutas
+importar /home/claude/r2-trabajo/gj/dos_rutas.geojson
+textos
+captura P4_gj_dos_rutas
+eco ==== dos_geovallas
+importar /home/claude/r2-trabajo/gj/dos_geovallas.geojson
+textos
+captura P4_gj_dos_geovallas
+eco ==== coord
+importar /home/claude/r2-trabajo/gj/coord.geojson
+textos
+captura P4_gj_coord
+eco ==== coord_texto
+importar /home/claude/r2-trabajo/gj/coord_texto.geojson
+textos
+captura P4_gj_coord_texto
+eco ==== un_punto
+importar /home/claude/r2-trabajo/gj/un_punto.geojson
+textos
+captura P4_gj_un_punto
+eco ==== no_existe
+importar /home/claude/r2-trabajo/gj/no_existe.geojson
+textos
+captura P4_gj_no_existe
+eco ==== valido
+importar /home/claude/r2-trabajo/gj/mision_ejemplo.geojson
+textos
+captura P4_gj_valido
+eco ==== malo tras valido
+importar /home/claude/r2-trabajo/gj/dos_rutas.geojson
+textos
+captura P4_gj_malo_tras_valido
