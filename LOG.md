@@ -196,4 +196,5 @@ Kyrylo preguntó si se habían aplicado las leyes de la Gestalt y el resto de la
 - **La sesión se cortó a medias.** El desarrollador había corregido parte de la lógica, incluido el fallo grave, pero no las pantallas ni el sonido. El probador había empezado las partes 4 a 7 y no llegó a apuntar los resultados.
 - Estado comprobado al cerrar: la aplicación compila, pasan 98 pruebas de lógica y 11 de interfaz. Ninguna corrección está comprobada por el probador.
 - Fotos de ejemplo: de Kyrylo, de XtraChallenge 2025 y 2026, reducidas y sin personas (`entrega5/fotos/`).
+- Isaac continúa el trabajo con los agentes. Prompt: `traspaso/2026-12-23_para_isaac.md`.
 - Asistente: Claude Code (Kyrylo). Paleta, plugin de Figma y especificación, código C++ y QML, pruebas y documentación.
