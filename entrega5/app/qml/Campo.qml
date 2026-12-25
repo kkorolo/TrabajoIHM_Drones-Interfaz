@@ -12,7 +12,7 @@ Item {
     property int maximo: 200                 // no deja escribir más
     property int tam: 22
     property alias texto: linea.text
-    // Botón principal del formulario. Intro hace lo mismo que él, si se puede pulsar (Formularios, regla común).
+    // Botón principal del formulario. Intro hace lo mismo que él (Formularios, regla común).
     property Item boton: null
     readonly property real altoError: aviso.visible ? aviso.height + 6 : 0   // lo que baja lo de debajo
     signal aceptado()
@@ -62,8 +62,8 @@ Item {
             if (!raiz.visible)
                 return                       // la casilla ya no se ve, pero sigue con el foco
             raiz.aceptado()
-            if (raiz.boton && raiz.boton.enabled && raiz.boton.visible)
-                raiz.boton.pulsado()
+            if (raiz.boton && raiz.boton.visible)
+                raiz.boton.intro()          // deshabilitado, dice por qué (fallo 81)
         }
     }
     Flickable {

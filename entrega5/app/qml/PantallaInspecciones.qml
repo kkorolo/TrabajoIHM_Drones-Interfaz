@@ -26,8 +26,8 @@ Item {
                 required property string modelData
                 objectName: "filtro_" + modelData
                 width: 200; height: 56
-                enabled: Inspecciones.vacio.filtros === true
-                principal: Inspecciones.filtroEstado === (index > 0 ? modelData : "")
+                motivo: Inspecciones.vacio.motivoFiltros ?? ""
+                elegido: Inspecciones.filtroEstado === (index > 0 ? modelData : "")
                 texto: modelData
                 onPulsado: Inspecciones.filtrar(index > 0 ? modelData : "")
             }
@@ -51,7 +51,7 @@ Item {
                    { titulo: "Pilotos con acceso", x: 1296, rol: "pilotos" }]
         vacio: Inspecciones.vacio
         accionesX: 1568
-        acciones: (fila) => [{ x: 1568, texto: fila.accionAcceso, activa: fila.puedeDarAcceso },
+        acciones: (fila) => [{ x: 1568, texto: fila.accionAcceso, motivo: fila.motivoAcceso },
                              { x: 1728, texto: "Abrir", principal: true }]
         onAccion: (posicion, id) => {
             if (posicion === 0)

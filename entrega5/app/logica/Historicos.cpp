@@ -9,7 +9,7 @@
 Historicos::Historicos(BaseDatos &db, Sesion &sesion, Registro &registro, QObject *parent)
     : Gestor(db, sesion, registro, parent),
       m_vuelos({"id", "mision", "dron", "piloto", "fecha", "estado", "rutaId"}),
-      m_revisiones({"id", "nombre", "estado", "fecha", "sector", "informe", "tieneInforme", "motivo"})
+      m_revisiones({"id", "nombre", "estado", "fecha", "sector", "informe", "tieneInforme", "motivo", "aviso"})
 {
     connect(&m_db, &BaseDatos::cambio, this, &Historicos::recargar);
     connect(&m_sesion, &Sesion::entrada, this, [this] {
@@ -49,6 +49,7 @@ void Historicos::recargar()
             f["tieneInforme"] = !pdf.isEmpty();
             f["motivo"] = pdf.isEmpty() ? QString("Esta inspección todavía no tiene informe. Se hace en «Inspecciones».")
                                         : QString();
+            f["aviso"] = pdf.isEmpty() ? QString("Esta inspección todavía no tiene informe") : QString();
             f["informe"] = pdf.isEmpty() ? QString("Sin informe") : QFileInfo(pdf).fileName();
             revisiones.append(f);
         }

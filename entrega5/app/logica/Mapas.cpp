@@ -110,9 +110,9 @@ QString Mapas::libre() const
 QString Mapas::motivo() const
 {
     if (contar() > TESELAS_MAXIMAS)
-        return "La zona es demasiado grande para ese nivel de zoom.";
+        return "La zona es demasiado grande para ese nivel de zoom";
     if (contar() * BYTES_TESELA > QStorageInfo(m_carpeta).bytesAvailable())
-        return "No hay espacio libre suficiente.";
+        return "No hay espacio libre suficiente";
     return QString();
 }
 

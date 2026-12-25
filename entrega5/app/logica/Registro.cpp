@@ -7,7 +7,7 @@
 
 Registro::Registro(BaseDatos &db, const QString &carpeta, QObject *parent)
     : QObject(parent), m_db(db), m_carpeta(carpeta),
-      m_lista({"id", "hora", "tipo", "severidad", "posicion", "usuario", "accion", "resultado", "mision", "texto", "alarmaId", "esAlarma"})
+      m_lista({"id", "hora", "tipo", "severidad", "posicion", "usuario", "accion", "resultado", "mision", "texto", "alarmaId", "esAlarma", "motivo"})
 {
     connect(&m_db, &BaseDatos::cambio, this, &Registro::recargar);
 }
@@ -125,6 +125,8 @@ QList<QVariantMap> Registro::consultar(int maximo) const
         f["esAlarma"] = f["tipo"] == "Alarma";   // solo estas filas se abren (fallo 70)
         if (!f["esAlarma"].toBool())
             f["severidad"] = "—";                // solo las alarmas tienen severidad (F08)
+        if (f["esAlarma"].toBool() && f["alarmaId"].toInt() == 0)
+            f["motivo"] = "No se encuentra el detalle de esta alarma";
         const QString resultado = f["resultado"].toString();
         f["texto"] = f["accion"].toString() + (resultado.isEmpty() ? "" : " · " + resultado);
         f["posicion"] = f["latitud"].isNull()

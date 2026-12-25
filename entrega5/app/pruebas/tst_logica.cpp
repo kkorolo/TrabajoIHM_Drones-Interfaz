@@ -1,5 +1,6 @@
 // Pruebas de la lógica. Cada prueba usa una carpeta y una base nuevas, que se borran al terminar.
 // El tiempo se adelanta a mano: un vuelo de varios minutos se prueba en un momento.
+#include "Aviso.h"
 #include "Bateria.h"
 #include "Estacion.h"
 #include "MapaVista.h"
@@ -11,6 +12,7 @@
 
 #include <QDesktopServices>
 #include <QImage>
+#include <QPainter>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -2262,7 +2264,7 @@ private slots:
         const QVariantMap a = e.historicos.alarma(primera);
         QCOMPARE(a["codigo"].toString(), "ALM-05");
         QCOMPARE(a["mensaje"].toString(), "Viento fuerte");
-        QCOMPARE(a["accion"].toString(), "Valore volver");
+        QCOMPARE(a["accion"].toString(), "Valore «Volver a casa»");
         QVERIFY(!a["causa"].toString().isEmpty() && !a["consecuencia"].toString().isEmpty());
         QCOMPARE(a["reconocida_por"].toString(), "Javier");
         QCOMPARE(a["estado"].toString(), "Cerrada");
@@ -3172,6 +3174,249 @@ private slots:
         const QString anterior = i.pdf();
         QVERIFY(i.exportar());
         QVERIFY(i.pdf() != anterior);                        // no pisa el informe anterior
+    }
+
+    // ── Fallos 73 a 82, D49 y D50 ─────────────────────────
+
+    void dondeSaleElAvisoDeUnBoton()                         // fallo 81
+    {
+        QSizeF una, dos;
+        QCOMPARE(Aviso::partir("Ya es el primero", Aviso::ANCHO, una), "Ya es el primero");
+        QCOMPARE(una.height(), 44.0);
+        const QString largo = "Salir de hover: con una alarma alta, la salida se elige en el panel";
+        QCOMPARE(Aviso::partir(largo, Aviso::ANCHO, dos).count('\n'), 1);
+        QCOMPARE(dos.height(), 66.0);
+        QVERIFY(dos.width() <= Aviso::ANCHO);
+        QSizeF linea;
+        QCOMPARE(Aviso::partir(largo, Aviso::ANCHO_EN_LINEA, linea), largo);
+        QCOMPARE(linea.height(), 44.0);
+
+        // Regla general: encima y centrado, a 10 del botón. El pico llega hasta 2 px del botón.
+        const QRectF boton(800, 500, 300, 64);
+        Aviso::Sitio s = Aviso::colocar(boton, una, "", {}, -1, true);
+        QCOMPARE(s.caja.bottom(), 490.0);
+        QCOMPARE(s.caja.center().x(), 950.0);
+        QCOMPARE(s.pico, "abajo");
+        QCOMPARE(s.punta, QPointF(950, 498));
+        // Si no cabe encima, debajo. Con la banda empieza más abajo.
+        const QRectF alto(800, 200, 300, 64);
+        QCOMPARE(Aviso::colocar(alto, una, "", {}, -1, false).caja.bottom(), 190.0);
+        s = Aviso::colocar(alto, una, "", {}, -1, true);
+        QCOMPARE(s.caja.top(), 274.0);
+        QCOMPARE(s.pico, "arriba");
+        QCOMPARE(s.punta.y(), 266.0);
+        // Con «Falta: …» encima, los dos textos empiezan en el mismo x
+        QCOMPARE(Aviso::colocar(boton, una, "", {}, 780, true).caja.left() + 16, 780.0);
+        // Los mandos no pasan del borde del panel. «Cerrar sesión», a su izquierda.
+        s = Aviso::colocar({968, 968, 296, 80}, linea, "mando", QRectF(32, 0, 1344, 1080), -1, true);
+        QCOMPARE(s.caja.right(), 1376.0);
+        QCOMPARE(s.caja.top(), 914.0);
+        s = Aviso::colocar({1840, 20, 48, 48}, una, "barra", {}, -1, true);
+        QCOMPARE(s.caja.right(), 1830.0);
+        QCOMPARE(s.caja.top(), 22.0);
+        // El panel tiene un solo sitio
+        const QRectF panel(1400, 376, 488, 568);
+        for (const QString &lugar : {"panel", "opcion"}) {
+            s = Aviso::colocar({1424, 480, 440, 76}, una, lugar, panel, -1, true);
+            QCOMPARE(s.caja.top(), 930.0);
+            QCOMPARE(s.caja.center().x(), panel.center().x());
+            QCOMPARE(s.pico.isEmpty(), lugar == "opcion");
+        }
+        // Siempre dentro de la zona permitida, tape lo que tape y esté donde esté el botón
+        for (double x = 0; x <= 1870; x += 55) {
+            for (double y = 90; y <= 1030; y += 47) {
+                for (const QSizeF &tam : {una, dos}) {
+                    const QRectF b(x, y, 50, 48);
+                    s = Aviso::colocar(b, tam, "", {}, -1, true);
+                    QVERIFY(QRectF(QPointF(32, 0), QPointF(1888, 1072)).contains(s.caja));
+                    QVERIFY(!s.caja.intersects(b));
+                    QVERIFY(s.punta.x() >= s.caja.left() + 16 && s.punta.x() <= s.caja.right() - 16);
+                }
+            }
+        }
+    }
+
+    void cuantoDuraElAviso()                                 // fallo 81
+    {
+        Aviso a;
+        QObject uno, otro;
+        const QRectF b(800, 500, 300, 64);
+        a.mostrar(&uno, "", b, "", {}, -1);
+        QVERIFY(!a.visible());                               // sin motivo no hay aviso
+        a.mostrar(&uno, "Ya es el primero", b, "", {}, -1);
+        a.pasarTiempo(4.9);
+        QVERIFY(a.visible());
+        a.cambiar(&uno, "Ya es el último");                  // cambia el texto y no el tiempo
+        QCOMPARE(a.texto(), "Ya es el último");
+        a.pasarTiempo(0.2);
+        QVERIFY(!a.visible());
+        a.mostrar(&uno, "Ya es el primero", b, "", {}, -1);
+        a.cambiar(&otro, "");                                // no es el suyo
+        QVERIFY(a.visible());
+        a.mostrar(&otro, "Ya es el último", b, "", {}, -1);  // hay uno como mucho
+        QCOMPARE(a.texto(), "Ya es el último");
+        a.cambiar(&otro, "");
+        QVERIFY(!a.visible());
+        {
+            QObject seVa;
+            a.mostrar(&seVa, "Ya es el primero", b, "", {}, -1);
+            QVERIFY(a.visible());
+        }
+        QVERIFY(!a.visible());
+    }
+
+    void lasFrasesDeLosMandos()                              // fallo 81
+    {
+        const QList<QPair<QString, QString>> tabla = {
+            {"sin vuelo", "no hay ningún vuelo en curso"}, {"sin enlace", "no hay enlace con el dron"},
+            {"en tierra", "el dron está en tierra"}, {"alarma activa", "con una alarma alta, la salida se elige en el panel"},
+            {"sin GPS", "el dron no tiene señal GPS"}, {"no llega", "la batería no alcanza"},
+            {"por confirmar", "falta confirmarlo en el panel"}, {"en curso", "la orden ya está en curso"},
+            {"ya está en la ruta", "el dron ya está en la ruta"}};
+        for (const auto &f : tabla)
+            QCOMPARE(Vuelo::frase("Hover", f.first), "Hover: " + f.second);
+        QCOMPARE(Vuelo::frase("Hover", ""), "");
+        // El aviso está vacío solo si el mando se puede usar, en todos los momentos de un vuelo
+        Banco b;
+        Vuelo &v = b.e->vuelo;
+        const auto bien = [&v] {
+            for (const QVariantMap &m : {v.mandoHover(), v.mandoCasa(), v.mandoAterrizar(), v.mandoRuta()}) {
+                if (m["disponible"].toBool() != m["aviso"].toString().isEmpty())
+                    return false;
+            }
+            return true;
+        };
+        QVERIFY(bien());
+        QCOMPARE(v.mandoHover()["aviso"].toString(), "Hover: no hay ningún vuelo en curso");
+        b.despegar(60);
+        QCOMPARE(v.mandoRuta()["aviso"].toString(), "Volver a la ruta: el dron ya está en la ruta");
+        for (Fallo f : {Fallo::Gps, Fallo::Enlace, Fallo::BateriaNoAlcanza}) {
+            b.dron.provocar(f, true);
+            for (int i = 0; i < 40; ++i) {
+                b.pasar(0.5);
+                QVERIFY(bien());
+            }
+            b.dron.provocar(f, false);
+            b.pasar(3);
+        }
+    }
+
+    void siempreHayMotivoSiNoSePuede()                       // fallo 81: motivo vacío quiere decir botón activo
+    {
+        Banco b;
+        QCOMPARE(b.e->sesion.motivoNoCerrar(), "");
+        b.piloto();
+        QCOMPARE(b.e->prevuelo.motivoNoIniciar(), "No se puede iniciar: no hay ninguna misión preparada");
+        b.despegar(30);
+        QCOMPARE(b.e->sesion.motivoNoCerrar(), "No se puede cerrar la sesión: hay una misión en curso");
+        QVERIFY(!b.e->sesion.cerrar());
+        const auto aviso = [&b](const QString &codigo) {
+            for (const auto &s : b.e->simulacion.situaciones()->filas()) {
+                if (s["codigo"] == codigo)
+                    return s["aviso"].toString();
+            }
+            return QString("no está");
+        };
+        QCOMPARE(aviso("viento"), "");
+        QVERIFY(b.e->vuelo.pulsarHover());
+        b.pasar(2);
+        QCOMPARE(aviso("geovalla"), "Salida de la geovalla: el dron no está en vuelo manual");
+        QCOMPARE(b.e->navegacion.motivoNoVerVuelo(), "");
+        b.dron.provocar(Fallo::Gps, true);
+        QVERIFY(b.hasta([&] { return !b.e->alarmas.altas().isEmpty(); }, 20));
+        QCOMPARE(b.e->navegacion.motivoNoVerVuelo(), "No se puede abrir: hay una alarma de prioridad alta");
+        QCOMPARE(b.e->navegacion.motivoNoReutilizar(), "No se puede reutilizar la ruta: hay una alarma de prioridad alta");
+        QCOMPARE(b.e->navegacion.motivoNoExportar(), "No se puede exportar: hay una alarma de prioridad alta");
+        b.e->navegacion.ir("vuelos");
+        b.e->navegacion.verVuelo(1);                         // no se abre aunque llegue la orden
+        QCOMPARE(b.e->navegacion.pagina(), "vuelos");
+    }
+
+    void lasSalidasDicenPorQueNo()                          // fallo 81
+    {
+        FuenteObediente fuente;
+        QTemporaryDir carpeta;
+        QString error;
+        auto e = Estacion::crear(carpeta.path(), carpeta.path(), fuente, true, error, 1000);
+        e->sesion.elegirRol("piloto");
+        e->sesion.comprobarUsuario("javier");
+        e->sesion.entrar("piloto-2026");
+        const auto pasar = [&](double s) {
+            for (int i = 0; i < qRound(s * 10); ++i) { fuente.enviar(); e->pasarTiempo(0.1); }
+        };
+        fuente.t = {39.46, -0.345, 0, 0, 0, 25, 22, 98, 14, EstadoDron::EnTierra, 0};
+        fuente.enviar();
+        QVERIFY(e->vuelo.iniciar(e->misiones.lista()->fila(0)["id"].toInt()));
+        fuente.t.latitud = 39.60;                            // muy lejos de la zona permitida
+        fuente.t.altitud = 60;
+        pasar(3);
+        QVERIFY(e->alarmas.activa("ALM-06"));
+        while (e->asistente.tipo() == "reconocer" && e->asistente.reconocer())
+            pasar(1);
+        QCOMPARE(e->asistente.motivoNoConfirmar().isEmpty(), e->asistente.puedeConfirmar() || e->asistente.tipo() != "opciones");
+        for (const auto &o : e->asistente.opciones()->filas()) {
+            if (o["tipo"] == "opcion")
+                QCOMPARE(o["viable"].toBool(), o["aviso"].toString().isEmpty());
+        }
+    }
+
+    void queHacerNombraElBotonDeLaBanda()                    // D49
+    {
+        Banco b;
+        b.despegar(60);
+        const QList<QPair<Fallo, QString>> medias = {{Fallo::Viento, "ALM-05"}, {Fallo::BateriaBaja, "ALM-02"}};
+        for (const auto &m : medias) {
+            b.dron.provocar(m.first, true);
+            QVERIFY2(b.hasta([&] { return b.e->alarmas.activa(m.second); }, 60), qPrintable(m.second));
+            const QString hacer = b.e->historicos.alarma(b.e->db.valor("SELECT MAX(id) FROM alarmas").toInt())["accion"].toString();
+            QVERIFY2(hacer.contains("«Volver a casa»"), qPrintable(hacer));
+            const QVariantMap principal = b.e->alarmas.principal();
+            QVERIFY2(principal["banda"].toString().contains(hacer), qPrintable(principal["banda"].toString()));
+            b.dron.provocar(m.first, false);
+            b.hasta([&] { return !b.e->alarmas.activa(m.second); }, 30);
+        }
+    }
+
+    void elMapaDelPdfLlevaLaCasa()                           // fallo 76
+    {
+        const QVariantList ruta = {QVariantMap{{"latitud", 39.46}, {"longitud", -0.345}}, QVariantMap{{"latitud", 39.464}, {"longitud", -0.335}}};
+        const QList<QVariantMap> hallazgos = {{{"numero", 1}, {"latitud", 39.463}, {"longitud", -0.342}}};
+        const auto pintar = [&hallazgos](const QVariantList &volada) {
+            QImage imagen(800, 420, QImage::Format_RGB32);
+            imagen.fill(Qt::white);
+            QPainter p(&imagen);
+            Informes::dibujarMapa(p, QRectF(0, 0, 800, 420), volada, hallazgos);
+            p.end();
+            return imagen;
+        };
+        const auto negros = [](const QImage &i) {
+            int n = 0;
+            for (int y = 0; y < i.height(); ++y)
+                for (int x = 0; x < i.width(); ++x)
+                    n += qGray(i.pixel(x, y)) < 40;
+            return n;
+        };
+        // El borde de la casa es de 40 px con línea de 3: unos 370 píxeles negros más que con la ruta sola
+        const int conCasa = negros(pintar(ruta)), sinRuta = negros(pintar({}));
+        QVERIFY2(conCasa > sinRuta + 300 && conCasa < sinRuta + 700, qPrintable(QString("%1 %2").arg(conCasa).arg(sinRuta)));
+    }
+
+    void aLaInspectoraSoloLeFaltaLaRuta()                    // D50
+    {
+        Banco b;
+        b.inspectora();
+        QVERIFY(b.e->navegacion.nuevaInspeccion());
+        QCOMPARE(b.e->planificador.falta(), "Falta: ruta");
+        b.e->planificador.cargarRuta(b.e->planificador.plantillas()->fila(0)["id"].toInt());
+        QCOMPARE(b.e->planificador.falta(), "");
+        // Pulsar la prioridad que ya tiene no se anota (fallo 73)
+        QVERIFY(b.e->hallazgos.abrir(b.e->db.valor("SELECT id FROM inspecciones").toInt()));
+        const QVariantMap h = b.e->hallazgos.lista()->fila(0);
+        const int eventos = b.eventos("");
+        QVERIFY(b.e->hallazgos.cambiarPrioridad(h["id"].toInt(), h["prioridad"].toString()));
+        QCOMPARE(b.eventos(""), eventos);
+        QVERIFY(b.e->hallazgos.cambiarPrioridad(h["id"].toInt(), h["prioridad"] == "Alta" ? "Baja" : "Alta"));
+        QCOMPARE(b.eventos(""), eventos + 1);
     }
 };
 

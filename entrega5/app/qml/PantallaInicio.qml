@@ -36,7 +36,7 @@ Item {
             Boton {
                 objectName: "elegirMision"
                 width: 400
-                enabled: raiz.tarjeta.puedeElegir === true
+                motivo: raiz.tarjeta.motivoElegir ?? ""
                 principal: raiz.tarjeta.enVuelo !== true
                 texto: "Elegir misión"
                 onPulsado: Navegacion.ir("misiones")
@@ -44,7 +44,7 @@ Item {
             Boton {
                 objectName: "nuevaMision"
                 width: 400
-                enabled: raiz.tarjeta.puedeCrear === true
+                motivo: raiz.tarjeta.motivoCrear ?? ""
                 texto: raiz.tarjeta.crear ?? ""
                 onPulsado: Navegacion.nuevaMision()
             }

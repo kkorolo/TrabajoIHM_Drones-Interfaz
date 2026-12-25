@@ -22,6 +22,7 @@ Window {
 
         Barra { visible: Navegacion.pagina !== "acceso" }
         Banda {
+            id: banda
             objectName: "banda"
             visible: Navegacion.pagina !== "acceso" && (Sesion.rol === "piloto" || Navegacion.pagina === "seguir")
             y: 88
@@ -46,5 +47,11 @@ Window {
             readonly property string pagina: iguales[Navegacion.pagina] ?? Navegacion.pagina
             source: "qml/Pantalla" + pagina.charAt(0).toUpperCase() + pagina.slice(1) + ".qml"
         }
+        AvisoMotivo { objectName: "aviso" }
+    }
+    Binding { target: Aviso; property: "conBanda"; value: banda.visible }
+    Component.onCompleted: {
+        Toque.lienzo = lienzo
+        Aviso.vigilar(ventana, lienzo)
     }
 }

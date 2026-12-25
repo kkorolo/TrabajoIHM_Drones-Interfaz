@@ -27,8 +27,7 @@ class Sesion : public QObject
     Q_PROPERTY(QString aviso READ aviso NOTIFY cambiada)             // «Usuario creado. Escriba la contraseña para entrar.»
     Q_PROPERTY(int largoNombre READ largoNombre CONSTANT)            // lo que deja escribir cada campo
     Q_PROPERTY(int largoUsuario READ largoUsuario CONSTANT)
-    Q_PROPERTY(bool puedeCerrar READ puedeCerrar NOTIFY cambiada)
-    Q_PROPERTY(QString motivoNoCerrar READ motivoNoCerrar NOTIFY cambiada)
+    Q_PROPERTY(QString motivoNoCerrar READ motivoNoCerrar NOTIFY cambiada)   // vacío: se puede cerrar
 
 public:
     Sesion(BaseDatos &db, Registro &registro, QObject *parent = nullptr);

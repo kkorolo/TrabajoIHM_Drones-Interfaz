@@ -14,7 +14,7 @@ Row {
             objectName: "prioridad_" + modelData
             width: 136; height: 48
             tam: 20
-            principal: raiz.elegida === modelData
+            elegido: raiz.elegida === modelData
             texto: modelData
             onPulsado: raiz.elegir(modelData)
         }

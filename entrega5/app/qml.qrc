@@ -13,6 +13,11 @@
         <file>qml/Campo.qml</file>
         <file>qml/Dato.qml</file>
         <file>qml/Desplegable.qml</file>
+        <file>qml/Falta.qml</file>
+        <file>qml/Casa.qml</file>
+        <file>qml/AvisoMotivo.qml</file>
+        <file>qml/Motivo.qml</file>
+        <file>qml/Zona.qml</file>
         <file>qml/Dialogo.qml</file>
         <file>qml/DialogoAcceso.qml</file>
         <file>qml/DialogoAlarma.qml</file>

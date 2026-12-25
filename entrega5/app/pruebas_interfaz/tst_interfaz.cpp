@@ -139,6 +139,9 @@ struct Programa
     }
     bool seLee(const QString &texto) const { return porTexto(ventana->contentItem(), texto) != nullptr; }
 
+    // Un botón que se puede usar. Los deshabilitados reciben la pulsación para decir por qué (fallo 81).
+    bool activo(const QString &nombre) const { return buscar(nombre)->property("activo").toBool(); }
+
     void pulsarEn(QQuickItem *item, QPointF punto)
     {
         QTest::mouseClick(ventana, Qt::LeftButton, {}, item->mapToScene(punto).toPoint());
@@ -167,6 +170,50 @@ struct Programa
             QTest::qWait(40);
         }
     }
+    QString avisoLeido() const
+    {
+        QQuickItem *a = buscar("textoAviso");
+        return a ? a->property("text").toString().replace('\n', ' ') : QString();
+    }
+    // Pulsa un botón deshabilitado y devuelve el aviso. Comprueba que no ha hecho nada y que el aviso no tapa el
+    // dron, los mandos, la banda, la telemetría ni los botones del panel (fallo 81). Vacío: algo va mal.
+    QString motivo(const QString &nombre)
+    {
+        if (buscar("aviso"))
+            pulsar("aviso");                                 // quita el anterior
+        if (!buscar(nombre))
+            return "No se ve " + nombre;
+        const auto estado = [this] {
+            return QStringList{navegacionYOrden(), db().valor("SELECT total_changes()").toString()};
+        };
+        pasar(0.6);
+        const QStringList antes = estado();
+        if (!pulsar(nombre))
+            return "No se ve " + nombre;
+        if (estado() != antes)
+            return "Ha hecho algo: " + estado().join(' ') + " antes " + antes.join(' ');
+        QTest::qWait(20);
+        if (!buscar("aviso"))
+            return "Sin aviso";
+        const QRectF caja = enVentana(buscar("aviso"));
+        if (!QRectF(0, 0, 1920, 1080).contains(caja))
+            return "Se sale";
+        if (caja.intersects(enVentana(buscar(nombre))))
+            return "Tapa su botón";
+        QStringList nombres;
+        Programa::nombres(ventana->contentItem(), nombres);
+        static const QRegularExpression intocable("^(banda|telemetria|mando_.*|reconocer|confirmar|botonAsistente|volverAsistente|opcion_.*|dron)$");
+        for (const QString &n : std::as_const(nombres)) {
+            if (intocable.match(n).hasMatch() && enVentana(buscar(n)).intersects(caja))
+                return "Tapa " + n;
+        }
+        if (QQuickItem *mapa = buscar("mapaVuelo"); mapa && !buscar("cerrarSimulacion") && enVentana(buscarEn(mapa, "terreno")).intersects(caja))
+            return "Tapa el terreno";
+        return avisoLeido();
+    }
+    BaseDatos &db() { return e->db; }
+    QString navegacionYOrden() const { return e->navegacion.pagina() + e->vuelo.ordenEnviada()
+                                              + e->db.valor("SELECT COUNT(*) FROM eventos").toString(); }
     void arrastrar(const QString &nombre, QPoint cuanto)
     {
         QQuickItem *item = buscar(nombre);
@@ -471,7 +518,7 @@ private slots:
         p.captura("F07-2A");
         QVERIFY(p.pulsar("Inicio"));
         p.captura("F02-A0");
-        QVERIFY(!p.buscar("nuevaMision")->isEnabled());
+        QVERIFY(!p.activo("nuevaMision"));
         QVERIFY(p.pulsar("volverAlVuelo"));
         QVERIFY(p.pulsar("reconocer"));
         p.captura("F07b2");
@@ -579,7 +626,7 @@ private slots:
         p.pasar(1);
         p.dobleClic(Programa::enVentana(p.buscar("opcion_mas")).center());
         QVERIFY(p.seLee("Ver otros 2 destinos"));
-        QVERIFY(!p.buscar("botonAsistente")->isEnabled());
+        QVERIFY(!p.activo("botonAsistente"));
         QVERIFY(p.seLee("Confirmar destino\n(elija uno)"));
         p.captura("F07c-6b");
 
@@ -593,13 +640,13 @@ private slots:
         QCOMPARE(p.e->asistente.opciones()->columna("opcion"), antes);
         QVERIFY(p.seLee(elegido + " · no llega"));
         QVERIFY(p.seLee("No disponible: la batería no alcanza"));
-        QVERIFY(!p.buscar("botonAsistente")->isEnabled());
+        QVERIFY(!p.activo("botonAsistente"));
         p.captura("F07c-N");
         p.pasar(1);
         QVERIFY(p.pulsar("opcion_" + elegido));              // gris: no se puede pulsar
         QCOMPARE(p.e->asistente.elegida(), "");
         QVERIFY(p.pulsar("opcion_aqui"));
-        QVERIFY(p.buscar("botonAsistente")->isEnabled());
+        QVERIFY(p.activo("botonAsistente"));
     }
 
     // Fallo 70: una alarma del registro se abre y se lee entera. Las demás filas no se eligen.
@@ -634,14 +681,15 @@ private slots:
         p.captura("F08-S");
         QTest::keyClick(p.ventana, Qt::Key_Down);            // se salta las filas de en medio
         QVERIFY(p.seLee("Abrir\n(sin detalle)"));
-        QVERIFY(!p.buscar("accion_0")->isEnabled());
+        QVERIFY(!p.activo("accion_0"));
         p.captura("F08-sin-detalle");
+        QCOMPARE(p.motivo("accion_0"), "No se encuentra el detalle de esta alarma");
         QTest::keyClick(p.ventana, Qt::Key_Return);
         QVERIFY(!p.buscar("detalle_mensaje"));
         QTest::keyClick(p.ventana, Qt::Key_Down);            // no hay más: se queda
-        QVERIFY(!p.buscar("accion_0")->isEnabled());
+        QVERIFY(!p.activo("accion_0"));
         QTest::keyClick(p.ventana, Qt::Key_Up);
-        QVERIFY(p.buscar("accion_0")->isEnabled());
+        QVERIFY(p.activo("accion_0"));
         QTest::keyClick(p.ventana, Qt::Key_Return);
 
         auto lee = [&p](const char *dato) { return p.buscar(QString("detalle_") + dato)->property("text").toString(); };
@@ -735,11 +783,11 @@ private slots:
         const int id = p.e->db.valor("SELECT id FROM inspecciones WHERE estado = 'Completada'").toInt();
         QVERIFY(id > 0);
         QVERIFY(p.pulsar("Histórico de revisiones"));
-        QCOMPARE(p.buscar("pieLista")->property("text").toString(), "Pulse una fila para ver lo que puede hacer");
+        QCOMPARE(p.buscar("pieLista")->property("text").toString(), "Pulse una fila para abrir su informe");
         auto fila = [&p](int id) { return "fila_" + QString::number(p.e->historicos.revisiones()->posicionDe(id)); };
         QVERIFY(p.pulsar(fila(id)));
         QVERIFY(p.seLee("Abrir informe\n(sin informe)"));
-        QVERIFY(!p.buscar("accion_0")->isEnabled());
+        QVERIFY(!p.activo("accion_0"));
         QVERIFY(p.seLee("Esta inspección todavía no tiene informe. Se hace en «Inspecciones»."));
         p.captura("F16-CS");
         QTest::keyClick(p.ventana, Qt::Key_Return);
@@ -825,7 +873,7 @@ private slots:
         QCOMPARE(texto("pasoAcceso"), "Registrarse · paso 2 de 3");
         QCOMPARE(texto("textoAcceso"), "Se registra como piloto");
         QCOMPARE(texto("faltaAcceso"), "Falta: nombre, usuario");
-        QVERIFY(!p.buscar("continuar")->isEnabled());
+        QVERIFY(!p.activo("continuar"));
         p.captura("F01-R2");
         p.teclear(QString(45, 'x'));                         // el foco ya está en el primero
         QCOMPARE(dentro("campoAcceso").size(), 40);
@@ -1153,20 +1201,20 @@ private slots:
     {
         Programa p;
         QVERIFY(p.pulsar("rol_piloto"));
-        QVERIFY(!p.buscar("continuar")->isEnabled());        // sin usuario
+        QVERIFY(!p.activo("continuar"));        // sin usuario
         QVERIFY(p.seLee("Falta: usuario"));
         QTest::keyClick(p.ventana, Qt::Key_Return);          // Intro tampoco hace nada
         QCOMPARE(p.e->sesion.paso(), "usuario");
         QCOMPARE(p.e->sesion.error(), "");
         p.teclear("javier");
-        QVERIFY(p.buscar("continuar")->isEnabled());
+        QVERIFY(p.activo("continuar"));
         QVERIFY(!p.buscar("faltaAcceso"));
         // Doble clic en «Continuar»: el segundo cae en «Entrar», que está deshabilitado sin contraseña.
         QVERIFY(p.pulsar("continuar"));
         QVERIFY(p.pulsar("continuar"));
         QCOMPARE(p.e->sesion.paso(), "contrasena");
         QCOMPARE(p.e->sesion.error(), "");                   // sin «Falta: contraseña» en rojo
-        QVERIFY(!p.buscar("continuar")->isEnabled());
+        QVERIFY(!p.activo("continuar"));
         QVERIFY(p.seLee("Falta: contraseña"));
         p.teclear("piloto-2026");
         QVERIFY(p.pulsar("continuar"));
@@ -1560,7 +1608,7 @@ private slots:
         QVERIFY(p.e->navegacion.comprobarPrevuelo());
         p.pasar(0.2);
         QVERIFY(p.seLee("Hay un vuelo en curso"));
-        QVERIFY(!p.buscar("iniciarMision")->isEnabled());
+        QVERIFY(!p.activo("iniciarMision"));
         QVERIFY(p.seLee("«Iniciar misión» no está disponible. Ya hay un vuelo en curso: «Misión de ejemplo». "
                         "Termínelo antes de iniciar otro."));
         p.captura("F06-V");
@@ -1981,6 +2029,13 @@ private slots:
         QVERIFY(p.e->navegacion.abrirInspeccion(id));
         QTest::qWait(60);
         p.pasar(1);
+        QVERIFY(p.seLee("Elemento *") && p.seLee("Prioridad del hallazgo *") && p.seLee("Descripción"));
+        QCOMPARE(p.motivo("guardarEtiqueta"), "Falta: elemento, prioridad");
+        QCOMPARE(Programa::enVentana(p.buscar("aviso")).top(), 930.0);
+        p.captura("F13-F-Av");
+        QVERIFY(p.pulsar("aviso"));
+        p.captura("F13-F");
+        p.pasar(1);
         QVERIFY(p.pulsar("prioridad_Alta") && p.escribir("etiquetaElemento", "Apoyo"));
         QTest::keyClick(p.ventana, Qt::Key_Return);
         QCOMPARE(db.valor("SELECT COUNT(*) FROM hallazgos WHERE inspeccion_id = ?", {id}).toInt(), 1);
@@ -2289,7 +2344,7 @@ private slots:
 
         // Los datos
         QVERIFY(p.pulsar("nuevaMision"));
-        QVERIFY(!p.buscar("guardarYPreparar")->isEnabled());
+        QVERIFY(!p.activo("guardarYPreparar"));
         QVERIFY(p.seLee("Falta: nombre, fecha"));
         p.captura("F03-N");
         QVERIFY(p.escribir("campoNombre", "Misión de ejemplo"));
@@ -2305,7 +2360,7 @@ private slots:
         QCOMPARE(p.e->navegacion.pagina(), "preparar");
         QVERIFY(p.seLee("Preparar misión · Peñaltar"));
         QVERIFY(p.seLee("Falta: ruta, geovalla, punto de emergencia"));
-        QVERIFY(!p.buscar("seguir")->isEnabled());
+        QVERIFY(!p.activo("seguir"));
         p.captura("F04");
 
         // La ruta, a golpe de clic
@@ -2323,7 +2378,7 @@ private slots:
         QVERIFY(p.pulsar("herramienta_emergencia"));
         p.pulsarEn(mapa, {340, 640});
         QVERIFY(p.seLee("P1"));
-        QVERIFY(p.buscar("seguir")->isEnabled());
+        QVERIFY(p.activo("seguir"));
         p.captura("F04-E");
 
         // Un waypoint: altitud, arrastrarlo y borrarlo
@@ -2340,7 +2395,7 @@ private slots:
         QVERIFY(p.seLee("Tramo 3–Casa fuera de la zona"));
         p.captura("F04-X");
         QVERIFY(p.pulsar("seguir"));
-        QVERIFY(!p.buscar("iniciarMision")->isEnabled());
+        QVERIFY(!p.activo("iniciarMision"));
         p.captura("F06-X");
         QVERIFY(p.pulsar("volverAEditar"));
         QTest::qWait(60);                                    // el mapa se encuadra al dibujarse por primera vez
@@ -2424,7 +2479,7 @@ private slots:
         f.close();
         QVERIFY(!p.e->planificador.importar(QUrl::fromLocalFile(mal)));
         QVERIFY(p.seLee("sin_ruta.geojson: el archivo no tiene ninguna ruta. Elija otro o dibújela en el mapa."));
-        QVERIFY(!p.buscar("guardarYPreparar")->isEnabled());
+        QVERIFY(!p.activo("guardarYPreparar"));
         p.captura("F03-NFX");
         QVERIFY(p.e->planificador.importar(QUrl::fromLocalFile(EJEMPLOS "/mision_ejemplo.geojson")));
         QVERIFY(p.seLee("Archivo: mision_ejemplo.geojson"));
@@ -2495,7 +2550,7 @@ private slots:
         QVERIFY(p.e->simulacion.pulsar("noAlcanza"));
         QVERIFY(p.hasta([&] { return !p.e->alarmas.altas().isEmpty(); }, 60));
         QVERIFY(p.pulsar("Registro de eventos"));
-        QVERIFY(!p.buscar("exportar")->isEnabled());
+        QVERIFY(!p.activo("exportar"));
         p.captura("F08-A");
     }
 
@@ -2508,10 +2563,10 @@ private slots:
         QVERIFY(p.pulsar("Inspecciones"));
         p.captura("F11a");
         QVERIFY(p.pulsar("Línea MT tramo 3"));
-        QVERIFY(!p.buscar("accion_0")->isEnabled());         // una completada no se vuelve a dar
+        QVERIFY(!p.activo("accion_0"));         // una completada no se vuelve a dar
         p.captura("F11a-S");
         QVERIFY(p.pulsar("nuevaInspeccion"));
-        QVERIFY(!p.buscar("guardar")->isEnabled());
+        QVERIFY(!p.activo("guardar"));
         p.captura("F12");
         QVERIFY(p.escribir("campoNombre", "Línea MT tramo 3"));
         QVERIFY(p.escribir("campoFecha", dentroDe(1)));
@@ -2626,7 +2681,7 @@ private slots:
         QVERIFY(p.seLee("Foto 2 de 2 · IMG_0412.jpg"));
         p.captura("F14c-F");
         QVERIFY(p.pulsar("fotoVieja"));
-        QVERIFY(!p.buscar("fotoVieja")->isEnabled());
+        QVERIFY(!p.activo("fotoVieja"));
         QVERIFY(p.pulsar("fotoNueva"));
 
         // Hallazgo nuevo desde una foto sin posición
@@ -2638,10 +2693,10 @@ private slots:
         QVERIFY(p.seLee("Esta foto no tiene posición. Pulse en el mapa para ponerla."));
         QVERIFY(p.escribir("campoElemento", "Aislador 14"));
         QVERIFY(p.pulsar("prioridad_Baja"));
-        QVERIFY(!p.buscar("guardarHallazgo")->isEnabled());
+        QVERIFY(!p.activo("guardarHallazgo"));
         p.captura("F14n-sin");
         p.pulsarEn(p.buscar("mapa"), {690, 600});
-        QVERIFY(p.buscar("guardarHallazgo")->isEnabled());
+        QVERIFY(p.activo("guardarHallazgo"));
         p.captura("F14n");
         QVERIFY(p.pulsar("guardarHallazgo"));
         QVERIFY(p.seLee("Todas (13)"));
@@ -2666,21 +2721,21 @@ private slots:
             }
         }
         const QString primero = p.e->informes.hallazgos()->fila(0)["titulo"].toString();
-        QVERIFY(!p.buscar("subir_0")->isEnabled());
+        QVERIFY(!p.activo("subir_0"));
         QVERIFY(p.pulsar("bajar_0"));
         QCOMPARE(p.e->informes.hallazgos()->fila(1)["titulo"].toString(), primero);
         QVERIFY(p.pulsar("subir_1"));
         QVERIFY(p.pulsar("pasarAFirmar"));
-        QVERIFY(!p.buscar("exportar")->isEnabled());
+        QVERIFY(!p.activo("exportar"));
         p.captura("F15b");
         QVERIFY(!p.e->informes.elegirCarpeta(QUrl::fromLocalFile("/no/existe")));
         QVERIFY(p.seLee("No se puede guardar en esa carpeta. Elija otra."));
         QVERIFY(p.e->informes.elegirCarpeta(QUrl::fromLocalFile(p.carpeta.path())));
         p.arrastrar("cajaFirma", {120, -40});
-        QVERIFY(p.buscar("exportar")->isEnabled());
+        QVERIFY(p.activo("exportar"));
         p.captura("F15c");
         QVERIFY(p.pulsar("cajaFirma"));                      // un toque borra la firma
-        QVERIFY(!p.buscar("exportar")->isEnabled());
+        QVERIFY(!p.activo("exportar"));
         p.arrastrar("cajaFirma", {120, -40});
         p.pasar(1);                                          // firmar lleva su tiempo
         QVERIFY(p.pulsar("exportar"));
@@ -2703,6 +2758,531 @@ private slots:
         QVERIFY(p.pulsar("filtro_Completada"));
         QVERIFY(p.pulsar("Registro de eventos"));
         p.captura("F08-I");
+    }
+
+    // ── Lo elegido, los formularios y la casa (fallos 73 a 80, 82, D49 y D50) ─────────
+
+    void loElegidoNoLlevaRelleno()                            // fallos 73, 77 y 80
+    {
+        Programa p;
+        p.piloto();
+        const auto marcado = [&p](const QString &nombre) {
+            QQuickItem *b = p.buscar(nombre);
+            return Programa::buscarEn(b, "marcaElegido") && b->property("color") == QColor("#FFFFFF");
+        };
+        QVERIFY(p.pulsar("elegirMision"));
+        QVERIFY(marcado("filtro_Todas") && !marcado("filtro_Planificada"));
+        QVERIFY(p.pulsar("filtro_Planificada"));
+        QVERIFY(!marcado("filtro_Todas") && marcado("filtro_Planificada"));
+        const QRectF ancho = Programa::enVentana(p.buscar("filtro_Planificada"));
+        QCOMPARE(ancho.width(), 200.0);                      // elegido mide lo mismo: nada se mueve
+        QVERIFY(p.pulsar("filtroDron"));
+        p.captura("F03-D");
+        QTest::keyClick(p.ventana, Qt::Key_Escape);
+        QVERIFY(p.pulsar("nuevaMision"));
+        QVERIFY(marcado("dibujarRuta"));
+
+        QVERIFY(p.e->navegacion.abrirMision(p.e->db.valor("SELECT id FROM misiones WHERE nombre = 'Misión de ejemplo'").toInt()));
+        QTest::qWait(60);
+        QVERIFY(marcado("herramienta_waypoint"));
+        QVERIFY(!Programa::buscarEn(p.buscar("waypoint_3"), "anillo"));
+        QVERIFY(p.pulsar("waypoint_3"));
+        QVERIFY(Programa::buscarEn(p.buscar("waypoint_3"), "anillo"));
+        QVERIFY(p.pulsar("waypoint_3"));
+        p.captura("F04-W");
+        QVERIFY(p.pulsar("aceptarWaypoint"));
+        p.pasar(1);
+        QVERIFY(p.pulsar("seguir"));
+        QVERIFY(p.buscar("superada") && p.buscar("noSuperada"));
+        QCOMPARE(p.tapados("volverAEditar"), QStringList());
+        p.captura("F06-F2");
+        QVERIFY(p.pulsar("salir"));
+
+        // Pulsar la prioridad que ya está elegida no cambia nada
+        p.inspectora();
+        QVERIFY(p.e->navegacion.abrirInspeccion(p.e->db.valor("SELECT id FROM inspecciones").toInt()));
+        QVERIFY(p.pulsar("hallazgo_4"));
+        const QString cual = "prioridad_" + p.e->hallazgos.elegido()["prioridad"].toString();
+        QVERIFY(marcado(cual));
+        const int eventos = p.e->db.valor("SELECT COUNT(*) FROM eventos").toInt();
+        QVERIFY(p.pulsar(cual));
+        QVERIFY(marcado(cual));
+        QCOMPARE(p.e->db.valor("SELECT COUNT(*) FROM eventos").toInt(), eventos);
+    }
+
+    // Un error no mueve nada, «Falta» va encima de su botón y los obligatorios llevan «*».
+    void losFormulariosNoSeMueven()                           // fallos 74, 75, 78, 79 y 82
+    {
+        Programa p;
+        p.piloto();
+        const auto faltaEnSuSitio = [&p](const QString &boton) {
+            const QRectF f = Programa::enVentana(p.buscar("falta")), b = Programa::enVentana(p.buscar(boton));
+            const bool cabe = f.width() <= b.width();
+            return f.bottom() <= b.top() && f.bottom() >= b.top() - 20 && (cabe ? qAbs(f.left() - b.left()) < 1 : qAbs(f.right() - b.right()) < 1);
+        };
+        QVERIFY(p.pulsar("nuevaMision"));
+        QVERIFY(faltaEnSuSitio("guardarYPreparar"));
+        QVERIFY(p.escribir("campoNombre", "Peñaltar") && p.escribir("campoFecha", dentroDe(1)) && p.pulsar("guardarYPreparar"));
+        QCOMPARE(p.buscar("falta")->property("text").toString(), "Falta: ruta, geovalla, punto de emergencia");
+        QVERIFY(faltaEnSuSitio("seguir"));                   // más ancho que el botón: acaba donde él
+        QVERIFY(p.pulsar("salir"));
+
+        p.inspectora();
+        const int hecha = p.e->db.valor("SELECT id FROM inspecciones").toInt();
+        QVERIFY(p.pulsar("Inspecciones") && p.pulsar("nuevaInspeccion"));
+        QVERIFY(faltaEnSuSitio("guardar"));
+        const QStringList campos = {"campoSector", "campoElementos", "vincularRuta", "editarRuta", "guardar"};
+        QList<QRectF> antes, despues;
+        for (const QString &c : campos)
+            antes << Programa::enVentana(p.buscar(c));
+        QVERIFY(p.pulsar("editarRuta"));                     // F04-I: a la inspectora solo le falta la ruta (D50)
+        QCOMPARE(p.buscar("falta")->property("text").toString(), "Falta: ruta");
+        QVERIFY(faltaEnSuSitio("seguir"));
+        p.captura("F04-I-0");
+        QVERIFY(p.pulsar("volver"));
+        QVERIFY(p.escribir("campoNombre", "Línea MT tramo 3") && p.escribir("campoFecha", "32-13-2026"));
+        QVERIFY(p.pulsar("campoSector") && p.pulsar(p.e->inspecciones.sectores().first()));
+        QVERIFY(p.pulsar("vincularRuta") && p.pulsar("ruta_0") && p.pulsar("usarRuta"));
+        p.pasar(1);
+        QVERIFY(p.pulsar("guardar"));
+        QVERIFY(p.seLee("Ya hay una inspección con ese nombre."));
+        for (const QString &c : campos)
+            despues << Programa::enVentana(p.buscar(c));
+        QCOMPARE(despues, antes);
+        QVERIFY(p.escribir("campoNombre", "Balsa norte") && p.escribir("campoFecha", dentroDe(1)) && p.pulsar("guardar"));
+
+        // Dar acceso
+        QCOMPARE(p.e->navegacion.pagina(), "inspecciones");
+        p.pasar(1);
+        QVERIFY(p.pulsar("accion_0"));
+        QVERIFY(p.seLee("Usuario *") && p.seLee("Rol *") && p.seLee("Caduca el *") && p.seLee("Dentro de 72 h"));
+        QVERIFY(p.escribir("fechaAcceso", "") && p.pulsar("horaAcceso"));
+        QTest::keyClick(p.ventana, Qt::Key_A, Qt::ControlModifier);
+        QTest::keyClick(p.ventana, Qt::Key_Backspace);
+        QVERIFY(p.pulsar("fechaAcceso"));
+        QTest::keyClick(p.ventana, Qt::Key_A, Qt::ControlModifier);
+        QTest::keyClick(p.ventana, Qt::Key_Backspace);
+        QCOMPARE(p.buscar("falta")->property("text").toString(), "Falta: fecha, hora");
+        QVERIFY(!p.seLee("Dentro de 72 h") && faltaEnSuSitio("seguirAcceso"));
+        p.captura("F11b-F");
+        QTest::keyClick(p.ventana, Qt::Key_Escape);
+
+        // F14: añadir una foto no mueve el selector ni el comentario
+        QVERIFY(p.e->navegacion.abrirInspeccion(hecha) && p.pulsar("hallazgo_4"));
+        const QRectF foto = Programa::enVentana(p.buscar("anadirFoto")), actual = Programa::enVentana(p.buscar("fotoActual"));
+        QVERIFY(foto.top() > actual.bottom() - 40 && foto.bottom() < Programa::enVentana(p.buscar("prioridad_Alta")).top());
+        QCOMPARE(foto.width(), 358.0);
+        QVERIFY(Programa::enVentana(p.buscar("campoComentario")).bottom() < Programa::enVentana(p.buscar("guardarComentario")).top());
+        QVERIFY(Programa::enVentana(p.buscar("guardarComentario")).bottom() < Programa::enVentana(p.buscar("generarInforme")).top());
+    }
+
+    void laCasaEsUnCirculoConH()                              // fallo 76
+    {
+        Programa p;
+        p.inspectora();
+        const int id = p.e->db.valor("SELECT id FROM inspecciones").toInt();
+        QVERIFY(p.e->navegacion.abrirInspeccion(id));
+        QTest::qWait(60);
+        QCOMPARE(Programa::enVentana(p.buscar("casa")).size(), QSizeF(48, 48));
+        QStringList textos;
+        Programa::textos(p.buscar("casa"), textos);
+        QCOMPARE(textos, QStringList("H"));
+        QVERIFY(!p.seLee("Casa"));
+        QCOMPARE(p.tapados("hallazgo_1"), QStringList());
+        QVERIFY(p.e->navegacion.generarInforme(id));
+        QTest::qWait(60);
+        QCOMPARE(Programa::enVentana(p.buscar("casaInforme")).size(), QSizeF(24, 24));
+        // Sin ruta volada no se sabe de dónde salió
+        QVERIFY(p.pulsar("salir"));
+        p.inspectora();
+        const int otra = p.inspeccionPendiente();
+        p.e->db.ejecutar("UPDATE inspecciones SET estado = 'Completada' WHERE id = ?", {otra});
+        QVERIFY(p.e->navegacion.abrirInspeccion(otra));
+        QTest::qWait(60);
+        QVERIFY(!p.buscar("casa"));
+    }
+
+    // ── El aviso de un botón deshabilitado (fallo 81, D48) ─────────
+
+    // Toda la tabla de textos de la especificación: se lee el motivo, no se manda nada y no se tapa lo que importa.
+    void cadaBotonDeshabilitadoDicePorQue()
+    {
+        const QString alta = ": hay una alarma de prioridad alta";
+        {
+            Programa p;
+            QVERIFY(p.pulsar("rol_piloto"));
+            QCOMPARE(p.motivo("continuar"), "Falta: usuario");
+            p.captura("F01-U-Av");
+            p.teclear("javier");
+            QVERIFY(p.pulsar("continuar"));
+            QCOMPARE(p.motivo("continuar"), "Falta: contraseña");
+            p.teclear("piloto-2026");
+            QVERIFY(p.pulsar("continuar"));
+
+            QVERIFY(p.pulsar("nuevaMision"));
+            QCOMPARE(p.motivo("guardarYPreparar"), "Falta: nombre, fecha");
+            p.captura("F03-N-Av");
+            QVERIFY(p.e->planificador.importar(QUrl::fromLocalFile(EJEMPLOS "/mision_ejemplo.geojson")));
+            QCOMPARE(p.motivo("guardarYSalir"), "Falta: nombre, fecha");
+            QVERIFY(p.pulsar("cancelar"));
+            p.pasar(1);
+            QVERIFY(p.pulsar("nuevaMision"));
+            QVERIFY(p.escribir("campoNombre", "Peñaltar") && p.escribir("campoFecha", dentroDe(1)) && p.pulsar("guardarYPreparar"));
+            QTest::qWait(60);
+            QCOMPARE(p.motivo("guardarPlantilla"), "Falta: ruta");
+            QCOMPARE(p.motivo("seguir"), "Falta: ruta, geovalla, punto de emergencia");
+            p.captura("F04-Av");
+            QVERIFY(p.e->navegacion.abrirMision(p.e->db.valor("SELECT id FROM misiones WHERE nombre = 'Misión de ejemplo'").toInt()));
+            p.pasar(1);
+            QVERIFY(p.pulsar("seguir"));
+            QCOMPARE(p.motivo("iniciarMision"), "No se puede iniciar: falta 1 comprobación");
+            p.captura("F06-F-Av");
+            p.dron.provocar(Fallo::Enlace, true);
+            p.pasar(4);
+            QCOMPARE(p.motivo("iniciarMision"), "No se puede iniciar: faltan 4 comprobaciones");
+            p.dron.provocar(Fallo::Enlace, false);
+            p.pasar(1);
+            QVERIFY(p.pulsar("descargarMapa"));
+            QTest::qWait(60);
+            for (int i = 0; i < 10 && p.e->mapas.motivo().isEmpty(); ++i)
+                p.e->mapas.ponerZona(40, 38, 1, -2);
+            p.e->mapas.ponerNivel(p.e->mapas.niveles().size() - 1);
+            QCOMPARE(p.motivo("descargar"), "La zona es demasiado grande para ese nivel de zoom");
+            p.captura("F05-Av");
+        }
+        {
+            Programa p;                                      // en vuelo, con una alarma alta
+            p.piloto();
+            p.despegar(60);
+            QCOMPARE(p.motivo("salir"), "No se puede cerrar la sesión: hay una misión en curso");
+            p.captura("F07a-Av");
+            QVERIFY(p.e->prevuelo.comprobar(p.e->vuelo.misionId()));
+            QCOMPARE(p.e->prevuelo.motivoNoIniciar(), "No se puede iniciar: hay un vuelo en curso");
+            p.dron.provocar(Fallo::BateriaNoAlcanza, true);
+            QVERIFY(p.hasta([&] { return !p.e->alarmas.altas().isEmpty() && p.e->vuelo.estado() == EstadoDron::Hover; }, 30));
+            p.pasar(1);
+            QVERIFY(p.pulsar("reconocer"));
+            p.pasar(1);
+            QCOMPARE(p.motivo("mando_hover"), "Salir de hover: con una alarma alta, la salida se elige en el panel");
+            QVERIFY(Programa::enVentana(p.buscar("aviso")).right() <= 1376);
+            QCOMPARE(Programa::enVentana(p.buscar("aviso")).top(), 914.0);
+            p.captura("F07-2C-Av");
+            QCOMPARE(p.motivo("mando_casa"), "Volver a casa: la batería no alcanza");
+            p.captura("F07-casa-Av");
+            QVERIFY(p.pulsar("Inicio"));
+            QCOMPARE(p.motivo("elegirMision"), "No se puede elegir otra misión" + alta);
+            p.captura("F02-A0-Av");
+            QCOMPARE(p.motivo("nuevaMision"), "No se puede crear una misión" + alta);
+            QVERIFY(p.pulsar("Registro de eventos"));
+            QCOMPARE(p.motivo("exportar"), "No se puede exportar" + alta);
+            p.captura("F08-A-Av");
+            QVERIFY(p.pulsar("Histórico de vuelos") && p.pulsar("Línea MT tramo 3"));
+            p.pasar(1);
+            QVERIFY(p.seLee("Reutilizar ruta\n(dron en vuelo)") && p.seLee("Abrir\n(dron en vuelo)"));
+            QCOMPARE(p.motivo("accion_0"), "No se puede reutilizar la ruta" + alta);
+            QCOMPARE(p.motivo("accion_1"), "No se puede abrir" + alta);
+            p.captura("F09-A-Av");
+            QTest::keyClick(p.ventana, Qt::Key_Escape);
+            QVERIFY(!p.buscar("aviso"));
+            QTest::keyClick(p.ventana, Qt::Key_Return);      // Intro en la fila: el aviso del mismo botón
+            QCOMPARE(p.avisoLeido(), "No se puede abrir" + alta);
+            QCOMPARE(p.e->navegacion.pagina(), "vuelos");
+        }
+        {
+            Programa p;                                      // mandos sin enlace, sin GPS y en tierra
+            p.piloto();
+            p.despegar(60);
+            p.dron.provocar(Fallo::Gps, true);
+            QVERIFY(p.hasta([&] { return p.e->alarmas.activa("ALM-04"); }, 20));
+            QCOMPARE(p.motivo("mando_casa"), "Volver a casa: el dron no tiene señal GPS");
+            p.dron.provocar(Fallo::Gps, false);
+            QVERIFY(p.hasta([&] { return !p.e->alarmas.activa("ALM-04"); }, 30));
+            p.dron.provocar(Fallo::Enlace, true);
+            QVERIFY(p.hasta([&] { return p.e->vuelo.sinEnlace(); }, 20));
+            QCOMPARE(p.motivo("mando_casa"), "Volver a casa: no hay enlace con el dron");
+            QCOMPARE(p.motivo("mando_aterrizar"), "Aterrizar ya: no hay enlace con el dron");
+            p.captura("F07-03-Av");
+        }
+        {
+            Programa p;                                      // aterrizar: por confirmar, en curso y en tierra
+            p.piloto();
+            p.despegar(60);
+            QVERIFY(p.pulsar("mando_aterrizar"));
+            p.pasar(1);
+            QCOMPARE(p.motivo("mando_aterrizar"), "Aterrizar ya: falta confirmarlo en el panel");
+            QVERIFY(p.pulsar("confirmar"));
+            p.pasar(1);
+            QCOMPARE(p.motivo("mando_aterrizar"), "Aterrizar ya: la orden ya está en curso");
+            QVERIFY(p.hasta([&] { return p.e->vuelo.aterrizado(); }));
+            p.pasar(1);
+            QCOMPARE(p.motivo("mando_hover"), "Hover: el dron está en tierra");
+            QVERIFY(p.pulsar("simular"));
+            QCOMPARE(p.motivo("situacion_viento"), "Viento fuerte: solo en vuelo");
+            QVERIFY(p.buscar("cerrarSimulacion"));
+            p.captura("F07-D-Av");
+        }
+        {
+            Programa p;                                      // el panel: destinos y salidas
+            p.piloto();
+            p.ponerPuntos(6);
+            p.despegar(110);
+            p.dron.provocar(Fallo::BateriaNoAlcanza, true);
+            p.pasar(1);
+            QVERIFY(p.pulsar("reconocer"));
+            p.pasar(1);
+            QVERIFY(p.pulsar("botonAsistente"));
+            p.pasar(1);
+            QVERIFY(p.pulsar("opcion_mas"));
+            p.pasar(1);
+            QCOMPARE(p.motivo("botonAsistente"), "Elija antes un destino");
+            QCOMPARE(Programa::enVentana(p.buscar("aviso")).top(), 930.0);
+            p.captura("F07c-6b-Av");
+            const QString primero = p.e->asistente.opciones()->columna("opcion").first();
+            QVERIFY(p.pulsar("opcion_" + primero));
+            p.dron.provocar(Fallo::Viento, true);
+            QVERIFY(p.hasta([&] { return p.e->asistente.elegida().isEmpty(); }));
+            p.pasar(1);
+            QCOMPARE(p.motivo("opcion_" + primero), primero + ": la batería no alcanza");
+            QCOMPARE(Programa::enVentana(p.buscar("aviso")).top(), 930.0);
+            p.captura("F07c-N-Av");
+        }
+        {
+            Programa p;                                      // fuera de la zona
+            p.piloto();
+            p.despegar(150);
+            p.dron.provocar(Fallo::Geovalla, true);
+            QVERIFY(p.hasta([&] { return p.e->alarmas.activa("ALM-06"); }, 60));
+            p.pasar(1);
+            QVERIFY(p.pulsar("reconocer"));
+            p.pasar(1);
+            QCOMPARE(p.motivo("mando_hover"), "Salir de hover: con una alarma alta, la salida se elige en el panel");
+            p.captura("F07-06b-Av");
+        }
+        {
+            Programa p;                                      // la inspectora
+            p.inspectora();
+            QVERIFY(p.pulsar("Inspecciones") && p.pulsar("Línea MT tramo 3"));
+            p.pasar(1);
+            QCOMPARE(p.motivo("accion_0"), "No se puede dar acceso: la inspección está completada");
+            p.captura("F11-CS-Av");
+            QVERIFY(p.pulsar("nuevaInspeccion"));
+            QCOMPARE(p.motivo("guardar"), "Falta: nombre, sector, fecha, ruta");
+            p.captura("F12-Av");
+            QVERIFY(p.pulsar("editarRuta"));
+            QCOMPARE(p.motivo("seguir"), "Falta: ruta");
+            const int id = p.inspeccionPendiente();
+            QVERIFY(id > 0 && p.pulsar("Peñaltar"));
+            p.pasar(1);
+            QVERIFY(p.pulsar("accion_0"));
+            QVERIFY(p.pulsar("fechaAcceso"));
+            QTest::keyClick(p.ventana, Qt::Key_A, Qt::ControlModifier);
+            QTest::keyClick(p.ventana, Qt::Key_Backspace);
+            QCOMPARE(p.motivo("seguirAcceso"), "Falta: fecha");
+            p.captura("F11b-F-Av");
+            QTest::keyClick(p.ventana, Qt::Key_Escape);      // quita el aviso y además cierra el diálogo
+            QTest::qWait(20);
+            QVERIFY(!p.buscar("aviso") && !p.buscar("seguirAcceso"));
+
+            QVERIFY(p.pulsar("Histórico de revisiones") && p.pulsar("Línea MT tramo 3"));
+            p.pasar(1);
+            QCOMPARE(p.motivo("accion_0"), "Esta inspección todavía no tiene informe");
+            p.captura("F16-CS-Av");
+
+            const int hecha = p.e->db.valor("SELECT id FROM inspecciones WHERE nombre = 'Línea MT tramo 3'").toInt();
+            QVERIFY(p.e->navegacion.abrirInspeccion(hecha) && p.pulsar("hallazgo_4"));
+            QObject *pagina = p.buscar("pantalla")->property("item").value<QObject *>();
+            const QString foto = p.carpeta.path() + "/IMG_0412.jpg";
+            QVERIFY(QFile::copy(":/fotos/h2.jpg", foto));
+            QVERIFY(QMetaObject::invokeMethod(pagina, "ponerFoto", Q_ARG(QVariant, QVariant(QUrl::fromLocalFile(foto)))));
+            QCOMPARE(p.motivo("fotoNueva"), "No hay fotos más recientes");
+            QVERIFY(p.pulsar("fotoVieja"));
+            p.pasar(1);
+            QCOMPARE(p.motivo("fotoVieja"), "No hay fotos más antiguas");
+            QVERIFY(p.e->hallazgos.elegirFotoNueva(QUrl::fromLocalFile(foto)));
+            QCOMPARE(p.motivo("guardarHallazgo"), "Falta: posición, elemento, prioridad");
+            p.captura("F14n-Av");
+            QVERIFY(p.pulsar("cancelarHallazgo"));
+            QVERIFY(p.e->navegacion.generarInforme(hecha));
+            QTest::qWait(60);
+            QCOMPARE(p.motivo("subir_0"), "Ya es el primero");
+            p.captura("F15a-Av");
+            QQuickItem *lista = p.buscar("subir_0")->parentItem()->parentItem()->parentItem();
+            lista->setProperty("contentY", lista->property("contentHeight").toDouble() - lista->height());
+            QTest::qWait(60);
+            QCOMPARE(p.motivo("bajar_11"), "Ya es el último");
+            QVERIFY(p.pulsar("pasarAFirmar"));
+            p.pasar(1);
+            QCOMPARE(p.motivo("exportar"), "Firme el informe para exportarlo");
+            p.captura("F15b-Av");
+        }
+        {
+            Programa p;                                      // acceso caducado y listas vacías
+            p.inspectora();
+            const int id = p.inspeccionPendiente();
+            const int javier = p.e->db.valor("SELECT id FROM usuarios WHERE usuario = 'javier'").toInt();
+            QVERIFY(p.e->accesos.preparar(id, javier, dentroDe(1), "10:00") && p.e->accesos.confirmar());
+            QVERIFY(p.pulsar("salir"));
+            p.piloto();
+            QVERIFY(p.pulsar("elegirMision"));
+            QVERIFY(p.e->db.ejecutar("UPDATE accesos SET caduca_en = '2020-01-01T00:00:00.000Z'"));
+            p.e->db.avisar();
+            p.pasar(1);
+            QVERIFY(p.pulsar("Peñaltar"));
+            p.pasar(1);
+            QCOMPARE(p.motivo("accion_0"), "No se puede abrir: su acceso ha caducado");
+            p.captura("F03-CS-Av");
+            QTest::mouseDClick(p.ventana, Qt::LeftButton, {}, Programa::enVentana(p.buscar("accion_0")).center().toPoint() - QPoint(600, 0));
+            QCOMPARE(p.avisoLeido(), "No se puede abrir: su acceso ha caducado");
+
+            p.e->db.ejecutar("PRAGMA foreign_keys = OFF");
+            for (const char *tabla : {"accesos", "alarmas", "telemetria", "vuelos", "misiones", "informes", "fotos", "hallazgos", "inspecciones"})
+                QVERIFY2(p.e->db.ejecutar(QString("DELETE FROM %1").arg(tabla)), tabla);
+            p.e->db.avisar();
+            p.pasar(1);
+            const QString vacia = "No hay nada que filtrar: la lista está vacía";
+            QCOMPARE(p.motivo("filtro_Planificada"), vacia);
+            QCOMPARE(p.motivo("filtroDron"), vacia);
+            p.captura("F03-0-Av");
+            QVERIFY(p.pulsar("Histórico de vuelos"));
+            QCOMPARE(p.motivo("filtroDron"), vacia);
+            QVERIFY(p.pulsar("Registro de eventos"));
+            p.e->registro.elegir("tipo", "Sesión");          // el registro no se puede vaciar: dos filtros que no casan
+            p.e->registro.elegir("severidad", "Alta");
+            QCOMPARE(p.motivo("exportar"), "No se puede exportar: la lista está vacía");
+            QVERIFY(p.pulsar("salir"));
+            p.inspectora();
+            QVERIFY(p.pulsar("Inspecciones"));
+            QCOMPARE(p.motivo("filtro_Pendiente"), vacia);
+            QVERIFY(p.pulsar("Histórico de revisiones"));
+            QCOMPARE(p.motivo("filtro_Completada"), vacia);
+        }
+    }
+
+    void cuantoDuraElAvisoYQueLoQuita()
+    {
+        Programa p;
+        p.piloto();
+        QVERIFY(p.pulsar("nuevaMision"));
+        QCOMPARE(p.motivo("guardarYPreparar"), "Falta: nombre, fecha");
+        p.pasar(4);
+        QVERIFY(p.buscar("aviso"));
+        QCOMPARE(p.motivo("guardarYPreparar"), "Falta: nombre, fecha");      // el mismo botón: otros 5 s
+        p.pasar(4);
+        QVERIFY(p.buscar("aviso"));
+        p.pasar(1.2);
+        QVERIFY(!p.buscar("aviso"));
+
+        // Una pulsación lo quita y hace lo suyo. Una tecla, también. Encima del aviso, solo se quita.
+        QVERIFY(p.pulsar("guardarYPreparar") && p.buscar("aviso"));
+        QVERIFY(p.pulsar("usarPlantilla"));
+        QVERIFY(!p.buscar("aviso") && p.buscar("cancelarDialogo"));
+        QVERIFY(p.pulsar("cancelarDialogo"));
+        p.pasar(1);
+        QVERIFY(p.pulsar("campoNombre") && p.pulsar("guardarYPreparar") && p.buscar("aviso"));
+        p.teclear("P");
+        QVERIFY(!p.buscar("aviso"));
+        QCOMPARE(p.buscar("campoNombre")->property("texto").toString(), "P");
+        QVERIFY(p.pulsar("guardarYPreparar"));
+        QCOMPARE(p.avisoLeido(), "Falta: fecha");
+        QVERIFY(p.pulsar("aviso"));
+        QVERIFY(!p.buscar("aviso"));
+        QCOMPARE(p.e->navegacion.pagina(), "misionNueva");
+
+        // Intro lo saca en el sitio del botón, sin quitar el foco. Mantenido, una sola vez.
+        QVERIFY(p.pulsar("campoNombre"));
+        QTest::keyClick(p.ventana, Qt::Key_Return);
+        QCOMPARE(p.avisoLeido(), "Falta: fecha");
+        const QRectF conIntro = Programa::enVentana(p.buscar("aviso"));
+        p.teclear("e");                                      // el foco sigue en el campo
+        QCOMPARE(p.buscar("campoNombre")->property("texto").toString(), "Pe");
+        QVERIFY(p.pulsar("guardarYPreparar"));
+        QCOMPARE(Programa::enVentana(p.buscar("aviso")), conIntro);
+        QVERIFY(p.pulsar("campoNombre"));
+        QTest::keyClick(p.ventana, Qt::Key_Return);
+        for (int i = 0; i < 60; ++i) {
+            QKeyEvent otra(QEvent::KeyPress, Qt::Key_Return, {}, "\r", true);
+            QCoreApplication::sendEvent(p.ventana, &otra);
+            p.pasar(0.1);
+        }
+        QVERIFY(!p.buscar("aviso"));
+
+        // Si el botón se activa, se quita y no manda nada. Si cambia el motivo, cambia el texto sin alargarlo.
+        QVERIFY(p.pulsar("guardarYPreparar") && p.buscar("aviso"));
+        p.pasar(3);
+        p.buscar("campoNombre")->setProperty("texto", "");
+        QCOMPARE(p.avisoLeido(), "Falta: nombre, fecha");
+        p.pasar(2.1);
+        QVERIFY(!p.buscar("aviso"));
+        QVERIFY(p.pulsar("guardarYPreparar") && p.buscar("aviso"));
+        p.buscar("campoNombre")->setProperty("texto", "Peñaltar");
+        p.buscar("campoFecha")->setProperty("texto", dentroDe(1));
+        QVERIFY(!p.buscar("aviso"));
+        QCOMPARE(p.e->navegacion.pagina(), "misionNueva");
+
+        // El tabulador se salta los deshabilitados
+        p.buscar("campoNombre")->setProperty("texto", "");
+        p.pasar(1);
+        QVERIFY(p.pulsar("campoNombre"));
+        for (int i = 0; i < 20; ++i) {
+            QTest::keyClick(p.ventana, Qt::Key_Tab);
+            QVERIFY(!p.buscar("guardarYPreparar")->hasActiveFocus());
+        }
+        // Al cambiar de pantalla se quita
+        QVERIFY(p.pulsar("guardarYPreparar") && p.buscar("aviso"));
+        p.e->navegacion.ir("inicio");
+        QVERIFY(!p.buscar("aviso"));
+    }
+
+    // D34 con los mandos: un botón deshabilitado nunca manda la orden, tampoco si se activa entre los dos clics.
+    void dosClicsEnUnMandoDeshabilitado()
+    {
+        Programa p;
+        p.piloto();
+        p.despegar(60);
+        // La primera vale y el mando queda en curso: la segunda no saca el aviso
+        p.dobleClic("mando_casa");
+        QCOMPARE(p.e->db.valor("SELECT COUNT(*) FROM eventos WHERE accion = 'Orden enviada: volver a casa'").toInt(), 1);
+        QVERIFY(!p.activo("mando_casa") && !p.buscar("aviso"));
+        p.pasar(1);
+        QCOMPARE(p.motivo("mando_casa"), "Volver a casa: la orden ya está en curso");
+        // Dos clics seguidos en un deshabilitado: el aviso sigue
+        p.pasar(1);
+        p.dobleClic("mando_casa");
+        QVERIFY(p.buscar("aviso"));
+
+        // Sin GPS «Volver a casa» no se puede. Vuelve la señal entre los dos clics: el segundo no manda.
+        QVERIFY(p.pulsar("mando_hover"));
+        QVERIFY(p.hasta([&] { return p.e->vuelo.estado() == EstadoDron::Hover; }, 20));
+        p.dron.provocar(Fallo::Enlace, true);
+        QVERIFY(p.hasta([&] { return p.e->vuelo.sinEnlace(); }, 20));
+        p.pasar(1);
+        const int ordenes = p.e->db.valor("SELECT COUNT(*) FROM eventos WHERE tipo = 'Orden'").toInt();
+        QVERIFY(!p.activo("mando_aterrizar"));
+        QVERIFY(p.pulsar("mando_aterrizar") && p.buscar("aviso"));
+        p.dron.provocar(Fallo::Enlace, false);
+        QVERIFY(p.hasta([&] { return p.activo("mando_aterrizar"); }, 0.4));
+        QVERIFY(!p.buscar("aviso"));                         // se ha activado
+        QVERIFY(p.pulsar("mando_aterrizar"));
+        QVERIFY(p.e->vuelo.ordenPendiente().isEmpty());
+        QCOMPARE(p.e->db.valor("SELECT COUNT(*) FROM eventos WHERE tipo = 'Orden'").toInt(), ordenes);
+        p.pasar(1);
+        QVERIFY(p.pulsar("mando_aterrizar"));                // ya no es la mitad de un doble clic
+        QVERIFY(!p.e->vuelo.ordenPendiente().isEmpty() || p.e->asistente.tipo() == "confirmar");
+    }
+
+    void elAvisoSeQuitaConUnaAlarma()
+    {
+        Programa p;
+        p.piloto();
+        p.despegar(60);
+        QCOMPARE(p.motivo("salir"), "No se puede cerrar la sesión: hay una misión en curso");
+        p.dron.provocar(Fallo::Viento, true);
+        QVERIFY(p.hasta([&] { return p.e->alarmas.activa("ALM-05"); }, 4));
+        QVERIFY(!p.buscar("aviso"));
+        QVERIFY(!p.motivo("salir").isEmpty());
+        p.dron.provocar(Fallo::Viento, false);
+        QVERIFY(p.hasta([&] { return !p.e->alarmas.activa("ALM-05"); }, 4.5));
+        QVERIFY(!p.buscar("aviso"));
     }
 };
 

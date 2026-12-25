@@ -23,8 +23,8 @@ Item {
                 required property var modelData
                 objectName: "filtro_" + modelData.texto
                 width: 200; height: 56
-                enabled: Misiones.vacio.filtros === true
-                principal: Misiones.filtroEstado === modelData.valor
+                motivo: Misiones.vacio.motivoFiltros ?? ""
+                elegido: Misiones.filtroEstado === modelData.valor
                 texto: modelData.texto
                 onPulsado: Misiones.filtrar(modelData.valor, Misiones.filtroDron)
             }
@@ -34,7 +34,7 @@ Item {
     Desplegable {
         objectName: "filtroDron"
         x: 1276; y: 248
-        enabled: Misiones.vacio.filtros === true
+        motivo: Misiones.vacio.motivoFiltros ?? ""
         opciones: ["Todos"].concat(Misiones.drones.columna("identificador"))
         actual: opciones[Misiones.filtroDron > 0 ? Misiones.drones.posicionDe(Misiones.filtroDron) + 1 : 0]
         onElegido: (posicion) => Misiones.filtrar(Misiones.filtroEstado, posicion > 0 ? Misiones.drones.fila(posicion - 1).id : 0)
@@ -59,7 +59,7 @@ Item {
         vacio: Misiones.vacio
         accionesX: 1696
         acciones: (fila) => [fila.puedeAbrir ? { x: 1728, texto: "Abrir", principal: true }
-                                             : { x: 1696, ancho: 176, texto: fila.accion, activa: false }]
+                                             : { x: 1696, ancho: 176, texto: fila.accion, principal: true, motivo: fila.aviso }]
         onAccion: (posicion, id) => Navegacion.abrirMision(id)
     }
 }

@@ -5,7 +5,7 @@
 
 Misiones::Misiones(BaseDatos &db, Sesion &sesion, Registro &registro, QObject *parent)
     : Gestor(db, sesion, registro, parent),
-      m_lista({"id", "nombre", "estado", "fecha", "dron", "accesoHasta", "caducado", "puedeAbrir", "motivo",
+      m_lista({"id", "nombre", "estado", "fecha", "dron", "accesoHasta", "caducado", "puedeAbrir", "motivo", "aviso",
                "accion", "descripcion", "accesoDe"}),
       m_drones({"id", "identificador"})
 {
@@ -42,6 +42,7 @@ QList<QVariantMap> Misiones::consultar() const
         f["caducado"] = caducado;
         f["puedeAbrir"] = !caducado;
         f["motivo"] = caducado ? QString("acceso caducado") : QString();
+        f["aviso"] = caducado ? QString("No se puede abrir: su acceso ha caducado") : QString();
         resultado.append(f);
     }
     return resultado;

@@ -34,21 +34,24 @@ Rectangle {
         }
     }
     Campo { id: elemento; objectName: "etiquetaElemento"; x: 24; y: 232; width: 440; height: 48; tam: 20; boton: guardar }
-    Texto { x: 24; y: 208; tam: 18; color: Paleta.textoSecundario; text: "Elemento" }
+    Texto { x: 24; y: 208; tam: 18; color: Paleta.textoSecundario; text: "Elemento *" }
     Campo { id: descripcion; objectName: "etiquetaDescripcion"; x: 24; y: 314; width: 440; height: 48; tam: 20; boton: guardar }
     Texto { x: 24; y: 290; tam: 18; color: Paleta.textoSecundario; text: "Descripción" }
-    Texto { x: 24; y: 374; tam: 18; color: Paleta.textoSecundario; text: "Prioridad del hallazgo" }
+    Texto { x: 24; y: 374; tam: 18; color: Paleta.textoSecundario; text: "Prioridad del hallazgo *" }
     SelectorPrioridad { x: 24; y: 400; elegida: raiz.prioridad; onElegir: (p) => raiz.prioridad = p }
-    Texto { x: 24; y: 454; tam: 18; color: Paleta.textoSecundario; text: guardar.falta }
+    Falta { id: suFalta; objectName: "falta"; boton: guardar; y: 454; text: guardar.motivo }
     Boton { objectName: "ahoraNo"; x: 24; y: 480; width: 152; height: 64; texto: "Ahora no"; onPulsado: Tablero.saltarFoto() }
     Boton {
         id: guardar
         objectName: "guardarEtiqueta"
-        readonly property string falta: Tablero.faltaFoto(elemento.texto, raiz.prioridad)
+        readonly property string suMotivo: Tablero.faltaFoto(elemento.texto, raiz.prioridad)
         x: 192; y: 480
         width: 272; height: 64
         principal: true
-        enabled: falta === ""
+        motivo: suMotivo
+        falta: suFalta
+        lugar: "panel"
+        zona: Qt.rect(raiz.x, raiz.y, raiz.width, raiz.height)
         texto: "Guardar"
         onPulsado: Tablero.etiquetarFoto(elemento.texto, descripcion.texto, raiz.prioridad)
     }

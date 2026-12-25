@@ -28,8 +28,8 @@ QString nombreArchivo(const QString &texto); // quita acentos y signos que no va
 QString rutaLibre(const QString &ruta);      // añade _2, _3… para no pisar un archivo que ya existe
 QString lista(const QStringList &partes);    // «Falta: nombre, fecha». Vacío si no falta nada
 
-// Lo que se lee cuando una lista no tiene filas. {vacia, titulo, texto, filtros}
-// total: filas sin filtrar. Si es 0, los filtros no sirven de nada y salen deshabilitados.
+// Lo que se lee cuando una lista no tiene filas. {vacia, titulo, texto, motivoFiltros}
+// total: filas sin filtrar. Si es 0, los filtros no sirven de nada: motivoFiltros lo dice y salen deshabilitados.
 QVariantMap listaVacia(int visibles, int total, const QString &tituloNada, const QString &textoNada,
                        const QString &tituloFiltro = QString(),
                        const QString &textoFiltro = "Quite el filtro con «Todas» para ver las demás.");

@@ -97,7 +97,7 @@ QString lista(const QStringList &partes)
 QVariantMap listaVacia(int visibles, int total, const QString &tituloNada, const QString &textoNada,
                        const QString &tituloFiltro, const QString &textoFiltro)
 {
-    return {{"vacia", visibles == 0}, {"filtros", total > 0},
+    return {{"vacia", visibles == 0}, {"motivoFiltros", total > 0 ? QString() : QString("No hay nada que filtrar: la lista está vacía")},
             {"titulo", total == 0 ? tituloNada : tituloFiltro}, {"texto", total == 0 ? textoNada : textoFiltro}};
 }
 

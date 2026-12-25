@@ -11,12 +11,14 @@ Item {
     property bool abierto: false
     property string error
     property int tam: 20
+    property alias motivo: suZona.motivo     // por qué no se puede abrir. Vacío: se puede
+    readonly property bool activo: suZona.activa
     signal elegido(int posicion)
 
     width: 300
     height: 56
     z: abierto ? 100 : 0                     // la lista se ve por encima de lo demás
-    onEnabledChanged: abierto = false
+    onActivoChanged: abierto = false
     onVisibleChanged: abierto = false
     // Abierto, tiene el foco: Escape cierra solo la lista, no el diálogo ni la pantalla (fallo 34).
     onAbiertoChanged: if (abierto) forceActiveFocus()
@@ -34,7 +36,7 @@ Item {
     Texto { y: -28; text: raiz.nombre; tam: 18; color: Paleta.textoSecundario }
     Rectangle {
         anchors.fill: parent
-        color: raiz.enabled ? Paleta.fondo : Paleta.panel
+        color: raiz.activo ? Paleta.fondo : Paleta.panel
         border.width: raiz.error !== "" ? 4 : raiz.abierto || raiz.activeFocus ? 3 : 2
         border.color: raiz.error !== "" ? Paleta.alta : raiz.abierto || raiz.activeFocus ? Paleta.acento : Paleta.borde
         Texto {
@@ -51,7 +53,7 @@ Item {
             relleno: Paleta.acento
             trazo: raiz.abierto ? "M 0 11 L 10 0 L 20 11 Z" : "M 0 0 L 20 0 L 10 11 Z"
         }
-        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: raiz.abierto = !raiz.abierto }
+        Zona { id: suZona; onPulsada: raiz.abierto = !raiz.abierto }
     }
     Rectangle {
         visible: raiz.abierto
@@ -76,11 +78,16 @@ Item {
                 objectName: "opcion_" + modelData
                 width: lista.width
                 height: 48
+                readonly property bool elegida: modelData === raiz.actual      // borde y ✓, como todo lo elegido (fallo 73)
                 color: index % 2 ? Paleta.panel : Paleta.fondo
+                border.width: elegida ? 3 : 0
+                border.color: Paleta.acento
+                Texto { id: suMarca; visible: opcion.elegida; x: parent.width - 16 - width; anchors.verticalCenter: parent.verticalCenter; tam: raiz.tam; fuerte: true; color: Paleta.acento; text: "✓" }
                 Texto {
                     x: 14
                     anchors.verticalCenter: parent.verticalCenter
-                    width: parent.width - 28
+                    width: (opcion.elegida ? suMarca.x - 8 : parent.width - 14) - x
+                    fuerte: opcion.elegida
                     elide: Text.ElideRight
                     tam: raiz.tam
                     text: opcion.modelData

@@ -10,6 +10,8 @@ Item {
     readonly property bool hayPanel: soloLectura ? Tablero.foto.id !== undefined : Asistente.tipo !== ""
     property bool listaAbierta: false        // «Ver N alarmas»
     property bool simulacionAbierta: false
+    onHayPanelChanged: Aviso.quitar()
+    onListaAbiertaChanged: Aviso.quitar()
 
     // La lista es para dos alarmas o más («Ver N alarmas»). Si queda una o ninguna, se cierra sola y vuelve
     // el vídeo (fallos 6 y 46). Con una sola, se ve y se reconoce en la banda: un solo «Reconocer».
@@ -112,7 +114,9 @@ Item {
                 x: 32 + 312 * index; y: 968
                 width: 296; height: 80
                 principal: mando.resaltado === true
-                enabled: mando.disponible === true
+                motivo: mando.aviso ?? ""
+                lugar: "mando"
+                zona: Qt.rect(32, 0, (raiz.hayPanel ? 1376 : 1888) - 32, 1080)
                 texto: mando.rotulo ?? ""
                 onPulsado: ({ hover: () => Vuelo.pulsarHover(), casa: () => Asistente.mandoCasa(),
                               aterrizar: () => Asistente.mandoAterrizar(), ruta: () => Vuelo.volverALaRuta() })[modelData]()

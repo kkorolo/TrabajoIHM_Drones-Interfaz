@@ -55,10 +55,26 @@ Estacion::Estacion(std::unique_ptr<BaseDatos> base, const QString &carpetaDatos,
         vuelo.ponerSoloLectura(true);
     connect(&hallazgos, &Hallazgos::contenidoCambiado, &informes, &Informes::contenidoCambiado);
     connect(&m_reloj, &QTimer::timeout, this, [this] { pasarTiempo(m_cronometro.restart() / 1000.0); });
+    connect(&navegacion, &Navegacion::cambiada, this, &Estacion::revisarAviso);
+    connect(&asistente, &Asistente::cambiado, this, &Estacion::revisarAviso);
     // Accesos que caducaron con el programa cerrado.
     accesos.revisarCaducidad();
     if (db.valor("SELECT COUNT(*) FROM eventos").toInt() == 0)
         registro.anotar("Sistema", "Información", "Base de datos creada", "", true);
+}
+
+// El aviso de un botón deshabilitado se quita al cambiar de pantalla, al abrir o cerrar el panel y al saltar o
+// cerrarse una alarma (fallo 81).
+void Estacion::revisarAviso()
+{
+    QStringList ahora = {navegacion.pagina(), asistente.tipo().isEmpty() ? "" : "panel"};
+    QStringList codigos = alarmas.lista()->columna("codigo");
+    codigos.sort();                          // reconocerlas cambia el orden, pero no cuáles hay
+    ahora << codigos;
+    if (ahora == m_visto)
+        return;
+    m_visto = ahora;
+    aviso.quitar();
 }
 
 void Estacion::ponerEnMarcha()
@@ -73,6 +89,7 @@ void Estacion::pasarTiempo(double segundos)
     tablero.pasarTiempo(segundos);
     asistente.pasarTiempo(segundos);
     navegacion.pasarTiempo(segundos);
+    aviso.pasarTiempo(segundos);
     m_desdeCaducidad += segundos;
     if (m_desdeCaducidad >= 1) {
         m_desdeCaducidad = 0;
@@ -118,6 +135,7 @@ void Estacion::registrarEnQml()
     qmlRegisterSingletonInstance(modulo, 1, 0, "Tablero", &tablero);
     qmlRegisterSingletonInstance(modulo, 1, 0, "Mapas", &mapas);
     qmlRegisterSingletonInstance(modulo, 1, 0, "Navegacion", &navegacion);
+    qmlRegisterSingletonInstance(modulo, 1, 0, "Aviso", &aviso);
     // El mapa no es un objeto que ya exista, sino un elemento que se usa en el QML como Rectangle o Text.
     qmlRegisterType<MapaVista>(modulo, 1, 0, "MapaVista");
     qmlRegisterType<Rotulos>(modulo, 1, 0, "Rotulos");

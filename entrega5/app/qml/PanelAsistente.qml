@@ -9,6 +9,7 @@ Rectangle {
     readonly property string tipo: Asistente.tipo
     readonly property bool conPasos: Asistente.cabecera !== ""
     readonly property bool letraGrande: tipo === "accion" || (tipo === "confirmar" && (Asistente.codigo === "ALM-01" || !Asistente.abierto))
+    readonly property rect enLienzo: Qt.rect(x, y, width, height)      // para el sitio del aviso (fallo 81)
     readonly property bool conFases: tipo === "maniobra" || tipo === "terminada"
 
     width: 488
@@ -31,14 +32,12 @@ Rectangle {
         onPulsado: Asistente.reconocer()
     }
 
-    // Recuadro «ACCIÓN»
-    Rectangle {
+    // Lo que hay que hacer. Es un texto, sin relleno: no se pulsa (fallo 77)
+    Item {
         visible: Asistente.accion !== ""
-        x: 24; y: raiz.tipo === "accion" ? 130 : 104
-        width: 440; height: 104
-        color: Paleta.acento
-        Texto { x: 16; y: 14; tam: 18; color: Paleta.fondo; text: "ACCIÓN" }
-        Texto { objectName: "accionAsistente"; x: 16; y: 44; width: 408; elide: Text.ElideRight; tam: 30; fuerte: true; color: Paleta.fondo; text: Asistente.accion }
+        x: 24; y: raiz.tipo === "accion" ? 144 : 118
+        Texto { tam: 18; color: Paleta.textoSecundario; text: "ACCIÓN" }
+        Texto { objectName: "accionAsistente"; y: 30; width: 440; elide: Text.ElideRight; tam: 30; fuerte: true; text: Asistente.accion }
     }
 
     // Fases de la maniobra
@@ -143,19 +142,13 @@ Rectangle {
                     color: Paleta.textoSecundario
                     text: opcion.datos.titulo + "\n" + opcion.datos.detalle
                 }
-                MouseArea {
-                    anchors.fill: parent
-                    enabled: opcion.recuadro && opcion.datos.viable
-                    cursorShape: Qt.PointingHandCursor
-                    property bool vale: true
-                    // D34: sale donde estaba «Reconocer». Y dos clics en «Ver otros destinos» no pasan dos grupos.
-                    onPressed: (raton) => {
-                        const donde = mapToItem(null, raton.x, raton.y)
-                        vale = !Toque.repetida(donde)
-                        if (vale)
-                            Toque.apuntar(donde)
-                    }
-                    onClicked: if (vale) Asistente.elegir(opcion.datos.opcion)
+                // D34: sale donde estaba «Reconocer». Y dos clics en «Ver otros destinos» no pasan dos grupos.
+                Zona {
+                    enabled: opcion.recuadro
+                    motivo: opcion.datos.aviso
+                    lugar: "opcion"
+                    zona: raiz.enLienzo
+                    onPulsada: Asistente.elegir(opcion.datos.opcion)
                 }
             }
         }
@@ -172,7 +165,9 @@ Rectangle {
                 objectName: "opcion_" + model.opcion
                 width: 440; height: 80
                 principal: model.recomendada
-                enabled: model.viable
+                motivo: model.aviso
+                lugar: "opcion"
+                zona: raiz.enLienzo
                 texto: model.titulo
                 onPulsado: Asistente.elegir(model.opcion)
             }
@@ -206,8 +201,10 @@ Rectangle {
         width: enOpciones ? 272 : 440
         height: enOpciones ? 56 : raiz.tipo === "accion" ? 80 : 72
         principal: enOpciones || raiz.tipo === "accion" || raiz.tipo === "terminada"
-        enabled: !enOpciones || Asistente.puedeConfirmar
-        tam: enOpciones && !enabled ? 18 : 22    // con «(elija uno)» son dos líneas
+        motivo: Asistente.motivoNoConfirmar
+        lugar: "panel"
+        zona: raiz.enLienzo
+        tam: enOpciones && !activo ? 18 : 22    // con «(elija uno)» son dos líneas
         texto: Asistente.boton
         onPulsado: Asistente.pulsarBoton()
     }

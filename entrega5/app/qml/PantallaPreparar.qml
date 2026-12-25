@@ -56,12 +56,12 @@ Item {
             spacing: 16
             Repeater {
                 model: [{ nombre: "waypoint", texto: "Waypoint", ancho: 200 }, { nombre: "geovalla", texto: "Geovalla", ancho: 200 },
-                        { nombre: "emergencia", texto: "Punto de emergencia", ancho: 280 }]
+                        { nombre: "emergencia", texto: "Punto de emergencia", ancho: 296 }]
                 Boton {
                     required property var modelData
                     objectName: "herramienta_" + modelData.nombre
                     width: modelData.ancho; height: 56
-                    principal: raiz.herramienta === modelData.nombre
+                    elegido: raiz.herramienta === modelData.nombre
                     texto: modelData.texto
                     onPulsado: { raiz.herramienta = modelData.nombre; raiz.waypoint = 0 }
                 }
@@ -95,7 +95,7 @@ Item {
                 x: 312; y: 68
                 width: 272; height: 56
                 tam: 20
-                enabled: Planificador.hayRuta
+                motivo: Planificador.faltaRuta
                 texto: "Guardar como plantilla"
                 onPulsado: raiz.dialogo = "plantilla"
             }
@@ -118,13 +118,7 @@ Item {
                 texto: "Descargar mapa"
                 onPulsado: Navegacion.abrirMapaOffline()
             }
-            Texto {
-                x: 24; y: parent.height - 120
-                width: 560
-                tam: 18
-                color: Paleta.textoSecundario
-                text: Planificador.falta
-            }
+            Falta { id: suFalta; objectName: "falta"; boton: seguir; y: parent.height - 120; text: Planificador.falta }
             Boton {
                 objectName: "volver"
                 x: 24; y: parent.height - 88
@@ -134,11 +128,13 @@ Item {
                 onPulsado: raiz.esPiloto ? Navegacion.volver() : Navegacion.rutaEditada(false)
             }
             Boton {
+                id: seguir
                 objectName: "seguir"
                 x: 240; y: parent.height - 88
                 width: 344; height: 64
                 principal: true
-                enabled: raiz.esPiloto ? Planificador.falta === "" : Planificador.hayRuta
+                motivo: Planificador.falta
+                falta: suFalta
                 texto: raiz.esPiloto ? "Comprobación prevuelo" : "Guardar ruta"
                 onPulsado: raiz.esPiloto ? Navegacion.comprobarPrevuelo() : Navegacion.rutaEditada(true)
             }
@@ -155,10 +151,10 @@ Item {
                 objectName: "campoAltitud"
                 x: 24; y: 156
                 width: 560
-                nombre: "Altitud (m)"
+                nombre: "Altitud (m) *"
                 error: raiz.altitudMal ? Planificador.error : ""
                 onTextoChanged: raiz.altitudMal = false
-                onAceptado: aceptar.pulsado()
+                onAceptado: aceptar.intro()
             }
             Texto { visible: altitud.error === ""; x: 24; y: 244; text: "Arrastre el punto en el mapa para moverlo" }
             Boton {
@@ -213,10 +209,10 @@ Item {
                 objectName: "nombrePlantilla"
                 x: 32; y: 128
                 width: 696
-                nombre: "Nombre de la plantilla"
+                nombre: "Nombre de la plantilla *"
                 texto: Planificador.nombre
                 error: Planificador.campoError === "nombre" ? Planificador.error : ""
-                onAceptado: guardar.pulsado()
+                onAceptado: guardar.intro()
             }
             Boton { x: 32; y: 264; width: 212; height: 64; texto: "Cancelar"; onPulsado: raiz.dialogo = "" }
             Boton {

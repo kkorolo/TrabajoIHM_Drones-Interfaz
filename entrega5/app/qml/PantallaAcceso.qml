@@ -25,8 +25,6 @@ Item {
             campo.escribir()
     }
     function continuar() {
-        if (falta !== "")
-            return                           // Intro hace lo mismo que el botón, y el botón está deshabilitado
         const uno = campo.texto, dos = segundo.texto
         if (paso === "registroDatos") {
             if (!Sesion.comprobarDatos(uno, dos))
@@ -133,7 +131,7 @@ Item {
             error: raiz.registro ? Sesion.errores[raiz.conClave ? "contrasena" : "nombre"] ?? ""
                                  : texto === raiz.escritoMal ? Sesion.error : ""
             onEditado: Sesion.corregir(raiz.conClave ? "contrasena" : "nombre")
-            onAceptado: raiz.continuar()
+            boton: continuarBoton
         }
         Campo {
             id: segundo
@@ -145,7 +143,7 @@ Item {
             maximo: raiz.paso === "registroDatos" ? Sesion.largoUsuario : 200
             error: Sesion.errores[raiz.conClave ? "repetida" : "usuario"] ?? ""
             onEditado: Sesion.corregir(raiz.conClave ? "repetida" : "usuario")
-            onAceptado: raiz.continuar()
+            boton: continuarBoton
         }
         Boton {
             objectName: "atras"
@@ -157,12 +155,13 @@ Item {
             onPulsado: Sesion.atras()
         }
         Boton {
+            id: continuarBoton
             objectName: "continuar"
             visible: !raiz.conRoles
             x: 416; y: raiz.dosCampos ? 500 : 416
             width: 296; height: 64
             principal: true
-            enabled: raiz.falta === ""
+            motivo: raiz.falta
             texto: raiz.paso === "contrasena" ? "Entrar" : raiz.paso === "registroClave" ? "Crear usuario" : "Continuar"
             onPulsado: raiz.continuar()
         }

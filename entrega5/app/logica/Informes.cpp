@@ -20,7 +20,7 @@ Informes::Informes(BaseDatos &db, Sesion &sesion, Registro &registro, const QStr
                    const QString &carpeta, QObject *parent)
     : Gestor(db, sesion, registro, parent), m_carpetaFotos(carpetaFotos), m_carpeta(carpeta),
       m_hallazgos({"id", "numero", "elemento", "descripcion", "prioridad", "comentario", "posicion", "hora", "foto", "fotos",
-                   "titulo", "detalle", "pies", "latitud", "longitud", "puedeSubir", "puedeBajar"})
+                   "titulo", "detalle", "pies", "latitud", "longitud", "motivoNoSubir", "motivoNoBajar"})
 {
     connect(&m_db, &BaseDatos::cambio, this, &Informes::recargar);
     connect(&m_sesion, &Sesion::entrada, this, [this] {
@@ -57,8 +57,8 @@ void Informes::recargar()
             if (!pies.isEmpty())
                 partes << pies.first();
             h["detalle"] = partes.join(" · ");
-            filas[k]["puedeSubir"] = k > 0;
-            filas[k]["puedeBajar"] = k + 1 < filas.size();
+            filas[k]["motivoNoSubir"] = k > 0 ? QString() : QString("Ya es el primero");
+            filas[k]["motivoNoBajar"] = k + 1 < filas.size() ? QString() : QString("Ya es el último");
         }
         if (m_datos["ruta"].toList().isEmpty())
             posiciones += Hallazgos::leerRutaPrevista(m_db, m_inspeccionId);
@@ -170,7 +170,7 @@ QString Informes::destino() const
 QString Informes::motivoNoExportar() const
 {
     if (m_inspeccionId == 0)
-        return "No hay ningún informe preparado.";
+        return "No hay ningún informe preparado";
     return m_firma.isEmpty() ? "Firme el informe para exportarlo" : "";
 }
 
@@ -236,7 +236,7 @@ bool Informes::escribirJson(const QString &archivo, const QString &pdf)
 }
 
 // Dibuja la ruta volada y los hallazgos dentro del rectángulo, sin deformar.
-static void dibujarMapa(QPainter &p, const QRectF &zona, const QVariantList &ruta, const QList<QVariantMap> &hallazgos)
+void Informes::dibujarMapa(QPainter &p, const QRectF &zona, const QVariantList &ruta, const QList<QVariantMap> &hallazgos)
 {
     p.setPen(QPen(Qt::black, 2));
     p.drawRect(zona);
@@ -266,6 +266,19 @@ static void dibujarMapa(QPainter &p, const QRectF &zona, const QVariantList &rut
     p.setPen(QPen(Qt::darkGray, 4));
     for (int i = 1; i < deRuta; ++i)
         p.drawLine(pasar(puntos[i - 1]), pasar(puntos[i]));
+    if (deRuta > 0) {                        // la casa: el primer punto de lo volado (fallo 76)
+        p.save();
+        QFont letra = p.font();
+        letra.setPixelSize(20);
+        letra.setWeight(QFont::DemiBold);
+        p.setFont(letra);
+        p.setPen(QPen(Qt::black, 3));
+        p.setBrush(Qt::white);
+        const QRectF circulo(pasar(puntos[0]) - QPointF(20, 20), QSizeF(40, 40));
+        p.drawEllipse(circulo);
+        p.drawText(circulo, Qt::AlignCenter, "H");
+        p.restore();
+    }
     p.setPen(QPen(Qt::black, 2));
     for (int i = 0; i < hallazgos.size(); ++i) {
         const QRectF circulo(pasar(puntos[deRuta + i]) - QPointF(17, 17), QSizeF(34, 34));

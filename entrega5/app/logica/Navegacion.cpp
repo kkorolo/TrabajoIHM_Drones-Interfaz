@@ -42,6 +42,7 @@ Navegacion::Navegacion(BaseDatos &db, Sesion &sesion, Registro &registro, Mision
     });
     connect(&m_alarmas, &Alarmas::cambiado, this, &Navegacion::cambiada);
     connect(&m_misiones, &Misiones::cambiado, this, &Navegacion::cambiada);
+    connect(&m_registro, &Registro::cambiado, this, &Navegacion::cambiada);
     connect(&m_tablero, &Tablero::seguimientoTerminado, this, [this] {
         if (m_pagina == "seguir")
             poner("inspecciones", m_elegida, "El vuelo ha terminado");
@@ -118,13 +119,27 @@ QString Navegacion::mision() const
     return preparando ? "Misión: " + m_planificador.nombre() : QString("Sin misión activa");
 }
 
+QString Navegacion::conAlarma(const QString &principio) const
+{
+    return m_sesion.rol() != "piloto" || m_alarmas.altas().isEmpty() ? QString()
+                                                                    : principio + ": hay una alarma de prioridad alta";
+}
+
+QString Navegacion::motivoNoExportar() const
+{
+    const QString alarma = conAlarma("No se puede exportar");
+    return alarma.isEmpty() && m_registro.vacio()["vacia"].toBool() ? "No se puede exportar: la lista está vacía" : alarma;
+}
+
 QVariantMap Navegacion::inicio() const
 {
     if (m_sesion.rol() != "piloto")
         return {};
     const bool hayAlarma = !m_alarmas.altas().isEmpty();
-    QVariantMap r = {{"cabecera", "Misión activa"}, {"enVuelo", m_vuelo.enVuelo()}, {"puedeElegir", !hayAlarma},
-                     {"puedeCrear", !hayAlarma}, {"crear", hayAlarma ? "Nueva misión\n(dron en vuelo)" : "Nueva misión"}};
+    QVariantMap r = {{"cabecera", "Misión activa"}, {"enVuelo", m_vuelo.enVuelo()}, 
+                     {"motivoElegir", conAlarma("No se puede elegir otra misión")},
+                     {"motivoCrear", conAlarma("No se puede crear una misión")},
+                     {"crear", hayAlarma ? "Nueva misión\n(dron en vuelo)" : "Nueva misión"}};
     if (m_vuelo.enVuelo()) {
         const QVariantMap mision = m_misiones.ficha(m_vuelo.misionId());
         const DatosRuta &ruta = m_vuelo.datosRuta();
@@ -201,7 +216,11 @@ bool Navegacion::reutilizarRuta(int rutaId)
     return true;
 }
 
-void Navegacion::verVuelo(int id) { poner("vueloDetalle", id); }
+void Navegacion::verVuelo(int id)
+{
+    if (motivoNoVerVuelo().isEmpty())
+        poner("vueloDetalle", id);
+}
 
 void Navegacion::abrirMapaOffline()
 {

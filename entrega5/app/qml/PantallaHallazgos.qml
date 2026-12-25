@@ -45,7 +45,7 @@ Item {
                 required property string modelData
                 objectName: "filtro_" + modelData
                 width: 180; height: 56
-                principal: Hallazgos.filtro === (index > 0 ? modelData : "")
+                elegido: Hallazgos.filtro === (index > 0 ? modelData : "")
                 texto: modelData + " (" + (Hallazgos.totales[index > 0 ? modelData : "todas"] ?? 0) + ")"
                 onPulsado: Hallazgos.filtrar(index > 0 ? modelData : "")
             }
@@ -66,16 +66,11 @@ Item {
         centro: Hallazgos.lista.cuenta > 0 ? Hallazgos.lista.fila(0) : {}
         onPulsado: (latitud, longitud) => { if (raiz.creando) Hallazgos.ponerPosicionNueva(latitud, longitud) }
 
-        Rectangle {
-            // De donde salió el dron
-            readonly property point sitio: visible ? mapa.punto(Hallazgos.rutaVolada[0]) : Qt.point(0, 0)
+        Casa {
+            // De donde salió el dron. Va antes que los hallazgos: así nunca tapa un número.
+            objectName: "casa"
             visible: Hallazgos.rutaVolada.length > 0
-            x: sitio.x - 16; y: sitio.y - 16
-            width: 32; height: 32
-            color: Paleta.fondo
-            border.width: 2
-            border.color: Paleta.texto
-            Texto { x: 40; y: 5; tam: 18; fuerte: true; text: "Casa" }
+            sitio: visible ? mapa.punto(Hallazgos.rutaVolada[0]) : Qt.point(0, 0)
         }
         Repeater {
             model: Hallazgos.lista
@@ -154,7 +149,7 @@ Item {
                     visible: ficha.varias
                     x: 8; y: 62
                     width: 48; height: 48
-                    enabled: raiz.foto + 1 < ficha.fotos.length
+                    motivo: Hallazgos.motivoNoFoto(raiz.foto, 1, ficha.fotos.length)
                     texto: "‹"
                     onPulsado: ++raiz.foto
                 }
@@ -163,7 +158,7 @@ Item {
                     visible: ficha.varias
                     x: 302; y: 62
                     width: 48; height: 48
-                    enabled: raiz.foto > 0
+                    motivo: Hallazgos.motivoNoFoto(raiz.foto, -1, ficha.fotos.length)
                     texto: "›"
                     onPulsado: --raiz.foto
                 }
@@ -174,19 +169,22 @@ Item {
                 pie: raiz.hallazgo.pieAnterior ?? ""
                 vacia: raiz.hallazgo.pieAnterior ?? ""
             }
-            Texto { x: 16; y: 296; width: 732; elide: Text.ElideRight; fuerte: true; text: raiz.hallazgo.descripcion ?? "" }
-            Texto { x: 16; y: 356; fuerte: true; text: "Prioridad del hallazgo:" }
+            Boton { objectName: "anadirFoto"; x: 16; y: 286; width: 358; height: 56; texto: "Añadir foto"; onPulsado: elegirFoto.open() }
+            Texto { visible: raiz.fotoPuesta; x: 390; y: 302; fuerte: true; text: "Foto añadida ✓" }
+            AvisoError { x: 390; y: 286; width: 358; texto: raiz.fotoMala }
+            Texto { x: 16; y: 364; width: 732; elide: Text.ElideRight; fuerte: true; text: raiz.hallazgo.descripcion ?? "" }
+            Texto { x: 16; y: 420; fuerte: true; text: "Prioridad del hallazgo:" }
             SelectorPrioridad {
-                x: 284; y: 344
+                x: 284; y: 408
                 elegida: raiz.hallazgo.prioridad ?? ""
                 onElegir: (prioridad) => Hallazgos.cambiarPrioridad(raiz.elegidoId, prioridad)
             }
-            Texto { x: 16; y: 416; text: "Coordenadas: " + (raiz.hallazgo.posicion ?? "") }
-            Texto { x: 16; y: 448; text: "Hora: " + (raiz.hallazgo.horaCorta ?? "") }
+            Texto { x: 16; y: 480; text: "Coordenadas: " + (raiz.hallazgo.posicion ?? "") }
+            Texto { x: 16; y: 512; text: "Hora: " + (raiz.hallazgo.horaCorta ?? "") }
             Campo {
                 id: comentario
                 objectName: "campoComentario"
-                x: 16; y: 524
+                x: 16; y: 584
                 width: 732; height: 120
                 variasLineas: true
                 nombre: "Comentario"
@@ -194,15 +192,12 @@ Item {
             }
             Boton {
                 objectName: "guardarComentario"
-                x: 16; y: 660
+                x: 16; y: 720
                 height: 56
                 texto: "Guardar comentario"
                 onPulsado: raiz.comentado = Hallazgos.guardarComentario(raiz.elegidoId, comentario.texto)
             }
-            Texto { visible: raiz.comentado; x: 332; y: 676; fuerte: true; text: "Comentario guardado ✓" }
-            Boton { objectName: "anadirFoto"; x: 16; y: 732; height: 56; texto: "Añadir foto"; onPulsado: elegirFoto.open() }
-            Texto { visible: raiz.fotoPuesta; x: 332; y: 748; fuerte: true; text: "Foto añadida ✓" }
-            AvisoError { x: 328; y: 734; width: 420; texto: raiz.fotoMala }
+            Texto { visible: raiz.comentado; x: 332; y: 736; fuerte: true; text: "Comentario guardado ✓" }
         }
         AvisoError { visible: texto !== "" && !raiz.creando; x: 16; y: 818; width: 360; texto: Navegacion.error }
         Boton {
@@ -237,7 +232,7 @@ Item {
                 }
                 Texto { x: 16; y: 632; tam: 18; color: Paleta.textoSecundario; text: "Prioridad del hallazgo *" }
                 SelectorPrioridad { x: 16; y: 660; elegida: formulario.prioridad; onElegir: (cual) => formulario.prioridad = cual }
-                Texto { x: 388; y: 772; tam: 18; color: Paleta.textoSecundario; text: formulario.falta }
+                Falta { id: suFalta; objectName: "falta"; boton: guardar; y: 772; text: formulario.falta }
                 Boton { objectName: "cancelarHallazgo"; x: 16; y: 808; width: 212; texto: "Cancelar"; onPulsado: Hallazgos.cancelarNuevo() }
                 Boton {
                     id: guardar
@@ -245,7 +240,8 @@ Item {
                     x: 388; y: 808
                     width: 360
                     principal: true
-                    enabled: formulario.falta === ""
+                    motivo: formulario.falta
+                    falta: suFalta
                     texto: "Guardar"
                     onPulsado: Hallazgos.guardarNuevo(elemento.texto, descripcion.texto, formulario.prioridad)
                 }

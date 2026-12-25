@@ -62,28 +62,28 @@ Item {
         Texto { x: 32; y: 428; tam: 18; color: Paleta.textoSecundario; text: "Ruta *" }
         Row {
             x: 32; y: 456
-            spacing: 18
+            spacing: 16
             Boton {
                 objectName: "cargarArchivo"
-                width: 220; height: 64
+                width: 216; height: 64
                 tam: 20
-                principal: Planificador.origen === "archivo"
+                elegido: Planificador.origen === "archivo"
                 texto: "Cargar archivo"
                 onPulsado: abrirArchivo.open()
             }
             Boton {
                 objectName: "usarPlantilla"
-                width: 220; height: 64
+                width: 208; height: 64
                 tam: 20
-                principal: Planificador.origen === "plantilla"
+                elegido: Planificador.origen === "plantilla"
                 texto: "Usar plantilla"
                 onPulsado: raiz.conPlantillas = true
             }
             Boton {
                 objectName: "dibujarRuta"
-                width: 220; height: 64
+                width: 240; height: 64
                 tam: 20
-                principal: raiz.dibujar
+                elegido: raiz.dibujar
                 texto: "Dibujar en el mapa"
                 onPulsado: Planificador.dibujar()
             }
@@ -134,7 +134,7 @@ Item {
         }
         AvisoError { x: 32; y: 670; width: 696; texto: Planificador.campoError === "imagen" ? Planificador.error : "" }
 
-        Texto { x: 440; y: 692; width: 300; wrapMode: Text.WordWrap; tam: 18; color: Paleta.textoSecundario; text: raiz.falta }
+        Falta { id: suFalta; objectName: "falta"; boton: guardarYPreparar; y: 692; text: raiz.falta }
         Boton { objectName: "cancelar"; x: 32; y: 728; width: 160; height: 64; tam: 20; texto: "Cancelar"; onPulsado: Navegacion.volver() }
         Boton {
             objectName: "guardarYSalir"
@@ -142,7 +142,7 @@ Item {
             x: 208; y: 728
             width: 216; height: 64
             tam: 20
-            enabled: raiz.falta === ""
+            motivo: raiz.falta
             texto: "Guardar y salir"
             onPulsado: raiz.guardar(false)
         }
@@ -153,7 +153,8 @@ Item {
             width: 288; height: 64
             tam: 20
             principal: true
-            enabled: raiz.falta === ""
+            motivo: raiz.falta
+            falta: suFalta
             texto: "Guardar y preparar"
             onPulsado: raiz.guardar(true)
         }

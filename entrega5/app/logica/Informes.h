@@ -4,7 +4,10 @@
 
 #include "Gestor.h"
 
+#include <QRectF>
 #include <QUrl>
+
+class QPainter;
 
 class Informes : public Gestor
 {
@@ -16,7 +19,6 @@ class Informes : public Gestor
     Q_PROPERTY(QString firmadoTexto READ firmadoTexto NOTIFY cambiado)  // «Firmado por Elena · 12:10»
     Q_PROPERTY(QString destino READ destino NOTIFY cambiado)            // dónde se guardará el PDF
     Q_PROPERTY(QString carpeta READ carpeta NOTIFY cambiado)
-    Q_PROPERTY(bool puedeExportar READ puedeExportar NOTIFY cambiado)
     Q_PROPERTY(QString motivoNoExportar READ motivoNoExportar NOTIFY cambiado)
     Q_PROPERTY(QString pdf READ pdf NOTIFY cambiado)                    // último exportado
     Q_PROPERTY(QString json READ json NOTIFY cambiado)
@@ -47,11 +49,14 @@ public:
     QString firmadoTexto() const;
     QString destino() const;
     QString carpeta() const { return m_carpeta; }
-    bool puedeExportar() const { return m_inspeccionId > 0 && !m_firma.isEmpty(); }
+    bool puedeExportar() const { return motivoNoExportar().isEmpty(); }
     QString motivoNoExportar() const;
     QString pdf() const { return m_pdf; }
     QString json() const { return m_json; }
     QVariantMap problema() const { return m_problema; }
+
+    // El mapa del PDF: la ruta volada, la casa y los hallazgos.
+    static void dibujarMapa(QPainter &p, const QRectF &zona, const QVariantList &ruta, const QList<QVariantMap> &hallazgos);
 
 signals:
     void cambiado();

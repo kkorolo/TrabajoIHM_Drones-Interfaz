@@ -74,10 +74,10 @@ Siguiente, por este orden:
 - [ ] Figma, por el diseño que falta: cámara fija en F07-03c, diálogos de rutas vacíos (F03-N, F04, F04-I y F12, con y sin ruta), F14 sin hallazgos y con el filtro vacío, F15a sin hallazgos, y el aviso de F06 (fallo 64), cuyo sitio falta confirmar.
 - [ ] Figma, marcos que no cuadran con el programa: volver a casa desde fuera de la zona (F07-06cC), «Seguir volviendo a casa» (F07-03c) y la última orden en F07-03a y F07-03b.
 - [x] Fallos 65 a 72 programados, con pruebas automáticas (2026-12-25). Falta el probador.
-- [ ] **Fallos 73 a 82** (Gestalt y botones deshabilitados). Diseñados y aprobados por Kyrylo (D47 y D48). Falta programarlos.
+- [x] Fallos 73 a 82 programados, con pruebas automáticas (D47 a D50, 2026-12-25). Falta el probador.
 - [ ] Repaso de Gestalt de las pantallas que faltan. Se han mirado 16. Principios del Tema 6: proximidad, similitud, figura y fondo, continuidad, pregnancia y cierre.
 - [ ] Prueba del probador de los fallos 65 a 82 y después otra prueba a mano de Kyrylo con `entrega5/revision/prueba_manual.md`.
-- [ ] Llevar a Figma los marcos de los fallos 65 a 72 (de 286 a 306). El conector dio el límite del plan. En Figma de escritorio, plugin «IHM Drones · Entrega 5»: «Ver estado» debe decir «Fases terminadas: 28 de 32». Después «Continuar» cuatro veces. Incluye 73 a 76. No usar «Empezar de nuevo», borra la página.
+- [ ] Llevar a Figma los marcos de los fallos 65 a 72 y 73 a 82 (de 286 a 316). El conector dio el límite del plan. En Figma de escritorio, plugin «IHM Drones · Entrega 5»: «Ver estado» debe decir «Fases terminadas: 28 de 34». Después «Continuar» seis veces. Incluye 73 a 82. No usar «Empezar de nuevo», borra la página.
 - [x] Registro: cualquiera puede ser inspector y la contraseña tiene 8 caracteres como mínimo (Kyrylo, 2026-12-25, D46).
 - [ ] Decidir en el grupo: aviso cuando una alarma se cierra sola, aviso si un punto de emergencia está muy lejos, texto cuando no hay ruta ni zona para poner un hallazgo, y si se puede firmar un informe sin hallazgos.
 - [ ] Decidir en el grupo (D37): punto de emergencia fuera de la geovalla (24), ALM-07 antes de ALM-06 (42), aviso de fin de ruta (45), batería al quitar una situación (48). Confirmar con el diseño D35 y D36.

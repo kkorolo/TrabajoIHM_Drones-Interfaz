@@ -4,7 +4,7 @@
 #include "Rutas.h"
 
 static const QStringList ROLES = {"id", "nombre", "estado", "fecha", "sector", "elementos", "rutaId", "rutaNombre",
-                                  "pilotos", "puedeDarAcceso", "accionAcceso", "falta"};
+                                  "pilotos", "motivoAcceso", "accionAcceso", "falta"};
 
 Inspecciones::Inspecciones(BaseDatos &db, Sesion &sesion, Registro &registro, QObject *parent)
     : Gestor(db, sesion, registro, parent), m_lista(ROLES), m_pendientes(ROLES)
@@ -29,7 +29,7 @@ void Inspecciones::recargar()
             f["fecha"] = Formato::fecha(f["fecha"].toString());
             const QString pilotos = completada ? pilotosQueVolaron(f["id"].toInt()) : pilotosConAcceso(f["id"].toInt());
             f["pilotos"] = pilotos.isEmpty() ? QString("—") : pilotos;
-            f["puedeDarAcceso"] = !completada;
+            f["motivoAcceso"] = completada ? QString("No se puede dar acceso: la inspección está completada") : QString();
             f["accionAcceso"] = completada ? QString("Dar acceso\n(completada)") : QString("Dar acceso");
             // [Por confirmar] El diseño solo da el texto de las completadas: «Hacer el informe».
             f["falta"] = completada ? "Hacer el informe"

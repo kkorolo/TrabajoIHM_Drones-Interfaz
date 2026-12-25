@@ -13,7 +13,11 @@ Rectangle {
     border.width: 4
     border.color: Paleta.texto
     focus: visible
-    onVisibleChanged: if (visible) forceActiveFocus()
+    onVisibleChanged: {
+        Aviso.quitar()
+        if (visible)
+            forceActiveFocus()
+    }
     Keys.onEscapePressed: raiz.cerrar()
 
     MouseArea { anchors.fill: parent }       // lo de debajo no recibe las pulsaciones
@@ -54,11 +58,9 @@ Rectangle {
                     color: Paleta.textoSecundario
                     text: situacion.datos.disponible ? situacion.datos.detalle : "No disponible: " + situacion.datos.motivo
                 }
-                MouseArea {
-                    anchors.fill: parent
-                    enabled: situacion.datos.disponible
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: (raton) => {
+                Zona {
+                    motivo: situacion.datos.aviso
+                    onPulsada: (raton) => {
                         Toque.apuntar(mapToItem(null, raton.x, raton.y))
                         raiz.cerrar()
                         Toque.destapar()

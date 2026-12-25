@@ -39,6 +39,7 @@ class Planificador : public Gestor
     Q_PROPERTY(QString imagenNombre READ imagenNombre NOTIFY cambiado)  // «zona.png»
     // Textos de F04 y F12
     Q_PROPERTY(bool hayRuta READ hayRuta NOTIFY cambiado)
+    Q_PROPERTY(QString faltaRuta READ faltaRuta NOTIFY cambiado)        // «Falta: ruta» o vacío
     Q_PROPERTY(QString nota READ nota NOTIFY cambiado)                  // «Ruta cargada: Línea MT tramo 3»
     Q_PROPERTY(QString resumen READ resumen NOTIFY cambiado)            // «2,0 km · 12 waypoints»
     Q_PROPERTY(QString geovallaTexto READ geovallaTexto NOTIFY cambiado)
@@ -101,6 +102,7 @@ public:
     QString origenTexto() const;
     QString contenido() const;
     QString imagenNombre() const { return m_imagenNombre; }
+    QString faltaRuta() const { return hayRuta() ? QString() : "Falta: ruta"; }
     bool hayRuta() const { return !m_ruta.waypoints.isEmpty(); }
     QString nota() const;
     QString resumen() const { return resumenDe(m_ruta); }

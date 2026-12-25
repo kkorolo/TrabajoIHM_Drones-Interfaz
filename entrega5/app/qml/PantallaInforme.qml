@@ -46,6 +46,15 @@ Item {
                     datos: ({ clave: Informes.datos.clave ?? 0, ruta: Informes.datos.ruta ?? [] })
                     encuadrarTambien: Informes.datos.posiciones ?? []
                     centro: Informes.hallazgos.cuenta > 0 ? Informes.hallazgos.fila(0) : {}
+                    Casa {
+                        objectName: "casaInforme"
+                        readonly property var volada: Informes.datos.ruta ?? []
+                        visible: volada.length > 0
+                        sitio: visible ? mapa.punto(volada[0]) : Qt.point(0, 0)
+                        diametro: 24
+                        tam: 16
+                        border.width: 2
+                    }
                     Repeater {
                         model: Informes.hallazgos
                         Rectangle {
@@ -106,7 +115,7 @@ Item {
                     objectName: "subir_" + puesto.index
                     x: 776; y: 12
                     width: 56; height: 56
-                    enabled: puesto.index > 0
+                    motivo: puesto.model.motivoNoSubir
                     texto: "▲"
                     onPulsado: Informes.subir(puesto.model.id)
                 }
@@ -114,7 +123,7 @@ Item {
                     objectName: "bajar_" + puesto.index
                     x: 848; y: 12
                     width: 56; height: 56
-                    enabled: puesto.index + 1 < Informes.hallazgos.cuenta
+                    motivo: puesto.model.motivoNoBajar
                     texto: "▼"
                     onPulsado: Informes.bajar(puesto.model.id)
                 }
@@ -194,13 +203,14 @@ Item {
         }
         AvisoError { x: 968; y: 512; width: 920; texto: Informes.campoError === "carpeta" ? Informes.error : "" }
         Boton { objectName: "atras"; x: 968; y: 968; texto: "Atrás"; onPulsado: raiz.firmando = false }
-        Texto { x: 1488; y: 928; tam: 18; text: Informes.motivoNoExportar }
+        Texto { id: suFalta; x: 1488; y: 928; tam: 18; text: Informes.motivoNoExportar }
         Boton {
             objectName: "exportar"
             x: 1488; y: 968
             width: 400
             principal: true
-            enabled: Informes.puedeExportar
+            motivo: Informes.motivoNoExportar
+            falta: suFalta
             texto: "Exportar PDF y JSON"
             onPulsado: raiz.exportado = Informes.exportar()
         }

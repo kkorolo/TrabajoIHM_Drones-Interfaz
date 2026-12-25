@@ -23,8 +23,8 @@ Item {
                 required property string modelData
                 objectName: "filtro_" + modelData
                 width: 200; height: 56
-                enabled: Historicos.vacioRevisiones.filtros === true
-                principal: Historicos.filtroEstado === (index > 0 ? modelData : "")
+                motivo: Historicos.vacioRevisiones.motivoFiltros ?? ""
+                elegido: Historicos.filtroEstado === (index > 0 ? modelData : "")
                 texto: modelData
                 onPulsado: Historicos.filtrarRevisiones(index > 0 ? modelData : "")
             }
@@ -40,9 +40,10 @@ Item {
                    { titulo: "Informe", x: 1296, rol: "informe" }]
         vacio: Historicos.vacioRevisiones
         accionesX: 1688
-        acciones: (fila) => [{ x: 1688, ancho: 184, principal: true, activa: fila.tieneInforme,
+        acciones: (fila) => [{ x: 1688, ancho: 184, principal: true, motivo: fila.aviso,
                                texto: fila.tieneInforme ? "Abrir informe" : "Abrir informe\n(sin informe)" }]
         rolMotivo: "motivo"
+        pista: "Pulse una fila para abrir su informe"
         onAccion: (posicion, id) => Informes.abrirInforme(id)
     }
 

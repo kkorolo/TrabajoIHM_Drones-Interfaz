@@ -201,6 +201,8 @@ bool Hallazgos::cambiarPrioridad(int hallazgoId, const QString &prioridad)
         return false;
     if (!existe(hallazgoId) || !PRIORIDADES.contains(prioridad))
         return fallo("Falta: prioridad", "prioridad");
+    if (m_lista.fila(m_lista.posicionDe(hallazgoId))["prioridad"] == prioridad)
+        return true;                         // pulsar la que ya está elegida no cambia nada (fallo 73)
     if (!m_db.ejecutar("UPDATE hallazgos SET prioridad = ? WHERE id = ?", {prioridad, hallazgoId}))
         return fallo("No se ha podido guardar el hallazgo.");
     emit contenidoCambiado(m_inspeccionId);
@@ -291,6 +293,14 @@ bool Hallazgos::ponerPosicionNueva(double latitud, double longitud)
     borrarError();
     emit cambiado();
     return true;
+}
+
+// La lista de fotos va de la más reciente a la más antigua. paso: 1 es la anterior en el tiempo y -1 la siguiente.
+QString Hallazgos::motivoNoFoto(int foto, int paso, int cuantas) const
+{
+    if (paso > 0)
+        return foto + 1 < cuantas ? QString() : "No hay fotos más antiguas";
+    return foto > 0 ? QString() : "No hay fotos más recientes";
 }
 
 QString Hallazgos::faltaNuevo(const QString &elemento, const QString &prioridad) const

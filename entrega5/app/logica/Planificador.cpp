@@ -546,5 +546,8 @@ QString Planificador::nota() const
 
 QString Planificador::falta() const
 {
+    // A la inspectora solo le hace falta la ruta. Lo demás lo pone el piloto (D50).
+    if (m_sesion.rol() == "inspector")
+        return faltaRuta();
     return Formato::lista(m_ruta.falta());
 }

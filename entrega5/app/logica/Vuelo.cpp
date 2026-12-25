@@ -82,7 +82,7 @@ bool Vuelo::iniciar(int misionId)
     m_datos.longitud = ruta.casa().lon;
     m_datos.estado = EstadoDron::EnTierra;
     m_registro.ponerVuelo(misionId, ruta.casa());
-    m_sesion.bloquearCierre("en vuelo");
+    m_sesion.bloquearCierre("No se puede cerrar la sesión: hay una misión en curso");
     m_registro.anotar("Vuelo", "Información", "Misión iniciada: " + m_mision, "Modo MANUAL");
     anotarOrden("iniciar misión", EstadoDron::EnVuelo);
     m_fuente.iniciarMision({ruta.casa(), ruta.waypoints, ruta.geovalla});
@@ -409,11 +409,24 @@ QVariantList Vuelo::puntosEmergencia() const
 
 // ── Mandos ────────────────────────────────────────────────
 
+// La frase entera del aviso (fallo 81). La usan los mandos y las opciones del asistente.
+QString Vuelo::frase(const QString &nombre, const QString &motivo)
+{
+    static const QHash<QString, QString> frases = {
+        {"sin vuelo", "no hay ningún vuelo en curso"}, {"sin enlace", "no hay enlace con el dron"},
+        {"en tierra", "el dron está en tierra"}, {"alarma activa", "con una alarma alta, la salida se elige en el panel"},
+        {"sin GPS", "el dron no tiene señal GPS"}, {"no llega", "la batería no alcanza"},
+        {"por confirmar", "falta confirmarlo en el panel"}, {"en curso", "la orden ya está en curso"},
+        {"ya está en la ruta", "el dron ya está en la ruta"}};
+    return motivo.isEmpty() ? QString() : nombre + ": " + frases.value(motivo, motivo);
+}
+
 static QVariantMap mando(const QString &texto, const QString &motivo)
 {
     // En el botón va el motivo entre paréntesis, menos cuando la pantalla ya lo dice por sí sola.
     const bool seVe = motivo == "alarma activa" || motivo == "en tierra";
     return {{"texto", texto}, {"disponible", motivo.isEmpty()}, {"motivo", motivo},
+            {"aviso", Vuelo::frase(texto, motivo)},
             {"rotulo", motivo.isEmpty() || seVe ? texto : texto + "\n(" + motivo + ")"}};
 }
 

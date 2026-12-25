@@ -18,13 +18,13 @@ const QList<Alarmas::Ficha> &Alarmas::catalogo()
         {"ALM-06", "Alta", "Fuera de la zona permitida", "El dron ha salido de la geovalla",
          "Infracción y riesgo para otras personas", "Elija cómo salir de esta situación"},
         {"ALM-02", "Media", "Batería baja", "Batería por debajo del umbral de seguridad",
-         "Poco margen", "Valore terminar o volver"},
+         "Poco margen", "Termine pronto o pulse «Volver a casa»"},
         {"ALM-05", "Media", "Viento fuerte", "Viento por encima del límite",
-         "El punto de no retorno se adelanta", "Valore volver"},
+         "El punto de no retorno se adelanta", "Valore «Volver a casa»"},
         {"ALM-08", "Media", "Altitud máxima superada", "Altitud por encima del límite legal",
-         "Infracción", "Descienda"},
+         "Infracción", "Descienda con la emisora"},
         {"ALM-07", "Baja", "Fuera de la ruta", "Desviación de la ruta planificada",
-         "Fotos fuera de posición", "Vuelva a la ruta"},
+         "Fotos fuera de posición", "Pulse «Volver a la ruta»"},
     };
     return fichas;
 }
@@ -294,14 +294,9 @@ QString Alarmas::consejo(const QString &codigo) const
         if (mando["motivo"] == "en curso")
             return codigo == "ALM-07" ? "Volviendo a la ruta" : "Volviendo a casa";
     }
-    const bool puede = mando["disponible"].toBool();
-    if (codigo == "ALM-07")
-        return puede ? "Pulse «Volver a la ruta»" : "Vuelva con la emisora";
-    if (codigo == "ALM-02")
-        return puede ? "Termine pronto o pulse «Volver a casa»" : "Valore «Aterrizar ya»";
-    if (codigo == "ALM-05")
-        return puede ? "Valore «Volver a casa»" : "Valore aterrizar";
-    return codigo == "ALM-08" ? "Descienda con la emisora" : QString();       // las altas tienen su panel
+    if (mando.isEmpty() || mando["disponible"].toBool())     // las altas no llevan consejo: tienen su panel
+        return codigo == "ALM-08" || !mando.isEmpty() ? ficha(codigo)["accion"].toString() : QString();
+    return codigo == "ALM-07" ? "Vuelva con la emisora" : codigo == "ALM-02" ? "Valore «Aterrizar ya»" : "Valore aterrizar";
 }
 
 void Alarmas::escribir()

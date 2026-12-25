@@ -24,7 +24,10 @@ class Navegacion : public Gestor
     Q_PROPERTY(QString usuario READ usuario NOTIFY cambiada)           // «Javier · Piloto»
     Q_PROPERTY(QString mision READ mision NOTIFY cambiada)             // «Misión: Peñaltar» o «Sin misión activa»
     Q_PROPERTY(QVariantMap inicio READ inicio NOTIFY cambiada)         // tarjeta de «Inicio» del piloto (F02)
-    Q_PROPERTY(bool puedeExportar READ puedeExportar NOTIFY cambiada)   // el registro no se exporta con una alarma alta (F08-A)
+    // Por qué no se puede usar un botón. Vacío: se puede (fallo 81)
+    Q_PROPERTY(QString motivoNoExportar READ motivoNoExportar NOTIFY cambiada)         // el registro (F08-A y F08-0)
+    Q_PROPERTY(QString motivoNoReutilizar READ motivoNoReutilizar NOTIFY cambiada)     // F09, con una alarma alta (D50)
+    Q_PROPERTY(QString motivoNoVerVuelo READ motivoNoVerVuelo NOTIFY cambiada)
     Q_PROPERTY(QString titulo READ titulo NOTIFY cambiada)             // F12: «Nueva inspección» o «Peñaltar · Pendiente»
     Q_PROPERTY(QVariantMap borrador READ borrador NOTIFY cambiada)     // formulario a medias, al ir a dibujar la ruta
     // Doble clic (D27, fallos 22, 33 y 36): un botón que sale donde se acaba de pulsar otro no acepta la
@@ -70,13 +73,17 @@ public:
     QString mision() const;
     QVariantMap inicio() const;
     QString titulo() const;
-    bool puedeExportar() const { return m_sesion.rol() != "piloto" || m_alarmas.altas().isEmpty(); }
+    QString motivoNoExportar() const;
+    QString motivoNoReutilizar() const { return conAlarma("No se puede reutilizar la ruta"); }
+    QString motivoNoVerVuelo() const { return conAlarma("No se puede abrir"); }
     QVariantMap borrador() const { return m_borrador; }
 
 signals:
     void cambiada();
 
 private:
+    // «No se puede…: hay una alarma de prioridad alta». Vacío si no la hay. Solo para el piloto.
+    QString conAlarma(const QString &principio) const;
     void poner(const QString &pagina, int elegida = 0, const QString &aviso = QString());
 
     Misiones &m_misiones;

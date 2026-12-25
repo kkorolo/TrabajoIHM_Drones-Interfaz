@@ -33,7 +33,7 @@ const QList<Situacion> &tabla()
 Simulacion::Simulacion(BaseDatos &db, Sesion &sesion, Registro &registro, Vuelo &vuelo, FuenteDron &fuente,
                        bool encendida, QObject *parent)
     : Gestor(db, sesion, registro, parent), m_vuelo(vuelo), m_fuente(fuente), m_encendida(encendida),
-      m_situaciones({"codigo", "nombre", "detalle", "activa", "disponible", "motivo"})
+      m_situaciones({"codigo", "nombre", "detalle", "activa", "disponible", "motivo", "aviso"})
 {
     connect(&m_vuelo, &Vuelo::estadoCambiado, this, &Simulacion::actualizar);
     // La situación también puede acabar sola: el dron vuelve a entrar en la zona o llega a la ruta.
@@ -121,7 +121,8 @@ void Simulacion::actualizar()
     for (const Situacion &s : tabla()) {
         const QString motivo = motivoNo(s.fallos);
         filas.append({{"codigo", s.codigo}, {"nombre", s.nombre}, {"detalle", s.detalle}, {"activa", s.codigo == codigo},
-                      {"disponible", motivo.isEmpty()}, {"motivo", motivo}});
+                      {"disponible", motivo.isEmpty()}, {"motivo", motivo},
+                      {"aviso", motivo.isEmpty() ? QString() : s.nombre + ": " + motivo}});
     }
     m_situaciones.poner(filas);
     QString texto = "Simular situación";

@@ -72,20 +72,20 @@ Rectangle {
         objectName: "salir"
         x: 1840; y: 20
         width: 48; height: 48; radius: 4
-        color: Sesion.puedeCerrar ? "transparent" : Paleta.panel
+        color: suZona.activa ? "transparent" : Paleta.panel
         border.width: 2
-        border.color: Sesion.puedeCerrar ? Paleta.fondo : Paleta.borde
-        readonly property color tinta: Sesion.puedeCerrar ? Paleta.fondo : Paleta.textoSecundario
+        border.color: suZona.activa ? Paleta.fondo : Paleta.borde
+        readonly property color tinta: suZona.activa ? Paleta.fondo : Paleta.textoSecundario
         id: salir
         Dibujo { trazo: "M 27 16 L 27 11 L 12 11 L 12 37 L 27 37 L 27 32"; linea: salir.tinta; grosor: 2.5 }
         Dibujo { trazo: "M 12 11 L 20 15 L 20 41 L 12 37 Z"; relleno: salir.tinta }
         Dibujo { trazo: "M 25 24 L 38 24 M 32 18 L 38 24 L 32 30"; linea: salir.tinta; grosor: 2.5 }
-        Dibujo { visible: !Sesion.puedeCerrar; trazo: "M 8 42 L 40 6"; linea: salir.tinta }
-        MouseArea {
-            anchors.fill: parent
-            enabled: Sesion.puedeCerrar
-            cursorShape: Qt.PointingHandCursor
-            onClicked: Sesion.cerrar()
+        Dibujo { visible: !suZona.activa; trazo: "M 8 42 L 40 6"; linea: salir.tinta }
+        Zona {
+            id: suZona
+            motivo: Sesion.motivoNoCerrar
+            lugar: "barra"
+            onPulsada: Sesion.cerrar()
         }
     }
 }

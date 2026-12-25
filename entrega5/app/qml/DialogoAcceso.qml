@@ -11,8 +11,7 @@ Dialogo {
     readonly property string falta: Accesos.falta(Accesos.usuarioId, fecha.texto, hora.texto)
 
     titulo: "Dar acceso · " + (inspeccion?.nombre ?? "")
-    alto: 560
-    arriba: 268
+    alto: 624
     Component.onCompleted: {
         Accesos.empezar()
         const propuesta = Accesos.propuesta()
@@ -33,9 +32,9 @@ Dialogo {
         Campo {
             id: fecha
             objectName: "fechaAcceso"
-            x: 32; y: 328
+            x: 32; y: 384
             width: 400
-            nombre: "Caduca el"
+            nombre: "Caduca el *"
             ayuda: "dd-mm-aaaa"
             boton: seguir
             onTextoChanged: raiz.revisado = false
@@ -43,26 +42,27 @@ Dialogo {
         Campo {
             id: hora
             objectName: "horaAcceso"
-            x: 448; y: 328
+            x: 448; y: 384
             width: 280
             ayuda: "hh:mm"
             boton: seguir
             onTextoChanged: raiz.revisado = false
         }
         Texto {
-            visible: !aviso.visible
-            x: 32; y: 400
+            visible: !aviso.visible && raiz.falta === ""
+            x: 32; y: 456
             tam: 18
             color: Paleta.textoSecundario
-            text: raiz.falta !== "" ? raiz.falta : Accesos.plazo(fecha.texto, hora.texto)
+            text: Accesos.plazo(fecha.texto, hora.texto)
         }
-        AvisoError { id: aviso; x: 32; y: 398; width: 696; texto: raiz.revisado ? Accesos.error : "" }
+        Falta { id: suFalta; objectName: "falta"; boton: seguir; y: 488; text: raiz.falta }
+        AvisoError { id: aviso; x: 32; y: 456; width: 696; texto: raiz.revisado ? Accesos.error : "" }
         Desplegable {
             objectName: "rolAcceso"
-            x: 32; y: 224
+            x: 32; y: 252
             width: 696; height: 64
             tam: 22
-            nombre: "Rol"
+            nombre: "Rol *"
             opciones: ["Piloto", "Inspector"]
             actual: opciones[Accesos.rol === "piloto" ? 0 : 1]
             onElegido: (posicion) => { raiz.revisado = false; Accesos.elegirRol(posicion === 0 ? "piloto" : "inspector") }
@@ -72,7 +72,7 @@ Dialogo {
             x: 32; y: 120
             width: 696; height: 64
             tam: 22
-            nombre: "Usuario"
+            nombre: "Usuario *"
             opciones: Accesos.nombres
             actual: Accesos.usuario
             onElegido: (posicion) => { raiz.revisado = false; Accesos.elegirUsuario(Accesos.usuarios.fila(posicion).id) }
@@ -88,7 +88,7 @@ Dialogo {
     }
     Boton {
         objectName: "atrasAcceso"
-        x: 32; y: 448
+        x: 32; y: 520
         width: 200; height: 64
         texto: raiz.confirmando ? "Atrás" : "Cancelar"
         onPulsado: raiz.confirmando ? Accesos.cancelar() : raiz.cerrado()
@@ -96,10 +96,11 @@ Dialogo {
     Boton {
         id: seguir
         objectName: "seguirAcceso"
-        x: 528; y: 448
+        x: 528; y: 520
         width: 200; height: 64
         principal: true
-        enabled: raiz.falta === ""
+        motivo: raiz.falta
+        falta: suFalta
         texto: raiz.confirmando ? "Confirmar" : "Siguiente"
         onPulsado: {
             if (!raiz.confirmando) {

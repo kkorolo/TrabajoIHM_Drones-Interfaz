@@ -27,6 +27,9 @@ Cada agente lee «Para todos» y su lista antes de empezar. El coordinador las a
 - Un valor con ruido justo en el límite necesita la misma espera que las alarmas. Si no, la lista salta (66).
 - Una colocación que recuerda su sitio se calcula una vez, cuando han llegado todos los datos (65).
 - Un binding que llama a `modelo.fila()` no se entera si cambian los datos. Se relee con las señales del modelo (70).
+- En QML, un elemento con `enabled: false` deja pasar el clic a lo que hay debajo. Mejor un estado propio, y que el botón se quede con la pulsación (81).
+- El motivo y el «deshabilitado» salen del mismo dato de C++. Motivo vacío quiere decir botón activo (81).
+- Si un recuadro se mide en C++, los cortes de línea también se deciden en C++ (81).
 - `QTest::mouseClick` dos veces no hace un doble clic. Se usa `mouseDClick` (70).
 
 ### Probador

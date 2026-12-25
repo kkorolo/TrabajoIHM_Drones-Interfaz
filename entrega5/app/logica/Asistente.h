@@ -25,13 +25,13 @@ class Asistente : public Gestor
     Q_PROPERTY(bool enManiobra READ enManiobra NOTIFY cambiado)   // ya no hay pasos: el dron está en ello
     Q_PROPERTY(QString cabecera READ cabecera NOTIFY cambiado)    // «Paso 2 de 3 · dron en hover»
     Q_PROPERTY(QString titulo READ titulo NOTIFY cambiado)
-    Q_PROPERTY(QString accion READ accion NOTIFY cambiado)        // lo que va en el recuadro «ACCIÓN»
+    Q_PROPERTY(QString accion READ accion NOTIFY cambiado)        // lo que va debajo de «ACCIÓN»
     Q_PROPERTY(QVariantList lineas READ lineas NOTIFY cambiado)   // {texto, fuerte}
     Q_PROPERTY(QString boton READ boton NOTIFY cambiado)          // texto del botón de abortar o de confirmar opción
     Q_PROPERTY(int fase READ fase NOTIFY cambiado)                // 1 regreso, 2 aterrizando, 3 aterrizado
     Q_PROPERTY(ListaDatos *opciones READ opciones CONSTANT)
     Q_PROPERTY(QString elegida READ elegida NOTIFY cambiado)
-    Q_PROPERTY(bool puedeConfirmar READ puedeConfirmar NOTIFY cambiado)
+    Q_PROPERTY(QString motivoNoConfirmar READ motivoNoConfirmar NOTIFY cambiado)   // de «boton», en la lista de opciones
 
 public:
     Asistente(BaseDatos &db, Sesion &sesion, Registro &registro, Vuelo &vuelo, Alarmas &alarmas,
@@ -76,6 +76,7 @@ public:
     ListaDatos *opciones() { return &m_opciones; }
     QString elegida() const { return m_elegida; }
     bool puedeConfirmar() const;
+    QString motivoNoConfirmar() const;
 
 signals:
     void cambiado();

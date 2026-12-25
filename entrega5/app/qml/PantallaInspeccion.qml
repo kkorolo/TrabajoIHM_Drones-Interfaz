@@ -11,10 +11,6 @@ Item {
     property bool conRutas: false
     readonly property var datos: ({ nombre: nombre.texto, sector: sector, fecha: fecha.texto, elementos: elementos.texto })
     readonly property string falta: Inspecciones.falta(nombre.texto, sector, fecha.texto, Planificador.hayRuta)
-    // Un error debajo de una casilla baja lo que hay debajo, para que se lea entero (fallo 29).
-    // Hay sitio: entre los botones de la ruta y «Guardar» queda un hueco.
-    readonly property real baja1: nombre.altoError
-    readonly property real baja2: nombre.altoError + fecha.altoError
 
     // Al volver de dibujar la ruta, el formulario sigue como estaba.
     Component.onCompleted: {
@@ -29,6 +25,7 @@ Item {
     }
 
     Texto { x: 32; y: 104; tam: 32; fuerte: true; text: Navegacion.titulo }
+    // Entre un campo y el nombre del siguiente hay 40. Ahí cabe un error de una línea y no se mueve nada (fallo 75).
     Rectangle {
         x: 32; y: 160
         width: 760; height: 888
@@ -48,7 +45,7 @@ Item {
         Campo {
             id: fecha
             objectName: "campoFecha"
-            x: 32; y: 256 + raiz.baja1
+            x: 32; y: 312
             width: 696
             nombre: "Fecha *"
             ayuda: "dd-mm-aaaa"
@@ -59,14 +56,14 @@ Item {
         Campo {
             id: elementos
             objectName: "campoElementos"
-            x: 32; y: 360 + raiz.baja2
+            x: 32; y: 444
             width: 696; height: 96
             variasLineas: true
             nombre: "Elementos a revisar"
         }
         Desplegable {
             objectName: "campoSector"
-            x: 32; y: 152 + raiz.baja1
+            x: 32; y: 180
             width: 696; height: 64
             tam: 22
             nombre: "Sector *"
@@ -74,31 +71,33 @@ Item {
             actual: raiz.sector
             onElegido: (posicion) => raiz.sector = opciones[posicion]
         }
-        Texto { x: 32; y: 484 + raiz.baja2; tam: 24; fuerte: true; text: "Ruta *" }
+        Texto { x: 32; y: 580; tam: 18; color: Paleta.textoSecundario; text: "Ruta *" }
         Texto {
-            x: 32; y: 520 + raiz.baja2
+            x: 32; y: 608
             fuerte: Planificador.hayRuta
             text: Planificador.hayRuta ? "Con ruta · " + Planificador.resumen : "Sin ruta. Vincule una o cree una nueva"
         }
-        Boton { objectName: "vincularRuta"; x: 32; y: 560 + raiz.baja2; width: 340; height: 64; texto: "Vincular ruta"; onPulsado: raiz.conRutas = true }
+        Boton { objectName: "vincularRuta"; x: 32; y: 644; width: 340; height: 64; texto: "Vincular ruta"; onPulsado: raiz.conRutas = true }
         Boton {
             objectName: "editarRuta"
-            x: 388; y: 560 + raiz.baja2
+            x: 388; y: 644
             width: 340; height: 64
             texto: Planificador.hayRuta ? "Editar ruta" : "Crear ruta"
             onPulsado: Navegacion.editarRuta(raiz.datos)
         }
         AvisoError {
-            x: 32; y: 648 + raiz.baja2
+            x: 32; y: 716
             width: 696
             texto: raiz.otroMal ? Navegacion.error : ""
         }
         Texto {
-            x: 32; y: 756
+            visible: raiz.falta === ""
+            x: 32; y: 764
             width: 696
             color: Paleta.textoSecundario
-            text: raiz.falta !== "" ? raiz.falta : "Queda Pendiente. El piloto la ve como misión cuando le dé acceso"
+            text: "Queda Pendiente. El piloto la ve como misión cuando le dé acceso"
         }
+        Falta { id: suFalta; objectName: "falta"; boton: guardar; y: 768; text: raiz.falta }
         Boton { objectName: "cancelar"; x: 32; y: 800; width: 212; height: 64; texto: "Cancelar"; onPulsado: Navegacion.volver() }
         Boton {
             id: guardar
@@ -106,7 +105,8 @@ Item {
             x: 388; y: 800
             width: 340; height: 64
             principal: true
-            enabled: raiz.falta === ""
+            motivo: raiz.falta
+            falta: suFalta
             texto: "Guardar"
             onPulsado: {
                 raiz.revisado = true

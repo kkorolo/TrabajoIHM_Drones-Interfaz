@@ -115,6 +115,7 @@ public:
     bool ordenConfirmada() const { return m_ordenConfirmada; }
     QVariantMap mandoHover() const;
     QVariantMap mandoCasa() const;
+    static QString frase(const QString &nombre, const QString &motivo);   // «Volver a casa: la batería no alcanza»
     QVariantMap mandoAterrizar() const;
     QVariantMap mandoRuta() const;
 

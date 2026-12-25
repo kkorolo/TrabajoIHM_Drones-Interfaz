@@ -123,6 +123,17 @@ QString Prevuelo::titulo() const
            : m_fallidas == 1 ? QString("Falta 1 comprobación") : QString("Faltan %1 comprobaciones").arg(m_fallidas);
 }
 
+QString Prevuelo::motivoNoIniciar() const
+{
+    if (m_vuelo.enVuelo())
+        return "No se puede iniciar: hay un vuelo en curso";
+    if (m_misionId == 0)
+        return "No se puede iniciar: no hay ninguna misión preparada";
+    return m_fallidas == 0   ? QString()
+           : m_fallidas == 1 ? QString("No se puede iniciar: falta 1 comprobación")
+                             : QString("No se puede iniciar: faltan %1 comprobaciones").arg(m_fallidas);
+}
+
 QString Prevuelo::bateriaTexto() const { return Formato::numero(m_bateriaAlVolver, 0) + " %"; }
 
 bool Prevuelo::pedirInicio()

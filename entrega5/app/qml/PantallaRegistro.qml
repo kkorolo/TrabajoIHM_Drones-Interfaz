@@ -22,7 +22,7 @@ Item {
             Desplegable {
                 required property var modelData
                 objectName: "filtro_" + modelData.campo
-                enabled: Registro.vacio.filtros === true
+                motivo: Registro.vacio.motivoFiltros ?? ""
                 nombre: modelData.nombre
                 opciones: ({ fecha: Registro.fechas, tipo: Registro.tipos, severidad: Registro.severidades,
                              mision: Registro.misiones })[modelData.campo]
@@ -35,7 +35,7 @@ Item {
         objectName: "exportar"
         x: 1592; y: 288
         width: 296; height: 56
-        enabled: Navegacion.puedeExportar && Registro.vacio.vacia !== true
+        motivo: Navegacion.motivoNoExportar
         texto: "Exportar"
         onPulsado: {
             raiz.exportado = Registro.exportar()
@@ -49,7 +49,7 @@ Item {
         pista: "Pulse una alarma para ver su detalle"
         conPista: Registro.vacio.conAlarmas === true
         acciones: (fila) => [fila.alarmaId > 0 ? { x: 1728, texto: "Abrir", principal: true }
-                                               : { x: 1728, texto: "Abrir\n(sin detalle)", principal: true, activa: false }]
+                                               : { x: 1728, texto: "Abrir\n(sin detalle)", principal: true, motivo: fila.motivo }]
         onAccion: (posicion, id) => raiz.alarma = modelo.fila(modelo.posicionDe(id)).alarmaId
         modelo: Registro.lista
         columnas: [{ titulo: "Hora", x: 88, rol: "hora", fuerte: true }, { titulo: "Tipo", x: 212, rol: "tipo" },

@@ -11,7 +11,7 @@ class Prevuelo : public Gestor
     Q_OBJECT
     Q_PROPERTY(ListaDatos *comprobaciones READ comprobaciones CONSTANT)
     Q_PROPERTY(int fallidas READ fallidas NOTIFY cambiado)
-    Q_PROPERTY(bool puedeIniciar READ puedeIniciar NOTIFY cambiado)
+    Q_PROPERTY(QString motivoNoIniciar READ motivoNoIniciar NOTIFY cambiado)   // vacío: se puede
     Q_PROPERTY(QString titulo READ titulo NOTIFY cambiado)                    // «Faltan 2 comprobaciones»
     Q_PROPERTY(QString bateriaTexto READ bateriaTexto NOTIFY cambiado)        // «62 %»
     Q_PROPERTY(QString consejo READ consejo NOTIFY cambiado)                  // qué hay que hacer para poder iniciar
@@ -34,7 +34,8 @@ public:
     ListaDatos *comprobaciones() { return &m_comprobaciones; }
     int fallidas() const { return m_fallidas; }
     // Con un vuelo en curso no se inicia otro, aunque se superen las cinco comprobaciones (fallo 28, D9).
-    bool puedeIniciar() const { return m_misionId > 0 && m_fallidas == 0 && !m_vuelo.enVuelo(); }
+    QString motivoNoIniciar() const;
+    bool puedeIniciar() const { return motivoNoIniciar().isEmpty(); }
     double bateriaAlVolver() const { return m_bateriaAlVolver; }
     QVariantMap resumen() const { return m_resumen; }
 

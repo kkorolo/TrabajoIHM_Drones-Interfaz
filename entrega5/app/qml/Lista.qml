@@ -7,7 +7,7 @@ FocusScope {
     id: raiz
     property var modelo                       // ListaDatos
     property var columnas: []                 // {titulo, x, rol, fuerte, etiqueta}
-    property var acciones: []                 // {x, ancho, texto, principal, activa}. Puede ser una función de la fila
+    property var acciones: []                 // {x, ancho, texto, principal, motivo}. Puede ser una función de la fila
     property real accionesX: 1728
     property var vacio: ({})                  // {vacia, titulo, texto}
     property bool elegible: true
@@ -30,8 +30,10 @@ FocusScope {
     function abrir(posicion) {
         const fila = modelo.fila(posicion), botones = accionesDe(fila)
         for (let i = 0; i < botones.length; ++i)
-            if (botones[i].principal && botones[i].activa !== false)
+            if (botones[i].principal && !botones[i].motivo)
                 accion(i, fila.id)
+            else if (botones[i].principal)
+                lista.itemAtIndex(posicion)?.decir(i)
     }
     function mover(pasos) {
         if (!elegible || modelo.cuenta === 0)
@@ -102,6 +104,7 @@ FocusScope {
             readonly property bool seElige: raiz.seElige(datos)
             readonly property bool marcada: seElige && raiz.elegida === datos.id
             objectName: "fila_" + index
+            function decir(boton) { losBotones.itemAt(boton)?.decir() }
             width: ListView.view.width
             height: 64
             color: marcada ? Paleta.panel : Paleta.fondo
@@ -158,6 +161,7 @@ FocusScope {
                 }
             }
             Repeater {
+                id: losBotones
                 model: fila.marcada ? raiz.accionesDe(fila.datos) : []
                 Boton {
                     required property int index
@@ -168,7 +172,7 @@ FocusScope {
                     tam: modelData.texto.indexOf("\n") >= 0 ? 16 : 18
                     texto: modelData.texto
                     principal: modelData.principal === true
-                    enabled: modelData.activa !== false
+                    motivo: modelData.motivo ?? ""
                     onPulsado: raiz.accion(index, fila.datos.id)
                 }
             }

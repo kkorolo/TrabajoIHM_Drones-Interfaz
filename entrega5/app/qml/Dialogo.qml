@@ -1,5 +1,6 @@
 // Dialogo.qml · recuadro sobre una capa oscura. Lo de detrás no se puede pulsar hasta que se cierra. Escape lo cierra.
 import QtQuick
+import Estacion 1.0
 import "."
 
 FocusScope {
@@ -19,10 +20,12 @@ FocusScope {
     // Al cerrarse, el foco vuelve a donde estaba: Intro sigue haciendo lo del formulario.
     property Item antes: null
     Component.onCompleted: {
+        Aviso.quitar()
         antes = Window.activeFocusItem
         forceActiveFocus()
     }
     Component.onDestruction: {
+        Aviso.quitar()
         Toque.destapar()
         if (antes)
             antes.forceActiveFocus()

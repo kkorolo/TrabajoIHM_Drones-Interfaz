@@ -6,6 +6,7 @@
 #include "Accesos.h"
 #include "Alarmas.h"
 #include "Asistente.h"
+#include "Aviso.h"
 #include "BaseDatos.h"
 #include "FuenteDron.h"
 #include "Hallazgos.h"
@@ -65,6 +66,7 @@ public:
     Tablero tablero;
     Mapas mapas;
     Navegacion navegacion;
+    Aviso aviso;
 
     // true: el dron lo lleva otra ventana de la estación (la del piloto). Aquí solo se puede mirar.
     bool soloLectura() const { return !m_cerrojo.isLocked(); }
@@ -76,6 +78,8 @@ private:
     QTimer m_reloj;
     QElapsedTimer m_cronometro;
     double m_desdeCaducidad = 0;
+    void revisarAviso();
+    QStringList m_visto;                // pantalla, panel y alarmas la última vez: si cambian, el aviso se quita
     int m_ultimoEvento = 0;             // para ver si otra ventana ha escrito algo
     QLockFile m_cerrojo;                // una sola ventana lleva el dron
 };

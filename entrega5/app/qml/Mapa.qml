@@ -82,14 +82,14 @@ Rectangle {
         lista: raiz.listaRotulos
         obstaculos: raiz.rectangulo(losBotones).concat(
             raiz.rectangulo(raiz.herramientas),
-            raiz.numeros ? (raiz.datos.ruta ?? []).map((w, i) => raiz.cuadro(raiz.punto(w), raiz.ladoWaypoint(i) / 2 + 4)) : [],
+            raiz.numeros ? (raiz.datos.ruta ?? []).map((w, i) => raiz.cuadro(raiz.punto(w), raiz.elegido === i + 1 ? 25 : raiz.lado / 2 + 4)) : [],
             raiz.vertices ? (raiz.datos.geovalla ?? []).map((v) => raiz.cuadro(raiz.punto(v), 10)) : [],
             raiz.lugares.map((p) => raiz.cuadro(raiz.punto(p), 24)),
             raiz.fotos.map((f) => raiz.cuadro(raiz.sitioFoto(f), 12)),
             raiz.marcas.map((m) => raiz.cuadro(raiz.punto(m), m.medio)),
             marcaDron.visible ? [raiz.cuadro(marcaDron.sitio, 28)] : [])      // girado, llega hasta 28
     }
-    function ladoWaypoint(i) { return elegido === i + 1 ? 40 : pequenos ? 24 : 30 }
+    readonly property int lado: pequenos ? 24 : 30      // de los waypoints
     // Con el dron encima (en hover, justo después de la foto), la marca va a su lado, como en F07i (fallo 47)
     function sitioFoto(foto) {
         const p = punto(foto), d = marcaDron.sitio
@@ -172,10 +172,10 @@ Rectangle {
                 objectName: "waypoint_" + (index + 1)
                 sitio: raiz.punto(modelData)
                 enabled: raiz.editable
-                width: raiz.ladoWaypoint(index)
+                width: raiz.lado
                 height: width
                 radius: width / 2
-                color: hecho ? Paleta.texto : marcado ? Paleta.acento : Paleta.fondo
+                color: hecho ? Paleta.texto : Paleta.fondo
                 border.width: raiz.pequenos ? 2 : 3
                 border.color: Paleta.acento
                 onPulsada: raiz.waypointPulsado(index + 1)
@@ -184,8 +184,18 @@ Rectangle {
                     anchors.centerIn: parent
                     tam: raiz.pequenos ? 14 : 16
                     fuerte: true
-                    color: waypoint.hecho || waypoint.marcado ? Paleta.fondo : Paleta.texto
+                    color: waypoint.hecho ? Paleta.fondo : Paleta.texto
                     text: waypoint.index + 1
+                }
+                Rectangle {
+                    // Elegido: un anillo, como el del hallazgo. El número se sigue leyendo (fallo 73).
+                    objectName: "anillo"
+                    visible: waypoint.marcado
+                    anchors.centerIn: parent
+                    width: 50; height: 50; radius: 25
+                    color: "transparent"
+                    border.width: 4
+                    border.color: Paleta.acento
                 }
             }
         }
@@ -260,7 +270,7 @@ Rectangle {
                     required property string modelData
                     objectName: modelData === "+" ? "acercar" : "alejar"
                     width: 52; height: 52
-                    enabled: modelData === "+" ? vista.puedeAcercar : vista.puedeAlejar
+                    puede: modelData === "+" ? vista.puedeAcercar : vista.puedeAlejar
                     texto: modelData
                     onPulsado: vista.ampliar(modelData === "+" ? 1.5 : 1 / 1.5)
                 }

@@ -247,19 +247,19 @@ Hecho por el coordinador mirando 16 pantallas de la versión actual, con los sei
 
 | N.º | Dónde | Principio | Qué pasa | Propuesta | Gravedad | Estado |
 |---|---|---|---|---|---|---|
-| 73 | F04, F14c y F14n | Similitud | Lo elegido («Alta», «Baja», «Waypoint») y la acción principal («Guardar», «Generar informe») son iguales: relleno azul | Que lo elegido se distinga, por ejemplo con ✓ | Media (diseño) | Diseñado. Falta programarlo |
-| 74 | F14c | Proximidad | «Añadir foto» está pegado a «Guardar comentario» y lejos de las fotos | Ponerlo junto a las fotos | Leve (diseño) | Diseñado. Falta programarlo |
-| 75 | F12 | Proximidad | Cada nombre de campo queda casi a la misma distancia del campo de arriba que del suyo. En F03-N está bien | Más aire entre campos, como en F03-N | Leve (diseño) | Diseñado. Falta programarlo |
-| 76 | F07 y F14 | Similitud | La casa es un círculo con H para el piloto y un cuadrado con «Casa» para la inspectora | El mismo símbolo en todos los mapas | Leve (diseño) | Diseñado. Falta programarlo |
+| 73 | F04, F14c y F14n | Similitud | Lo elegido («Alta», «Baja», «Waypoint») y la acción principal («Guardar», «Generar informe») son iguales: relleno azul | Que lo elegido se distinga, por ejemplo con ✓ | Media (diseño) | Corregido con pruebas automáticas. Falta el probador |
+| 74 | F14c | Proximidad | «Añadir foto» está pegado a «Guardar comentario» y lejos de las fotos | Ponerlo junto a las fotos | Leve (diseño) | Corregido con pruebas automáticas. Falta el probador |
+| 75 | F12 | Proximidad | Cada nombre de campo queda casi a la misma distancia del campo de arriba que del suyo. En F03-N está bien | Más aire entre campos, como en F03-N | Leve (diseño) | Corregido con pruebas automáticas. Falta el probador |
+| 76 | F07 y F14 | Similitud | La casa es un círculo con H para el piloto y un cuadrado con «Casa» para la inspectora | El mismo símbolo en todos los mapas | Leve (diseño) | Corregido con pruebas automáticas. Falta el probador |
 
 ### Segundo repaso de Gestalt · 2026-12-25
 Hecho por el diseñador con unas 60 capturas de la versión de partida, en miniatura. Faltan las pantallas nuevas de los fallos 65 a 72 y F13. Kyrylo los ha aprobado (D47 y D48).
 
 | N.º | Dónde | Principio | Qué pasa | Propuesta | Gravedad | Estado |
 |---|---|---|---|---|---|---|
-| 77 | F07-2C y paso «ACCIÓN» del asistente | Similitud | «ACCIÓN · Elegir dónde aterrizar» es un bloque relleno de Acento, igual que un botón principal, y no se puede pulsar | Texto sin relleno, de 30 px y en negrita | Media (diseño) | Diseñado. Falta programarlo |
-| 78 | F11b | Proximidad | Igual que el 75: 12 px por encima del nombre del campo y 6 por debajo | 40 y 6. El diálogo crece | Leve (diseño) | Diseñado. Falta programarlo |
-| 79 | F04 y F12 | Proximidad | «Falta: …» sale encima de «Volver» o «Cancelar», no del botón deshabilitado | Siempre junto al botón principal. Enlaza con D36 | Leve (diseño) | Diseñado. Falta programarlo |
-| 80 | F06 | Similitud | «Superada» es un círculo Acento con ✓, igual que la fila elegida | ✓ sin círculo relleno | Leve (diseño) | Diseñado. Falta programarlo |
-| 81 | F02-A0, F07-2C, F07-06a y F07e3 | No es de Gestalt | Hay botones y mandos deshabilitados sin motivo | Un aviso con el motivo al pulsarlos (D48) | Media (diseño) | Diseñado. Falta programarlo |
-| 82 | F11b y F13-F | No es de Gestalt | Hay campos obligatorios sin «*» | Poner «*» | Leve (diseño) | Diseñado. Falta programarlo |
+| 77 | F07-2C y paso «ACCIÓN» del asistente | Similitud | «ACCIÓN · Elegir dónde aterrizar» es un bloque relleno de Acento, igual que un botón principal, y no se puede pulsar | Texto sin relleno, de 30 px y en negrita | Media (diseño) | Corregido con pruebas automáticas. Falta el probador |
+| 78 | F11b | Proximidad | Igual que el 75: 12 px por encima del nombre del campo y 6 por debajo | 40 y 6. El diálogo crece | Leve (diseño) | Corregido con pruebas automáticas. Falta el probador |
+| 79 | F04 y F12 | Proximidad | «Falta: …» sale encima de «Volver» o «Cancelar», no del botón deshabilitado | Siempre junto al botón principal. Enlaza con D36 | Leve (diseño) | Corregido con pruebas automáticas. Falta el probador |
+| 80 | F06 | Similitud | «Superada» es un círculo Acento con ✓, igual que la fila elegida | ✓ sin círculo relleno | Leve (diseño) | Corregido con pruebas automáticas. Falta el probador |
+| 81 | F02-A0, F07-2C, F07-06a y F07e3 | No es de Gestalt | Hay botones y mandos deshabilitados sin motivo | Un aviso con el motivo al pulsarlos (D48) | Media (diseño) | Corregido con pruebas automáticas. Falta el probador |
+| 82 | F11b y F13-F | No es de Gestalt | Hay campos obligatorios sin «*» | Poner «*» | Leve (diseño) | Corregido con pruebas automáticas. Falta el probador |

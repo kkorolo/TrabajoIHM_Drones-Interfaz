@@ -6,7 +6,7 @@
 Asistente::Asistente(BaseDatos &db, Sesion &sesion, Registro &registro, Vuelo &vuelo, Alarmas &alarmas,
                      QObject *parent)
     : Gestor(db, sesion, registro, parent), m_vuelo(vuelo), m_alarmas(alarmas),
-      m_opciones({"tipo", "opcion", "titulo", "detalle", "viable", "motivo", "recomendada", "fuerte"})
+      m_opciones({"tipo", "opcion", "titulo", "detalle", "viable", "motivo", "aviso", "recomendada", "fuerte"})
 {
     connect(&m_alarmas, &Alarmas::revisadas, this, &Asistente::revisar);
     // Órdenes sin alarma: el panel enseña su confirmación y su maniobra.
@@ -117,7 +117,7 @@ static QVariantMap hueco(const QString &tipo, const QString &id, const QString &
                          const QString &motivo = QString())
 {
     return {{"tipo", tipo}, {"opcion", id}, {"titulo", titulo}, {"detalle", detalle}, {"viable", motivo.isEmpty()},
-            {"motivo", motivo}, {"recomendada", false}, {"fuerte", false}};
+            {"motivo", motivo}, {"aviso", Vuelo::frase(titulo.section(" · ", 0, 0), motivo)}, {"recomendada", false}, {"fuerte", false}};
 }
 
 // «no llega» es corto para el mando. En una opción cabe la frase entera.
@@ -320,6 +320,13 @@ QVariantMap Asistente::opcion(const QString &id) const
 bool Asistente::puedeConfirmar() const
 {
     return !m_maniobra && m_paso == 2 && m_codigo != "ALM-03" && opcion(m_elegida)["viable"].toBool();
+}
+
+QString Asistente::motivoNoConfirmar() const
+{
+    if (m_tipo != "opciones" || puedeConfirmar())
+        return QString();
+    return m_codigo == "ALM-01" ? "Elija antes un destino" : "Elija antes una opción";
 }
 
 // ── Qué se enseña ─────────────────────────────────────────

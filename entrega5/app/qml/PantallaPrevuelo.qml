@@ -21,14 +21,16 @@ Item {
                 border.width: bien ? 1 : 4
                 border.color: bien ? Paleta.borde : Paleta.texto
                 Rectangle {
+                    // Superada: solo ✓. El círculo relleno quiere decir «elegido» (fallo 80).
+                    objectName: fila.bien ? "superada" : "noSuperada"
                     x: 24; y: 28
                     width: 40; height: 40; radius: 20
-                    color: fila.bien ? Paleta.acento : Paleta.fondo
+                    color: fila.bien ? "transparent" : Paleta.fondo
                     border.width: fila.bien ? 0 : 3
                     border.color: Paleta.texto
                     Dibujo {
-                        grosor: 4
-                        linea: fila.bien ? Paleta.fondo : Paleta.texto
+                        grosor: fila.bien ? 5 : 4
+                        linea: fila.bien ? Paleta.acento : Paleta.texto
                         trazo: fila.bien ? "M 11 21 L 18 28 L 30 13" : "M 13 13 L 27 27 M 27 13 L 13 27"
                     }
                 }
@@ -61,7 +63,7 @@ Item {
             x: 24; y: 352
             width: 560; height: 64
             principal: true
-            enabled: Prevuelo.puedeIniciar
+            motivo: Prevuelo.motivoNoIniciar
             texto: "Iniciar misión"
             onPulsado: Prevuelo.pedirInicio()
         }
@@ -69,7 +71,7 @@ Item {
             objectName: "volverAEditar"
             x: 24; y: 440
             width: 560; height: 64
-            principal: !Prevuelo.puedeIniciar
+            principal: Prevuelo.motivoNoIniciar !== ""
             texto: "Volver a editar la ruta"
             onPulsado: Navegacion.volver()
         }

@@ -152,7 +152,7 @@ Item {
             x: 240; y: 728
             width: 344; height: 64
             principal: true
-            enabled: Mapas.motivo === ""
+            motivo: Mapas.motivo
             texto: "Descargar"
             onPulsado: Mapas.descargar(Paleta.tonosMapa)
         }

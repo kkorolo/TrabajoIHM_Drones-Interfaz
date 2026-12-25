@@ -40,6 +40,7 @@ public:
     // Hallazgo nuevo: primero la foto, después la posición (si la foto no la trae) y al final los datos.
     Q_INVOKABLE bool elegirFotoNueva(const QUrl &archivo);
     Q_INVOKABLE bool ponerPosicionNueva(double latitud, double longitud);
+    Q_INVOKABLE QString motivoNoFoto(int foto, int paso, int cuantas) const;      // de ‹ y ›. Vacío: se puede
     Q_INVOKABLE QString faltaNuevo(const QString &elemento, const QString &prioridad) const;
     Q_INVOKABLE bool guardarNuevo(const QString &elemento, const QString &descripcion, const QString &prioridad);
     Q_INVOKABLE void cancelarNuevo();

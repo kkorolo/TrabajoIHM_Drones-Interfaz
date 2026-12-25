@@ -93,19 +93,19 @@ Las que tienen nombre en QML se usan con `import Estacion 1.0`. Las órdenes dev
 
 | Clase | Qué hace | Qué enseña al QML |
 |---|---|---|
-| `Sesion` | Entrada en tres pasos, «Registrarse» en otros tres y permisos de cada rol | `paso`, `rol`, `usuario`, `nombre`, `puedeCerrar`, `nombreNuevo`, `errores`, `aviso`. `elegirRol`, `comprobarUsuario`, `falta`, `entrar`, `atras`, `cerrar`, `empezarRegistro`, `comprobarDatos`, `crearUsuario`, `corregir` |
+| `Sesion` | Entrada en tres pasos, «Registrarse» en otros tres y permisos de cada rol | `paso`, `rol`, `usuario`, `nombre`, `motivoNoCerrar`, `nombreNuevo`, `errores`, `aviso`. `elegirRol`, `comprobarUsuario`, `falta`, `entrar`, `atras`, `cerrar`, `empezarRegistro`, `comprobarDatos`, `crearUsuario`, `corregir` |
 | `Misiones` | Lista de misiones del piloto | `lista`, `drones`, `siguiente`. `filtrar`, `falta`, `crear`, `editar` |
 | `Inspecciones` | Lista de inspecciones. Cada una crea su misión | `lista`, `pendientes`, `sectores`. `filtrar`, `falta`, `crear`, `editar`, `cambiarEstado` |
 | `Accesos` | «Dar acceso» en dos pasos y caducidad | `usuarios`, `resumen`. `elegirRol`, `falta`, `preparar`, `confirmar`, `cancelar` |
 | `Planificador` | Ruta, geovalla, puntos de emergencia, plantillas y archivos | `waypoints`, `geovalla`, `puntosEmergencia`, `plantillas`, `longitud`, `duracion`, `consumo`, `tramosFuera`, `falta`, `imagenMapa`. Poner, mover y borrar cada cosa, `nuevaRuta`, `cargarRuta`, `guardar`, `guardarPlantilla`, `crearMision`, `importar`, `exportar`, `ponerImagen` |
-| `Prevuelo` | Cinco comprobaciones e inicio confirmado | `comprobaciones`, `fallidas`, `puedeIniciar`, `bateriaAlVolver`, `resumen`. `comprobar`, `pedirInicio`, `confirmarInicio`, `cancelar` |
+| `Prevuelo` | Cinco comprobaciones e inicio confirmado | `comprobaciones`, `fallidas`, `motivoNoIniciar`, `bateriaAlVolver`, `resumen`. `comprobar`, `pedirInicio`, `confirmarInicio`, `cancelar` |
 | `Vuelo` | Datos del dron, margen para volver, mandos y trayectoria. Separa la orden enviada del estado confirmado | Telemetría, `modo`, `estado`, `margen`, `mandoHover`, `mandoCasa`, `mandoAterrizar`, `mandoRuta`, `trayectoria`. `pulsarHover`, `volverACasa`, `volverALaRuta`, `pedirAterrizaje`, `confirmarOrden`, `cancelarOrden`, `cambiarCamara`, `terminar` |
 | `Alarmas` | Detecta ALM-01 a ALM-08, las ordena por prioridad y las cierra | `lista`, `principal`, `cuenta`, `otras`, `sonido`, `fueraDeZona`, `fueraDeRuta`. `reconocer` |
 | `Sonido` | Hace sonar lo que dice `Alarmas::sonido()` hasta «Reconocer». Los tonos son propios (`sonidos/generar.py`) | Nada. Se crea en `main.cpp` |
-| `Asistente` | Pasos de las alarmas altas, con la viabilidad de cada salida | `abierto`, `paso`, `titulo`, `lineas`, `opciones`, `elegida`, `puedeConfirmar`. `reconocer`, `elegir`, `confirmarOpcion`, `confirmar`, `volver`, `abortar` |
+| `Asistente` | Pasos de las alarmas altas, con la viabilidad de cada salida | `abierto`, `paso`, `titulo`, `lineas`, `opciones`, `elegida`, `motivoNoConfirmar`. `reconocer`, `elegir`, `confirmarOpcion`, `confirmar`, `volver`, `abortar` |
 | `Simulacion` | Menú de la demostración. Solo provoca el fallo, no la alarma | `encendida`, `situaciones`. `pulsar`, `todoNormal` |
 | `Hallazgos` | Mapa de la revisión, fotos, prioridad y comentario | `lista`, `totales`, `elegido`, `rutaVolada`, `nuevo`. `abrir`, `filtrar`, `elegir`, `cambiarPrioridad`, `guardarComentario`, `importarFoto`, `elegirFotoNueva`, `ponerPosicionNueva`, `guardarNuevo` |
-| `Informes` | Orden, firma, PDF y JSON | `datos`, `hallazgos`, `firma`, `carpeta`, `puedeExportar`, `pdf`, `json`. `preparar`, `subir`, `bajar`, `firmar`, `borrarFirma`, `elegirCarpeta`, `exportar`, `abrirInforme`, `problema`, `cerrarProblema` |
+| `Informes` | Orden, firma, PDF y JSON | `datos`, `hallazgos`, `firma`, `carpeta`, `motivoNoExportar`, `pdf`, `json`. `preparar`, `subir`, `bajar`, `firmar`, `borrarFirma`, `elegirCarpeta`, `exportar`, `abrirInforme`, `problema`, `cerrarProblema` |
 | `Historicos` | Vuelos y revisiones | `vuelos`, `revisiones`. `filtrarVuelos`, `filtrarRevisiones`, `vuelo`, `trayectoria`, `telemetria`, `alarmas`, `alarma` |
 | `Registro` | Eventos. Solo se añade, la base impide cambiarlos | `lista`, `tipos`, `severidades`, `misiones`, `falloGuardado`. `filtrar`, `quitarFiltros`, `exportar` (CSV) |
 
@@ -123,10 +123,21 @@ El resto. Si alguna sale al QML, lo dice:
 | `Tablero` | Los datos de «Vuelo» ya escritos, para el piloto y para la inspectora. Sale al QML |
 | `Mapas` | Descarga de la zona offline. Sale al QML |
 | `MapaVista` | Dibuja el mapa, la geovalla y los caminos. La usa `qml/Mapa.qml` |
+| `Aviso` | El recuadro que dice por qué no se puede usar un botón: texto, sitio, 5 s y cuándo se quita. Sale al QML |
 | `Rotulos` | Dónde va cada rótulo que se mueve con el mapa, o si no cabe. La usa `qml/Mapa.qml` |
 | `Rutas`, `Geo`, `Bateria` | Rutas y GeoJSON, distancias y geovalla, batería para volver |
 | `Imagenes` | Comprueba y copia las fotos. Lee la posición y la hora de los JPG |
 | `Formato`, `Umbrales`, `DatosEjemplo` | Fechas y números, límites del programa, datos del primer arranque |
+
+## Botones deshabilitados
+Un botón deshabilitado dice el motivo al pulsarlo. Para poner uno nuevo:
+
+1. La clase de C++ que decide si se puede da un texto, `motivoNo…`. Vacío quiere decir que se puede. No hay otro dato aparte.
+2. En el QML se escribe `motivo: Clase.motivoNo…` en el `Boton`. Eso lo deshabilita y le pone el aviso. No se usa `enabled`, porque un elemento deshabilitado no recibe el ratón.
+3. Si no es un `Boton`, se usa `Zona`, que hace lo mismo con cualquier dibujo.
+4. Si encima está escrito «Falta: …», se pone con `Falta` y se pasa en `falta`. El aviso lo tapa entero.
+
+`Aviso` calcula el sitio y `qml/AvisoMotivo.qml` lo dibuja. Hay uno en `Main.qml` para toda la aplicación.
 
 ## Simulador
 El simulador del profesor no está en el repositorio. `FuenteDronDemo` no es ese simulador ni lo imita. Mueve un dron por la ruta para poder probar el programa.

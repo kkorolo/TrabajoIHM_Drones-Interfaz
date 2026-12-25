@@ -7,6 +7,7 @@ import QtQuick
 import Estacion 1.0
 
 QtObject {
+    property Item lienzo                     // donde está el diseño de 1920x1080. Lo pone Main.qml
     property int numero: 0                   // cuántas pulsaciones van. Un botón apunta el número cuando sale o cambia
     property double hora: -1000              // segundos de la estación. Muy atrás: no hay pulsación reciente
     property point sitio: Qt.point(-1, -1)   // en la ventana
