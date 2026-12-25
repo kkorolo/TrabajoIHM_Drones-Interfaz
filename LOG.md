@@ -263,3 +263,14 @@ Kyrylo preguntó si se habían aplicado las leyes de la Gestalt y el resto de la
 - Kyrylo da esta versión de la aplicación por final. Se entrega cuando acabe el resto del grupo. La etiqueta `entrega5` se pone entonces.
 - No se ha registrado una prueba a mano completa ni una comprobación del sonido.
 - `docs/practicas/` ya no se sube a GitHub, porque Kyrylo va a hacer público el repositorio. Quien haga `git pull` la pierde en su ordenador: hay que guardar antes una copia fuera del proyecto. Sigue en el historial.
+
+## 2026-12-25 (noche) · Alejandra · Entrega 5: prueba manual final
+- Realizada la prueba manual de los 35 pasos de la aplicación en Windows.
+- Comprobados el acceso, la creación de misiones, el vuelo, las alarmas, los históricos, las inspecciones, la generación de informes y el funcionamiento simultáneo de las ventanas del piloto y la inspectora.
+- Comprobados visualmente los fallos 89 y 90.
+- Registradas las incidencias y observaciones 95 a 100 en `entrega5/revision/fallos.md`.
+- Documentados los resultados y la valoración final en `entrega5/revision/prueba_alejandra.md`.
+- Detectado un problema local con el sonido de las alarmas en el ordenador de Alejandra. Pendiente comprobar su causa.
+- Pruebas automáticas en Windows: 233 de lógica y 87 de interfaz superadas. Pendiente contrastar la diferencia de recuento con las pruebas de Kyrylo.
+- Asistente: ChatGPT (Alejandra), apoyo en la revisión de la interfaz y documentación de las pruebas.
+- No se ha modificado el código de la aplicación.
