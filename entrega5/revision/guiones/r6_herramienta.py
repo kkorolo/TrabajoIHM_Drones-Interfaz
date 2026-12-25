@@ -1,5 +1,7 @@
 import sys
 s=open(sys.argv[1]).read()
+s=s.replace('            e->pasarTiempo(0.1);','            e->pasarTiempo(0.1); segundosGuion += 0.1;',1)
+s=s.replace('class Programa','static double segundosGuion = 0;\nclass Programa',1) if 'class Programa' in s else s.replace('struct Programa','static double segundosGuion = 0;\nstruct Programa',1)
 s=s.replace('carpeta.path() + "/salida", dron','qEnvironmentVariable("SALIDA", carpeta.path() + "/salida"), dron')
 s=s.replace('#include <QTemporaryDir>\n','#include <QTemporaryDir>\n#include <QDirIterator>\n',1)
 s=s.replace('// Ejecuta un guion de texto, una orden','''static void txt(QQuickItem *raiz, QStringList &l)
@@ -58,6 +60,7 @@ s=s.replace('''        } else if (orden == "nombres") {''','''        } else if 
         }
         else if (orden == "hastaactivo") bien = p.hasta([&] { return p.buscar(resto) && p.activo(resto); }, 60);
         else if (orden == "hastaver") bien = p.hasta([&] { return sitio(resto) != nullptr; }, 600);
+        else if (orden == "reloj") qInfo("RELOJ %.0f s %s", segundosGuion, qPrintable(resto));
         else if (orden == "hastaleer") { bien = false; for (int k = 0; k < 600 && !bien; ++k) { QTest::qWait(50); p.pasar(0.05); bien = sitio(resto) != nullptr; } }
         else if (orden == "abiertos") { for (const QUrl &u : std::as_const(visor.abiertos)) qInfo("ABIERTO %s existe=%d", qPrintable(u.toLocalFile()), QFile::exists(u.toLocalFile())); qInfo("ABIERTOS %d", int(visor.abiertos.size())); }
         else if (orden == "ls") { QDirIterator it(qEnvironmentVariable("SALIDA", p.carpeta.path() + "/salida"), QDir::Files, QDirIterator::Subdirectories); while (it.hasNext()) qInfo("SALIDA %s", qPrintable(it.next())); }

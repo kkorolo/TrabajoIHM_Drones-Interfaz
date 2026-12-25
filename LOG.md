@@ -257,3 +257,6 @@ Kyrylo preguntó si se habían aplicado las leyes de la Gestalt y el resto de la
 - Kyrylo no ha hecho todavía la prueba a mano. Elige la lista de 35 pasos, guardada en `entrega5/revision/lista_prueba_final.md`. Es la tarea de la próxima sesión, junto con las correcciones.
 - Confirmado: «Registrarse» está hecho (D46, fallo 72).
 - Asistente: Claude Code (Kyrylo) como coordinador, con agentes diseñador y desarrollador. Código C++ y QML, pruebas, especificación, plugin de Figma y documentación.
+- Guion de la demostración con los cinco fallos del enunciado, en PDF y con el estilo de la memoria. Dura unos 8 minutos, en dos vuelos. El probador pasó el recorrido entero con Qt Test. Fallo 94, leve, nuevo.
+- Kyrylo descarta el diseño alternativo en Figma. Alejandra lleva la memoria y el manual.
+- Plugin de Figma: en el archivo real se paró en la fase «cambios del 25-12» (29 de 34). El simulador no lo había visto. En corrección.

@@ -71,6 +71,7 @@ Siguiente, por este orden:
 - [ ] Probar en un ordenador de verdad con ratón, teclado, sonido y los diálogos de archivos del sistema: va dentro de `lista_prueba_final.md`. Aparte, compilar con el Qt del laboratorio.
 - [x] Fallos 50 a 64 corregidos, menos el marco de Figma del 53 (Kyrylo, 2026-12-25).
 - [x] Repetidos los guiones `r5b_*` de los fallos 60, 63 y 64 (ronda 6, 2026-12-25). Se corrigieron al final y solo tienen pruebas automáticas.
+- Figma, lo que queda fuera de la entrega (diseñador, 2026-12-25): los dos puntos siguientes. Ya funciona en el programa y solo falta el dibujo. El aviso de F06 y el orden de la telemetría ya están en el plugin.
 - [ ] Figma, por el diseño que falta: cámara fija en F07-03c, diálogos de rutas vacíos (F03-N, F04, F04-I y F12, con y sin ruta), F14 sin hallazgos y con el filtro vacío, F15a sin hallazgos, y el aviso de F06 (fallo 64), cuyo sitio falta confirmar.
 - [ ] Figma, marcos que no cuadran con el programa: volver a casa desde fuera de la zona (F07-06cC), «Seguir volviendo a casa» (F07-03c) y la última orden en F07-03a y F07-03b.
 - [x] Fallos 65 a 72 programados y comprobados por el probador (2026-12-25).
@@ -78,7 +79,7 @@ Siguiente, por este orden:
 - [ ] Repaso de Gestalt de las pantallas que faltan. Se han mirado 16. Principios del Tema 6: proximidad, similitud, figura y fondo, continuidad, pregnancia y cierre.
 - [x] Prueba del probador de los fallos 65 a 87 (ronda 6, dos vueltas, 2026-12-25).
 - [ ] **SIGUIENTE SESIÓN:** prueba a mano de Kyrylo con `entrega5/revision/lista_prueba_final.md` (35 pasos, una hora). Apuntar los fallos desde el 94 y corregirlos en la misma sesión.
-- [ ] Fallo 93, leve: texto del error al exportar el registro (F08).
+- [ ] Fallos 93 (texto del error al exportar el registro, F08) y 94 (alarma de más al volver de la geovalla), leves.
 - [x] Fallos 89 a 92 corregidos, con pruebas automáticas (2026-12-25). Falta el probador y mirar el 90 en una pantalla real. El 88 se deja (D51).
 - [ ] Llevar a Figma los marcos de los fallos 65 a 72 y 73 a 82 y 83 a 91 (de 286 a 324). El conector dio el límite del plan. En Figma de escritorio, plugin «IHM Drones · Entrega 5»: «Ver estado» debe decir «Fases terminadas: 28 de 34». Después «Continuar» seis veces. Incluye 73 a 82. No usar «Empezar de nuevo», borra la página.
 - [x] Registro: cualquiera puede ser inspector y la contraseña tiene 8 caracteres como mínimo (Kyrylo, 2026-12-25, D46).
@@ -90,7 +91,7 @@ Siguiente, por este orden:
 - [ ] Fuente de los mapas offline. Ahora se guarda un terreno de ejemplo. `[Por confirmar]`
 - [ ] Umbrales de `entrega5/app/logica/Umbrales.h`. `[Por confirmar]`
 - [ ] Manual de usuario breve.
-- [ ] Demostración con fallos provocados (pérdida de enlace, batería, viento, GPS, geovalla).
+- [x] Guion de la demostración con fallos provocados: `entrega5/IHM_E5_Guion_demostracion.pdf` (2026-12-25). Recorrido entero comprobado con Qt Test. Falta ensayarlo una persona, con sonido.
 - [ ] Apartado «Cambios respecto a entregas anteriores» y declaración de uso de IA.
 - [ ] Etiqueta git `entrega5`.
 
@@ -105,13 +106,7 @@ Hecho:
 - [x] Lógica en C++ con SQLite y todas las pantallas en QML, primera versión (2026-12-23).
 - [x] Histórico de alarmas y eventos en SQLite (2026-12-23).
 
-Diseño alternativo (idea de Kyrylo, 2026-12-25). Se empieza después de revisar la aplicación. Solo Figma, no se programa:
-- [ ] Comprobar si el archivo de Figma admite otra página.
-- [ ] Añadir a `.claude/agents/disenador.md` cuándo se usa el skill `frontend-design` y sus límites: contraste de 7:1, colores de alarma solo para alarmas, mandos siempre visibles y las mismas funciones, datos y textos.
-- [ ] 2 o 3 propuestas de paleta, letra y «Vuelo». Kyrylo elige una.
-- [ ] 5 pantallas en una página nueva: acceso, elegir misión, vuelo, vuelo con alarma y hallazgos. Las páginas «Wireframes» y «E5 · Alta fidelidad» no se tocan.
-- [ ] Comparar con la versión actual y decidir si se dibuja el resto.
-- [ ] Alejandra: dejar el skill también para Codex.
+Diseño alternativo en Figma: descartado por Kyrylo (2026-12-25). No se hace.
 
 ## Defensa (10 %)
 - [ ] Reflexión de 1 página «qué haría distinto».

@@ -1,0 +1,219 @@
+eco PREPARACION
+entrar piloto
+pulsar elegirMision
+pasar 2
+pulsar Misión de ejemplo
+pasar 2
+pulsar accion_0
+pasar 2
+pulsar descargarMapa
+pasar 2
+pulsar descargar
+esperar 8
+pulsar volverALaMision
+pasar 2
+pulsar seguir
+pasar 2
+captura p1
+reloj preparado
+eco VUELO 1
+pulsar iniciarMision
+pasar 2
+pulsar confirmarInicio
+pasar 20
+ver despegado
+reloj viento
+eco VIENTO FUERTE
+pulsar simular
+pasar 3
+pulsar situacion_viento
+pasar 1
+ver +1
+pulsar mando_hover
+pasar 15
+ver hover y viento
+captura v1
+pulsar reconocerBanda
+pasar 5
+ver reconocida
+pulsar simular
+pasar 2
+pulsar situacion_normal
+pasar 3
+ver normal
+pulsar mando_hover
+pasar 5
+ver sale
+reloj gps
+eco GPS
+pulsar simular
+pasar 3
+pulsar situacion_gps
+pasar 1
+ver +1
+pasar 15
+pulsar reconocer
+pasar 8
+captura g2
+pulsar opcion_manual
+pasar 2
+pulsar botonAsistente
+pasar 4
+pulsar confirmar
+pasar 4
+ver manual
+pulsar simular
+pasar 2
+pulsar situacion_normal
+pasar 3
+ver normal
+reloj enlace
+eco ENLACE
+pasar 4
+pulsar simular
+pasar 3
+pulsar situacion_enlace
+pasar 1
+ver +1
+pasar 1
+ver +2
+pasar 1
+ver +3
+pasar 4
+pulsar reconocer
+pasar 13
+ver mas10
+captura e3
+pulsar simular
+pasar 3
+pulsar situacion_normal
+pasar 1
+ver +1
+pasar 1
+ver +2
+pasar 5
+captura e4
+pulsar opcion_casa
+pasar 1
+ver casa
+hastaleer Terminar e ir a Inicio
+ver llega
+reloj vuelo 2
+eco VUELO 2
+pulsar botonAsistente
+pasar 2
+pagina
+captura ini2
+pulsar elegirMision
+pasar 2
+pulsar Misión de ejemplo
+pasar 2
+pulsar accion_0
+pasar 2
+pagina
+captura abre2
+pulsar seguir
+pasar 2
+pulsar iniciarMision
+pasar 2
+pulsar confirmarInicio
+reloj despega
+hastaleer WP 4 de 12
+ver wp4
+reloj wp4
+eco GEOVALLA
+pulsar simular
+pasar 3
+pulsar situacion_geovalla
+reloj pulsa geovalla
+hastaleer Fuera de la zona permitida
+reloj sale alarma
+pasar 3
+ver alarma
+captura z1
+pasar 9
+pulsar reconocer
+pasar 5
+captura z2
+pulsar botonAsistente
+pasar 4
+pulsar confirmar
+pasar 2
+ver volviendo
+hastaleer Estado: vuelo manual
+reloj vuelve
+ver sigue
+pasar 6
+ver sigue6
+captura z5
+reloj bateria
+eco BATERIA BAJA
+pulsar simular
+pasar 3
+captura menu2
+pulsar situacion_bateria
+pasar 1
+ver +1
+pulsar mando_hover
+pasar 10
+captura b1
+pulsar reconocerBanda
+pasar 4
+ver rec
+reloj no alcanza
+eco NO ALCANZA
+pulsar simular
+pasar 3
+pulsar situacion_noAlcanza
+pasar 1
+ver +1
+pasar 10
+captura n1
+pulsar reconocer
+pasar 4
+captura n2
+pulsar botonAsistente
+pasar 8
+captura n3
+textos PanelAsistente
+pulsar botonAsistente
+pasar 4
+captura n4
+pulsar confirmar
+pasar 5
+ver vuela
+captura n5
+pasar 30
+hastaleer Terminar e ir a Inicio
+ver llega
+captura n6
+reloj aterriza en P
+pulsar botonAsistente
+pasar 3
+eco CIERRE
+pulsar pestana_registro
+pasar 8
+captura c1
+rect filtro_tipo
+pulsar filtro_tipo
+pasar 2
+pulsarEn filtro_tipo 100 125
+pasar 3
+captura c3
+pulsar fila_1
+pasar 2
+pulsar accion_0
+pasar 6
+captura c4
+tecla Esc
+pasar 1
+pulsar pestana_vuelos
+pasar 3
+pulsar fila_0
+pasar 2
+pulsar accion_1
+pasar 8
+captura c5
+reloj fin
+sql SELECT codigo, prioridad, reconocida_en, resuelta_en, vuelo_id FROM alarmas ORDER BY id
+sql SELECT id, estado FROM vuelos
