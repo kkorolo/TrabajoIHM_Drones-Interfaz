@@ -76,7 +76,7 @@ Siguiente, por este orden:
 - [ ] Terminar los fallos 65 a 72 según la especificación, «Cambios del 2026-12-25». Orden: revisar el 66 (con 1, 3, 4, 5, 6 y 9 puntos, con y sin GPS), y después 65, 69, 68, 72, 70 y 71. De 68, 70, 71 y 72 falta la pantalla.
 - [ ] Prueba del probador de los fallos 65 a 72 y después otra prueba a mano de Kyrylo con `entrega5/revision/prueba_manual.md`.
 - [ ] Llevar a Figma los marcos de los fallos 65 a 72 (de 286 a 306). El conector dio el límite del plan. En Figma de escritorio, plugin «IHM Drones · Entrega 5»: «Ver estado» debe decir «Fases terminadas: 28 de 30». Después «Continuar» dos veces. No usar «Empezar de nuevo», borra la página.
-- [ ] Decidir en el grupo: si cualquiera puede registrarse como inspector (D46) y si vale el mínimo de 8 caracteres en la contraseña.
+- [x] Registro: cualquiera puede ser inspector y la contraseña tiene 8 caracteres como mínimo (Kyrylo, 2026-12-25, D46).
 - [ ] Decidir en el grupo: aviso cuando una alarma se cierra sola, aviso si un punto de emergencia está muy lejos, texto cuando no hay ruta ni zona para poner un hallazgo, y si se puede firmar un informe sin hallazgos.
 - [ ] Decidir en el grupo (D37): punto de emergencia fuera de la geovalla (24), ALM-07 antes de ALM-06 (42), aviso de fin de ruta (45), batería al quitar una situación (48). Confirmar con el diseño D35 y D36.
 - [ ] Figma: poner el orden de la telemetría como en E4 (D25), si Kyrylo está de acuerdo.

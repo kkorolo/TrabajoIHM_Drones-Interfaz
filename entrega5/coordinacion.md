@@ -66,7 +66,7 @@ Diseño en Figma → la persona lo aprueba → código QML y C++ → el probador
 | D43 | **Telemetría con un recuadro por grupo:** vuelo, dron y misión. Vuelve lo de E4 (Gestalt, región común) (Kyrylo, 2026-12-25) |
 | D44 | **Inspecciones es para trabajar. El histórico de revisiones es para abrir informes** (E3, I11) (fallo 71, coordinador, a revisar por Kyrylo) |
 | D45 | **La batería no sube en vuelo.** Al cambiar de situación se queda como está. Solo «Todo normal» la devuelve. Cambia la parte de la batería de D37 (fallo 67, coordinador) |
-| D46 | **«Registrarse» en el acceso:** nombre, usuario, contraseña y rol (E2, 2.1. E3, objeto Usuario). `[Por confirmar]` por el grupo: si cualquiera puede registrarse como inspector |
+| D46 | **«Registrarse» en el acceso:** nombre, usuario, contraseña y rol (E2, 2.1. E3, objeto Usuario). Cualquiera puede registrarse como piloto o como inspector. La contraseña tiene 8 caracteres como mínimo (Kyrylo, 2026-12-25) |
 
 ### Menú «Simulación» (D8)
 Es una herramienta de la demostración, no un mando del dron. No va junto a los mandos ni usa los colores de alarma. Solo provoca el fallo. La alarma la detecta la lógica normal, igual que en un vuelo real.

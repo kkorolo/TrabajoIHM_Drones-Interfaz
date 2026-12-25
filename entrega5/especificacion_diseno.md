@@ -242,7 +242,7 @@ Las misiones que crea el piloto no salen en estas listas. No son inspecciones (D
 Marcos: F16-S, F16-CS, F16-ES y F16-ECS cambian. Nuevos: F16-F y F16-V. F16-V solo existe en Figma: representa el visor del sistema y no se programa.
 
 ### 72 · Registrarse
-**Decisión.** Registro en tres pasos, con la misma tarjeta que la entrada: rol, nombre y usuario, y contraseña. Al terminar sale el paso de la contraseña de la entrada, con el rol y el usuario ya puestos. Origen: entrega 2 (2.1) y entrega 3 (objeto Usuario). `[Por confirmar]` por el grupo si cualquiera puede registrarse como inspector (D46).
+**Decisión.** Registro en tres pasos, con la misma tarjeta que la entrada: rol, nombre y usuario, y contraseña. Al terminar sale el paso de la contraseña de la entrada, con el rol y el usuario ya puestos. Origen: entrega 2 (2.1) y entrega 3 (objeto Usuario). Cualquiera puede registrarse como piloto o como inspector (D46).
 
 **F01, paso 1 de la entrada.** La tarjeta pasa de 760 x 376 a **760 x 472**, centrada (y 304). Lo de dentro no se mueve. Se añade, dentro de la tarjeta: una línea de 664 x 1 en (48, 336), el texto «¿Todavía no tiene usuario?», 20 px, en (88, 380) y el botón secundario «Registrarse», 240 x 64, en (432, 360). Solo sale en este paso.
 
@@ -264,7 +264,7 @@ El título, el paso, la pregunta y los botones llevan los tamaños de la entrada
 | Usuario | Sin espacios en medio | «El usuario no puede llevar espacios.» |
 | Usuario | No se repite en ningún rol. Mayúsculas y minúsculas son iguales | «Ese usuario ya existe. Elija otro.» |
 | Contraseña | Obligatoria | «Falta: contraseña» |
-| Contraseña | 8 caracteres como mínimo. `[Por confirmar]` | «Escriba 8 caracteres como mínimo.» |
+| Contraseña | 8 caracteres como mínimo (D46) | «Escriba 8 caracteres como mínimo.» |
 | Repita la contraseña | Obligatoria | «Falta: repetir la contraseña» |
 | Repita la contraseña | Igual que la anterior | «Las dos contraseñas no son iguales. Escríbalas otra vez.» |
 | Guardar | La base de datos lo guarda | «No se ha podido guardar el usuario. Inténtelo otra vez.» Debajo de «Repita la contraseña» |
@@ -663,7 +663,6 @@ Las transiciones de la entrega 4 se conservan. Estos son los recorridos nuevos.
 - `[Por confirmar]` Modo después de «Volver a la ruta». El diseño vuelve a MANUAL.
 - `[Por confirmar]` Si ALM-07 y ALM-08 se pueden provocar con el simulador del profesor.
 - `[Por confirmar]` Lo marcado en el apartado de formularios: fallos seguidos al entrar, formato del archivo de la misión, imagen del mapa, fotos y ruta sin terminar.
-- `[Por confirmar]` Si cualquiera puede registrarse como inspector, y el mínimo de 8 caracteres de la contraseña.
 - `[Por confirmar]` Lista final de comprobaciones prevuelo.
 - `[Por confirmar]` Reserva de batería del 20 % (F06). Sale de la entrega 3, asignación de funciones, «Calcular viabilidad y PNR». Sigue pendiente de respuesta del profesor.
 - `[Por confirmar]` Velocidad y altitud sin GPS (ALM-04). El diseño las sigue enseñando. Si el simulador las calcula con el GPS, pasan a «Sin señal». El waypoint es el último conocido.
