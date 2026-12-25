@@ -43,6 +43,7 @@ Cada agente lee «Para todos» y su lista antes de empezar. El coordinador las a
 - Un rótulo fijo del mapa va en una franja fuera del terreno, no encima (65).
 - El texto de una alarma nombra el botón exacto que hay que pulsar. Si no hay orden, no la promete (68).
 - Dos botones que hacen cosas distintas no se llaman igual (71).
+- Cada pantalla se repasa con los seis principios de Gestalt del Tema 6. Un mismo aspecto no puede significar dos cosas: elegido y acción principal (73).
 - Al pasar de baja a alta fidelidad se comprueba que no se pierde lo decidido. Los recuadros de la telemetría estaban en E4 (69).
 - El plugin de Figma se amplía con fases al final y sin cambiar `VERSION`. Así «Continuar» solo añade.
 

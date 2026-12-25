@@ -241,3 +241,13 @@ Primera prueba de una persona. Va por `prueba_manual.md`. Le gusta el movimiento
 | 70 | Registro de eventos (F08) | Una alarma de la lista no se puede abrir | Se abre su detalle | Media (diseño) | Lógica hecha. Falta la pantalla |
 | 71 | Inspecciones (F11) e histórico de revisiones (F16) | Las dos listas parecen la misma y «Abrir» lleva al mismo sitio | En el histórico se abre el informe, como dice E3 (I11) | Media (diseño) | Lógica hecha. Falta la pantalla |
 | 72 | Acceso (F01) | No se puede crear un usuario | «Registrarse», como dicen E2 (2.1) y E3 (objeto Usuario) | Media (falta) | Lógica hecha, menos comprobar en el paso 2, nombre repetido, 8 caracteres y repetir la contraseña. Falta la pantalla |
+
+### Repaso de Gestalt · 2026-12-25
+Hecho por el coordinador mirando 16 pantallas de la versión actual, con los seis principios del Tema 6. Los fallos 65 y 69 también son de Gestalt (figura y fondo, y proximidad). Lo que sigue es una propuesta: lo decide el diseñador con Kyrylo.
+
+| N.º | Dónde | Principio | Qué pasa | Propuesta | Gravedad | Estado |
+|---|---|---|---|---|---|---|
+| 73 | F04, F14c y F14n | Similitud | Lo elegido («Alta», «Baja», «Waypoint») y la acción principal («Guardar», «Generar informe») son iguales: relleno azul | Que lo elegido se distinga, por ejemplo con ✓ | Media (diseño) | Abierto |
+| 74 | F14c | Proximidad | «Añadir foto» está pegado a «Guardar comentario» y lejos de las fotos | Ponerlo junto a las fotos | Leve (diseño) | Abierto |
+| 75 | F12 | Proximidad | Cada nombre de campo queda casi a la misma distancia del campo de arriba que del suyo. En F03-N está bien | Más aire entre campos, como en F03-N | Leve (diseño) | Abierto |
+| 76 | F07 y F14 | Similitud | La casa es un círculo con H para el piloto y un cuadrado con «Casa» para la inspectora | El mismo símbolo en todos los mapas | Leve (diseño) | Abierto |
