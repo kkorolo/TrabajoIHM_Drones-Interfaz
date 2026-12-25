@@ -72,6 +72,7 @@ Diseño en Figma → la persona lo aprueba → código QML y C++ → el probador
 | D49 | **Dudas del desarrollador (65 a 72).** Se queda como está: espera de 2 s en gris antes de reordenar un destino que vuelve a alcanzar, distancia en metros por debajo de 1 km, y solo mensaje y hora en la banda con el dron en tierra. Cambia: «Qué hacer» del detalle de una alarma nombra el mismo botón que la banda («Valore «Volver a casa»»), y el pie de F16 dice «Pulse una fila para abrir su informe» (coordinador, 2026-12-25) |
 | D50 | **Dudas del diseñador (73 a 82).** F09 con una alarma alta: vale Figma, «Reutilizar ruta» y «Abrir» se deshabilitan con «(alarma alta)» (D51) y dicen el motivo al pulsarlos. F04-I: a la inspectora solo se le dice «Falta: ruta», porque lo demás no le impide guardar. F04-P y F04-W: el nombre de la plantilla y la altitud llevan «*» (coordinador, 2026-12-25) |
 | D51 | **Ronda 6 (fallos 64 y 83 a 88).** 64: el aviso se queda hasta que se pulsa otra vez «Iniciar misión» o se sale de la pantalla. 83: el botón dice «(alarma alta)», el mismo dato que el aviso, también en F09. 84 y 86: la letra no baja de 18 px, el texto se parte en líneas y, si hay más de tres puntos, se dicen los tres más cercanos y «y N más». 85: la lista dice cuántas alarmas quedan más abajo, y una sin reconocer nunca queda escondida: las que faltan por reconocer van antes, sin cambiar el orden por prioridad entre ellas. 87: un segundo clic a menos de 0,5 s no abre el PDF otra vez. 88: se deja, solo pasa con puntos casi pegados. El nombre con y sin tilde cuenta como distinto (coordinador, 2026-12-25) |
+| D52 | **Tramos fuera de la geovalla en F06:** vale la especificación, los tres primeros «y N más», igual que en F04. Desde 8 tramos la fila se cortaba, y al corregir los tres primeros salen los siguientes (coordinador, 2026-12-25) |
 
 ### Menú «Simulación» (D8)
 Es una herramienta de la demostración, no un mando del dron. No va junto a los mandos ni usa los colores de alarma. Solo provoca el fallo. La alarma la detecta la lógica normal, igual que en un vuelo real.
@@ -104,9 +105,9 @@ Quién crea qué (E3): el piloto planifica e inicia misiones. La inspectora crea
 ## Desarrollo
 | Parte | Estado |
 |---|---|
-| Lógica y base de datos en C++, con pruebas | Hecha. 239 pruebas de lógica y 91 de interfaz (2026-12-25, Kyrylo) |
+| Lógica y base de datos en C++, con pruebas | Hecha. 239 pruebas de lógica y 93 de interfaz (2026-12-25, Kyrylo) |
 | Pantallas en QML | Primera versión de todas hecha (2026-12-23) |
-| Prueba de las pantallas contra el diseño | Rondas 1 a 6 hechas (2026-12-25). Abiertos a propósito: 24, 26, 42, 43, 45 y 48 (D37) y 88 (D51). Leves: 89 y 90. El 53 es de Figma. Falta la prueba a mano |
+| Prueba de las pantallas contra el diseño | Rondas 1 a 6 hechas (2026-12-25). Abiertos a propósito: 24, 26, 42, 43, 45 y 48 (D37) y 88 (D51). Falta comprobar 89 a 92. El 53 es de Figma. Falta la prueba a mano |
 | Conexión con el simulador del profesor | No se hace. Kyrylo dice que no existe (2026-12-23). Se usa el dron de demostración propio |
 
 ## Partes de la interfaz

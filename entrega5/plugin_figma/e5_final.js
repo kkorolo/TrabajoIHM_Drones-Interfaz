@@ -1373,8 +1373,13 @@ async function ejemplos() {
   // 85: tres alarmas. Se ven dos y el texto dice que hay otra
   F = await ejemplo('F07-2B', 'F07-2D', 'Vuelo · Tres alarmas, una más abajo', 'Tres alarmas'); m = hijo(F, 'Alarmas activas'); textoDe(m, /^Alarmas activas/).characters = 'Alarmas activas (3)'; dato(F, 'Altitud', '124 m'); marcar(F, 'Altitud', 'Media');
   { const a = hijo(m, 'Alarma Alta'), v = hijo(m, 'Alarma Media'), n = v.clone(); m.insertChild(m.children.indexOf(v), n); borrar(a); v.y = 276; n.y = 80; n.name = 'Alarma Media 2'; textos(hijo(n, 'Prioridad'))[0].characters = 'MEDIA · 10:44'; textoDe(n, /^Viento/).characters = 'Altitud máxima superada'; n.resize(456, 180); } txt(m, 'Hay 1 alarma más abajo', 244, 509, 18, true, 'Texto'); suyos(F);
-  // 64: el aviso se queda
-  F = await ejemplo('F06', 'F06-O', 'Comprobación prevuelo · la misión no empieza', 'La misión no empieza'); m = caja(F, 'Aviso de inicio', 1280, 808, 608, 96, 'Fondo', 'Texto', 4); icono(m, 24, 28, false); txt(m, 'El dron lo lleva otra ventana de la estación. Inicie la misión allí.', 88, 24, 20, true, 'Texto', 496); suyos(F);
+  // 89: la lista arrastrada hasta abajo. Queda una sin reconocer por encima
+  F = await ejemplo('F07-2D', 'F07-2E', 'Vuelo · Tres alarmas, una más arriba', 'Tres alarmas, lista arrastrada'); m = hijo(F, 'Alarmas activas'); borrar(hijo(m, 'Alarma Media 2')); { const v = hijo(m, 'Alarma Media'), a = hijo(hijo(N('F07-2B'), 'Alarmas activas'), 'Alarma Alta').clone(); m.insertChild(m.children.indexOf(v) + 1, a); a.x = 16; a.y = 292; v.y = 96; } textoDe(m, /^Hay 1/).characters = 'Hay 1 alarma más arriba'; suyos(F);
+  // 64 y 91: lo que no ha salido bien, en un recuadro blanco y sin rojo
+  for (const q of [['F06', 'F06-O', 'Comprobación prevuelo · la misión no empieza', 'La misión no empieza', 1280, 808, 'El dron lo lleva otra ventana de la estación. Inicie la misión allí.'], ['F08', 'F08-G', 'Registro de eventos · no se puede exportar', 'Error al exportar el registro', 1280, 176, 'No se puede guardar en esa carpeta. Elija otra.'],
+    ['F09', 'F09-G', 'Histórico de vuelos · la ruta no se puede reutilizar', 'Error al reutilizar una ruta', 640, 176, 'Esa ruta no existe.'], ['F15b', 'F15b-G', 'Informe · carpeta no válida', 'Error de la carpeta del informe', 968, 512, 'No se puede guardar en esa carpeta. Elija otra.']]) {
+    F = await ejemplo(q[0], q[1], q[2], q[3]); m = caja(F, 'Aviso de pantalla', q[4], q[5], 608, 96, 'Fondo', 'Texto', 4); icono(m, 24, 28, false); const t = txt(m, q[6], 88, 24, 20, true, 'Texto', 496); if (t.height < 40) t.y = 36; suyos(F);
+  }
 }
 async function motivos() {
   L = []; for (const F of marcos()) {
@@ -1393,7 +1398,7 @@ async function motivos() {
   await conAviso('F11b-F', 'Dar acceso', en('Diálogo', 'Botón Siguiente'), 'Falta: fecha', 'arriba', 392);
   await conAviso('F15a', 'Informe', F => hijo(F, 'Informe con orden').children.find(n => n.name === 'Hallazgo 1').children.find(n => n.type === 'INSTANCE' && textos(n)[0].characters === '▲'), 'Ya es el primero', 'arriba', 392);
   cx = 0; cy = Math.max.apply(null, marcos().map(abajo)) + 560; { const r = txt(pg, 'E5 · Datos largos, tres alarmas y misión que no empieza', 0, cy - 340, 96, true); r.name = 'E5 rótulo'; r.setPluginData('e5', '1'); r.setPluginData('fase', String(nFase)); }
-  await ejemplos(); L.push('Segundo repaso del 25-12-2026 hecho: fallos 64 y 77 a 86, y D49 a D51');
+  await ejemplos(); L.push('Segundo repaso del 25-12-2026 hecho: fallos 64 y 77 a 91, y D49 a D52');
 }
 
 // ───────── Motor: fases, partes y vuelta después de una caída ─────────

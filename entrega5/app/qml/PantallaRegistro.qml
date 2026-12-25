@@ -11,7 +11,7 @@ Item {
 
     y: Sesion.rol === "piloto" ? 0 : -72     // la inspectora no tiene banda de alarmas y todo sube
     Texto { x: 32; y: 184; tam: 32; fuerte: true; text: "Registro de eventos" }
-    AvisoError { x: 640; y: 190; width: 1248; texto: raiz.conError ? Registro.error : "" }
+    AvisoPantalla { x: 1280; y: 176; texto: raiz.conError ? Registro.error : "" }
     Row {
         z: 10
         x: 32; y: 288

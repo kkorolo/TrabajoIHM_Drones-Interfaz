@@ -79,7 +79,7 @@ bool Prevuelo::evaluar(int misionId)
         }
         arreglos << (malos.isEmpty() ? "cambie el tramo " + fuera + " para que no salga de la geovalla"
                      : malos.size() == 1 ? "mueva el waypoint " + malos.first() + " dentro de la geovalla"
-                                         : "mueva los waypoints " + malos.join(", ") + " dentro de la geovalla");
+                                         : "mueva los waypoints " + Formato::tresPrimeros(malos, ", ") + " dentro de la geovalla");
     }
     if (!hayBateria)
         arreglos << "cambie la batería";

@@ -309,8 +309,8 @@ Se prueban los fallos 60, 63, 64 y del 65 al 82, y lo de al lado. Con pulsacione
 
 | N.º | Pantalla | Pasos | Qué debía pasar y de dónde sale | Qué pasa | Captura | Gravedad | Estado |
 |---|---|---|---|---|---|---|---|
-| 89 | Lista de alarmas (F07-2C) | `r6_s_desliza`. Tres alarmas sin reconocer y arrastrar la lista hasta abajo | Una alarma sin reconocer nunca queda escondida (D51) `[Por confirmar]` si vale también al arrastrar | «Viento fuerte», sin reconocer, queda por encima y nada dice que está ahí. Sigue en la banda, con su «Reconocer» | r6_89_lista_arrastrada | Leve | Abierto |
-| 90 | Lista de alarmas (F07-2C) | Los mismos pasos | Los iconos de las tarjetas no salen de la lista | Al arrastrar quedan rombos sueltos encima del título y de «PNR». Sin arrastrar ya no pasa. `[Por confirmar]` en pantalla real: aquí se dibuja sin tarjeta gráfica | r6_89_lista_arrastrada | Leve | Abierto |
+| 89 | Lista de alarmas (F07-2C) | `r6_s_desliza`. Tres alarmas sin reconocer y arrastrar la lista hasta abajo | Una alarma sin reconocer nunca queda escondida (D51) `[Por confirmar]` si vale también al arrastrar | «Viento fuerte», sin reconocer, queda por encima y nada dice que está ahí. Sigue en la banda, con su «Reconocer» | r6_89_lista_arrastrada | Leve | Corregido con pruebas automáticas. Falta el probador |
+| 90 | Lista de alarmas (F07-2C) | Los mismos pasos | Los iconos de las tarjetas no salen de la lista | Al arrastrar quedan rombos sueltos encima del título y de «PNR». Sin arrastrar ya no pasa. `[Por confirmar]` en pantalla real: aquí se dibuja sin tarjeta gráfica | r6_89_lista_arrastrada | Leve | Corregido con pruebas automáticas. Falta el probador |
 
 Sin probar: las parejas que el menú de simulación no deja juntas, porque la segunda situación cierra la primera (viento y GPS, altitud y batería, viento y altitud).
 
@@ -323,5 +323,6 @@ La carpeta de trabajo va en la variable `TRABAJO`. En `$TRABAJO/int` tiene que e
 #### Encontrados por el diseñador · 2026-12-25
 | N.º | Dónde | Qué pasa | Qué tendría que pasar | Gravedad | Estado |
 |---|---|---|---|---|---|
-| 91 | F06 y F09 | El aviso de error va en rojo directamente sobre el fondo gris, con un contraste de unos 5:1 (calculado) | 7:1 como mínimo. Dentro de un recuadro blanco, como en la especificación | Media | Abierto |
-| 92 | F04, rótulo del mapa | «Tramo … fuera de la zona» dice todos los tramos, aunque sean muchos | Los tres primeros «y N más», como en el panel | Leve | Abierto |
+| 91 | F06 y F09 | El aviso de error va en rojo directamente sobre el fondo gris, con un contraste de unos 5:1 (calculado) | 7:1 como mínimo. Dentro de un recuadro blanco, como en la especificación | Media | Corregido con pruebas automáticas. Falta el probador |
+| 92 | F04, rótulo del mapa | «Tramo … fuera de la zona» dice todos los tramos, aunque sean muchos | Los tres primeros «y N más», como en el panel | Leve | Corregido con pruebas automáticas. Falta el probador |
+| 93 | F08, al fallar «Exportar» | Dice «No se puede guardar en esa carpeta. Elija otra.», pero en esa pantalla no se puede elegir carpeta | Un texto que se pueda cumplir: dónde se guarda y qué revisar. En F15 el texto está bien | Leve | Abierto |

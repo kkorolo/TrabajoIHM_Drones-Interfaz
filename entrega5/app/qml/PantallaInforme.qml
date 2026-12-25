@@ -201,7 +201,7 @@ Item {
             Texto { x: 16; y: 20; width: 732; elide: Text.ElideMiddle; text: "Guardar en: " + Informes.destino }
             Boton { objectName: "cambiarCarpeta"; x: 764; y: 8; width: 140; height: 48; tam: 18; texto: "Cambiar"; onPulsado: elegirCarpeta.open() }
         }
-        AvisoError { x: 968; y: 512; width: 920; texto: Informes.campoError === "carpeta" ? Informes.error : "" }
+        AvisoPantalla { x: 968; y: 512; texto: Informes.campoError === "carpeta" ? Informes.error : "" }
         Boton { objectName: "atras"; x: 968; y: 968; texto: "Atrás"; onPulsado: raiz.firmando = false }
         Texto { id: suFalta; x: 1488; y: 928; tam: 18; text: Informes.motivoNoExportar }
         Boton {

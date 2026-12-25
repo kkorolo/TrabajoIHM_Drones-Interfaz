@@ -94,6 +94,14 @@ QString lista(const QStringList &partes)
     return partes.isEmpty() ? QString() : "Falta: " + partes.join(", ");
 }
 
+// Con espacios que no se parten, «y 2 más» va siempre en la misma línea.
+QString tresPrimeros(const QStringList &partes, const QString &separador)
+{
+    const int sobran = partes.size() - 3;
+    return partes.mid(0, 3).join(separador)
+           + (sobran > 0 ? " " + QString("y %1 más").arg(sobran).replace(' ', QChar::Nbsp) : QString());
+}
+
 QVariantMap listaVacia(int visibles, int total, const QString &tituloNada, const QString &textoNada,
                        const QString &tituloFiltro, const QString &textoFiltro)
 {

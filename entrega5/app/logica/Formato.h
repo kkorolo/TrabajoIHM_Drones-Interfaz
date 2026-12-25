@@ -27,6 +27,7 @@ QString distancia(double metros);            // 150 m, 1,4 km
 QString nombreArchivo(const QString &texto); // quita acentos y signos que no valen en un archivo
 QString rutaLibre(const QString &ruta);      // añade _2, _3… para no pisar un archivo que ya existe
 QString lista(const QStringList &partes);    // «Falta: nombre, fecha». Vacío si no falta nada
+QString tresPrimeros(const QStringList &partes, const QString &separador);   // «1–3, 4–6, 7–9 y 2 más» (D51, D52)
 
 // Lo que se lee cuando una lista no tiene filas. {vacia, titulo, texto, motivoFiltros}
 // total: filas sin filtrar. Si es 0, los filtros no sirven de nada: motivoFiltros lo dice y salen deshabilitados.

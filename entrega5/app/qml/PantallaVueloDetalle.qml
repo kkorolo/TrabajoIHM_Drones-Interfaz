@@ -57,12 +57,11 @@ Item {
             Dato { sangria: 240; nombre: "Waypoints"; valor: raiz.vuelo.waypoints ?? "" }
         }
         Texto { objectName: "tituloAlarmasVuelo"; x: 24; y: 272 + datos.baja; tam: 24; fuerte: true; text: "Alarmas del vuelo (" + raiz.alarmas.length + ")" }
-        ListView {
+        ListaRecortada {
+            objectName: "alarmasVuelo"
             x: 24; y: 316 + datos.baja
             width: 560; height: 388 - datos.baja
-            clip: true
             spacing: 16
-            boundsBehavior: Flickable.StopAtBounds
             model: raiz.alarmas
             delegate: Rectangle {
                 id: tarjeta

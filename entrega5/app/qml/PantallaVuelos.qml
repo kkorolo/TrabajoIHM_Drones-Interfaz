@@ -10,7 +10,7 @@ Item {
     Component.onCompleted: if (tabla.hayElegida) tabla.forceActiveFocus()      // Intro abre la fila elegida
 
     Texto { x: 32; y: 184; tam: 32; fuerte: true; text: "Histórico de vuelos" }
-    AvisoError { x: 640; y: 190; width: 860; texto: Navegacion.error }
+    AvisoPantalla { x: 640; y: 176; texto: Navegacion.error }
     Texto { x: 1532; y: 264; text: "Dron" }
     Desplegable {
         objectName: "filtroDron"

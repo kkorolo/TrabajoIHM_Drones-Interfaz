@@ -30,12 +30,10 @@ Dialogo {
     Keys.onReturnPressed: usar()
     Keys.onEnterPressed: usar()              // el Intro del teclado numérico
 
-    ListView {
+    ListaRecortada {
         id: lista
         x: 32; y: 100
         width: 896; height: raiz.filas * 80
-        clip: true
-        boundsBehavior: Flickable.StopAtBounds
         model: Planificador.plantillas
         delegate: Rectangle {
             id: fila

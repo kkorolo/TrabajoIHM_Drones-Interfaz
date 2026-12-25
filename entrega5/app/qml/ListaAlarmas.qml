@@ -6,6 +6,7 @@ import "."
 Rectangle {
     id: raiz
     signal cerrar()
+    function cuantas(n) { return n === 1 ? "Hay 1 alarma" : "Hay " + n + " alarmas" }
     width: 488
     height: 568
     color: Paleta.fondo
@@ -13,17 +14,16 @@ Rectangle {
     border.color: Paleta.borde
 
     Texto { objectName: "tituloAlarmas"; x: 16; y: 20; tam: 30; fuerte: true; text: "Alarmas activas (" + Alarmas.cuenta + ")" }
-    ListView {
+    ListaRecortada {
         id: tarjetas
         objectName: "tarjetasAlarmas"
         // Cuántas no se ven enteras por debajo. Cada tarjeta ocupa 180 y 16 de separación.
         readonly property int debajo: Math.max(0, count - Math.floor((contentY - originY + height + spacing + 1) / (180 + spacing)))
+        // Por encima se cuentan solo las que faltan por reconocer, que van primero en la lista (fallo 89).
+        readonly property int encima: Math.min(Alarmas.sinReconocer, Math.ceil((contentY - originY - 1) / (180 + spacing)))
         x: 16; y: 80
-        // No 392: la tercera tarjeta empezaría justo en el borde, Qt la dibuja y su icono sale del recorte (fallo 85).
-        width: 456; height: 390
-        clip: true
+        width: 456; height: 392
         spacing: 16
-        boundsBehavior: Flickable.StopAtBounds
         model: Alarmas.lista
         delegate: Rectangle {
             id: tarjeta
@@ -70,14 +70,16 @@ Rectangle {
     }
     Boton { objectName: "cerrarAlarmas"; x: 16; y: 488; width: 212; height: 64; texto: "Cerrar"; onPulsado: raiz.cerrar() }
     Texto {
-        objectName: "masAbajo"
-        visible: tarjetas.debajo > 0
+        objectName: "masAlarmas"
+        readonly property string arriba: tarjetas.encima > 0 ? raiz.cuantas(tarjetas.encima) + " más arriba" : ""
+        visible: text !== ""
         x: 244; y: 488
         width: 228; height: 64
         verticalAlignment: Text.AlignVCenter
         wrapMode: Text.WordWrap
         tam: 18
         fuerte: true
-        text: tarjetas.debajo === 1 ? "Hay 1 alarma más abajo" : "Hay " + tarjetas.debajo + " alarmas más abajo"
+        text: tarjetas.debajo <= 0 ? arriba
+              : arriba !== "" ? arriba + "\ny " + tarjetas.debajo + " más abajo" : raiz.cuantas(tarjetas.debajo) + " más abajo"
     }
 }

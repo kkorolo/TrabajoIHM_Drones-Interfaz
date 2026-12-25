@@ -48,7 +48,7 @@ struct DatosRuta
     // Todo lo que se dibuja en un mapa. Al cambiar la clave, el mapa se encuadra otra vez.
     QVariantMap aMapa(const QString &carpetaMapas, int clave) const;
     QVariantList segmentosFuera() const;    // los trozos de ruta que salen de la geovalla: [[punto, punto], …]
-    QString tramosFuera() const;        // «8–10» o «12–Casa». Vacío si todo está dentro de la geovalla
+    QString tramosFuera() const;        // «8–10» o «1–3, 4–6, 7–9 y 2 más». Vacío si todo está dentro (D51, D52)
 };
 
 namespace Rutas {

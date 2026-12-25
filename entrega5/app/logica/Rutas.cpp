@@ -140,7 +140,7 @@ QString DatosRuta::tramosFuera() const
             inicio = -1;
         }
     }
-    return tramos.join(", ");
+    return Formato::tresPrimeros(tramos, ", ");
 }
 
 // ── Base de datos ─────────────────────────────────────────

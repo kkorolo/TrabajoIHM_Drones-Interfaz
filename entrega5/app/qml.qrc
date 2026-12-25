@@ -6,6 +6,8 @@
         <file>letra/Inter-Regular.ttf</file>
         <file>letra/Inter-SemiBold.ttf</file>
         <file>qml/AvisoError.qml</file>
+        <file>qml/AvisoPantalla.qml</file>
+        <file>qml/ListaRecortada.qml</file>
         <file>qml/AvisoLista.qml</file>
         <file>qml/Banda.qml</file>
         <file>qml/Barra.qml</file>

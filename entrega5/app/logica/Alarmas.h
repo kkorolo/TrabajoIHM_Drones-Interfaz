@@ -11,6 +11,7 @@ class Alarmas : public Gestor
     Q_OBJECT
     Q_PROPERTY(ListaDatos *lista READ lista CONSTANT)              // activas: primero, las que faltan por reconocer (D51)
     Q_PROPERTY(int cuenta READ cuenta NOTIFY cambiado)
+    Q_PROPERTY(int sinReconocer READ sinReconocer NOTIFY cambiado)
     Q_PROPERTY(int otras READ otras NOTIFY cambiado)               // el número de «+1 alarma»
     Q_PROPERTY(QVariantMap principal READ principal NOTIFY cambiado)   // la de la banda. Vacía = sin alarmas
     // Lo que suena hasta «Reconocer» (D28): "alta", "media" o "". Las bajas no suenan (Isaac, 2026-12-23).
@@ -27,6 +28,7 @@ public:
 
     ListaDatos *lista() { return &m_lista; }
     int cuenta() const { return m_activas.size(); }
+    int sinReconocer() const { return m_lista.columna("reconocida").count("false"); }
     int otras() const { return qMax(0, cuenta() - 1); }
     QVariantMap principal() const { return m_principal; }
     QString sonido() const;

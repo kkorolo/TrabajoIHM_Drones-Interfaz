@@ -514,18 +514,12 @@ QString Planificador::contenido() const
     return partes.join(" · ");
 }
 
-// Los tres primeros tramos que salen de la zona y cuántos faltan (D51).
 QString Planificador::geovallaTexto() const
 {
     if (m_ruta.geovalla.size() < 3)
         return "Sin dibujar";
-    if (tramosFuera().isEmpty())
-        return "Ruta dentro de la zona";
-    const QStringList tramos = tramosFuera().split(", ");
-    QString texto = "La ruta sale en el tramo " + tramos.mid(0, 3).join(", ");
-    if (tramos.size() > 3)
-        texto += " " + QString("y %1 más").arg(tramos.size() - 3).replace(' ', QChar::Nbsp);
-    return texto;
+    const QString fuera = tramosFuera();
+    return fuera.isEmpty() ? QString("Ruta dentro de la zona") : "La ruta sale en el tramo " + fuera;
 }
 
 // Hasta tres puntos se dicen todos. Si hay más, los tres más cercanos a la ruta y cuántos faltan (fallo 84, D51).
@@ -539,15 +533,12 @@ QString Planificador::emergenciaTexto() const
         puntos.append({m_ruta.waypoints.isEmpty() ? 0 : Geo::distanciaARuta(m_ruta.emergencias[i].punto, m_ruta.camino()),
                        (p["nombre"].toString() + " a " + p["aRuta"].toString()).replace(' ', QChar::Nbsp)});
     }
-    const int sobran = puntos.size() - 3;
-    if (sobran > 0)
+    if (puntos.size() > 3)
         std::stable_sort(puntos.begin(), puntos.end(), [](const Cercano &a, const Cercano &b) { return a.metros < b.metros; });
     QStringList partes;
-    for (const Cercano &p : puntos.mid(0, 3))
+    for (const Cercano &p : std::as_const(puntos))
         partes << p.texto;
-    if (sobran > 0)
-        partes.last() += " " + QString("y %1 más").arg(sobran).replace(' ', QChar::Nbsp);
-    return partes.isEmpty() ? QString("Falta 1 como mínimo") : partes.join(" · ");
+    return partes.isEmpty() ? QString("Falta 1 como mínimo") : Formato::tresPrimeros(partes, " · ");
 }
 
 QString Planificador::mapaTexto() const

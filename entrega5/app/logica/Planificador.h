@@ -26,7 +26,7 @@ class Planificador : public Gestor
     Q_PROPERTY(QString longitud READ longitud NOTIFY cambiado)          // «2,0 km». «—» sin ruta
     Q_PROPERTY(QString duracion READ duracion NOTIFY cambiado)
     Q_PROPERTY(QString consumo READ consumo NOTIFY cambiado)
-    Q_PROPERTY(QString tramosFuera READ tramosFuera NOTIFY cambiado)    // «8–10»
+    Q_PROPERTY(QString tramosFuera READ tramosFuera NOTIFY cambiado)    // «8–10». Con más de tres: «1–3, 4–6, 7–9 y 2 más»
     Q_PROPERTY(QString falta READ falta NOTIFY cambiado)                // «Falta: geovalla». Vacío = lista
     Q_PROPERTY(QString mapaOffline READ mapaOffline NOTIFY cambiado)    // fecha. Vacío = no está
     Q_PROPERTY(QVariantMap imagenMapa READ imagenMapa NOTIFY cambiado)  // archivo y esquinas

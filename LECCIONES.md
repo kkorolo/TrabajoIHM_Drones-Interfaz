@@ -32,6 +32,7 @@ Cada agente lee «Para todos» y su lista antes de empezar. El coordinador las a
 - Si un recuadro se mide en C++, los cortes de línea también se deciden en C++ (81).
 - Una función que corre con un temporizador no llama a `permitido()`, porque borra el error que se está enseñando (64).
 - Un texto no se encoge para caber. Se parte en líneas o se resume (84 y 86).
+- `layer.enabled` sin tarjeta gráfica no es transparente. La lista con capa necesita su propio fondo (90).
 - `QTest::mouseClick` dos veces no hace un doble clic. Se usa `mouseDClick` (70).
 
 ### Probador

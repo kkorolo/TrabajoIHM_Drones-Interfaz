@@ -3443,7 +3443,12 @@ private slots:
         QCOMPARE(texto(), "La ruta sale en el tramo 1–3, 4–6, 7–9");
         QVERIFY(p.moverWaypoint(11, 39.475, -0.34));
         QCOMPARE(texto(), "La ruta sale en el tramo 1–3, 4–6, 7–9 y 1 más");
-        QCOMPARE(p.tramosFuera(), "1–3, 4–6, 7–9, 10–12");   // el dato completo no cambia
+        QCOMPARE(p.tramosFuera().replace(QChar::Nbsp, ' '), "1–3, 4–6, 7–9 y 1 más");      // el rótulo del mapa (fallo 92)
+        QVERIFY(b.e->prevuelo.comprobar(b.misionEjemplo()));                   // F06, igual (D52)
+        QCOMPARE(b.e->prevuelo.comprobaciones()->fila(0)["detalle"].toString().replace(QChar::Nbsp, ' '),
+                 "La ruta sale de la zona permitida en el tramo 1–3, 4–6, 7–9 y 1 más");
+        QCOMPARE(b.e->prevuelo.consejo().replace(QChar::Nbsp, ' '),
+                 "«Iniciar misión» no está disponible. Mueva los waypoints 2, 5, 8 y 1 más dentro de la geovalla.");
     }
 
     void aLaInspectoraSoloLeFaltaLaRuta()                    // D50

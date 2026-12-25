@@ -87,14 +87,12 @@ FocusScope {
         texto: raiz.vacio.texto ?? ""
     }
 
-    ListView {
+    ListaRecortada {
         id: lista
         visible: raiz.vacio.vacia !== true
         y: 56
         width: parent.width
         height: Math.min(contentHeight, raiz.alto - 56 - (raiz.elegible ? 44 : 0))
-        clip: true
-        boundsBehavior: Flickable.StopAtBounds
         model: raiz.modelo
         delegate: Rectangle {
             id: fila

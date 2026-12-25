@@ -1344,12 +1344,32 @@ private slots:
             if (puntos == 9) {                               // y la ruta sale de la zona en cuatro tramos
                 for (int w : {2, 5, 8, 11})
                     p.e->planificador.moverWaypoint(w, 39.475, -0.34);
-                QCOMPARE(p.e->planificador.tramosFuera().count(","), 3);
+                QCOMPARE(p.e->planificador.tramosFuera().count(","), 2);
             }
             mirar(p, {"valor_Consumo", "Seguridad", "valor_Geovalla", "valor_Puntos de emergencia", "Mapa offline", "descargarMapa", "seguir"});
             QCOMPARE(p.buscar("valor_Puntos de emergencia")->property("lineCount").toInt(), puntos == 1 ? 1 : 2);
             QCOMPARE(p.tapados("descargarMapa"), QStringList());
             p.captura(QString("F04-%1-puntos").arg(puntos));
+            if (puntos < 9)
+                continue;
+            QStringList leido;                               // el rótulo del mapa lleva el mismo límite (fallo 92)
+            Programa::textos(p.buscar("rotulo_tramo"), leido);
+            QCOMPARE(leido.join("").replace(QChar::Nbsp, ' '), "Tramo 1–3, 4–6, 7–9 y 1 más fuera de la zona");
+            QCOMPARE(p.rotulosMal("mapa"), QStringList());
+            for (int k = 0; k < 10; ++k) {                   // con muchos más, F06 lleva el mismo límite y cabe (D52)
+                p.e->planificador.ponerWaypoint(39.4605, -0.3455);
+                p.e->planificador.ponerWaypoint(39.4605, -0.3450);
+                p.e->planificador.ponerWaypoint(39.475, -0.34);
+            }
+            p.pasar(1);
+            QVERIFY(p.pulsar("seguir"));
+            QTest::qWait(40);
+            for (const QString &t : {p.e->prevuelo.comprobaciones()->fila(0)["detalle"].toString(), p.e->prevuelo.consejo()}) {
+                QQuickItem *escrito = Programa::porTexto(p.ventana->contentItem(), t);
+                QVERIFY2(escrito && !escrito->property("truncated").toBool(), qPrintable(t));
+                QVERIFY2(QString(t).replace(QChar::Nbsp, ' ').contains(QRegularExpression("(4–6, 7–9|2, 5, 8) y \\d+ más")), qPrintable(t));
+            }
+            p.captura("F06-muchos-tramos");
         }
         Programa p;                                          // F09-V, con el nombre más largo que se puede escribir
         p.e->db.ejecutar("UPDATE usuarios SET nombre = ? WHERE usuario = 'javier'", {QString(40, 'W')});
@@ -1378,13 +1398,13 @@ private slots:
         p.pasar(1);
         QVERIFY(p.pulsar("verAlarmas"));
         QTest::qWait(60);
-        QVERIFY(!p.buscar("masAbajo"));                      // caben las dos
+        QVERIFY(!p.buscar("masAlarmas"));                      // caben las dos
         const QRect aqui(32 + 16, 376 + 488, 60, 20);        // sobre «Cerrar», donde salía el rombo
         const QImage limpia = p.ventana->grabWindow().copy(aqui);
         provocar(Fallo::Enlace, "ALM-03");
         QTest::qWait(60);
-        QCOMPARE(p.buscar("masAbajo")->property("text").toString(), "Hay 1 alarma más abajo");
-        QVERIFY(p.buscar("masAbajo")->property("lineCount").toInt() == 1 && Programa::enVentana(p.buscar("masAbajo")).right() <= 504);
+        QCOMPARE(p.buscar("masAlarmas")->property("text").toString(), "Hay 1 alarma más abajo");
+        QVERIFY(p.buscar("masAlarmas")->property("lineCount").toInt() == 1 && Programa::enVentana(p.buscar("masAlarmas")).right() <= 504);
         QCOMPARE(p.ventana->grabWindow().copy(aqui), limpia);
         QVERIFY(p.pulsar("reconocer"));                      // la alta ya está vista: pasa detrás
         p.pasar(1);
@@ -1397,11 +1417,93 @@ private slots:
         QCOMPARE(p.ventana->grabWindow().copy(aqui), limpia);
         p.captura("F07-2C-3-alarmas");
         p.arrastrar("tituloAlarmas", {0, 0});
+        // Al arrastrarla dice las que faltan por reconocer y quedan por encima (fallo 89), y ningún icono se sale (fallo 90)
         QQuickItem *tarjetas = p.buscar("tarjetasAlarmas");
-        tarjetas->setProperty("contentY", tarjetas->property("contentHeight").toDouble() - tarjetas->height());
-        QTest::qWait(60);
-        QVERIFY(!p.buscar("masAbajo"));                      // al llegar al final no queda ninguna
+        auto arrastrada = [&](double y) {
+            tarjetas->setProperty("contentY", y);
+            QTest::qWait(60);
+            QQuickItem *t = p.buscar("masAlarmas");
+            return t ? t->property("text").toString().replace('\n', ' ') + (t->property("contentWidth").toDouble() <= 228
+                       && t->property("lineCount").toInt() <= 2 ? "" : " no cabe") : QString();
+        };
+        const QRect titulo(34, 378, 484, 78), indicadores(32, 160, 488, 214);
+        const QImage t0 = p.ventana->grabWindow().copy(titulo), i0 = p.ventana->grabWindow().copy(indicadores);
+        for (const double y : {30, 60, 90, 120, 150}) {
+            QCOMPARE(arrastrada(y), "Hay 1 alarma más arriba y 1 más abajo");
+            QCOMPARE(p.ventana->grabWindow().copy(titulo), t0);
+            QCOMPARE(p.ventana->grabWindow().copy(indicadores), i0);
+            QCOMPARE(p.ventana->grabWindow().copy(aqui), limpia);
+            const int hueco = 456 + 180 + 196 * (y < 98 ? 1 : 0) - int(y) + 4;       // entre dos tarjetas, blanco
+            if (hueco > 456 && hueco < 840)
+                QCOMPARE(p.ventana->grabWindow().pixelColor(200, hueco), QColor("#FFFFFF"));
+        }
+        p.captura("F07-2C-3-alarmas-medio");
+        QCOMPARE(arrastrada(tarjetas->property("contentHeight").toDouble() - tarjetas->height()), "Hay 1 alarma más arriba");
         p.captura("F07-2C-3-alarmas-final");
+        QVERIFY(p.e->alarmas.reconocer("ALM-05"));           // las dos vistas: por encima ya no falta ninguna
+        QVERIFY(p.e->alarmas.reconocer("ALM-02"));
+        QCOMPARE(arrastrada(tarjetas->property("contentHeight").toDouble() - tarjetas->height()), "");
+    }
+
+    // Fallo 90: lo mismo en las alarmas de un vuelo terminado (F09-V).
+    void losIconosNoSalenDeLaListaDelVuelo()
+    {
+        Programa p;
+        p.piloto();
+        const int vuelo = p.e->db.valor("SELECT id FROM vuelos LIMIT 1").toInt();
+        for (int i = 0; i < 4; ++i)
+            p.e->db.ejecutar("INSERT INTO alarmas (vuelo_id, codigo, prioridad, mensaje, hora) VALUES (?,'ALM-05','Media','Viento fuerte',"
+                             "'2026-12-18 10:4" + QString::number(i) + ":00')", {vuelo});
+        p.e->navegacion.verVuelo(vuelo);
+        QTest::qWait(60);
+        QQuickItem *lista = p.buscar("alarmasVuelo");
+        const QRect arriba(1282, 460, 604, 86), abajo(1282, 938, 604, 108);
+        const QImage a0 = p.ventana->grabWindow().copy(arriba), b0 = p.ventana->grabWindow().copy(abajo);
+        for (double y = 0; y <= lista->property("contentHeight").toDouble() - lista->height(); y += 20) {
+            lista->setProperty("contentY", y);
+            QTest::qWait(30);
+            QCOMPARE(p.ventana->grabWindow().copy(arriba), a0);
+            QCOMPARE(p.ventana->grabWindow().copy(abajo), b0);
+            if (y == 60)
+                p.captura("F09-V-arrastrada");
+        }
+    }
+
+    // Fallo 91: lo que no ha salido bien, sobre el fondo de la pantalla, va en su recuadro y sin rojo.
+    void losAvisosSobreElFondoVanEnUnRecuadro()
+    {
+        Programa p;
+        p.piloto();
+        auto mirar = [&p](const char *captura) {
+            QTest::qWait(60);
+            QQuickItem *a = p.buscar("avisoPantalla");
+            QVERIFY2(a, captura);
+            p.captura(captura);
+            QCOMPARE(a->property("color").value<QColor>(), QColor("#FFFFFF"));
+            QVERIFY2(!p.buscar("error"), captura);
+            const QRectF caja = Programa::enVentana(a);
+            QCOMPARE(caja.size(), QSizeF(608, 96));
+            QStringList nombres;
+            Programa::nombres(p.ventana->contentItem(), nombres);
+            for (const QString &n : std::as_const(nombres)) {
+                if (QRegularExpression("^(filtro_.*|filtroDron|exportar|fila_.*|cambiarCarpeta|cajaFirma|atras|banda.*|volverAEditar)$").match(n).hasMatch())
+                    QVERIFY2(!Programa::enVentana(p.buscar(n)).intersects(caja), qPrintable(captura + (" tapa " + n)));
+            }
+        };
+        QVERIFY(p.pulsar("Registro de eventos"));
+        const QString salida = QFileInfo(p.e->registro.exportar()).path();
+        QVERIFY(salida.startsWith(p.carpeta.path() + "/") && QDir(salida).removeRecursively());
+        QFile estorbo(salida);                               // un archivo donde tendría que ir la carpeta
+        QVERIFY(estorbo.open(QIODevice::WriteOnly));
+        p.pasar(1);
+        QVERIFY(p.pulsar("exportar"));
+        mirar("F08-error");
+        p.despegar(30);
+        p.dron.provocar(Fallo::Enlace, true);
+        QVERIFY(p.hasta([&] { return p.e->alarmas.activa("ALM-03"); }, 20));
+        QVERIFY(p.pulsar("Histórico de vuelos"));
+        QVERIFY(!p.e->navegacion.reutilizarRuta(1));         // con el botón deshabilitado solo se llega así
+        mirar("F09-error");
     }
 
     // Fallo 65: la franja está en todos los mapas con geovalla y nada del terreno la pisa.
@@ -2357,6 +2459,9 @@ private slots:
         QVERIFY(aviso.top() > Programa::enVentana(p.buscar("volverAEditar")).bottom() && aviso.bottom() < 1080);
         p.pasar(5);                                          // la pantalla se revisa cada segundo y no lo borra
         QVERIFY(p.seLee(texto));
+        QVERIFY(p.buscar("avisoPantalla"));
+        QCOMPARE(Programa::enVentana(p.buscar("avisoPantalla")), QRectF(1280, 808, 608, 96));   // fallo 91
+        QVERIFY(!p.buscar("error"));
         p.captura("F06-otra-ventana");
         QVERIFY(p.pulsar("iniciarMision"));                  // al volver a pedirlo, el aviso se va
         QVERIFY(!p.seLee(texto));
@@ -2823,6 +2928,9 @@ private slots:
         p.captura("F15b");
         QVERIFY(!p.e->informes.elegirCarpeta(QUrl::fromLocalFile("/no/existe")));
         QVERIFY(p.seLee("No se puede guardar en esa carpeta. Elija otra."));
+        QVERIFY(p.buscar("avisoPantalla") && !p.buscar("error"));              // fallo 91
+        QVERIFY(Programa::enVentana(p.buscar("avisoPantalla")).top() >= 432 + 64);
+        p.captura("F15b-error");
         QVERIFY(p.e->informes.elegirCarpeta(QUrl::fromLocalFile(p.carpeta.path())));
         p.arrastrar("cajaFirma", {120, -40});
         QVERIFY(p.activo("exportar"));
