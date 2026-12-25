@@ -30,8 +30,10 @@ bool Prevuelo::evaluar(int misionId)
 {
     m_misionId = 0;
     m_resumen.clear();
-    if (!permitido(Permiso::Pilotar))
-        return false;
+    // Se llama cada segundo. Con permiso no se toca el error: permitido() lo borraría, y el aviso de por qué no se ha
+    // iniciado se queda hasta pulsar otra vez «Iniciar misión» o salir de la pantalla (fallo 64, D51).
+    if (!m_sesion.puede(Permiso::Pilotar))
+        return permitido(Permiso::Pilotar);
     const QString motivo = m_misiones.motivoNoAbrir(misionId);
     if (!motivo.isEmpty())
         return fallo("No se puede abrir la misión: " + motivo + ".");

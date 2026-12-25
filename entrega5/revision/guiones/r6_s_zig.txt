@@ -1,0 +1,48 @@
+entrar piloto
+pulsar nuevaMision
+pasar 1
+escribir campoNombre Cuatro tramos
+escribir campoFecha 27-12-2026
+pulsar guardarYPreparar
+pasar 1
+pulsar herramienta_geovalla
+pulsarEn mapa 500 250
+pulsarEn mapa 800 250
+pulsarEn mapa 800 500
+pulsarEn mapa 500 500
+pasar 1
+pulsar herramienta_waypoint
+pulsarEn mapa 540 470
+pulsarEn mapa 540 560
+pulsarEn mapa 600 470
+pulsarEn mapa 640 470
+pulsarEn mapa 680 560
+pulsarEn mapa 720 470
+pulsarEn mapa 770 440
+pulsarEn mapa 860 420
+pulsarEn mapa 770 390
+pulsarEn mapa 770 340
+pulsarEn mapa 860 320
+pulsarEn mapa 770 300
+pulsarEn mapa 720 280
+pulsarEn mapa 680 200
+pulsarEn mapa 640 280
+pasar 1
+textos valor_Geovalla
+captura z0
+pulsar herramienta_emergencia
+pulsarEn mapa 300 600
+pulsarEn mapa 200 500
+pulsarEn mapa 1000 600
+pulsarEn mapa 1050 500
+pulsarEn mapa 300 200
+pasar 1
+textos valor_Puntos de emergencia
+rect valor_Geovalla
+rect seguir
+rect descargarMapa
+captura z1
+pulsar seguir
+pasar 1
+captura z2
+textos pantalla

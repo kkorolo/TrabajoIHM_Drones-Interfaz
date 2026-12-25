@@ -7,7 +7,6 @@ Item {
     // Con una alarma alta no se sale del vuelo a otra cosa (D50)
     readonly property string noReutilizar: Navegacion.motivoNoReutilizar
     readonly property string noAbrir: Navegacion.motivoNoVerVuelo
-    readonly property string enVuelo: noAbrir !== "" ? "\n(dron en vuelo)" : ""
     Component.onCompleted: if (tabla.hayElegida) tabla.forceActiveFocus()      // Intro abre la fila elegida
 
     Texto { x: 32; y: 184; tam: 32; fuerte: true; text: "Histórico de vuelos" }
@@ -30,7 +29,7 @@ Item {
         columnas: [{ titulo: "Ruta", x: 88, rol: "mision" }, { titulo: "Estado", x: 828, rol: "estado" }, { titulo: "Fecha", x: 1296, rol: "fecha" }]
         vacio: Historicos.vacioVuelos
         accionesX: 1456
-        acciones: [{ x: 1456, ancho: 200, texto: "Reutilizar ruta" + enVuelo, motivo: noReutilizar }, { x: 1672, ancho: 200, texto: "Abrir" + enVuelo, principal: true, motivo: noAbrir }]
+        acciones: [{ x: 1456, ancho: 200, texto: "Reutilizar ruta" + Navegacion.porAlarma, motivo: noReutilizar }, { x: 1672, ancho: 200, texto: "Abrir" + Navegacion.porAlarma, principal: true, motivo: noAbrir }]
         onAccion: (posicion, id) => posicion === 0 ? Navegacion.reutilizarRuta(modelo.fila(modelo.posicionDe(id)).rutaId)
                                                    : Navegacion.verVuelo(id)
     }

@@ -1,0 +1,55 @@
+entrar piloto
+despegar 30
+pulsar Inicio
+pasar 1
+eco SIN ALARMA
+textos
+captura i1
+activo nuevaMision
+activo elegirMision
+pulsar nuevaMision
+pasar 1
+pagina
+captura i1b
+pulsar Inicio
+pasar 1
+pulsar elegirMision
+pasar 1
+pagina
+captura i1c
+textos
+pulsar Vuelo
+pasar 1
+pulsar simular
+pulsar situacion_viento
+tecla Esc
+pasar 6
+pulsar Inicio
+pasar 1
+eco MEDIA
+captura i2
+activo nuevaMision
+pulsar Vuelo
+pasar 1
+pulsar simular
+pasar 1
+pulsar situacion_noAlcanza
+tecla Esc
+pasar 8
+ver alta
+pulsar Inicio
+pasar 1
+eco ALTA
+captura i3
+textos
+motivo nuevaMision
+captura i3b
+motivo elegirMision
+pulsar pestana_misiones
+pasar 1
+pagina
+captura i4
+textos
+pulsar Histórico de vuelos
+pasar 1
+captura i5

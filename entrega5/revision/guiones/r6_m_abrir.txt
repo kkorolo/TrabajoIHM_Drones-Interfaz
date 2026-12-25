@@ -1,0 +1,26 @@
+entrar inspectora
+pulsar pestana_revisiones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+captura w13
+textos pieLista
+doble Línea MT tramo 3
+abiertos
+pasar 1
+tecla Return
+abiertos
+pasar 1
+pulsar accion_0
+abiertos
+pasar 1
+dosclics accion_0
+abiertos
+pasar 1
+clic accion_0
+clic accion_0
+clic accion_0
+abiertos
+pasar 1
+pulsar accion_0
+abiertos

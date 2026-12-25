@@ -1,0 +1,45 @@
+entrar piloto
+puntos 2 150
+pulsar elegirMision
+pasar 1
+pulsar Misión de ejemplo
+pulsar accion_0
+pasar 1
+captura p2
+eco PUNTOS 2
+textos pantalla
+pulsar Inicio
+pasar 1
+puntos 3 150
+pulsar elegirMision
+pasar 1
+pulsar Misión de ejemplo
+pulsar accion_0
+pasar 1
+captura p3
+eco PUNTOS 3
+textos pantalla
+pulsar Inicio
+pasar 1
+puntos 4 150
+pulsar elegirMision
+pasar 1
+pulsar Misión de ejemplo
+pulsar accion_0
+pasar 1
+captura p4
+eco PUNTOS 4
+textos pantalla
+pulsar Inicio
+pasar 1
+puntos 5 150
+pulsar elegirMision
+pasar 1
+pulsar Misión de ejemplo
+pulsar accion_0
+pasar 1
+captura p5
+eco PUNTOS 5
+textos pantalla
+pulsar Inicio
+pasar 1

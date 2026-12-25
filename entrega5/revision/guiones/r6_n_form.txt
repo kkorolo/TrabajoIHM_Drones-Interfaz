@@ -1,0 +1,71 @@
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar nuevaInspeccion
+pasar 1
+captura f12a
+motivo guardar
+captura f12b
+escribir campoNombre Línea mt TRAMO 3
+escribir campoFecha 31-02-2027
+pulsar campoSector
+pasar 1
+captura f12c
+pulsar Tramo 3
+pasar 1
+pulsar vincularRuta
+pasar 1
+captura f12d
+pulsar ruta_0
+pulsar usarRuta
+pasar 1
+pulsar guardar
+pasar 1
+captura f12e
+escribir campoNombre Peñaltar
+escribir campoFecha 27-12-2026
+pulsar guardar
+pasar 1
+pulsar Peñaltar
+pasar 1
+pulsar accion_0
+pasar 1
+captura f11a
+escribir fechaAcceso  
+pasar 1
+motivo seguirAcceso
+captura f11b
+pulsar rolAcceso
+pasar 1
+captura f11c
+pulsar Piloto
+pasar 1
+escribir fechaAcceso 28-12-2026
+escribir horaAcceso 25:99
+pulsar usuarioAcceso
+pasar 1
+pulsar Javier
+pasar 1
+pulsar seguirAcceso
+pasar 1
+captura f11d
+escribir fechaAcceso 01-01-2020
+escribir horaAcceso 10:00
+pulsar seguirAcceso
+pasar 1
+captura f11e
+tecla Esc
+pasar 1
+pulsar accion_1
+pasar 1
+pagina
+captura f04i
+pulsar pestana_inspecciones
+pasar 1
+pulsar nuevaInspeccion
+pasar 1
+pulsar editarRuta
+pasar 1
+captura f04i2
+motivo seguir
+captura f04i3

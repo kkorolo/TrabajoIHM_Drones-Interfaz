@@ -105,14 +105,14 @@ Item {
             Dato { x: 24; y: 260; nombre: "Duración"; valor: Planificador.duracion }
             Dato { x: 24; y: 296; nombre: "Consumo"; valor: Planificador.consumo }
             Texto { x: 24; y: 348; tam: 24; fuerte: true; text: "Seguridad" }
-            Dato { x: 24; y: 392; nombre: "Geovalla"; valor: Planificador.geovallaTexto }
-            Dato { x: 24; y: 428; nombre: "Puntos de emergencia"; valor: Planificador.emergenciaTexto }
-            Texto { visible: raiz.esPiloto; x: 24; y: 480; tam: 24; fuerte: true; text: "Mapa offline" }
-            Texto { visible: raiz.esPiloto; x: 24; y: Planificador.mapaOffline === "" ? 538 : 524; fuerte: true; text: Planificador.mapaTexto }
+            Dato { id: geovalla; x: 24; y: 392; nombre: "Geovalla"; valor: Planificador.geovallaTexto }
+            Dato { id: emergencias; x: 24; y: geovalla.y + geovalla.height + 12; nombre: "Puntos de emergencia"; valor: Planificador.emergenciaTexto }
+            Texto { id: offline; visible: raiz.esPiloto; x: 24; y: emergencias.y + emergencias.height + 28; tam: 24; fuerte: true; text: "Mapa offline" }
+            Texto { visible: raiz.esPiloto; x: 24; y: offline.y + (Planificador.mapaOffline === "" ? 58 : 44); fuerte: true; text: Planificador.mapaTexto }
             Boton {
                 objectName: "descargarMapa"
                 visible: raiz.esPiloto && Planificador.mapaOffline === ""
-                x: 356; y: 524
+                x: 356; y: offline.y + 44
                 width: 228; height: 56
                 tam: 20
                 texto: "Descargar mapa"

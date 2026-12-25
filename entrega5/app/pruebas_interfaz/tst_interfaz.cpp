@@ -805,8 +805,8 @@ private slots:
         QCOMPARE(Programa::enVentana(p.buscar("accion_0")).left(), 1688.0);
         QCOMPARE(p.buscar("accion_0")->width(), 184.0);
         p.captura("F16-ECS");
-        QVERIFY(p.pulsar("accion_0"));
-        QCOMPARE(visor.abiertos, QList<QUrl>{QUrl::fromLocalFile(i.pdf())});
+        p.dobleClic("accion_0");
+        QCOMPARE(visor.abiertos, QList<QUrl>{QUrl::fromLocalFile(i.pdf())});       // una sola vez (fallo 87)
         QCOMPARE(p.e->navegacion.pagina(), "revisiones");
         QTest::keyClick(p.ventana, Qt::Key_Down);
         QTest::keyClick(p.ventana, Qt::Key_Up);
@@ -1317,6 +1317,91 @@ private slots:
             p.pasar(1);
             QCOMPARE(p.rotulosMal("mapaVuelo"), QStringList());
         }
+    }
+
+    // Fallo 84: los datos de «Seguridad» se parten en líneas con su letra y empujan lo de debajo.
+    void losDatosLargosNoSeEncogen()
+    {
+        auto mirar = [](Programa &p, const QStringList &debajo) {
+            QTest::qWait(60);
+            QRectF anterior;
+            for (const QString &n : debajo) {
+                QQuickItem *t = p.buscar(n);
+                const QRectF zona = t ? Programa::enVentana(t) : p.deTexto(n);
+                QVERIFY2(zona.top() >= anterior.bottom() && zona.right() <= 1888 - 24, qPrintable(n));
+                if (n.startsWith("valor_")) {
+                    QVERIFY2(t->property("fontSizeMode").toInt() == 0 && t->property("font").value<QFont>().pixelSize() >= 18, qPrintable(n));
+                    QVERIFY2(t->property("contentWidth").toDouble() <= t->width() && t->property("contentHeight").toDouble() <= t->height(), qPrintable(n));
+                }
+                anterior = zona;
+            }
+        };
+        for (const int puntos : {1, 3, 4, 9}) {
+            Programa p;
+            p.piloto();
+            p.ponerPuntos(puntos, 100);
+            QVERIFY(p.e->navegacion.abrirMision(p.e->db.valor("SELECT id FROM misiones WHERE nombre = 'Misión de ejemplo'").toInt()));
+            if (puntos == 9) {                               // y la ruta sale de la zona en cuatro tramos
+                for (int w : {2, 5, 8, 11})
+                    p.e->planificador.moverWaypoint(w, 39.475, -0.34);
+                QCOMPARE(p.e->planificador.tramosFuera().count(","), 3);
+            }
+            mirar(p, {"valor_Consumo", "Seguridad", "valor_Geovalla", "valor_Puntos de emergencia", "Mapa offline", "descargarMapa", "seguir"});
+            QCOMPARE(p.buscar("valor_Puntos de emergencia")->property("lineCount").toInt(), puntos == 1 ? 1 : 2);
+            QCOMPARE(p.tapados("descargarMapa"), QStringList());
+            p.captura(QString("F04-%1-puntos").arg(puntos));
+        }
+        Programa p;                                          // F09-V, con el nombre más largo que se puede escribir
+        p.e->db.ejecutar("UPDATE usuarios SET nombre = ? WHERE usuario = 'javier'", {QString(40, 'W')});
+        p.piloto();
+        QVERIFY(p.pulsar("Histórico de vuelos") && p.pulsar("fila_0"));
+        p.pasar(1);
+        QVERIFY(p.pulsar("accion_1"));
+        QVERIFY(p.buscar("valor_Piloto"));
+        mirar(p, {"valor_Piloto", "valor_Dron", "valor_Duración", "valor_Distancia", "valor_Waypoints", "tituloAlarmasVuelo", "volver"});
+        QCOMPARE(p.buscar("valor_Piloto")->property("text").toString().size(), 40);
+        p.captura("F09-V-40-letras");
+    }
+
+    // Fallo 85: la tercera alarma no cabe. La lista lo dice y las que faltan por reconocer van antes.
+    void laListaDiceCuantasAlarmasQuedan()
+    {
+        Programa p;
+        p.piloto();
+        p.despegar(60);
+        auto provocar = [&p](Fallo f, const char *codigo) {
+            p.dron.provocar(f, true);
+            QVERIFY(p.hasta([&] { return p.e->alarmas.activa(codigo); }, 60));
+        };
+        provocar(Fallo::BateriaBaja, "ALM-02");
+        provocar(Fallo::Viento, "ALM-05");
+        p.pasar(1);
+        QVERIFY(p.pulsar("verAlarmas"));
+        QTest::qWait(60);
+        QVERIFY(!p.buscar("masAbajo"));                      // caben las dos
+        const QRect aqui(32 + 16, 376 + 488, 60, 20);        // sobre «Cerrar», donde salía el rombo
+        const QImage limpia = p.ventana->grabWindow().copy(aqui);
+        provocar(Fallo::Enlace, "ALM-03");
+        QTest::qWait(60);
+        QCOMPARE(p.buscar("masAbajo")->property("text").toString(), "Hay 1 alarma más abajo");
+        QVERIFY(p.buscar("masAbajo")->property("lineCount").toInt() == 1 && Programa::enVentana(p.buscar("masAbajo")).right() <= 504);
+        QCOMPARE(p.ventana->grabWindow().copy(aqui), limpia);
+        QVERIFY(p.pulsar("reconocer"));                      // la alta ya está vista: pasa detrás
+        p.pasar(1);
+        QTest::qWait(60);
+        QCOMPARE(p.e->alarmas.lista()->columna("codigo").last(), "ALM-03");
+        QCOMPARE(p.e->alarmas.principal()["codigo"].toString(), "ALM-03");            // la banda no cambia
+        const QRectF lista(48, 456, 456, 392);
+        for (const char *b : {"reconocer_ALM-02", "reconocer_ALM-05"})
+            QVERIFY2(p.buscar(b) && lista.contains(Programa::enVentana(p.buscar(b))), b);
+        QCOMPARE(p.ventana->grabWindow().copy(aqui), limpia);
+        p.captura("F07-2C-3-alarmas");
+        p.arrastrar("tituloAlarmas", {0, 0});
+        QQuickItem *tarjetas = p.buscar("tarjetasAlarmas");
+        tarjetas->setProperty("contentY", tarjetas->property("contentHeight").toDouble() - tarjetas->height());
+        QTest::qWait(60);
+        QVERIFY(!p.buscar("masAbajo"));                      // al llegar al final no queda ninguna
+        p.captura("F07-2C-3-alarmas-final");
     }
 
     // Fallo 65: la franja está en todos los mapas con geovalla y nada del terreno la pisa.
@@ -2270,10 +2355,18 @@ private slots:
         QVERIFY(p.seLee(texto));
         const QRectF aviso = p.deTexto(texto);
         QVERIFY(aviso.top() > Programa::enVentana(p.buscar("volverAEditar")).bottom() && aviso.bottom() < 1080);
+        p.pasar(5);                                          // la pantalla se revisa cada segundo y no lo borra
+        QVERIFY(p.seLee(texto));
         p.captura("F06-otra-ventana");
-        p.pasar(1);
         QVERIFY(p.pulsar("iniciarMision"));                  // al volver a pedirlo, el aviso se va
         QVERIFY(!p.seLee(texto));
+        p.pasar(1);
+        QVERIFY(p.pulsar("confirmarInicio"));
+        p.pasar(3);
+        QVERIFY(p.seLee(texto));
+        QVERIFY(p.pulsar("volverAEditar") && p.e->navegacion.comprobarPrevuelo());
+        QTest::qWait(40);
+        QVERIFY(p.buscar("iniciarMision") && !p.seLee(texto));       // y al salir de la pantalla
     }
 
     void sinRutasGuardadasElDialogoDiceQueHacer()             // fallo 51
@@ -2971,6 +3064,7 @@ private slots:
             p.captura("F07-casa-Av");
             QVERIFY(p.pulsar("Inicio"));
             QCOMPARE(p.motivo("elegirMision"), "No se puede elegir otra misión" + alta);
+            QVERIFY(p.seLee("Elegir misión\n(alarma alta)") && p.seLee("Nueva misión\n(alarma alta)"));   // fallo 83
             p.captura("F02-A0-Av");
             QCOMPARE(p.motivo("nuevaMision"), "No se puede crear una misión" + alta);
             QVERIFY(p.pulsar("Registro de eventos"));
@@ -2978,7 +3072,7 @@ private slots:
             p.captura("F08-A-Av");
             QVERIFY(p.pulsar("Histórico de vuelos") && p.pulsar("Línea MT tramo 3"));
             p.pasar(1);
-            QVERIFY(p.seLee("Reutilizar ruta\n(dron en vuelo)") && p.seLee("Abrir\n(dron en vuelo)"));
+            QVERIFY(p.seLee("Reutilizar ruta\n(alarma alta)") && p.seLee("Abrir\n(alarma alta)"));     // fallo 83
             QCOMPARE(p.motivo("accion_0"), "No se puede reutilizar la ruta" + alta);
             QCOMPARE(p.motivo("accion_1"), "No se puede abrir" + alta);
             p.captura("F09-A-Av");

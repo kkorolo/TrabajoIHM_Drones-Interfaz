@@ -40,6 +40,7 @@ public:
     Q_INVOKABLE bool abrirInforme(int inspeccionId);   // abre el último PDF con el visor del sistema
     Q_INVOKABLE void cerrarProblema();
 
+    void pasarTiempo(double segundos) { m_desdeAbierto += segundos; }
     void contenidoCambiado(int inspeccionId);          // la firma vale para lo que se firmó, no para lo que cambie
 
     QVariantMap datos() const { return m_datos; }
@@ -72,6 +73,8 @@ private:
     int m_inspeccionId = 0;
     QVariantMap m_datos;
     ListaDatos m_hallazgos;
+    int m_abierto = 0;                                 // inspección del último PDF abierto
+    double m_desdeAbierto = 0;                         // s desde que se abrió
     QVariantList m_firma;
     QString m_firmadoEn;      // formato de la base
     QString m_pdf;

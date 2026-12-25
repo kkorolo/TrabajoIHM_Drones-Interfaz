@@ -1,0 +1,43 @@
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_bateria
+tecla Esc
+pasar 6
+pulsar simular
+pasar 1
+pulsar situacion_viento
+tecla Esc
+pasar 5
+ver dos
+captura tr4
+pulsar verAlarmas
+pasar 1
+captura tr5
+pulsar mando_casa
+pasar 2
+captura tr6
+sql SELECT codigo, reconocida_en FROM alarmas WHERE vuelo_id>1
+pulsar simular
+pasar 1
+pulsar situacion_enlace
+tecla Esc
+pasar 6
+captura en1
+pulsar reconocer
+pasar 1
+captura en2
+eco aviso a la vista y se cierra la alarma
+pulsar simular
+pasar 1
+pulsar situacion_normal
+tecla Esc
+pulsar mando_casa
+aviso
+captura en3
+pasar 8
+aviso
+captura en4
+pulsar Inicio
+pasar 1
+pulsar simular

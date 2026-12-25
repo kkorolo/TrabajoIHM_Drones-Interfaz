@@ -1,0 +1,39 @@
+entrar piloto
+puntos 5 60
+despegar 90
+pulsar simular
+pulsar situacion_noAlcanza
+tecla Esc
+pasar 8
+pulsar reconocer
+pasar 1
+pulsar botonAsistente
+pasar 1
+captura n5_1
+textos
+eco baja la bateria
+pasar 20
+captura n5_2
+ver b20
+pasar 30
+captura n5_3
+ver b50
+pasar 60
+captura n5_4
+textos
+eco SIN GPS
+pulsar simular
+pasar 1
+pulsar situacion_gps
+tecla Esc
+pasar 6
+ver gps
+captura n5_5
+pulsar reconocer
+pasar 1
+captura n5_6
+textos
+pulsar botonAsistente
+pasar 1
+captura n5_7
+textos

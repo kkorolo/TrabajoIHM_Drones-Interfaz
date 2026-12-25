@@ -166,7 +166,7 @@ Resultado: 50, 51 y 52 corregidos, y 53 cumple la regla «Cámara». Con distanc
 | 57 | Vuelo, ALM-03 con otra situación | `r5_57`, `r5_57b`. Sit. «Pérdida de enlace» más de 10 s (el dron ya vuelve solo). Sit. «Fuera de la ruta» o «Salida de la geovalla» | El dron vuelve a casa y aterriza en casa. El menú solo provoca el fallo (D8). Las situaciones que piden vuelo manual salen deshabilitadas | Las dos salen disponibles, porque el modo que se ve es el último recibido. El dron deja el regreso y aterriza donde está, junto al waypoint 4 o fuera de la geovalla, sin ninguna orden. Pone «El dron vuelve solo por la protección a bordo» y «Estado: aterrizando aquí». Ya pasaba antes | r5_57_aterriza_fuera | Media | Comprobado (r5_57, r5_57b, r5b_desvio_*, r5_cruces) |
 | 58 | Nueva misión, Preparar misión, Mapas offline y Vuelo (F03-N, F04, F05, F07) | `r5_58`. Cargar un archivo con un punto de emergencia a 300 km (un error al escribir el punto) | Al abrir se ven la ruta, la geovalla y los puntos de emergencia (20) | El mapa sale vacío en F03-N, F04 y F05, y no avisa de que el punto está muy lejos. En F07 se ve el dron, con la ruta entera amontonada debajo. Es el mismo límite del 54. Con una misión normal hecha en otra ciudad (`r5_58_otra_ciudad`) todo va bien | r5_58_mision_lejana | Leve | Comprobado (r5_58, r5_58_grande, r5_58_otra_ciudad) |
 | 59 | Revisar inspección e Informe (F14, F15a) | `r5_59`. Inspección volada sin ningún hallazgo. «Generar informe» | Lista vacía: el texto dice qué hacer (especificación, Listas). `[Por confirmar]` ese apartado no nombra F14 ni F15 | F14 pone «Elija un hallazgo en el mapa» y no hay ninguno. En F15a, «Orden de los hallazgos» sale en blanco. Deja firmar y exportar un informe con 0 hallazgos | r5_59_sin_hallazgos | Leve | Comprobado (r5_59). `[Por confirmar]` si se puede firmar un informe sin hallazgos |
-| 60 | Preparar misión (F04, F04-I) | `r5_60`, `r5_60b`. Dos clics seguidos (150 ms) en «Guardar y preparar» de F03-N, en «Crear ruta» de F12, o en «Cancelar» y «Guardar» de los diálogos de F04 | Una segunda pulsación no hace nada en lo que sale debajo (D34) | El segundo clic cae en el mapa, que está con «Waypoint» elegido, y añade un waypoint. La ruta de 12 pasa a 13, 14 y 15, y queda guardada en la misión sin ningún aviso. D34 solo protege los botones. Ya pasaba antes | r5_60_doble_clic_waypoint | Media | Corregido con pruebas automáticas (2026-12-25). Falta repetirlo con los guiones `r5b_*` |
+| 60 | Preparar misión (F04, F04-I) | `r5_60`, `r5_60b`. Dos clics seguidos (150 ms) en «Guardar y preparar» de F03-N, en «Crear ruta» de F12, o en «Cancelar» y «Guardar» de los diálogos de F04 | Una segunda pulsación no hace nada en lo que sale debajo (D34) | El segundo clic cae en el mapa, que está con «Waypoint» elegido, y añade un waypoint. La ruta de 12 pasa a 13, 14 y 15, y queda guardada en la misión sin ningún aviso. D34 solo protege los botones. Ya pasaba antes | r5_60_doble_clic_waypoint | Media | Comprobado (r5b_plantilla, r5b_rapido_mapa) |
 | 61 | Informe, vista previa (F15a) con dos ventanas | `r5_61_informe` y `r5_61_anade` a la vez, con la misma `DATOS`. El informe abierto en una y un hallazgo lejano nuevo en la otra (duda a del desarrollador) | Todos los hallazgos se ven en la vista previa (52) | El 13 entra en el informe, pero el mapa no se encuadra otra vez y el punto queda fuera (y = 519, el mapa acaba en y = 472). Se arregla al volver a entrar en el informe | r5_61_dos_ventanas | Leve | Comprobado (r5_61_informe, r5_61_anade) |
 | 62 | Hallazgo nuevo (F14n) sin ruta volada | `r5_62a` y `r5_62b`, después de `r5_e_1`. El piloto inicia «Peñaltar» y el programa se cierra antes del primer dato. La inspectora la abre y añade una foto sin posición (duda b del desarrollador) | El mapa enseña la zona de la misión y no se mueve al pulsar (50) | El mapa está en 0,00 N · 0,00 O, en el mar, y no lo dice. Al primer clic salta (la marca pasa de x = 232 a x = 554) y al segundo ya no. El hallazgo se guarda en 0,00 N · 0,00 O. El salto es nuevo. La posición falsa ya pasaba antes | r5_62_sin_ruta_volada | Media | Comprobado (r5_62a, r5_62b) |
 
@@ -205,8 +205,8 @@ Resultado: 54, 55, 56, 57, 58, 59, 61 y 62 corregidos, y el resto del 52 tambié
 
 | N.º | Pantalla | Pasos | Qué debía pasar y de dónde sale | Qué pasa | Captura | Gravedad | Estado |
 |---|---|---|---|---|---|---|---|
-| 63 | Vuelo, asistente con dos alarmas altas (F07) | `r5b_dos_reconocer`. Sit. «Salida de la geovalla» y, sin reconocerla, sit. «Pérdida de GPS». Dos clics (150 ms) en «Reconocer» | El segundo clic de un doble clic no cuenta (D34). Cada alarma se reconoce después de verla | Quedan reconocidas las dos. El segundo clic cae en el «Reconocer» de la otra alarma, que sale en el mismo sitio y con el mismo texto. La otra se ve después, en el paso 2. No se manda ninguna orden. Es nuevo: antes del arreglo del 56 el segundo clic no reconocía nada | r5b_63_dos_reconocer | Media | Corregido con pruebas automáticas (2026-12-25). Falta repetirlo con los guiones `r5b_*` |
-| 64 | Comprobación prevuelo (F06) con dos ventanas | `r5b_64_inspectora` y, 3 s después, `r5b_64_piloto`. La inspectora abre el programa primero. El piloto prepara «Peñaltar» en la segunda ventana y confirma «Iniciar misión» | La misión empieza o la pantalla dice por qué no. La lógica ya tiene el texto: «El dron lo lleva otra ventana de la estación. Inicie la misión allí.» | Se cierra el diálogo y no pasa nada. Sigue «Todo superado» con «Iniciar misión» activo y sin ningún aviso. Que solo vuele la primera ventana es a propósito (`README.md` de la app). La pantalla del prevuelo no ha cambiado en esta ronda | r5b_64_inicio_sin_aviso | Media | Corregido con pruebas automáticas (2026-12-25). Falta repetirlo con los guiones `r5b_*` |
+| 63 | Vuelo, asistente con dos alarmas altas (F07) | `r5b_dos_reconocer`. Sit. «Salida de la geovalla» y, sin reconocerla, sit. «Pérdida de GPS». Dos clics (150 ms) en «Reconocer» | El segundo clic de un doble clic no cuenta (D34). Cada alarma se reconoce después de verla | Quedan reconocidas las dos. El segundo clic cae en el «Reconocer» de la otra alarma, que sale en el mismo sitio y con el mismo texto. La otra se ve después, en el paso 2. No se manda ninguna orden. Es nuevo: antes del arreglo del 56 el segundo clic no reconocía nada | r5b_63_dos_reconocer | Media | Comprobado (r5b_dos_reconocer) |
+| 64 | Comprobación prevuelo (F06) con dos ventanas | `r5b_64_inspectora` y, 3 s después, `r5b_64_piloto`. La inspectora abre el programa primero. El piloto prepara «Peñaltar» en la segunda ventana y confirma «Iniciar misión» | La misión empieza o la pantalla dice por qué no. La lógica ya tiene el texto: «El dron lo lleva otra ventana de la estación. Inicie la misión allí.» | Se cierra el diálogo y no pasa nada. Sigue «Todo superado» con «Iniciar misión» activo y sin ningún aviso. Que solo vuele la primera ventana es a propósito (`README.md` de la app). La pantalla del prevuelo no ha cambiado en esta ronda | r5b_64_inicio_sin_aviso | Media | Comprobado (r6_64_piloto, segunda vuelta de la ronda 6) |
 
 **Lo que queda del 60** (`r5b_plantilla`): misión nueva, «Guardar y preparar», «Guardar como plantilla», escribir «Dos» y dos clics en «Guardar». Sale el waypoint 13 en el mapa, fuera de la geovalla, y se guarda en la misión. Causa, vista con mensajes en una copia: al guardar, la casilla vuelve a tomar el nombre de la misión. Ese cambio de texto llama a `Toque.olvidar()` y se pierde la protección. Sin escribir el nombre no pasa. Captura: `r5b_60_guardar_plantilla`.
 
@@ -233,33 +233,89 @@ Primera prueba de una persona. Va por `prueba_manual.md`. Le gusta el movimiento
 
 | N.º | Dónde | Qué pasa | Qué tendría que pasar | Gravedad | Estado |
 |---|---|---|---|---|---|
-| 65 | Mapa: F04, F03 y F07 | El rótulo «Geovalla · zona permitida» se pone encima de las herramientas «Waypoint» y «Geovalla». En otros mapas tapa el waypoint 6. En F07 la leyenda «Prevista / Volada» también lo tapa | Ningún rótulo tapa un botón, un waypoint ni otro rótulo | Media | Corregido con pruebas automáticas. Falta el probador |
-| 66 | Asistente, elegir destino (F07c) | Con tres puntos de emergencia hay cinco opciones. «Aterrizar aquí» queda debajo de «Volver» y «Confirmar destino» y no se lee. Sin GPS es la única que sirve | Todas las opciones se leen y se pulsan, con cualquier número de puntos | Grave | Corregido con pruebas automáticas. Falta el probador |
-| 67 | Simular situación | Con «La batería no alcanza», al poner «Pérdida de GPS» la batería sube de 20 % a 90 % y la alarma «La batería no alcanza» sigue | La batería no sube en vuelo al cambiar de situación. El dato y la alarma dicen lo mismo | Media | Corregido con pruebas automáticas. Falta el probador |
-| 68 | «Fuera de la ruta» (F07-07) | Salen a la vez «Reconocer» y «Volver a la ruta». No se sabe si hay que pulsar los dos ni en qué orden | Está claro qué se pulsa. Un solo paso | Media (diseño) | Corregido con pruebas automáticas. Falta el probador |
-| 69 | Telemetría | Los tres grupos (vuelo, dron y misión) solo se separan por el hueco. Cuesta verlos | Un recuadro por grupo (región común), como en E4 | Media (diseño) | Corregido con pruebas automáticas. Falta el probador |
-| 70 | Registro de eventos (F08) | Una alarma de la lista no se puede abrir | Se abre su detalle | Media (diseño) | Corregido con pruebas automáticas. Falta el probador |
-| 71 | Inspecciones (F11) e histórico de revisiones (F16) | Las dos listas parecen la misma y «Abrir» lleva al mismo sitio | En el histórico se abre el informe, como dice E3 (I11) | Media (diseño) | Corregido con pruebas automáticas. Falta el probador |
-| 72 | Acceso (F01) | No se puede crear un usuario | «Registrarse», como dicen E2 (2.1) y E3 (objeto Usuario) | Media (falta) | Corregido con pruebas automáticas. Falta el probador |
+| 65 | Mapa: F04, F03 y F07 | El rótulo «Geovalla · zona permitida» se pone encima de las herramientas «Waypoint» y «Geovalla». En otros mapas tapa el waypoint 6. En F07 la leyenda «Prevista / Volada» también lo tapa | Ningún rótulo tapa un botón, un waypoint ni otro rótulo | Media | Comprobado (r6_c_mapa) |
+| 66 | Asistente, elegir destino (F07c) | Con tres puntos de emergencia hay cinco opciones. «Aterrizar aquí» queda debajo de «Volver» y «Confirmar destino» y no se lee. Sin GPS es la única que sirve | Todas las opciones se leen y se pulsan, con cualquier número de puntos | Grave | Comprobado (r6_e_dest5, r6_e_dest9) |
+| 67 | Simular situación | Con «La batería no alcanza», al poner «Pérdida de GPS» la batería sube de 20 % a 90 % y la alarma «La batería no alcanza» sigue | La batería no sube en vuelo al cambiar de situación. El dato y la alarma dicen lo mismo | Media | Comprobado (ronda 6) |
+| 68 | «Fuera de la ruta» (F07-07) | Salen a la vez «Reconocer» y «Volver a la ruta». No se sabe si hay que pulsar los dos ni en qué orden | Está claro qué se pulsa. Un solo paso | Media (diseño) | Comprobado (r6_o_dos) |
+| 69 | Telemetría | Los tres grupos (vuelo, dron y misión) solo se separan por el hueco. Cuesta verlos | Un recuadro por grupo (región común), como en E4 | Media (diseño) | Comprobado (ronda 6) |
+| 70 | Registro de eventos (F08) | Una alarma de la lista no se puede abrir | Se abre su detalle | Media (diseño) | Comprobado (ronda 6) |
+| 71 | Inspecciones (F11) e histórico de revisiones (F16) | Las dos listas parecen la misma y «Abrir» lleva al mismo sitio | En el histórico se abre el informe, como dice E3 (I11) | Media (diseño) | Comprobado (r6_m_abrir) |
+| 72 | Acceso (F01) | No se puede crear un usuario | «Registrarse», como dicen E2 (2.1) y E3 (objeto Usuario) | Media (falta) | Comprobado (r6_h_registro) |
 
 ### Repaso de Gestalt · 2026-12-25
 Hecho por el coordinador mirando 16 pantallas de la versión actual, con los seis principios del Tema 6. Los fallos 65 y 69 también son de Gestalt (figura y fondo, y proximidad). Lo que sigue es una propuesta: lo decide el diseñador con Kyrylo.
 
 | N.º | Dónde | Principio | Qué pasa | Propuesta | Gravedad | Estado |
 |---|---|---|---|---|---|---|
-| 73 | F04, F14c y F14n | Similitud | Lo elegido («Alta», «Baja», «Waypoint») y la acción principal («Guardar», «Generar informe») son iguales: relleno azul | Que lo elegido se distinga, por ejemplo con ✓ | Media (diseño) | Corregido con pruebas automáticas. Falta el probador |
-| 74 | F14c | Proximidad | «Añadir foto» está pegado a «Guardar comentario» y lejos de las fotos | Ponerlo junto a las fotos | Leve (diseño) | Corregido con pruebas automáticas. Falta el probador |
-| 75 | F12 | Proximidad | Cada nombre de campo queda casi a la misma distancia del campo de arriba que del suyo. En F03-N está bien | Más aire entre campos, como en F03-N | Leve (diseño) | Corregido con pruebas automáticas. Falta el probador |
-| 76 | F07 y F14 | Similitud | La casa es un círculo con H para el piloto y un cuadrado con «Casa» para la inspectora | El mismo símbolo en todos los mapas | Leve (diseño) | Corregido con pruebas automáticas. Falta el probador |
+| 73 | F04, F14c y F14n | Similitud | Lo elegido («Alta», «Baja», «Waypoint») y la acción principal («Guardar», «Generar informe») son iguales: relleno azul | Que lo elegido se distinga, por ejemplo con ✓ | Media (diseño) | Comprobado (ronda 6) |
+| 74 | F14c | Proximidad | «Añadir foto» está pegado a «Guardar comentario» y lejos de las fotos | Ponerlo junto a las fotos | Leve (diseño) | Comprobado (ronda 6) |
+| 75 | F12 | Proximidad | Cada nombre de campo queda casi a la misma distancia del campo de arriba que del suyo. En F03-N está bien | Más aire entre campos, como en F03-N | Leve (diseño) | Comprobado (r6_n_form) |
+| 76 | F07 y F14 | Similitud | La casa es un círculo con H para el piloto y un cuadrado con «Casa» para la inspectora | El mismo símbolo en todos los mapas | Leve (diseño) | Comprobado (ronda 6) |
 
 ### Segundo repaso de Gestalt · 2026-12-25
 Hecho por el diseñador con unas 60 capturas de la versión de partida, en miniatura. Faltan las pantallas nuevas de los fallos 65 a 72 y F13. Kyrylo los ha aprobado (D47 y D48).
 
 | N.º | Dónde | Principio | Qué pasa | Propuesta | Gravedad | Estado |
 |---|---|---|---|---|---|---|
-| 77 | F07-2C y paso «ACCIÓN» del asistente | Similitud | «ACCIÓN · Elegir dónde aterrizar» es un bloque relleno de Acento, igual que un botón principal, y no se puede pulsar | Texto sin relleno, de 30 px y en negrita | Media (diseño) | Corregido con pruebas automáticas. Falta el probador |
-| 78 | F11b | Proximidad | Igual que el 75: 12 px por encima del nombre del campo y 6 por debajo | 40 y 6. El diálogo crece | Leve (diseño) | Corregido con pruebas automáticas. Falta el probador |
-| 79 | F04 y F12 | Proximidad | «Falta: …» sale encima de «Volver» o «Cancelar», no del botón deshabilitado | Siempre junto al botón principal. Enlaza con D36 | Leve (diseño) | Corregido con pruebas automáticas. Falta el probador |
-| 80 | F06 | Similitud | «Superada» es un círculo Acento con ✓, igual que la fila elegida | ✓ sin círculo relleno | Leve (diseño) | Corregido con pruebas automáticas. Falta el probador |
-| 81 | F02-A0, F07-2C, F07-06a y F07e3 | No es de Gestalt | Hay botones y mandos deshabilitados sin motivo | Un aviso con el motivo al pulsarlos (D48) | Media (diseño) | Corregido con pruebas automáticas. Falta el probador |
-| 82 | F11b y F13-F | No es de Gestalt | Hay campos obligatorios sin «*» | Poner «*» | Leve (diseño) | Corregido con pruebas automáticas. Falta el probador |
+| 77 | F07-2C y paso «ACCIÓN» del asistente | Similitud | «ACCIÓN · Elegir dónde aterrizar» es un bloque relleno de Acento, igual que un botón principal, y no se puede pulsar | Texto sin relleno, de 30 px y en negrita | Media (diseño) | Comprobado (r6_q_tres) |
+| 78 | F11b | Proximidad | Igual que el 75: 12 px por encima del nombre del campo y 6 por debajo | 40 y 6. El diálogo crece | Leve (diseño) | Comprobado (r6_o_acceso) |
+| 79 | F04 y F12 | Proximidad | «Falta: …» sale encima de «Volver» o «Cancelar», no del botón deshabilitado | Siempre junto al botón principal. Enlaza con D36 | Leve (diseño) | Comprobado (ronda 6) |
+| 80 | F06 | Similitud | «Superada» es un círculo Acento con ✓, igual que la fila elegida | ✓ sin círculo relleno | Leve (diseño) | Comprobado (ronda 6) |
+| 81 | F02-A0, F07-2C, F07-06a y F07e3 | No es de Gestalt | Hay botones y mandos deshabilitados sin motivo | Un aviso con el motivo al pulsarlos (D48) | Media (diseño) | Comprobado (r6_n_teclado) |
+| 82 | F11b y F13-F | No es de Gestalt | Hay campos obligatorios sin «*» | Poner «*» | Leve (diseño) | Comprobado (r6_o_acceso) |
+
+## Ronda 6 · 2026-12-25
+
+Se prueban los fallos 60, 63, 64 y del 65 al 82, y lo de al lado. Con pulsaciones de Qt Test en la ventana de la aplicación, sin pantalla real. Las capturas están en `capturas/` y los guiones en `guiones/`, con prefijo `r6_`.
+
+**Resultado:** del 60 al 82 queda abierto el 64. Los demás que se han probado están bien. Ningún fallo grave. Hay seis nuevos: 3 medios y 3 leves.
+
+**El 64 sigue abierto (media).** `r6_64_inspectora` y, 3 s después, `r6_64_piloto`, con una carpeta donde ya esté hecho `r6_j1`. Al confirmar sale «El dron lo lleva otra ventana de la estación. Inicie la misión allí.», pero se borra solo. Con `pasar`, en una prueba ya no estaba a los 1,5 s y en otra tampoco a 1 s. Queda «Todo superado» con «Iniciar misión» activo, como antes. Causa vista en el código: el repaso de cada segundo (`Prevuelo::revisar`) llama a `permitido`, que borra el error. La prueba automática no lo ve porque mira el aviso nada más pulsar. Capturas `r6_64_aviso` y `r6_64_sin_aviso`.
+
+| N.º | Pantalla | Pasos | Qué debía pasar y de dónde sale | Qué pasa | Captura | Gravedad | Estado |
+|---|---|---|---|---|---|---|---|
+| 83 | Inicio (F02-A0) | `r6_b_inicio`, `r6_e_opcion`. En vuelo, con una alarma alta, ir a Inicio | El motivo escrito en el botón es el verdadero y coincide con el aviso (D48) | Dice «Nueva misión (dron en vuelo)», pero el aviso dice «hay una alarma de prioridad alta». En vuelo sin alarma alta el botón está activo. Con el dron ya en tierra y la alarma activa sigue diciendo «(dron en vuelo)». «Elegir misión», al lado, no lleva motivo escrito. Sale de `Navegacion.cpp`, línea 142 | r6_83_nueva_mision, r6_83_en_tierra | Media | Comprobado (r6_b_inicio, r6_e_opcion, r6_o_f09) |
+| 84 | Preparar misión (F04, F04-I) | `r6_c_puntos`, `r6_c_mapa`, `r6_n_f04`. Poner 4 o más puntos de emergencia. O una ruta que salga de la geovalla en dos tramos | Los datos de «Seguridad» se leen enteros y a pleno sol | Con 3 puntos la letra ya se encoge. Con 4 o más el texto se sale del panel y de la pantalla y se corta: P4, P5… no se leen. «La ruta sale en el tramo Casa–1, 2–Casa» cabe, pero con letra de unos 14 px. `Dato.qml` encoge el texto y no lo parte en líneas | r6_84_cuatro_puntos, r6_84_nueve_puntos, r6_84_geovalla | Media | Comprobado (r6_s_f04, r6_s_zig) |
+| 85 | Lista de alarmas (F07-2C) | `r6_q_tres`. Batería baja, viento fuerte, abrir la lista y perder el enlace | Se ven y se pueden reconocer todas las alarmas activas (especificación, F07-2A a F07-2C) | Pone «Alarmas activas (3)» pero solo se ven dos. La tercera, sin reconocer, queda debajo y nada dice que la lista se puede arrastrar. Al arrastrarla sí sale su «Reconocer». Además se ve un rombo suelto encima de «Cerrar» `[Por confirmar]` en pantalla real: puede ser del dibujo sin tarjeta gráfica | r6_85_tres_alarmas | Media | Comprobado (r6_t_enl, r6_t_baja, r6_par*) |
+| 86 | Detalle del vuelo (F09-V) | `r6_k_piloto`. Volar con un usuario de 40 letras, que el registro permite | El nombre se lee como los demás datos | «Piloto» sale con letra de unos 14 px. Misma causa que el 84 | r6_86_piloto_largo | Leve | Comprobado (r6_k_piloto) |
+| 87 | Informe | `r6_m_abrir`. Dos clics seguidos en «Abrir informe» | El PDF se abre una vez (D34) `[Por confirmar]` | Se pide abrirlo dos veces | | Leve | Comprobado (r6_m_abrir) |
+| 88 | Mapa de elegir destino (F07) | `r6_e_dest5`, `r6_e_dest9`. 5 o 9 puntos de emergencia juntos | Cada rótulo se ve como de su punto `[Por confirmar]` con el diseño | Ningún rótulo tapa nada (65), pero algunos quedan pegados a otro punto. «P2: sin GPS» sale justo encima de P5 | r6_88_rotulos_5, r6_88_rotulos_9 | Leve (diseño) | Se deja (D51) |
+
+### Las dos dudas
+- **«Nueva misión (dron en vuelo)».** Es un fallo del programa. Es el 83.
+- **F13-F con la telemetría vacía.** Con dos ventanas de verdad sale con todos los datos, también recién empezado el vuelo. Si el piloto cierra el programa a mitad, la inspectora vuelve a la lista con «El vuelo ha terminado». Lo vacío era de la prueba.
+
+### Lo que va bien
+- Ningún mando deshabilitado ha mandado una orden, tampoco con doble clic justo al activarse ni con el teclado.
+- Dos recorridos completos sin cerrar: el del piloto (dos misiones, con alarmas) y el de la inspectora (del hallazgo al PDF).
+- Dos ventanas a la vez con los mismos datos.
+
+### Sin probar
+- Ratón, pantalla y sonido reales. Los diálogos de archivos del sistema.
+- «No se puede abrir» el informe, en un equipo sin visor de PDF.
+- El programa abierto mucho rato.
+- `[Por confirmar]` Si «marta gomez» y «Marta Gómez» son el mismo nombre. El registro los admite como dos.
+
+### Segunda vuelta · correcciones del 64 y del 83 al 87 (D51)
+
+**Resultado:** los seis están bien. El 88 se deja. Hay dos leves nuevos, los dos al arrastrar la lista de alarmas.
+
+- **64.** Con dos ventanas de verdad, el aviso sigue a los 12 s. Se va al pulsar otra vez «Iniciar misión» y al salir de la pantalla.
+- **83.** «(alarma alta)» sale en los dos botones de Inicio y en los dos de F09, solo con una alarma alta. También con el dron en tierra. Con una media o al cerrarse la alarma vuelven a su texto.
+- **84.** Con 3, 4, 9 y 12 puntos y con cinco tramos fuera se lee todo y nada se monta. Los tres puntos que se dicen son los más cercanos.
+- **85.** Con dos, tres y cuatro alarmas, las que faltan por reconocer van primero y sale «Hay N alarmas más abajo». La banda sigue con la más importante. Dos clics en «Reconocer» no reconocen la alarma que sube a ese sitio.
+- **86.** El nombre de 40 letras sale en dos líneas y lo de debajo baja.
+- **87.** Dos clics seguidos abren el PDF una vez. Al volver a pulsar más tarde se abre de nuevo.
+
+| N.º | Pantalla | Pasos | Qué debía pasar y de dónde sale | Qué pasa | Captura | Gravedad | Estado |
+|---|---|---|---|---|---|---|---|
+| 89 | Lista de alarmas (F07-2C) | `r6_s_desliza`. Tres alarmas sin reconocer y arrastrar la lista hasta abajo | Una alarma sin reconocer nunca queda escondida (D51) `[Por confirmar]` si vale también al arrastrar | «Viento fuerte», sin reconocer, queda por encima y nada dice que está ahí. Sigue en la banda, con su «Reconocer» | r6_89_lista_arrastrada | Leve | Abierto |
+| 90 | Lista de alarmas (F07-2C) | Los mismos pasos | Los iconos de las tarjetas no salen de la lista | Al arrastrar quedan rombos sueltos encima del título y de «PNR». Sin arrastrar ya no pasa. `[Por confirmar]` en pantalla real: aquí se dibuja sin tarjeta gráfica | r6_89_lista_arrastrada | Leve | Abierto |
+
+Sin probar: las parejas que el menú de simulación no deja juntas, porque la segunda situación cierra la primera (viento y GPS, altitud y batería, viento y altitud).
+
+### Cómo repetir
+La carpeta de trabajo va en la variable `TRABAJO`. En `$TRABAJO/int` tiene que estar compilada `pruebas_interfaz`.
+- `TRABAJO=/carpeta ./r6_hacer.sh` hace la herramienta ampliada.
+- `TRABAJO=/carpeta ./r6_corre.sh guion [datos]` lanza un guion, sin el `r6_` del nombre.
+- Antes de `m_abrir` hay que lanzar `m_informe`, y antes de `k_piloto`, `h_registro`, con la misma carpeta de datos.

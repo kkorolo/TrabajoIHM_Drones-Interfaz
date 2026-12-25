@@ -237,3 +237,14 @@ Kyrylo preguntó si se habían aplicado las leyes de la Gestalt y el resto de la
 - Programa: hecho el 67. Del 68, 70, 71 y 72 está la lógica y faltan las pantallas. El 66 está escrito, pero la sesión se cortó antes de revisarlo. El 65 y el 69 están sin empezar.
 - Pruebas al cerrar: 211 de lógica y 68 de interfaz, todas correctas, sin avisos al compilar.
 - Asistente: Claude Code (Kyrylo) como coordinador, con agentes diseñador y desarrollador. Especificación, plugin de Figma, código C++ y QML, pruebas y documentación.
+
+## 2026-12-25 (tarde, 2) · Kyrylo · Entrega 5: fallos 64 a 87
+- Corregidos y comprobados por el probador (ronda 6, dos vueltas) los fallos 64 a 87. Entre ellos: rótulos del mapa en una franja, telemetría en tres recuadros, «Registrarse», detalle de una alarma y abrir el informe desde el histórico.
+- Kyrylo aprueba D42, D44, D47 y D48. D47: lo elegido lleva ✓ y borde grueso, sin relleno. D48, idea suya: un botón deshabilitado dice el motivo al pulsarlo.
+- Segundo repaso de Gestalt del diseñador: fallos 77 a 82, también corregidos.
+- Quedan los fallos 88 (se deja), 89 y 90, los tres leves.
+- Pruebas: 239 de lógica y 91 de interfaz, todas correctas, sin avisos al compilar.
+- Sin probar: ratón de una persona, sonido, pantalla al sol y diálogos de archivos del sistema. La lista para hacerlo está en `prueba_manual.md`, «Lo nuevo».
+- En Figma no se ha dibujado nada. Lo hace Kyrylo con el plugin.
+- Forma de trabajar con Kyrylo: push a `main` después de cada etapa comprobada.
+- Asistente: Claude Code (Kyrylo) como coordinador, con agentes diseñador, desarrollador y probador. Especificación, plugin de Figma, código C++ y QML, pruebas y documentación.

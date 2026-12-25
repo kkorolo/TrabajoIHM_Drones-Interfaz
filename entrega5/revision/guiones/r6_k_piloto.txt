@@ -1,0 +1,149 @@
+como piloto mariaangelesfernande áéíóú12ñ
+pulsar nuevaMision
+pasar 1
+captura k0
+pulsar campoNombre
+tecla Return
+aviso
+captura k0a
+escribir campoNombre Inspección de la línea de media tensión entre Peñaltar y el embalse norte, tramo largo
+escribir campoFecha 28-12-2026
+pulsar usarPlantilla
+pasar 1
+pulsar ruta_0
+pulsar usarRuta
+pasar 1
+captura k1
+pulsar guardarYPreparar
+pasar 1
+captura k2
+pulsar seguir
+pasar 1
+captura k3
+motivo iniciarMision
+captura k3a
+textos
+pulsar volver
+pasar 1
+pulsar descargarMapa
+pasar 1
+captura k4
+pulsar descargar
+esperar 5
+captura k5
+pulsar volverALaMision
+pasar 1
+pulsar seguir
+pasar 1
+captura k6
+pulsar iniciarMision
+pasar 1
+captura k7
+pulsar confirmarInicio
+pasar 1
+pagina
+captura k8
+pasar 60
+pulsar simular
+pasar 1
+captura k9
+motivo situacion_ruta
+pulsar situacion_ruta
+tecla Esc
+pasar 12
+ver fuera
+captura k10
+pulsar mando_ruta
+pasar 1
+ver volviendo
+captura k11
+ordenes
+pasar 30
+ver vuelto
+motivo mando_ruta
+captura k12
+pulsar simular
+pasar 1
+pulsar situacion_bateria
+tecla Esc
+pasar 6
+ver baja
+captura k13
+pulsar mando_aterrizar
+pasar 1
+captura k14
+pulsar volverAsistente
+pasar 1
+ver cancelada
+pulsar mando_casa
+pasar 1
+ver casa
+captura k15
+motivo mando_casa
+pasar 120
+ver suelo
+captura k16
+pulsar botonAsistente
+pasar 1
+pagina
+captura k17
+textos pantalla
+ordenes
+sql SELECT codigo, mensaje, hora, reconocida_por, resuelta_en FROM alarmas
+eco SEGUNDA MISION
+pulsar nuevaMision
+pasar 1
+escribir campoNombre Dos
+escribir campoFecha 28-12-2026
+pulsar usarPlantilla
+pasar 1
+pulsar ruta_0
+pulsar usarRuta
+pasar 1
+pulsar guardarYPreparar
+pasar 1
+pulsar seguir
+pasar 1
+pulsar iniciarMision
+pasar 1
+pulsar confirmarInicio
+pasar 60
+pulsar simular
+pasar 1
+pulsar situacion_altitud
+tecla Esc
+pasar 12
+ver altitud
+captura k18
+pulsar reconocerBanda
+pasar 1
+ver ack
+pulsar simular
+pasar 1
+pulsar situacion_geovalla
+tecla Esc
+pasar 26
+ver geo
+pulsar reconocer
+pasar 1
+captura k19
+pulsar botonAsistente
+pasar 1
+captura k20
+pulsar confirmar
+pasar 1
+ver mando
+captura k21
+pasar 300
+ver final
+captura k22
+ordenes
+pulsar pestana_vuelos
+pasar 1
+captura k23
+pulsar fila_0
+pasar 1
+pulsar accion_1
+pasar 1
+captura k24
+rotulos mapa

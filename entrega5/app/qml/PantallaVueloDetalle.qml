@@ -46,6 +46,8 @@ Item {
         border.color: Paleta.borde
         Texto { x: 24; y: 24; tam: 24; fuerte: true; text: "Vuelo" }
         Column {
+            id: datos
+            readonly property real baja: Math.max(0, y + height + 24 - 272)     // un nombre largo empuja lo de debajo
             x: 24; y: 68
             spacing: 12
             Dato { sangria: 240; nombre: "Piloto"; valor: raiz.vuelo.piloto ?? "" }
@@ -54,10 +56,10 @@ Item {
             Dato { sangria: 240; nombre: "Distancia"; valor: raiz.vuelo.distancia ?? "" }
             Dato { sangria: 240; nombre: "Waypoints"; valor: raiz.vuelo.waypoints ?? "" }
         }
-        Texto { x: 24; y: 272; tam: 24; fuerte: true; text: "Alarmas del vuelo (" + raiz.alarmas.length + ")" }
+        Texto { objectName: "tituloAlarmasVuelo"; x: 24; y: 272 + datos.baja; tam: 24; fuerte: true; text: "Alarmas del vuelo (" + raiz.alarmas.length + ")" }
         ListView {
-            x: 24; y: 316
-            width: 560; height: 388
+            x: 24; y: 316 + datos.baja
+            width: 560; height: 388 - datos.baja
             clip: true
             spacing: 16
             boundsBehavior: Flickable.StopAtBounds

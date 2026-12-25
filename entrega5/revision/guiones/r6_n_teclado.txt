@@ -1,0 +1,66 @@
+entrar piloto
+despegar 60
+pulsar mando_hover
+pasar 6
+pulsar mando_hover
+pasar 6
+ver manual
+ordenes
+eco foco en Hover y se pierde el enlace
+pulsar simular
+pasar 1
+pulsar situacion_enlace
+tecla Esc
+pasar 5
+tecla Tab
+tecla Return
+aviso
+pasar 1
+tecla Space
+aviso
+pasar 1
+tecla Tab
+tecla Return
+aviso
+pasar 1
+tecla Tab
+tecla Return
+aviso
+ordenes
+ver teclado
+pulsar simular
+pasar 1
+pulsar situacion_normal
+tecla Esc
+alactivarse mando_aterrizar
+ordenes
+ver t2
+pasar 8
+ver t3
+captura te1
+pulsar mando_casa
+aviso
+pasar 1
+ver t4
+pulsar mando_casa
+aviso
+pasar 1
+motivo mando_casa
+captura te2
+eco abortar con el aviso a la vista
+pulsar mando_casa
+pulsar botonAsistente
+aviso
+pasar 3
+ver abortado
+ordenes
+eco ventana pequeña
+ventana 1280 720
+pulsar mando_casa
+pasar 1
+pulsar mando_casa
+aviso
+captura te3
+pulsar salir
+aviso
+captura te4

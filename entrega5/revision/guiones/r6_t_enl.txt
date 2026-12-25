@@ -1,0 +1,47 @@
+entrar piloto
+despegar 60
+pulsar simular
+pasar 1
+pulsar situacion_bateria
+tecla Esc
+pasar 7
+pulsar simular
+pasar 1
+pulsar situacion_viento
+tecla Esc
+pasar 7
+pulsar verAlarmas
+pasar 1
+captura x0
+textos tarjetasAlarmas
+pulsar simular
+pasar 1
+pulsar situacion_enlace
+tecla Esc
+pasar 7
+captura x1
+ver uno
+textos tarjetasAlarmas
+textos masAbajo
+pulsar reconocer
+pasar 1
+ver altarec
+captura x2
+textos tarjetasAlarmas
+textos masAbajo
+dosclics reconocer_ALM-05
+eco tras doble clic en ALM-05
+sql SELECT codigo, reconocida_en FROM alarmas WHERE vuelo_id>1
+captura x3
+textos tarjetasAlarmas
+pasar 1
+pulsar reconocer_ALM-02
+pasar 1
+captura x4
+textos tarjetasAlarmas
+textos masAbajo
+sql SELECT codigo, reconocida_en FROM alarmas WHERE vuelo_id>1
+arrastrar tituloAlarmas 0 0
+pulsar cerrarAlarmas
+pasar 1
+captura x5

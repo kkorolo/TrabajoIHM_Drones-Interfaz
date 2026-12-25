@@ -125,6 +125,9 @@ QString Navegacion::conAlarma(const QString &principio) const
                                                                     : principio + ": hay una alarma de prioridad alta";
 }
 
+// Lo que lleva escrito el botón. Sale del mismo dato que el aviso, para que digan lo mismo (fallo 83).
+QString Navegacion::porAlarma() const { return conAlarma("").isEmpty() ? QString() : QString("\n(alarma alta)"); }
+
 QString Navegacion::motivoNoExportar() const
 {
     const QString alarma = conAlarma("No se puede exportar");
@@ -135,11 +138,9 @@ QVariantMap Navegacion::inicio() const
 {
     if (m_sesion.rol() != "piloto")
         return {};
-    const bool hayAlarma = !m_alarmas.altas().isEmpty();
-    QVariantMap r = {{"cabecera", "Misión activa"}, {"enVuelo", m_vuelo.enVuelo()}, 
+    QVariantMap r = {{"cabecera", "Misión activa"}, {"enVuelo", m_vuelo.enVuelo()},
                      {"motivoElegir", conAlarma("No se puede elegir otra misión")},
-                     {"motivoCrear", conAlarma("No se puede crear una misión")},
-                     {"crear", hayAlarma ? "Nueva misión\n(dron en vuelo)" : "Nueva misión"}};
+                     {"motivoCrear", conAlarma("No se puede crear una misión")}};
     if (m_vuelo.enVuelo()) {
         const QVariantMap mision = m_misiones.ficha(m_vuelo.misionId());
         const DatosRuta &ruta = m_vuelo.datosRuta();

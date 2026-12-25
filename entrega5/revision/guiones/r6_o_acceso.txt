@@ -1,0 +1,53 @@
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar nuevaInspeccion
+pasar 1
+escribir campoNombre Peñaltar
+escribir campoFecha 27-12-2026
+pulsar campoSector
+pasar 1
+pulsar Tramo 3
+pasar 1
+pulsar vincularRuta
+pasar 1
+pulsar ruta_0
+pulsar usarRuta
+pasar 1
+pulsar guardar
+pasar 1
+pulsar Peñaltar
+pasar 1
+pulsar accion_0
+pasar 1
+escribir fechaAcceso x
+tecla Backspace
+escribir horaAcceso x
+tecla Backspace
+pasar 1
+captura ac1
+motivo seguirAcceso
+captura ac2
+tecla Return
+aviso
+tecla Return
+aviso
+pulsar rolAcceso
+pasar 1
+captura ac3
+tecla Esc
+pasar 1
+escribir fechaAcceso 28-12-2026
+escribir horaAcceso 25:99
+pulsar seguirAcceso
+pasar 1
+captura ac4
+escribir fechaAcceso 01-01-2020
+escribir horaAcceso 10:00
+pulsar seguirAcceso
+pasar 1
+captura ac5
+motivo seguirAcceso
+tecla Esc
+pasar 1
+captura ac6

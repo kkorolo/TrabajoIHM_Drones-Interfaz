@@ -1,0 +1,4 @@
+entrar piloto
+esperar 9
+despegar 0 Peñaltar
+esperar 6

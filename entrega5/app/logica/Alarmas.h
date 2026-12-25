@@ -9,7 +9,7 @@
 class Alarmas : public Gestor
 {
     Q_OBJECT
-    Q_PROPERTY(ListaDatos *lista READ lista CONSTANT)              // activas, la más importante primero
+    Q_PROPERTY(ListaDatos *lista READ lista CONSTANT)              // activas: primero, las que faltan por reconocer (D51)
     Q_PROPERTY(int cuenta READ cuenta NOTIFY cambiado)
     Q_PROPERTY(int otras READ otras NOTIFY cambiado)               // el número de «+1 alarma»
     Q_PROPERTY(QVariantMap principal READ principal NOTIFY cambiado)   // la de la banda. Vacía = sin alarmas
@@ -28,7 +28,7 @@ public:
     ListaDatos *lista() { return &m_lista; }
     int cuenta() const { return m_activas.size(); }
     int otras() const { return qMax(0, cuenta() - 1); }
-    QVariantMap principal() const { return m_lista.fila(0); }
+    QVariantMap principal() const { return m_principal; }
     QString sonido() const;
     bool fueraDeZona() const { return activa("ALM-06"); }
     bool fueraDeRuta() const { return activa("ALM-07"); }
@@ -79,6 +79,7 @@ private:
     EstadoDron m_anterior = EstadoDron::EnTierra;   // el de la revisión anterior
     QString m_cierre;               // hora a la que se cerró ALM-06, volviendo todavía a la ruta
     ListaDatos m_lista;
+    QVariantMap m_principal;        // la más importante. En la lista puede no ser la primera
 };
 
 #endif

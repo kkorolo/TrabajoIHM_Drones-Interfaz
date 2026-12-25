@@ -1,0 +1,46 @@
+entrar inspectora
+esperar 6
+pulsar pestana_inspecciones
+pasar 1
+pulsar Peñaltar
+pasar 1
+captura y1
+pulsar accion_1
+esperar 2
+pagina
+captura y2
+textos telemetria
+textos barraMision
+esperar 10
+captura y3
+motivo guardarEtiqueta
+captura y4
+escribir etiquetaElemento Apoyo 3
+motivo guardarEtiqueta
+pulsar etiquetaElemento
+tecla Return
+aviso
+pulsar prioridad_Alta
+pasar 1
+captura y5
+tecla Return
+esperar 1
+captura y6
+esperar 12
+captura y7
+textos banda
+nombres
+esperar 14
+captura y8
+esperar 20
+captura y9
+pagina
+pulsar pestana_registro
+pasar 1
+captura y10
+pulsar fila_1
+pasar 1
+esperar 25
+captura y11
+pagina
+sql SELECT numero,elemento,prioridad FROM hallazgos WHERE inspeccion_id=2

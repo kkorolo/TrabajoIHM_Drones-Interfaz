@@ -38,14 +38,14 @@ Item {
                 width: 400
                 motivo: raiz.tarjeta.motivoElegir ?? ""
                 principal: raiz.tarjeta.enVuelo !== true
-                texto: "Elegir misión"
+                texto: "Elegir misión" + Navegacion.porAlarma
                 onPulsado: Navegacion.ir("misiones")
             }
             Boton {
                 objectName: "nuevaMision"
                 width: 400
                 motivo: raiz.tarjeta.motivoCrear ?? ""
-                texto: raiz.tarjeta.crear ?? ""
+                texto: "Nueva misión" + Navegacion.porAlarma
                 onPulsado: Navegacion.nuevaMision()
             }
         }

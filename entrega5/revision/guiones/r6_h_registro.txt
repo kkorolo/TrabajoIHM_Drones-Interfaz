@@ -1,0 +1,128 @@
+captura r0
+pulsar registrarse
+pasar 1
+captura r1
+textos
+dosclics rol_piloto
+captura r2
+textos
+motivo continuar
+captura r2m
+pulsar campoAcceso
+tecla Return
+aviso
+escribir campoAcceso JAVIER
+escribir campoSegundo ele na
+pulsar continuar
+pasar 1
+captura r3
+textos
+escribir campoAcceso javier
+escribir campoSegundo ELENA
+pulsar continuar
+pasar 1
+captura r4
+textos
+escribir campoAcceso María Ángeles Fernández-Villaescusa Gutiérrez de la Torre
+escribir campoSegundo MariaAngelesFernandezVilla
+captura r5
+textos
+pulsar continuar
+pasar 1
+captura r6
+textos
+pulsar atras
+pasar 1
+captura r6b
+textos
+pulsar continuar
+pasar 1
+teclear 1234567
+tecla Tab
+teclear 1234567
+tecla Return
+pasar 1
+captura r7
+textos
+teclear áéíóú12ñ
+tecla Tab
+teclear áéíóú12Ñ
+tecla Return
+pasar 1
+captura r8
+textos
+teclear áéíóú12ñ
+tecla Tab
+teclear áéíóú12ñ
+dosclics continuar
+pasar 1
+captura r9
+textos
+sql SELECT usuario, nombre, rol FROM usuarios
+teclear áéíóú12ñ
+tecla Return
+pasar 1
+pagina
+captura r10
+textos
+pulsar salir
+pasar 1
+eco inspectora
+pulsar registrarse
+pasar 1
+pulsar rol_inspector
+pasar 1
+captura r11
+textos
+escribir campoAcceso MARÍA ángeles Fernández-Villaescusa Gutiérrez
+escribir campoSegundo mariaangelesfernandezvilla
+pulsar continuar
+pasar 1
+captura r12
+textos
+escribir campoAcceso Marta Gómez
+escribir campoSegundo ÑUÑO
+pulsar continuar
+pasar 1
+teclear contrasena-1
+tecla Tab
+teclear contrasena-1
+pulsar continuar
+pasar 1
+captura r13
+pulsar atras
+pasar 1
+captura r14
+textos
+pulsar atras
+pasar 1
+como inspector ñuño contrasena-1
+pasar 1
+pagina
+captura r15
+textos
+pulsar salir
+pasar 1
+pulsar registrarse
+pasar 1
+pulsar rol_piloto
+pasar 1
+escribir campoAcceso marta gomez
+escribir campoSegundo ñUÑo
+pulsar continuar
+pasar 1
+captura r16
+textos
+escribir campoAcceso María
+escribir campoSegundo maria a
+pulsar continuar
+pasar 1
+captura r17
+textos
+pulsar atras
+pasar 1
+pulsar atras
+pasar 1
+captura r18
+sql SELECT usuario, nombre, rol FROM usuarios
+sql SELECT tipo, accion, usuario FROM eventos ORDER BY id

@@ -1,0 +1,3 @@
+entrar inspectora
+esperar 40
+sql SELECT COUNT(*) AS vuelos FROM vuelos WHERE mision_id=3

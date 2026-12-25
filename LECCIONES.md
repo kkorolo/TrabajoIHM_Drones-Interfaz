@@ -30,6 +30,8 @@ Cada agente lee «Para todos» y su lista antes de empezar. El coordinador las a
 - En QML, un elemento con `enabled: false` deja pasar el clic a lo que hay debajo. Mejor un estado propio, y que el botón se quede con la pulsación (81).
 - El motivo y el «deshabilitado» salen del mismo dato de C++. Motivo vacío quiere decir botón activo (81).
 - Si un recuadro se mide en C++, los cortes de línea también se deciden en C++ (81).
+- Una función que corre con un temporizador no llama a `permitido()`, porque borra el error que se está enseñando (64).
+- Un texto no se encoge para caber. Se parte en líneas o se resume (84 y 86).
 - `QTest::mouseClick` dos veces no hace un doble clic. Se usa `mouseDClick` (70).
 
 ### Probador
@@ -41,6 +43,8 @@ Cada agente lee «Para todos» y su lista antes de empezar. El coordinador las a
 - Si el programa y un marco no coinciden, se mira también E4 antes de decir cuál está mal (53).
 - Se mira la captura entera: qué hay debajo de cada rótulo y de cada botón. Cinco rondas no vieron el 65 ni el 66, y una persona los vio en su primera prueba.
 - Se comprueba que el número de la tarjeta y la alarma dicen lo mismo (67).
+- Un aviso se mira también unos segundos después de salir, no solo al pulsar (64).
+- Una lista que se arrastra se prueba también arrastrada, y con un elemento más de los que caben (85, 89 y 90).
 
 ### Diseñador
 - Cada lista y cada diálogo con lista lleva su estado vacío, con un texto que dice qué hacer (51).

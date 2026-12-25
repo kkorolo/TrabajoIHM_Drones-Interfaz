@@ -1,0 +1,49 @@
+entrar piloto
+pulsar nuevaMision
+pasar 1
+escribir campoNombre Vacia
+escribir campoFecha 27-12-2026
+pulsar guardarYPreparar
+pasar 1
+captura j1
+motivo seguir
+captura j2
+motivo guardarPlantilla
+pulsarEn mapa 400 300
+pulsarEn mapa 600 400
+pasar 1
+captura j3
+motivo seguir
+pulsar herramienta_geovalla
+pulsarEn mapa 200 200
+pulsarEn mapa 900 200
+pulsarEn mapa 900 600
+pasar 1
+pulsar herramienta_emergencia
+pulsarEn mapa 1000 650
+pasar 1
+captura j4
+pulsar herramienta_waypoint
+pulsar waypoint_1
+pasar 1
+captura j5
+rotulos mapa
+pulsar aceptarWaypoint
+pasar 1
+pulsar seguir
+pasar 1
+captura j6
+motivo iniciarMision
+captura j7
+pulsar volverAEditar
+pasar 1
+pulsar descargarMapa
+pasar 1
+captura j8
+arrastrar tirador_0 -2000 -2000
+pasar 1
+captura j9
+motivo descargar
+pulsar nivel
+pasar 1
+captura j10

@@ -89,6 +89,7 @@ void Estacion::pasarTiempo(double segundos)
     tablero.pasarTiempo(segundos);
     asistente.pasarTiempo(segundos);
     navegacion.pasarTiempo(segundos);
+    informes.pasarTiempo(segundos);
     aviso.pasarTiempo(segundos);
     m_desdeCaducidad += segundos;
     if (m_desdeCaducidad >= 1) {

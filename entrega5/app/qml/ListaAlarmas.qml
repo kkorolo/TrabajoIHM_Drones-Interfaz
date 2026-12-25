@@ -1,4 +1,4 @@
-// ListaAlarmas.qml · todas las alarmas activas, la más grave primero. Ocupa el sitio del vídeo: no tapa mapa ni mandos.
+// ListaAlarmas.qml · todas las alarmas activas. Primero, las que faltan por reconocer. Ocupa el sitio del vídeo: no tapa mapa ni mandos.
 import QtQuick
 import Estacion 1.0
 import "."
@@ -14,8 +14,13 @@ Rectangle {
 
     Texto { objectName: "tituloAlarmas"; x: 16; y: 20; tam: 30; fuerte: true; text: "Alarmas activas (" + Alarmas.cuenta + ")" }
     ListView {
+        id: tarjetas
+        objectName: "tarjetasAlarmas"
+        // Cuántas no se ven enteras por debajo. Cada tarjeta ocupa 180 y 16 de separación.
+        readonly property int debajo: Math.max(0, count - Math.floor((contentY - originY + height + spacing + 1) / (180 + spacing)))
         x: 16; y: 80
-        width: 456; height: 392
+        // No 392: la tercera tarjeta empezaría justo en el borde, Qt la dibuja y su icono sale del recorte (fallo 85).
+        width: 456; height: 390
         clip: true
         spacing: 16
         boundsBehavior: Flickable.StopAtBounds
@@ -64,4 +69,15 @@ Rectangle {
         }
     }
     Boton { objectName: "cerrarAlarmas"; x: 16; y: 488; width: 212; height: 64; texto: "Cerrar"; onPulsado: raiz.cerrar() }
+    Texto {
+        objectName: "masAbajo"
+        visible: tarjetas.debajo > 0
+        x: 244; y: 488
+        width: 228; height: 64
+        verticalAlignment: Text.AlignVCenter
+        wrapMode: Text.WordWrap
+        tam: 18
+        fuerte: true
+        text: tarjetas.debajo === 1 ? "Hay 1 alarma más abajo" : "Hay " + tarjetas.debajo + " alarmas más abajo"
+    }
 }

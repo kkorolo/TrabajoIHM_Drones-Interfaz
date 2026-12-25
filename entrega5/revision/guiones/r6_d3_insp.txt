@@ -1,0 +1,27 @@
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+esperar 1
+pulsar Peñaltar
+esperar 9
+captura q0
+exec UPDATE inspecciones SET sector=sector
+pulsar accion_1
+pagina
+captura q1
+esperar 1
+captura q2
+esperar 14
+captura q3
+textos banda
+textos ordenVuelo
+textos estadoVuelo
+pulsar volverInspecciones
+pasar 1
+captura q4
+pulsar Peñaltar
+pasar 1
+pulsar accion_1
+pasar 1
+pagina
+captura q5

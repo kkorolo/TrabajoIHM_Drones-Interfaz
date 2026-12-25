@@ -4,6 +4,7 @@
 #include "Imagenes.h"
 
 #include <QDir>
+#include <algorithm>
 
 // Altitud de un waypoint nuevo si no hay ninguno antes. [EJEMPLO]
 static constexpr double ALTITUD_INICIAL = 60;
@@ -513,19 +514,39 @@ QString Planificador::contenido() const
     return partes.join(" · ");
 }
 
+// Los tres primeros tramos que salen de la zona y cuántos faltan (D51).
 QString Planificador::geovallaTexto() const
 {
     if (m_ruta.geovalla.size() < 3)
         return "Sin dibujar";
-    const QString fuera = tramosFuera();
-    return fuera.isEmpty() ? QString("Ruta dentro de la zona") : "La ruta sale en el tramo " + fuera;
+    if (tramosFuera().isEmpty())
+        return "Ruta dentro de la zona";
+    const QStringList tramos = tramosFuera().split(", ");
+    QString texto = "La ruta sale en el tramo " + tramos.mid(0, 3).join(", ");
+    if (tramos.size() > 3)
+        texto += " " + QString("y %1 más").arg(tramos.size() - 3).replace(' ', QChar::Nbsp);
+    return texto;
 }
 
+// Hasta tres puntos se dicen todos. Si hay más, los tres más cercanos a la ruta y cuántos faltan (fallo 84, D51).
 QString Planificador::emergenciaTexto() const
 {
+    struct Cercano { double metros; QString texto; };
+    QList<Cercano> puntos;
+    for (int i = 0; i < m_ruta.emergencias.size(); ++i) {
+        const QVariantMap p = m_puntos.fila(i);
+        // Con espacios que no se parten, el nombre y su distancia van siempre en la misma línea.
+        puntos.append({m_ruta.waypoints.isEmpty() ? 0 : Geo::distanciaARuta(m_ruta.emergencias[i].punto, m_ruta.camino()),
+                       (p["nombre"].toString() + " a " + p["aRuta"].toString()).replace(' ', QChar::Nbsp)});
+    }
+    const int sobran = puntos.size() - 3;
+    if (sobran > 0)
+        std::stable_sort(puntos.begin(), puntos.end(), [](const Cercano &a, const Cercano &b) { return a.metros < b.metros; });
     QStringList partes;
-    for (const QVariantMap &p : m_puntos.filas())
-        partes << p["nombre"].toString() + " a " + p["aRuta"].toString();
+    for (const Cercano &p : puntos.mid(0, 3))
+        partes << p.texto;
+    if (sobran > 0)
+        partes.last() += " " + QString("y %1 más").arg(sobran).replace(' ', QChar::Nbsp);
     return partes.isEmpty() ? QString("Falta 1 como mínimo") : partes.join(" · ");
 }
 

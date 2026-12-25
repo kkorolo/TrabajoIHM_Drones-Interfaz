@@ -1549,7 +1549,9 @@ private slots:
         QCOMPARE(media["motivo"].toString(), "Primero, la de prioridad alta");
         QCOMPARE(e.asistente.tipo(), "reconocer");
         QVERIFY(e.asistente.reconocer());
-        QVERIFY(e.alarmas.lista()->fila(1)["puedeReconocer"].toBool());
+        QCOMPARE(e.alarmas.lista()->fila(0)["codigo"], media["codigo"]);      // en la lista, antes que la reconocida (D51)
+        QVERIFY(e.alarmas.lista()->fila(0)["puedeReconocer"].toBool());
+        QCOMPARE(e.alarmas.principal()["codigo"], alta["codigo"]);            // la banda sigue con la alta
     }
 
     void soloUnaSituacionMarcada()                           // fallo 7
@@ -2318,7 +2320,9 @@ private slots:
         const QString pdf = i.pdf();
         QVERIFY(i.abrirInforme(id));
         QCOMPARE(i.error(), "");
+        QVERIFY(i.abrirInforme(id));                         // el segundo clic de un doble clic (fallo 87, D34)
         QCOMPARE(visor.abiertos, QList<QUrl>{QUrl::fromLocalFile(pdf)});
+        b.pasar(0.6);
 
         QVERIFY(QFile::rename(pdf, pdf + ".movido"));
         QVERIFY(!i.abrirInforme(id));
@@ -3399,6 +3403,47 @@ private slots:
         // El borde de la casa es de 40 px con línea de 3: unos 370 píxeles negros más que con la ruta sola
         const int conCasa = negros(pintar(ruta)), sinRuta = negros(pintar({}));
         QVERIFY2(conCasa > sinRuta + 300 && conCasa < sinRuta + 700, qPrintable(QString("%1 %2").arg(conCasa).arg(sinRuta)));
+    }
+
+    // Fallo 84 (D51): hasta tres puntos, todos. Con más, los tres más cercanos a la ruta y cuántos faltan.
+    void soloSeDicenLosTresPuntosMasCercanos()
+    {
+        Banco b;
+        b.piloto();
+        Planificador &p = b.e->planificador;
+        QVERIFY(b.e->navegacion.abrirMision(b.misionEjemplo()));
+        for (const QString &n : p.puntosEmergencia()->columna("nombre"))
+            QVERIFY(p.borrarPuntoEmergencia(n));
+        QCOMPARE(p.emergenciaTexto(), "Falta 1 como mínimo");
+        const Punto casa = Rutas::leer(b.e->db, b.e->db.valor("SELECT ruta_id FROM misiones WHERE id = ?", {b.misionEjemplo()}).toInt()).casa();
+        auto poner = [&](double metros) {                    // al sur de la casa, donde no hay ruta
+            const Punto q = Geo::desplazar(casa, 0, -metros);
+            QVERIFY(p.ponerPuntoEmergencia(q.lat, q.lon));
+        };
+        auto texto = [&p] { return p.emergenciaTexto().replace(QChar::Nbsp, ' '); };
+        for (const double m : {500, 400, 300})
+            poner(m);
+        QCOMPARE(texto(), "P1 a 500 m · P2 a 400 m · P3 a 300 m");
+        poner(200);
+        QCOMPARE(texto(), "P4 a 200 m · P3 a 300 m · P2 a 400 m y 1 más");
+        poner(100);
+        QCOMPARE(texto(), "P5 a 100 m · P4 a 200 m · P3 a 300 m y 2 más");
+    }
+
+    // Lo mismo con los tramos fuera de la geovalla: los tres primeros y cuántos faltan (D51).
+    void soloSeDicenLosTresPrimerosTramosFuera()
+    {
+        Banco b;
+        b.piloto();
+        Planificador &p = b.e->planificador;
+        QVERIFY(b.e->navegacion.abrirMision(b.misionEjemplo()));
+        auto texto = [&p] { return p.geovallaTexto().replace(QChar::Nbsp, ' '); };
+        for (int w : {2, 5, 8})
+            QVERIFY(p.moverWaypoint(w, 39.475, -0.34));
+        QCOMPARE(texto(), "La ruta sale en el tramo 1–3, 4–6, 7–9");
+        QVERIFY(p.moverWaypoint(11, 39.475, -0.34));
+        QCOMPARE(texto(), "La ruta sale en el tramo 1–3, 4–6, 7–9 y 1 más");
+        QCOMPARE(p.tramosFuera(), "1–3, 4–6, 7–9, 10–12");   // el dato completo no cambia
     }
 
     void aLaInspectoraSoloLeFaltaLaRuta()                    // D50

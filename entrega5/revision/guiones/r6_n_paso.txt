@@ -1,0 +1,40 @@
+entrar piloto
+puntos 3 110
+despegar 90
+pulsar simular
+pulsar situacion_gps
+tecla Esc
+pasar 6
+pulsar reconocer
+pasar 1
+pulsar simular
+pasar 1
+pulsar situacion_noAlcanza
+tecla Esc
+pasar 6
+ver batsingps
+captura a0
+pulsar reconocer
+pasar 1
+ver paso
+captura a1
+pulsar botonAsistente
+pasar 1
+ver destino
+captura a2
+rect opcion_aqui
+eco vuelve el GPS: huecos nuevos, clic justo entonces
+pasar 0.5
+ver x
+textos opcion_aqui
+pasar 5
+captura a3
+ver y
+textos opcion_P1
+pulsar opcion_P2
+pasar 1
+eco teclado: foco en un mando y luego se deshabilita
+pulsar volverAsistente
+pasar 1
+captura a4
+ver volver

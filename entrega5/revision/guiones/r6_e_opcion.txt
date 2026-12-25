@@ -1,0 +1,58 @@
+entrar piloto
+puntos 3 150
+despegar 90
+pulsar simular
+pulsar situacion_noAlcanza
+tecla Esc
+pasar 8
+pulsar reconocer
+pasar 1
+pulsar botonAsistente
+pasar 1
+pulsar opcion_P3
+pasar 20
+ver a
+textos
+pasar 20
+motivo opcion_P3
+pasar 20
+motivo opcion_P3
+captura o1
+pasar 20
+motivo opcion_P3
+textos
+captura o2
+motivo opcion_P2
+motivo opcion_P1
+captura o3
+motivo botonAsistente
+captura o4
+dosclics opcion_P1
+ver x
+pulsar mando_aterrizar
+pasar 1
+ver mando
+captura o5
+motivo mando_aterrizar
+captura o6
+motivo mando_casa
+captura o7
+pulsar confirmar
+pasar 80
+ver suelo
+motivo mando_aterrizar
+motivo mando_hover
+captura o8
+pulsar Inicio
+pasar 1
+textos
+motivo nuevaMision
+captura o9
+pulsar Vuelo
+pasar 1
+textos
+pulsar botonAsistente
+pasar 1
+pagina
+captura o10
+textos

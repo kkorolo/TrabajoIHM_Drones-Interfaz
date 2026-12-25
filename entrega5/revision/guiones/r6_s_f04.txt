@@ -1,0 +1,86 @@
+entrar piloto
+puntos 3 150
+exec UPDATE geovallas SET latitud=39.4640 WHERE latitud>39.464
+pulsar elegirMision
+pasar 1
+pulsar Misión de ejemplo
+pulsar accion_0
+pasar 1
+eco 3 150
+textos valor_Geovalla
+textos valor_Puntos de emergencia
+rect valor_Geovalla
+rect descargarMapa
+rect seguir
+rotulos mapa
+captura f3_150
+pulsar Inicio
+pasar 1
+puntos 4 150
+exec UPDATE geovallas SET latitud=39.4640 WHERE latitud>39.464
+pulsar elegirMision
+pasar 1
+pulsar Misión de ejemplo
+pulsar accion_0
+pasar 1
+eco 4 150
+textos valor_Geovalla
+textos valor_Puntos de emergencia
+rect valor_Geovalla
+rect descargarMapa
+rect seguir
+rotulos mapa
+captura f4_150
+pulsar Inicio
+pasar 1
+puntos 9 60
+exec UPDATE geovallas SET latitud=39.4640 WHERE latitud>39.464
+pulsar elegirMision
+pasar 1
+pulsar Misión de ejemplo
+pulsar accion_0
+pasar 1
+eco 9 60
+textos valor_Geovalla
+textos valor_Puntos de emergencia
+rect valor_Geovalla
+rect descargarMapa
+rect seguir
+rotulos mapa
+captura f9_60
+pulsar Inicio
+pasar 1
+puntos 9 5000
+exec UPDATE geovallas SET latitud=39.4640 WHERE latitud>39.464
+pulsar elegirMision
+pasar 1
+pulsar Misión de ejemplo
+pulsar accion_0
+pasar 1
+eco 9 5000
+textos valor_Geovalla
+textos valor_Puntos de emergencia
+rect valor_Geovalla
+rect descargarMapa
+rect seguir
+rotulos mapa
+captura f9_5000
+pulsar Inicio
+pasar 1
+puntos 12 150
+exec UPDATE geovallas SET latitud=39.4640 WHERE latitud>39.464
+pulsar elegirMision
+pasar 1
+pulsar Misión de ejemplo
+pulsar accion_0
+pasar 1
+eco 12 150
+textos valor_Geovalla
+textos valor_Puntos de emergencia
+rect valor_Geovalla
+rect descargarMapa
+rect seguir
+rotulos mapa
+captura f12_150
+pulsar Inicio
+pasar 1

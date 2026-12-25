@@ -1,0 +1,71 @@
+entrar inspectora
+captura w0
+pulsar pestana_revisiones
+pasar 1
+captura w1
+pulsar Línea MT tramo 3
+pasar 1
+captura w2
+motivo accion_0
+captura w3
+doble Línea MT tramo 3
+aviso
+tecla Return
+aviso
+textos pieLista
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+captura w4
+motivo accion_0
+captura w4a
+pulsar accion_1
+pasar 1
+captura w5
+pulsar hallazgo_4
+pasar 1
+captura w6
+foto @TRABAJO@/arch/no_foto.jpg
+pasar 1
+captura w7
+pulsar Alta
+pasar 1
+captura w7b
+escribir campoComentario Aislador roto en la fase central, con rastro de descarga. Cambiar antes del invierno.
+pulsar guardarComentario
+pasar 1
+captura w8
+pulsar generarInforme
+pasar 1
+captura w9
+pulsar bajar_0
+pasar 1
+pulsar pasarAFirmar
+pasar 1
+captura w10
+motivo exportar
+captura w10a
+arrastrar cajaFirma 200 40
+arrastrar cajaFirma -150 60
+pasar 1
+captura w11
+pulsar exportar
+pasar 1
+captura w12
+textos
+pulsar cerrarDialogo
+ls
+abiertos
+pulsar pestana_revisiones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+captura w13
+doble Línea MT tramo 3
+pasar 1
+abiertos
+tecla Return
+abiertos
+pulsar accion_0
+abiertos

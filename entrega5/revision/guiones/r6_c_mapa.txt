@@ -1,0 +1,66 @@
+entrar piloto
+puntos 9 45
+pulsar elegirMision
+pasar 1
+pulsar Misión de ejemplo
+pulsar accion_0
+pasar 1
+rotulos mapa
+captura F04_9
+pulsar acercar
+pulsar acercar
+rotulos mapa
+captura F04_9z
+arrastrar mapa 300 200
+rotulos mapa
+captura F04_9a
+arrastrar mapa -500 -300
+rotulos mapa
+captura F04_9b
+pulsar Inicio
+pasar 1
+despegar 100
+captura F07_9
+rotulos mapaVuelo
+pulsar acercar
+pulsar acercar
+pulsar acercar
+rotulos mapaVuelo
+captura F07_9z
+arrastrar mapaVuelo 400 150
+rotulos mapaVuelo
+captura F07_9a
+arrastrar mapaVuelo -860 0
+rotulos mapaVuelo
+captura F07_9b
+pulsar centrar
+pasar 1
+pulsar simular
+pasar 1
+pulsar situacion_geovalla
+tecla Esc
+pasar 26
+captura F07_9g
+rotulos mapaVuelo
+pulsar simular
+pasar 1
+pulsar situacion_noAlcanza
+tecla Esc
+pasar 6
+ver dos
+captura F07_9g2
+rotulos mapaVuelo
+pulsar reconocer
+pasar 1
+pulsar botonAsistente
+pasar 1
+ver paso
+captura F07_9d
+rotulos mapaVuelo
+pulsar alejar
+pulsar alejar
+pulsar alejar
+pulsar alejar
+pulsar alejar
+rotulos mapaVuelo
+captura F07_9lejos

@@ -11,6 +11,25 @@ Para una persona con ratón, teclado y altavoces. Las pruebas automáticas ya pa
 
 **Si hay poco tiempo:** P04, P06, P08, P09 y P15.
 
+## Lo nuevo (fallos 64 a 87). Unos 20 minutos
+
+Empezar por aquí. Los casos P01 a P23 de abajo siguen valiendo.
+
+| N.º | Qué hacer | Qué tiene que pasar | Resultado |
+|---|---|---|---|
+| N01 | «Registrarse» → «Piloto». Poner un nombre y un usuario nuevos y una contraseña de 8 caracteres. Entrar con ella | Tres pasos cortos. Al final pide la contraseña y se entra | |
+| N02 | Entrar como `javier`. «Elegir misión» → «Misión de ejemplo» → «Abrir». Mirar el mapa y mover el zoom | Ningún rótulo tapa un botón ni un punto. «Geovalla · zona permitida» está debajo del mapa | |
+| N03 | Con el prevuelo sin superar, pulsar «Iniciar misión» en gris | Sale un aviso corto con el motivo. No hace nada más | |
+| N04 | Iniciar la misión. Mirar la telemetría de reojo | Tres recuadros: vuelo, dron y misión. Se encuentra cada dato sin buscarlo | |
+| N05 | En vuelo, pulsar el icono de la puerta | «No se puede cerrar la sesión: hay una misión en curso» | |
+| N06 | «Simular situación» → «Fuera de la ruta». Leer la banda y pulsar «Volver a la ruta», sin «Reconocer» | Está claro qué botón hay que pulsar. La alarma queda reconocida sola | |
+| N07 | «La batería no alcanza para volver». «Reconocer» → «Elegir destino» | «Aterrizar aquí» se lee entero. «ACCIÓN» no parece un botón | |
+| N08 | Antes de confirmar, pulsar «Volver a casa (no llega)» | Dice que la batería no alcanza. El dron no se mueve | |
+| N09 | Con esa alarma, «Pérdida de GPS y recuperación» | La batería no sube. «Aterrizar aquí» sigue a la vista | |
+| N10 | Aterrizar. «Registro de eventos» → pulsar una alarma → «Abrir» | Sale su detalle: qué significa y qué hacer | |
+| N11 | Entrar como `elena`. «Inspecciones» → «Línea MT tramo 3» → «Abrir». Cambiar el filtro y abrir un hallazgo | Lo elegido lleva ✓ y borde grueso. No se confunde con «Generar informe». «Añadir foto» está debajo de la foto | |
+| N12 | Generar el informe, firmarlo y exportarlo. «Histórico de revisiones» → «Abrir informe» | Se abre el PDF. La casa es una H | |
+
 ## A. Entrar y preparar (piloto)
 
 | N.º | Qué hacer | Qué tiene que pasar | Resultado |

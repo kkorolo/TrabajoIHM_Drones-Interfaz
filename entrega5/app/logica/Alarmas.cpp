@@ -318,8 +318,13 @@ void Alarmas::escribir()
                       {"bandaInspectora", a.ficha.mensaje + " · La atiende el piloto" + hora},
                       {"dato", datoDe(a.ficha.codigo)}});
     }
-    if (filas == m_lista.filas())
+    const QVariantMap principal = filas.value(0);
+    // En la lista caben dos. Las que faltan por reconocer van antes, sin cambiar el orden entre ellas (fallo 85, D51).
+    // La banda sigue con la más importante.
+    std::stable_partition(filas.begin(), filas.end(), [](const QVariantMap &f) { return !f["reconocida"].toBool(); });
+    if (filas == m_lista.filas() && principal == m_principal)
         return;
+    m_principal = principal;
     m_lista.poner(filas);
     emit cambiado();
 }

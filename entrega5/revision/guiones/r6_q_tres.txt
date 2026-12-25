@@ -1,0 +1,34 @@
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_bateria
+tecla Esc
+pasar 6
+pulsar simular
+pasar 1
+pulsar situacion_viento
+tecla Esc
+pasar 5
+pulsar verAlarmas
+pasar 1
+pulsar simular
+pasar 1
+pulsar situacion_enlace
+tecla Esc
+pasar 6
+captura t1
+pulsar reconocer
+pasar 1
+captura t2
+nombres
+rect reconocer_ALM-05
+rect reconocer_ALM-02
+arrastrar tituloAlarmas 0 0
+pulsar reconocer_ALM-05
+pasar 1
+arrastrar reconocer_ALM-02 0 -200
+pasar 1
+captura t3
+rect reconocer_ALM-05
+rect reconocer_ALM-02
+sql SELECT codigo, reconocida_en FROM alarmas WHERE vuelo_id>1

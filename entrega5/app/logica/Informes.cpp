@@ -2,6 +2,7 @@
 
 #include "Formato.h"
 #include "Hallazgos.h"
+#include "Umbrales.h"
 
 #include <QDesktopServices>
 #include <QDir>
@@ -405,6 +406,9 @@ bool Informes::abrirInforme(int inspeccionId)
 {
     if (!permitido(Permiso::GestionarInspecciones))
         return false;
+    // El segundo clic de un doble clic no lo abre otra vez (fallo 87, D34).
+    if (inspeccionId == m_abierto && m_desdeAbierto < Umbrales::SEGUNDOS_DOBLE_PULSACION)
+        return true;
     const QString pdf = m_db.valor("SELECT pdf FROM informes WHERE inspeccion_id = ? ORDER BY id DESC LIMIT 1",
                                    {inspeccionId}).toString();
     if (pdf.isEmpty())
@@ -419,6 +423,8 @@ bool Informes::abrirInforme(int inspeccionId)
                       {"texto", "Este ordenador no tiene ningún programa para abrir el PDF. El archivo está en " + pdf + "."},
                       {"remedio", ""}, {"inspeccion", inspeccionId}};
     } else {
+        m_abierto = inspeccionId;
+        m_desdeAbierto = 0;
         cerrarProblema();
         return true;
     }
