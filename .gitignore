@@ -2,6 +2,7 @@ build*/
 *.user
 .DS_Store
 docs/teoria/
+docs/practicas/
 .qtcreator/
 CMakeLists.txt.user*
 .claude/scheduled_tasks.lock

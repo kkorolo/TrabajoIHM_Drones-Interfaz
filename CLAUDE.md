@@ -76,7 +76,7 @@ Este archivo vale para cualquier asistente. Codex llega aquí desde `AGENTS.md`.
 - `entrega5/plugin_figma/`: plugin que dibuja la página de E5. En `simulador/` se prueba sin abrir Figma.
 - `.claude/agents/`: agentes `disenador`, `desarrollador`, `probador` y `coordinador`. Claude Code los carga solo. En Codex se pueden leer como instrucciones.
 - `traspaso/`: prompts de traspaso entre sesiones.
-- `docs/`: enunciado del proyecto, PDF de E1–E3, `practicas/sesi_n_1`…`sesi_n_9` (prácticas de Qt: PDF y código). `docs/teoria/` (Tema4–Tema8) no se sube a GitHub.
+- `docs/`: enunciado del proyecto, PDF de E1–E3, `practicas/sesi_n_1`…`sesi_n_9` (prácticas de Qt: PDF y código). `docs/teoria/` (Tema4–Tema8) y `docs/practicas/` no se suben a GitHub.
 - `prototipo_qml/`: código del prototipo QML de E4 (entregado).
 - Figma baja fidelidad: https://www.figma.com/design/6ByJg2DvFKEdYnrBuQ6hVm/Drones_Interfaz (marco `mainScreen` 1920x1080).
 

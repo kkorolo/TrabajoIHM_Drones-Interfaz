@@ -262,3 +262,4 @@ Kyrylo preguntó si se habían aplicado las leyes de la Gestalt y el resto de la
 - Plugin de Figma: en el archivo real se paró en la fase «cambios del 25-12» (29 de 34). El simulador no lo había visto. Corregido el mismo día: Kyrylo ha terminado las 34 fases en Figma, sin errores.
 - Kyrylo da esta versión de la aplicación por final. Se entrega cuando acabe el resto del grupo. La etiqueta `entrega5` se pone entonces.
 - No se ha registrado una prueba a mano completa ni una comprobación del sonido.
+- `docs/practicas/` ya no se sube a GitHub, porque Kyrylo va a hacer público el repositorio. Quien haga `git pull` la pierde en su ordenador: hay que guardar antes una copia fuera del proyecto. Sigue en el historial.
