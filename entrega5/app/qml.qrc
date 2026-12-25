@@ -15,6 +15,7 @@
         <file>qml/Desplegable.qml</file>
         <file>qml/Dialogo.qml</file>
         <file>qml/DialogoAcceso.qml</file>
+        <file>qml/DialogoAlarma.qml</file>
         <file>qml/DialogoRutas.qml</file>
         <file>qml/DialogoSimulacion.qml</file>
         <file>qml/Dibujo.qml</file>
@@ -46,6 +47,7 @@
         <file>qml/PantallaVueloDetalle.qml</file>
         <file>qml/PantallaVuelos.qml</file>
         <file>qml/Pnr.qml</file>
+        <file>qml/RotuloMapa.qml</file>
         <file>qml/SelectorPrioridad.qml</file>
         <file>qml/Telemetria.qml</file>
         <file>qml/Texto.qml</file>

@@ -119,7 +119,6 @@ Item {
         x: 816; y: 160
         width: 1072; height: 888
         datos: Planificador.mapa
-        rotuloDentro: true
         centrable: false
     }
     Loader {

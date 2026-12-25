@@ -2,6 +2,7 @@
 
 #include "DatosEjemplo.h"
 #include "MapaVista.h"
+#include "Rotulos.h"
 
 #include <QFontDatabase>
 
@@ -119,4 +120,5 @@ void Estacion::registrarEnQml()
     qmlRegisterSingletonInstance(modulo, 1, 0, "Navegacion", &navegacion);
     // El mapa no es un objeto que ya exista, sino un elemento que se usa en el QML como Rectangle o Text.
     qmlRegisterType<MapaVista>(modulo, 1, 0, "MapaVista");
+    qmlRegisterType<Rotulos>(modulo, 1, 0, "Rotulos");
 }

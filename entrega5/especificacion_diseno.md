@@ -1,13 +1,13 @@
 # Entrega 5 · Especificación del diseño
 
 Página de Figma: «E5 · Alta fidelidad», en el mismo archivo que la entrega 4. La crea el plugin de `plugin_figma/`. La página «Wireframes» no se cambia.
-Hay 306 marcos de 1920x1080: 60 vienen de la entrega 4 y 246 son nuevos. Los componentes están a la izquierda y cada fila de marcos lleva su rótulo.
-El código está en `e5.js`. `python3 generar.py` le añade las fotos y escribe `e5_final.js`, que es el que abre Figma. Trabaja en 8 partes. Las dos últimas son los cambios del 2026-12-25: en una página ya terminada, «Continuar» solo hace esas dos y no rehace nada. No se usa «Empezar de nuevo», porque borra la página y lo que se haya cambiado a mano. Se ejecuta «Continuar» hasta que pone «Hecho». Si Figma se cierra, se recarga el archivo y se ejecuta «Continuar» otra vez. Los números que se ven son de ejemplo.
+Hay 316 marcos de 1920x1080: 60 vienen de la entrega 4 y 256 son nuevos. Los componentes están a la izquierda y cada fila de marcos lleva su rótulo.
+El código está en `e5.js`. `python3 generar.py` le añade las fotos y escribe `e5_final.js`, que es el que abre Figma. Trabaja en 12 partes. Las seis últimas son los cambios del 2026-12-25: los fallos 65 a 72 y su comprobación, los fallos 73 a 76 y la suya, y los fallos 77 a 82 y la suya. En una página ya terminada, «Continuar» solo hace las que faltan y no rehace nada. No se usa «Empezar de nuevo», porque borra la página y lo que se haya cambiado a mano. Se ejecuta «Continuar» hasta que pone «Hecho». Si Figma se cierra, se recarga el archivo y se ejecuta «Continuar» otra vez. Los números que se ven son de ejemplo.
 
 La lógica va en C++. El QML solo enseña datos y manda órdenes. Por eso cada pantalla indica sus **datos** (lo que C++ expone) y sus **órdenes** (lo que QML pide a C++).
 
-## Cambios del 2026-12-25 (fallos 65, 66, 68, 69, 70, 71 y 72)
-Salen de la prueba a mano de Kyrylo. Este apartado manda sobre los marcos anteriores. Las medidas van en px y los números de ejemplo son de ejemplo.
+## Cambios del 2026-12-25 (fallos 65, 66 y 68 a 82)
+Los fallos 65 a 72 salen de la prueba a mano de Kyrylo. Los fallos 73 a 82, de los dos repasos con la Gestalt. Este apartado manda sobre los marcos anteriores. Las medidas van en px y los números de ejemplo son de ejemplo.
 
 ### 65 · Rótulos del mapa: franja de leyenda
 **Decisión.** El rótulo de la geovalla y la leyenda salen del terreno. Van en una franja fija al pie del mapa, donde no se dibuja nada más. Así no pueden tapar nada, con ninguna ruta, zoom ni arrastre.
@@ -226,7 +226,7 @@ Marcos: F08 y sus estados cambian. Nuevos: F08-S y F08-D (piloto), F08-IS y F08-
 | El archivo ya no existe | «Abrir informe», principal | Diálogo F16-F. Se comprueba al pulsar |
 | El sistema no puede abrirlo | «Abrir informe», principal | El mismo diálogo, con otro título y otro texto |
 
-Doble clic e Intro hacen lo mismo que el botón. Si está deshabilitado, no hacen nada.
+Doble clic e Intro hacen lo mismo que el botón. Si está deshabilitado, sacan el aviso del fallo 81.
 
 **Diálogo F16-F, 760 x 360.** Título 28 px en (32, 32). Texto 20 px en (32, 92), ancho 696. Botones de 64 de alto en y 264: «Cerrar» en x 32, de 212, y el principal «Ir a la inspección» en x 432, de 296.
 
@@ -290,10 +290,338 @@ Marcos nuevos: F01-R1, F01-R2, F01-R2X (con errores), F01-R3, F01-R3X (no son ig
 
 **Motivo.** Mismo patrón de pasos que la entrada (coherencia, Nielsen 4). Cada error dice cómo arreglarlo (Nielsen 9).
 
+### 73 · Una sola forma de «elegido»
+**Decisión.** En los botones, el relleno Acento queda para la acción principal. Lo elegido lleva siempre dos señales: **borde Acento más grueso y ✓**. Es la forma que ya usan las filas y el asistente. Vale para toda la aplicación.
+
+**Botón que se elige** (filtros, herramientas, prioridad y origen de la ruta). Mismo tamaño y mismo sitio en todos los estados.
+
+| Estado | Fondo | Borde | Texto |
+|---|---|---|---|
+| Sin elegir | Fondo | 2, Acento | Acento. Igual que un botón secundario |
+| Elegido | Fondo | 5, Acento | «✓ Alta», en Acento. ✓ del tamaño del texto, a 8 del texto y a su izquierda. Los dos juntos van centrados |
+| Deshabilitado | Panel | 2, Borde | Texto secundario |
+| Elegido y deshabilitado (lista vacía) | Panel | 2, Borde | «✓ Todas», en Texto secundario |
+
+- El fondo es blanco y no Panel, porque un botón en Panel es un botón deshabilitado.
+- En un grupo hay un elegido como mucho. Si la persona todavía no ha elegido, como en la prioridad de un hallazgo nuevo, ninguno lleva ✓.
+- Pulsar lo ya elegido no cambia nada.
+
+**Dónde sale.**
+
+| Sitio | Marcos | Qué cambia |
+|---|---|---|
+| Filtro de estado | F03, F11 y F16, con sus estados | Botón elegido |
+| «Filtrar por prioridad» | F14 | Botón elegido |
+| Prioridad del hallazgo | F14c, F14n y F13-F | Botón elegido |
+| Herramientas del mapa | F04 y F04-I | Botón elegido. «Punto de emergencia» pasa de 280 a 296 de ancho, para que quepa el ✓ |
+| Origen de la ruta | F03-N | Botón elegido. Los tres botones pasan a x 32, 264 y 488, con anchos 216, 208 y 240. Entre ellos hay 16 |
+| Lista abierta de un desplegable | F03, F03-N, F05, F08, F09, F11b y F12 | La opción actual lleva borde de 3, texto en seminegrita y ✓ a la derecha, a 16 del borde. Si no hay ninguna, no hay ✓ |
+| Waypoint elegido en el mapa | F04-W | Anillo como el del hallazgo: 50 de diámetro y 4 de borde, Acento. El círculo se queda en 30, blanco y con su número. Un ✓ taparía el número |
+| Fila elegida | F03, F08, F09, F10, F11, F16 y los diálogos de rutas | Ya está bien: borde de 3 y ✓ en el círculo |
+| Opción del asistente | F07c, F07-04b y F07-06b | Ya está bien: borde de 5 y ✓ a la derecha |
+| Situación simulada | F07-D0 a F07-D9 | Ya está bien: borde de 3 y ✓ en el círculo |
+| Hallazgo elegido en el mapa | F14 | Ya está bien: anillo de 60 y 4 de borde |
+
+**No son «elegido» y no cambian.**
+- «Piloto» e «Inspector» en F01: son dos acciones. Al pulsar se pasa de paso.
+- El mando resaltado en «Vuelo»: es la acción que se recomienda (fallo 68).
+- La página actual en la barra: dice dónde está la persona.
+- El dato «Modo» en MANUAL: sigue relleno en Acento (fallo 69). No es un botón.
+- El relleno de los hallazgos en F14: dice cuáles entran en el filtro.
+- El ✓ detrás de un texto y sin borde: quiere decir «hecho». Por ejemplo, «Comentario guardado ✓».
+
+**Motivo.** Gestalt, similitud: dos cosas distintas no pueden verse iguales. En F14n, «Baja» y «Guardar» se leían como dos botones principales. Con el ✓ la elección tampoco depende del color ni del sol.
+
+Marcos: F03, F03-N, F04, F11, F13-F, F14 y F16, con todos sus estados. Cambia la decisión del 2026-12-18 de dejar rellenos los filtros y la prioridad (entrega 4, apartado 10).
+
+### 74 · «Añadir foto», junto a las fotos
+**Decisión.** El botón sale justo debajo de la foto actual y con su mismo ancho. «Guardar comentario» se queda solo con su campo.
+
+**Medidas del panel de detalle de F14 (764 x 896).**
+
+| Parte | x | y | Ancho | Alto |
+|---|---|---|---|---|
+| Título | 16 | 16 | 732 | — |
+| Foto actual y foto anterior | 16 y 390 | 72 | 358 | 202 |
+| «Añadir foto», secundario | 16 | 286 | 358 | 56 |
+| «Foto añadida ✓», 20 px en seminegrita | 390 | 302 | 358 | — |
+| Error de la foto, dos líneas como mucho | 390 | 286 | 358 | 56 |
+| Descripción | 16 | 364 | 732 | — |
+| «Prioridad del hallazgo:» | 16 | 420 | — | — |
+| Selector de prioridad | 284 | 408 | 440 | 48 |
+| Coordenadas | 16 | 480 | — | — |
+| Hora | 16 | 512 | — | — |
+| «Comentario», nombre del campo | 16 | 556 | — | — |
+| Comentario | 16 | 584 | 732 | 120 |
+| «Guardar comentario» | 16 | 720 | 296 | 56 |
+| «Comentario guardado ✓» | 332 | 736 | — | — |
+| «Generar informe» | 388 | 808 | 360 | 72 |
+
+**Estados.** Son los de antes: sin añadir, «Foto añadida ✓» y archivo no válido («Ese archivo no es una foto. Elija un JPG o un PNG.»). El mensaje sale siempre a la derecha del botón. Si el hallazgo no tiene foto, el botón queda debajo de «Sin foto · Añada una del disco». Las flechas ‹ y › siguen dentro de la foto actual.
+
+**Motivo.** Gestalt, proximidad: cada botón va al lado de lo que cambia.
+
+Marcos: todos los de un hallazgo abierto. F14c, F14c-T, F14c-1 a F14c-12, F14c-12F, F14c-F, F14c-F1, F14c-X, F14p-1 a F14p-12 y F14n-G, y los diálogos F14f y F14g, que tienen el panel detrás. F14a y F14n no cambian.
+
+### 75 · F12: más aire entre campos
+**Decisión.** La misma separación que en F03-N: 40 entre un campo y el nombre del siguiente, y 6 entre un nombre y su campo. La ruta pasa a ser un campo más, con su nombre a 18 px, como en F03-N.
+
+**Medidas de la tarjeta (760 x 888, en y 160).** Todo en x 32 y con 696 de ancho, si no se dice otra cosa.
+
+| Parte | y | Alto | y del error |
+|---|---|---|---|
+| «Nombre *» | 20 | — | — |
+| Nombre | 48 | 64 | 118 |
+| «Sector *» | 152 | — | — |
+| Sector | 180 | 64 | — |
+| «Fecha *» | 284 | — | — |
+| Fecha | 312 | 64 | 382 |
+| «Elementos a revisar» | 416 | — | — |
+| Elementos a revisar | 444 | 96 | — |
+| «Ruta *», 18 px, Texto secundario | 580 | — | — |
+| «Sin ruta. Vincule una o cree una nueva» o «Con ruta · …», 20 px | 608 | — | — |
+| «Vincular ruta» en x 32 y «Crear ruta» o «Editar ruta» en x 388, de 340 | 644 | 64 | 716 |
+| «Queda Pendiente. …», 20 px, en x 32 | 764 | — | — |
+| «Falta: …», 18 px, en x 388 (fallo 79) | 768 | — | — |
+| «Cancelar» en x 32, de 212, y «Guardar» en x 388, de 340 | 800 | 64 | — |
+
+**Estados.** Los errores ocupan una línea de 24 y caben en el hueco de 40. Quedan 10 hasta el nombre siguiente. Por eso, cuando sale un error ya no se mueve nada. Antes los campos bajaban. El error que no es de un campo va debajo de los botones de la ruta y puede tener una línea.
+
+**Comprobado en 1080 de alto.** Con los errores del nombre y de la fecha a la vista, los botones acaban en y 1024 y la tarjeta en y 1048. Quedan 32 hasta el borde.
+
+**Motivo.** Gestalt, proximidad: el nombre de un campo se tiene que ver más cerca de su campo que del anterior. Antes había 12 por arriba y 6 por abajo. Coherencia con F03-N (Nielsen 4).
+
+Marcos: F12, F12-R, F12-PE, F12-PA y los diálogos F12-V, F12-VS, F12-PV y F12-PVS, que tienen el formulario detrás. Nuevo: F12-X, con los errores del nombre y de la fecha.
+
+### 76 · La casa, con el mismo símbolo en todos los mapas
+**Decisión.** La casa es siempre un círculo blanco con borde Texto y una **H**. Desaparece el cuadrado con el rótulo «Casa» de la inspectora. Los cuadrados quedan para los puntos de emergencia (P1, P2…).
+
+| Mapa | Diámetro | Borde | «H» en seminegrita |
+|---|---|---|---|
+| F03-N, F04, F05, F07, F09-V, F12 y F13. Ya están bien | 48 | 3 | 22 px |
+| F14, todos | 48 | 3 | 22 px |
+| F15, mapa de la vista previa | 24 | 2 | 16 px |
+| Mapa del PDF. Los hallazgos miden 34 | 40 | 3 | 20 |
+
+- El centro del círculo es el punto de la casa. En F14, en F15 y en el PDF es el primer punto de la ruta volada, como hasta ahora en F14.
+- Hoy la vista previa y el PDF no dibujan la casa. Se añade en los dos, para que sigan siendo iguales.
+- La casa se dibuja encima de la ruta y debajo de los hallazgos. Así nunca tapa un número ni impide pulsarlo.
+- Sin ruta volada no hay casa.
+- No se puede pulsar y el cursor no cambia.
+- En los textos se sigue diciendo «Casa»: «Casa: no llega», «Volver a casa».
+
+**Motivo.** Gestalt, similitud: lo que es igual se ve igual. La inspectora ve la H en «Seguir vuelo» y luego en la revisión del mismo vuelo.
+
+Marcos: F14 y F15, con todos sus estados, y el PDF.
+
+### 77 · «ACCIÓN» del asistente, sin relleno
+**Decisión.** Lo que hay que hacer es un texto, no un bloque azul. El relleno Acento queda para los botones principales (fallo 73).
+
+| Parte | x del panel | y con «Elegir dónde aterrizar» | y con «Recuperar el enlace» | Letra |
+|---|---|---|---|---|
+| «ACCIÓN» | 24 | 144 | 118 | 18 px, Texto secundario |
+| La acción | 24 | 174 | 148 | 30 px en negrita, Texto. Ancho 440 |
+
+Sin recuadro, sin borde y sin fondo. No se puede pulsar y el cursor no cambia. Lo demás del panel no se mueve. Los textos no cambian.
+
+**Motivo.** Gestalt, similitud. El único azul relleno del panel pasa a ser «Elegir destino», que sí se pulsa (Norman, affordance).
+
+Marcos: F07b2, F07-2B, F07-2C, F07-01r y F07-03b.
+
+### 78 · F11b: más aire entre campos
+**Decisión.** Como en F12 (fallo 75): 40 entre un campo y el nombre del siguiente, y 6 entre un nombre y su campo. El diálogo pasa de 760 x 560 a **760 x 624** y va en y 228, centrado.
+
+| Parte | x | y | Ancho | Alto |
+|---|---|---|---|---|
+| «Usuario *» | 32 | 92 | — | — |
+| Usuario | 32 | 120 | 696 | 64 |
+| «Rol *» | 32 | 196 → **224** | — | — |
+| Rol | 32 | 224 → **252** | 696 | 64 |
+| «Caduca el *» | 32 | 300 → **356** | — | — |
+| Fecha y hora | 32 y 448 | 328 → **384** | 400 y 280 | 64 |
+| «Dentro de 72 h», 18 px, o el error, una línea | 32 | 400 → **456** | 696 | 24 |
+| «Falta: …», 18 px (fallo 79) | 528, o acabado en 728 | **488** | — | — |
+| «Cancelar» y «Siguiente» | 32 y 528 | 448 → **520** | 200 | 64 |
+
+El paso 2 (F11c) tiene el mismo tamaño y los mismos sitios para «Atrás» y «Confirmar». Su texto no se mueve. Así la ventana no salta al cambiar de paso. Si falta algo, «Dentro de 72 h» no sale.
+
+**Motivo.** Gestalt, proximidad, y coherencia con F12 y F03-N (Nielsen 4).
+
+Marcos: F11b y F11c. Nuevo: F11b-F, sin fecha.
+
+### 79 · «Falta: …», junto al botón principal
+**Decisión.** Una sola regla para toda la aplicación. Cierra lo que D36 dejaba abierto.
+- «Falta: …» va **encima del botón que está deshabilitado** y empieza en su mismo x. 18 px, Texto secundario, una línea.
+- Si es más ancho que el botón, acaba donde acaba el botón y crece hacia la izquierda.
+- Entre el texto y el botón quedan unos 10.
+- En F01 va debajo del botón, porque encima están los errores de los campos. No cambia (fallo 72).
+
+| Pantalla | Botón | Antes, x | Ahora |
+|---|---|---|---|
+| F04 | «Comprobación prevuelo», x 240, ancho 344 | 24 | x 240, y alto − 120. «Falta: ruta, geovalla, punto de emergencia» no cabe y acaba en x 584 |
+| F12 | «Guardar», x 388, ancho 340 | 32, y 764, 20 px | x 388, y 768, 18 px |
+| F11b | «Siguiente», x 528, ancho 200 | 32, y 400 | x 528, y 488. Si no cabe, acaba en x 728 |
+| F13-F | «Guardar», x 192, ancho 272 | 24 | x 192, y 454 |
+| F03-N, F14n, F15b y los diálogos de archivo | — | — | Ya están bien |
+
+En F12, «Queda Pendiente. El piloto la ve como misión cuando le dé acceso» no es un «Falta»: explica qué pasa después. Se queda en x 32, y 764, a 20 px. Mide 625 y no cabe sobre «Guardar». Nunca salen los dos a la vez.
+
+**Motivo.** Gestalt, proximidad: encima de «Volver» o «Cancelar» parecía que hablaba de ese botón.
+
+Marcos: F04, F04-R, F04-G, F04-C, F04-CS, F12, F12-V y F12-VS.
+
+### 80 · «Superada» en F06, sin círculo relleno
+**Decisión.** El círculo Acento con ✓ quiere decir «elegido» (fallo 73). Una comprobación superada no se elige.
+
+| Estado | Icono, en el mismo recuadro de 40 x 40 (x 24, y 28) |
+|---|---|
+| Superada | Solo el ✓, Acento, trazo de 5. Sin círculo |
+| No superada | Como ahora: círculo blanco con borde Texto de 3 y ✗. La tarjeta lleva borde de 4 |
+
+El texto «· Superada» o «· No superada» no cambia. Lo que falla se ve más que lo que va bien, y eso es lo que hay que mirar.
+
+**Motivo.** Gestalt, similitud. El ✓ sin borde ya quiere decir «hecho» en toda la aplicación.
+
+Marcos: F06, F06-F, F06-X y F06-C.
+
+### 81 · Un botón deshabilitado dice el motivo al pulsarlo
+**Decisión (D48).** El botón deshabilitado se ve igual y sigue sin hacer nada. Al pulsarlo sale un aviso corto con el motivo. Los motivos que ya están escritos se quedan: «(sin enlace)», «(no llega)», «Falta: …», «(sin informe)» y los demás.
+
+**Forma.**
+
+| Parte | Medida |
+|---|---|
+| Recuadro | Fondo Barra (#0A2A4A), borde Fondo de 2 y esquinas de 8. El borde blanco lo separa de la barra, que es del mismo color |
+| Texto | 18 px, normal, blanco. Contraste 14,6:1. Márgenes de 16 a los lados y 11 arriba y abajo. Sin icono y sin punto final |
+| Ancho | El del texto. Como mucho 392. En «Vuelo» y en la barra, hasta 832, para que quepa en una línea |
+| Alto | 44 con una línea, 66 con dos y 88 con tres. No hay ninguno con más |
+| Pico | Triángulo de 16 x 8 del mismo color, que apunta al centro del botón |
+
+No usa ningún color de alarma. No parece un botón: tiene pico, letra normal y otro azul.
+
+**Sitio.** Entre el botón y el recuadro hay 10.
+
+| Dónde está el botón | Dónde sale el aviso | Qué tapa |
+|---|---|---|
+| Regla general, también en diálogos | Encima y centrado con el botón. Si no cabe, debajo. Si se sale por un lado, se mueve hasta que cabe y el pico sigue en el botón. Zona permitida: x de 32 a 1888, y desde 168 con banda o desde 96 sin ella, hasta 1072. En un diálogo puede salirse de su recuadro | Lo de encima, durante 5 s. Si encima está escrito «Falta: …», el aviso lo tapa entero: su texto empieza en el mismo x. Dice lo mismo, así que no se pierde nada |
+| Mandos del vuelo (F07) | Encima, en una línea: y 914 a 958. Con panel, sin pasar de x 1376 | El pie del vídeo o de la lista de alarmas y la franja de leyenda del mapa. Nunca el terreno, así que nunca el dron |
+| Panel del asistente y panel de la foto (F13-F) | Un solo sitio, debajo del botón de abajo: y 930 a 974, centrado con el panel. Para una opción de la lista sale ahí mismo y sin pico, y empieza con el nombre de la opción | El margen vacío del pie del panel y 6 px del recuadro «Orden y estado», donde no hay texto |
+| «Cerrar sesión» | A su izquierda, dentro de la barra, en una línea: y 22 a 66, acabado en x 1830 | La misión y el usuario de la barra. Nunca la banda ni la telemetría |
+
+Con esto el aviso nunca tapa el dron, los mandos, la banda, el modo ni el contenido del panel de emergencia.
+
+**Comportamiento.**
+- Dura **5 s**. Sale y se quita sin animación.
+- Se quita antes con cualquier pulsación o cualquier tecla. Esa pulsación hace además lo suyo: no hay que pulsar dos veces. Si se pulsa encima del aviso, solo se quita.
+- Escape quita el aviso y, si hay un diálogo, también lo cierra, como siempre.
+- También se quita al cambiar de pantalla, al abrir o cerrar un diálogo o el panel, y al saltar o cerrarse una alarma.
+- Hay un aviso como mucho. Otro botón deshabilitado quita el que había y pone el suyo.
+- El mismo botón otra vez: el aviso sigue y los 5 s empiezan de nuevo.
+- Si el botón se activa con el aviso a la vista, el aviso se quita. El botón no hace nada hasta que se pulsa otra vez.
+- Si el motivo cambia con el aviso a la vista, cambia el texto y no se alarga el tiempo.
+- No suena, no se guarda en el registro y no es una alarma.
+
+**Doble pulsación (D34).**
+- Si la primera pulsación vale y el botón queda deshabilitado, como «Volver a casa» o ▲, la segunda a menos de 0,5 s no saca el aviso. Es la mitad de un doble clic.
+- La pulsación en un botón deshabilitado se apunta igual que las demás. Si el botón se activa justo después, la segunda pulsación a menos de 0,5 s tampoco manda la orden.
+
+**Teclado y cursor.**
+- Intro en un formulario incompleto saca el aviso del botón principal, en el sitio del botón. El foco sigue en el campo. Intro mantenido solo lo saca una vez.
+- Intro o doble clic en una fila con el botón deshabilitado sacan el aviso de ese botón.
+- El tabulador se salta los botones deshabilitados, como ahora.
+- Encima de un botón deshabilitado el cursor es la flecha normal, no la mano. Al pasar por encima no sale nada.
+
+**Quién lo decide.** El motivo completo lo da C++ con el mismo dato que deshabilita el botón. El QML solo lo enseña. Motivo vacío quiere decir botón activo: así nunca hay un botón deshabilitado sin motivo.
+
+**Textos exactos.** Las condiciones son las que ya tiene el código. «Falta: …» es el mismo texto que ya sale escrito.
+
+| Botón | Marco | Condición y de dónde sale | Aviso |
+|---|---|---|---|
+| Cerrar sesión | Piloto, todos | `Sesion.puedeCerrar` es falso. Lo pone `Vuelo` desde que empieza la misión hasta «Terminar» | «No se puede cerrar la sesión: hay una misión en curso» |
+| «Continuar», «Entrar» y «Crear usuario» | F01, también al registrarse | `Sesion.falta` | «Falta: usuario», «Falta: contraseña», «Falta: nombre, usuario»… |
+| «Elegir misión» | F02-A0, F02-A | `Navegacion.inicio.puedeElegir`: hay una alarma alta activa | «No se puede elegir otra misión: hay una alarma de prioridad alta» |
+| «Nueva misión» | F02-A0, F02-A | `Navegacion.inicio.puedeCrear`: lo mismo | «No se puede crear una misión: hay una alarma de prioridad alta» |
+| «Abrir (acceso caducado)» | F03-C | `Misiones`, `puedeAbrir` de la fila | «No se puede abrir: su acceso ha caducado» |
+| Filtros y desplegables de una lista | F03-0, F08-0, F09-0, F11-0, F16-0 | `vacio.filtros` es falso: la lista no tiene ningún dato | «No hay nada que filtrar: la lista está vacía» |
+| «Guardar y preparar» y «Guardar y salir» | F03-N | `Misiones.falta` | «Falta: nombre, dron, fecha, ruta», lo que falte |
+| «Guardar como plantilla» | F04 | `Planificador.hayRuta` es falso | «Falta: ruta» |
+| «Comprobación prevuelo» | F04 | `Planificador.falta` | «Falta: ruta, altitud, geovalla, punto de emergencia», lo que falte |
+| «Guardar ruta» | F04-I | `Planificador.hayRuta` es falso | «Falta: ruta» |
+| «Descargar» | F05 | `Mapas.motivo` | «La zona es demasiado grande para ese nivel de zoom» o «No hay espacio libre suficiente» |
+| «Iniciar misión» | F06-F, F06-X | `Prevuelo.puedeIniciar`. Falla alguna comprobación (`m_fallidas`) | «No se puede iniciar: falta 1 comprobación» o «No se puede iniciar: faltan 2 comprobaciones» |
+| «Iniciar misión» | F06 | `Prevuelo.puedeIniciar`. `Vuelo.enVuelo` | «No se puede iniciar: hay un vuelo en curso» |
+| Exportar el registro | F08-A0, F08-A | `Navegacion.puedeExportar`: piloto con una alarma alta. Si además la lista está vacía, sale este | «No se puede exportar: hay una alarma de prioridad alta» |
+| Exportar el registro | F08-0, F08-I0 | `Registro.vacio.vacia`: no se ve ninguna fila | «No se puede exportar: la lista está vacía» |
+| «Dar acceso (completada)» | F11 | `Inspecciones`, `puedeDarAcceso` de la fila | «No se puede dar acceso: la inspección está completada» |
+| «Siguiente» | F11b | `Accesos.falta` | «Falta: usuario, fecha, hora», lo que falte |
+| «Guardar» | F12 | `Inspecciones.falta` | «Falta: nombre, sector, fecha, ruta», lo que falte |
+| «Guardar» | F13-F | `Tablero.faltaFoto` | «Falta: elemento, prioridad», lo que falte |
+| «Guardar» | F14n | `Hallazgos.faltaNuevo` | «Falta: foto, posición, elemento, prioridad», lo que falte |
+| ‹ | F14c-F1 | No hay más fotos después de la que se ve en la lista de fotos | «No hay fotos más antiguas» |
+| › | F14c-F | Se ve la primera foto de la lista | «No hay fotos más recientes» |
+| ▲ | F15a | Primer hallazgo de `Informes.hallazgos` | «Ya es el primero» |
+| ▼ | F15a | Último hallazgo de `Informes.hallazgos` | «Ya es el último» |
+| «Exportar PDF y JSON» | F15b | `Informes.motivoNoExportar` | «Firme el informe para exportarlo» o «No hay ningún informe preparado» |
+| Situación de «Simular situación» | F07-D | `Simulacion`, `motivo` de la fila | «Viento fuerte: solo en vuelo», «…: el dron no está en vuelo manual» o «…: este simulador no lo puede provocar» |
+
+**Mandos del vuelo.** Salen de `mandoHover`, `mandoCasa`, `mandoAterrizar` y `mandoRuta`, de `Vuelo`. El aviso empieza con el nombre del mando y sigue con la frase del motivo. La columna del botón es lo que ya pone hoy.
+
+| Motivo en C++ | En el botón | Mandos | Aviso, con el mando que toque |
+|---|---|---|---|
+| «sin vuelo» | «(sin vuelo)» | Todos | «Hover: no hay ningún vuelo en curso» |
+| «sin enlace» | «(sin enlace)» | Todos | «Hover: no hay enlace con el dron» |
+| «en tierra» | Nada | Todos | «Hover: el dron está en tierra» |
+| «alarma activa» | Nada | Salir de hover | «Salir de hover: con una alarma alta, la salida se elige en el panel» |
+| «sin GPS» | «(sin GPS)» | Volver a casa, Volver a la ruta | «Volver a casa: el dron no tiene señal GPS» |
+| «no llega» | «(no llega)» | Volver a casa | «Volver a casa: la batería no alcanza» |
+| «por confirmar» | «(por confirmar)» | Aterrizar ya | «Aterrizar ya: falta confirmarlo en el panel» |
+| «en curso» | «(en curso)» | Todos | «Volver a casa: la orden ya está en curso» |
+| «ya está en la ruta» | «(ya está en la ruta)» | Volver a la ruta | «Volver a la ruta: el dron ya está en la ruta» |
+
+**Panel del asistente.**
+
+| Botón | Condición | Aviso |
+|---|---|---|
+| Opción que no se puede usar, en su hueco (F07c-N, F07-06bN) | `viable` es falso. El motivo es el del destino o el del mando | «P2: la batería no alcanza», «Volver a casa: el dron no tiene señal GPS». Las frases de la tabla anterior |
+| Botón de enlace recuperado (F07-03c) | Lo mismo | Lo mismo |
+| «Confirmar destino (elija uno)» | `Asistente.puedeConfirmar` es falso en ALM-01 | «Elija antes un destino» |
+| «Confirmar opción (elija uno)» | `Asistente.puedeConfirmar` es falso en las demás | «Elija antes una opción» |
+
+**Diseñados y sin programar todavía.**
+
+| Botón | Marco | Aviso |
+|---|---|---|
+| «Abrir informe (sin informe)» | F16-S, F16-CS (fallo 71) | «Esta inspección todavía no tiene informe» |
+| «Abrir (sin detalle)» | F08 (fallo 70) | «No se encuentra el detalle de esta alarma» |
+
+**Qué no lo lleva.**
+- **+ y − del mapa**, al llegar al límite. Se pulsan muchas veces seguidas y el propio mapa enseña que no se mueve más. En «Vuelo» el aviso saldría encima del terreno y podría tapar el dron.
+- **Hallazgos que no entran en el filtro** (F14). Son marcas del mapa y no botones. El motivo es el filtro, que está a la vista con su ✓.
+- **«No disponibles: P1 y Casa»** (F07c). Es un texto y ya lleva el motivo.
+- **Lo que no se puede pulsar nunca**: filas del registro que no son alarmas, campos que solo se leen y la alarma que no se puede reconocer en la lista, que enseña un texto en vez del botón.
+
+**Motivo.** Nielsen 1 y 9: la aplicación responde a cada pulsación y dice por qué no. Norman: sin respuesta, la persona cree que no ha pulsado bien. En una emergencia el piloto sigue viendo el motivo sin pulsar (Wickens).
+
+Marcos: los de los botones no cambian. Nuevos, con el aviso a la vista: F02-A0-Av, F04-Av, F07a-Av, F07-2C-Av, F07c-N-Av, F11-CS-Av, F11b-F-Av y F15a-Av. En Figma se llega pulsando el botón deshabilitado y se vuelve al pulsar el aviso o a los 5 s. En los demás marcos, el botón deshabilitado no responde.
+
+### 82 · «*» en los campos obligatorios
+**Decisión.** La misma marca que en F01, F03-N y F12, con un espacio delante.
+
+| Marco | Con «*» | Sin «*» |
+|---|---|---|
+| F11b | «Usuario *», «Rol *» y «Caduca el *». Este vale para la fecha y la hora | — |
+| F13-F | «Elemento *» y «Prioridad del hallazgo *» | «Descripción» |
+
+En los errores y en «Falta: …» el nombre va sin «*».
+
+**Motivo.** Coherencia (Nielsen 4) y prevención de errores (Nielsen 5).
+
+Marcos: F11b y F13-F.
+
 ## Formularios: campos, validación y errores
 Este apartado manda sobre los dibujos. Los textos se copian tal cual.
 
-**Regla común.** Si falta un campo obligatorio, el botón principal está deshabilitado y al lado pone «Falta: …» con los nombres de los campos. Lo demás se valida en C++ al pulsar el botón. El error sale debajo de su campo, con borde, icono y texto en rojo (Alarma/Alta). El icono y el texto hacen falta para no depender solo del color. No se borra lo escrito, menos la contraseña. Intro hace lo mismo que el botón principal. Los obligatorios llevan «*».
+**Regla común.** Si falta un campo obligatorio, el botón principal está deshabilitado y encima de él pone «Falta: …» con los nombres de los campos (fallo 79). Al pulsarlo sale el aviso del fallo 81. Lo demás se valida en C++ al pulsar el botón. El error sale debajo de su campo, con borde, icono y texto en rojo (Alarma/Alta). El icono y el texto hacen falta para no depender solo del color. No se borra lo escrito, menos la contraseña. Intro hace lo mismo que el botón principal, también si está deshabilitado. Los obligatorios llevan «*».
 
 ### Inicio de sesión (F01)
 | Paso | Campo | Obligatorio | Validación | Error |
@@ -412,21 +740,24 @@ Todo se guarda en la base de datos en el momento. Las demás pantallas cambian s
 
 | Elemento | Color |
 |---|---|
-| Acción principal, opción elegida, ruta y dron | Acento |
+| Acción principal, ruta y dron | Acento |
+| Elegido | Borde Acento más grueso y ✓. Nunca relleno Acento (fallo 73) |
 | Botón secundario | Fondo blanco, borde y texto Acento |
 | Botón deshabilitado | Panel, con borde Borde y texto secundario. El motivo va en el botón o al lado |
 | Barra de estado | Barra, con texto blanco. La página actual va en blanco o subrayada |
 | Ruta prevista | Línea fina en Acento |
 | Trayectoria volada | Línea gruesa en Texto. Los waypoints pasados van rellenos |
 | Geovalla | Línea discontinua en Texto secundario. Con ALM-06, línea continua y gruesa en Alarma/Alta. En la franja de leyenda pone «Fuera de la zona permitida» |
-| Casa, P1 y P2 | Fondo blanco y borde Texto |
+| Casa | Círculo blanco con borde Texto y una H, igual en todos los mapas (fallo 76) |
+| P1 y P2 | Cuadrado blanco con borde Texto |
 | Fondo de la pantalla | Fondo de pantalla. Encima van las tarjetas blancas con borde |
 | Rojo, naranja y amarillo | Solo alarmas, con una excepción: los errores de los formularios van en rojo. La prioridad también va con palabra e icono (triángulo, rombo, triángulo hacia abajo) |
 
 ### Componentes
 | Componente | Estados |
 |---|---|
-| Botón | Principal, Secundario, Deshabilitado |
+| Botón | Principal, Secundario, Deshabilitado, Elegido, Elegido y deshabilitado |
+| Aviso del motivo | Con el pico abajo, arriba o a la derecha, y sin pico (fallo 81). En Figma cada uno se dibuja a la medida de su texto |
 | Botón salir | Activo y no disponible (gris y tachado). 48x48, a la derecha de la barra |
 | Banda de alarmas | Sin alarmas, Alta, Reconocida. En media y baja cambian color, icono y texto |
 | Desplegable | Un estado por valor y otro abierto |
@@ -602,6 +933,9 @@ Las transiciones de la entrega 4 se conservan. Estos son los recorridos nuevos.
 | Misión nueva | F02 → F03-N → F03-NR → F04 → F04-R → F04-G → F04-E → F05 → F05-D → (4 s) → F05-T → F04-M → F06 → F06-C → F07m |
 | Misión desde un archivo | F03-NR → F03-NA → F03-NF → F03-NFI → F03-AG → F04-L. No válido: F03-NA-T → F03-NFX |
 | De inspección a misión | F11a → F12 → F12-R → F11-N → F11b → F11c → F11d → salir → F01-A → F02-M → F03-A → F03-AS → F04-A |
+| Errores en Nueva inspección | F12-R → pulsar el nombre o la fecha → F12-X |
+| Dar acceso sin fecha | F11b → pulsar la fecha → F11b-F → pulsar la fecha → F11b |
+| Motivo de un botón deshabilitado | F11b-F → «Siguiente» → F11b-F-Av → (5 s o una pulsación) → F11b-F. Igual en los otros siete marcos «-Av» |
 | Falta el mapa | F04-E → F06-F → F05 |
 | Ruta fuera de la geovalla | F04-W → F04-X → F06-X → F04-X → F04-W → F04-M |
 | Reutilizar ruta | F09 → F09-S → F03-NH → F04-L |
@@ -637,6 +971,8 @@ Las transiciones de la entrega 4 se conservan. Estos son los recorridos nuevos.
 | «Reconocer» opcional en las medias y bajas | Kyrylo no sabía si había que pulsarlo antes de «Volver a la ruta». Actuar ya reconoce (D42) |
 | Leyenda en una franja al pie del mapa | Encima del terreno siempre acababa tapando algo: un botón, un waypoint o el dron |
 | Los destinos no viables, en un texto | Con cinco opciones tapaban la única que servía |
+| Lo elegido lleva borde grueso y ✓, sin relleno | Con relleno se confundía con la acción principal (fallo 73) |
+| El motivo de un botón deshabilitado, en un aviso al pulsarlo | Idea de Kyrylo (D48). Escribir todos los motivos dentro llenaba los botones |
 | Un solo «Reconocer» por alarma | Un dato y una acción, en un solo sitio |
 | «Ver 2 alarmas» en vez de «+1 alarma» | El usuario no veía que era un botón. El verbo, el borde, el icono y la flecha lo dicen. «Reconocer» no lleva icono ni flecha |
 | Inicio de sesión en tres pasos | Primero se elige lo más importante, el rol. El error de usuario sale antes de escribir la contraseña |
@@ -674,6 +1010,7 @@ En la aplicación tiene que funcionar todo esto.
 
 | Elemento | Qué hace en la aplicación |
 |---|---|
+| Botones deshabilitados | Todos sacan el aviso con su motivo (fallo 81). En Figma, solo ocho de ejemplo |
 | Campos de texto | Se escribe en ellos. En Figma, pulsar el campo enseña el error |
 | Ficheros | Se abre el diálogo del sistema. El de Figma es solo una representación |
 | Waypoints y geovalla | Se arrastran al preparar la misión. Los datos y los avisos cambian al soltar |
@@ -687,3 +1024,4 @@ En la aplicación tiene que funcionar todo esto.
 | Movimiento del dron | Continuo. En Figma son marcos seguidos |
 | F07-01r | En Figma, al elegir destino sale además la alarma de viento. En la aplicación solo salen las alarmas activas |
 | Opción o filtro ya elegido | Pulsarlo no cambia nada |
+| Lista abierta de un desplegable | La opción actual lleva borde y ✓ (fallo 73). En Figma la lista abierta es un solo dibujo y no sabe cuál es la actual |

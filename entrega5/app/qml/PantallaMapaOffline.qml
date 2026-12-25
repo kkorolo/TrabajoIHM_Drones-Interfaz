@@ -14,7 +14,8 @@ Item {
         x: 32; y: 232
         width: 1224; height: 816
         datos: Planificador.mapa
-        rotuloDentro: true
+        conZona: true
+        textoFranja: raiz.eligiendo ? "Arrastre las esquinas para cambiarla" : ""
         centrable: false
 
         Rectangle {
@@ -85,22 +86,6 @@ Item {
                     }
                 }
             }
-        }
-        Rectangle {
-            x: zona.x + (raiz.eligiendo ? 24 : 0)
-            y: Math.max(8, zona.y - 32)
-            width: 176; height: 32
-            color: Paleta.acento
-            Texto { x: 10; y: 5; tam: 18; fuerte: true; color: Paleta.fondo; text: "Zona de la misión" }
-        }
-        Rectangle {
-            visible: raiz.eligiendo
-            x: 343; y: 8
-            width: 583; height: 34
-            color: Paleta.fondo
-            border.width: 2
-            border.color: Paleta.acento
-            Texto { x: 16; y: 5; fuerte: true; text: "Arrastre las esquinas para elegir la zona que se descarga" }
         }
     }
 

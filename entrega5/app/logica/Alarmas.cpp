@@ -32,9 +32,10 @@ const QList<Alarmas::Ficha> &Alarmas::catalogo()
 Alarmas::Alarmas(BaseDatos &db, Sesion &sesion, Registro &registro, Vuelo &vuelo, QObject *parent)
     : Gestor(db, sesion, registro, parent), m_vuelo(vuelo),
       m_lista({"codigo", "prioridad", "mensaje", "causa", "consecuencia", "accion", "hora", "reconocida",
-               "horaReconocida", "puedeReconocer", "motivo", "banda", "bandaInspectora", "dato"})
+               "horaReconocida", "puedeReconocer", "motivo", "opcional", "banda", "bandaInspectora", "dato"})
 {
     connect(&m_vuelo, &Vuelo::revisado, this, &Alarmas::revisar);
+    connect(&m_vuelo, &Vuelo::estadoCambiado, this, &Alarmas::escribir);    // el texto depende de lo que hace el dron
     connect(&m_vuelo, &Vuelo::ordenMandada, this, &Alarmas::ordenMandada);
     connect(&m_vuelo, &Vuelo::terminado, this, &Alarmas::cerrarTodas);
 }
@@ -194,6 +195,8 @@ void Alarmas::revisar(double segundos)
         m_cierre.clear();
     if (cambios)
         ordenar();
+    else
+        escribir();                          // un mando ha podido dejar de estar disponible
     emit revisadas();
 }
 
@@ -266,22 +269,63 @@ void Alarmas::ordenar()
             return b.decidida;
         return ra ? a.id < b.id : a.id > b.id;
     });
+    escribir();
+    m_vuelo.ponerAlarmaAlta(!altas().isEmpty());
+}
+
+// La orden que resuelve una alarma media o baja tiene su mando. ALM-08 no: se baja con la emisora (fallo 68).
+QVariantMap Alarmas::mandoDe(const QString &codigo) const
+{
+    if (codigo == "ALM-07")
+        return m_vuelo.mandoRuta();
+    return codigo == "ALM-02" || codigo == "ALM-05" ? m_vuelo.mandoCasa() : QVariantMap();
+}
+
+// La banda nombra el botón que hay que pulsar. Si no se puede usar, dice otra cosa. Y si el dron ya está en ello,
+// lo dice en vez de repetir la petición (fallo 68).
+QString Alarmas::consejo(const QString &codigo) const
+{
+    const QVariantMap mando = mandoDe(codigo);
+    if (!mando.isEmpty()) {
+        if (m_vuelo.aterrizado())
+            return QString();
+        if (m_vuelo.mandoAterrizar()["motivo"] == "en curso")
+            return "Aterrizando";
+        if (mando["motivo"] == "en curso")
+            return codigo == "ALM-07" ? "Volviendo a la ruta" : "Volviendo a casa";
+    }
+    const bool puede = mando["disponible"].toBool();
+    if (codigo == "ALM-07")
+        return puede ? "Pulse «Volver a la ruta»" : "Vuelva con la emisora";
+    if (codigo == "ALM-02")
+        return puede ? "Termine pronto o pulse «Volver a casa»" : "Valore «Aterrizar ya»";
+    if (codigo == "ALM-05")
+        return puede ? "Valore «Volver a casa»" : "Valore aterrizar";
+    return codigo == "ALM-08" ? "Descienda con la emisora" : QString();       // las altas tienen su panel
+}
+
+void Alarmas::escribir()
+{
+    const bool alta = !altas().isEmpty();
     QList<QVariantMap> filas;
     for (const Activa &a : m_activas) {
         const QString motivo = motivoNoReconocer(a);
         const QString hora = " · " + Formato::hora(a.hora);
-        const QString banda = a.ficha.prioridad == "Alta" ? a.ficha.mensaje + hora
-                                                           : a.ficha.mensaje + " · " + a.ficha.accion + hora;
+        const QString que = consejo(a.ficha.codigo);
+        const QString banda = a.ficha.mensaje + (que.isEmpty() ? QString() : " · " + que) + hora;
+        // Reconocer es opcional si hay un mando resaltado que se puede usar: la orden también reconoce (D42).
+        const bool opcional = motivo.isEmpty() && !alta && mandoDe(a.ficha.codigo)["disponible"].toBool();
         filas.append({{"codigo", a.ficha.codigo}, {"prioridad", a.ficha.prioridad}, {"mensaje", a.ficha.mensaje},
                       {"causa", a.ficha.causa}, {"consecuencia", a.ficha.consecuencia}, {"accion", a.ficha.accion},
                       {"hora", Formato::hora(a.hora)}, {"reconocida", !a.reconocida.isEmpty()},
                       {"horaReconocida", Formato::hora(a.reconocida)}, {"puedeReconocer", motivo.isEmpty()},
-                      {"motivo", motivo}, {"banda", banda},
+                      {"motivo", motivo}, {"opcional", opcional}, {"banda", banda},
                       {"bandaInspectora", a.ficha.mensaje + " · La atiende el piloto" + hora},
                       {"dato", datoDe(a.ficha.codigo)}});
     }
+    if (filas == m_lista.filas())
+        return;
     m_lista.poner(filas);
-    m_vuelo.ponerAlarmaAlta(!altas().isEmpty());
     emit cambiado();
 }
 

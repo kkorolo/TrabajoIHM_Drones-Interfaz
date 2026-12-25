@@ -11,6 +11,10 @@ FocusScope {
     property real accionesX: 1728
     property var vacio: ({})                  // {vacia, titulo, texto}
     property bool elegible: true
+    property string rolElegible               // si solo se eligen algunas filas, el dato que lo dice
+    property string pista: "Pulse una fila para ver lo que puede hacer"
+    property bool conPista: true
+    property string rolMotivo                 // dato de la fila elegida que se lee debajo: por qué no se puede abrir
     property int elegida: 0                   // id de la fila elegida
     property real alto: 600                   // sitio que tiene hasta abajo
     signal accion(int posicion, int id)
@@ -21,6 +25,7 @@ FocusScope {
     width: 1856
     height: alto
 
+    function seElige(fila) { return elegible && (rolElegible === "" || fila[rolElegible] === true) }
     function accionesDe(fila) { return typeof acciones === "function" ? acciones(fila) : acciones }
     function abrir(posicion) {
         const fila = modelo.fila(posicion), botones = accionesDe(fila)
@@ -31,14 +36,27 @@ FocusScope {
     function mover(pasos) {
         if (!elegible || modelo.cuenta === 0)
             return
-        const posicion = Math.max(0, Math.min(modelo.cuenta - 1, hayElegida ? modelo.posicionDe(elegida) + pasos : 0))
+        // Las filas que no se eligen se saltan. Al final de la lista no se mueve.
+        let posicion = hayElegida ? modelo.posicionDe(elegida) + pasos : 0
+        const paso = hayElegida ? pasos : 1
+        while (posicion >= 0 && posicion < modelo.cuenta && !seElige(modelo.fila(posicion)))
+            posicion += paso
+        if (posicion < 0 || posicion >= modelo.cuenta)
+            return
         elegida = modelo.fila(posicion).id
         lista.positionViewAtIndex(posicion, ListView.Contain)
+    }
+    property string motivo                    // el de la fila elegida
+    onElegidaChanged: leerMotivo()
+    function leerMotivo() {
+        const posicion = rolMotivo !== "" && elegida > 0 ? modelo.posicionDe(elegida) : -1
+        motivo = posicion >= 0 ? modelo.fila(posicion)[rolMotivo] ?? "" : ""
     }
     // Al cambiar el filtro, la fila elegida deja de estarlo si ya no está en la lista (fallo 18).
     function revisarElegida() {
         if (elegida > 0 && modelo && modelo.posicionDe(elegida) < 0)
             elegida = 0
+        leerMotivo()                          // los datos de la fila también han podido cambiar
     }
     Connections {
         target: raiz.modelo
@@ -81,7 +99,8 @@ FocusScope {
             required property int index
             required property var model
             readonly property var datos: model
-            readonly property bool marcada: raiz.elegible && raiz.elegida === datos.id
+            readonly property bool seElige: raiz.seElige(datos)
+            readonly property bool marcada: seElige && raiz.elegida === datos.id
             objectName: "fila_" + index
             width: ListView.view.width
             height: 64
@@ -91,7 +110,7 @@ FocusScope {
 
             MouseArea {
                 anchors.fill: parent
-                enabled: raiz.elegible
+                enabled: fila.seElige
                 cursorShape: Qt.PointingHandCursor
                 onClicked: (raton) => {
                     Toque.apuntar(mapToItem(null, raton.x, raton.y))      // sus botones salen ahora, quizá justo aquí (D34)
@@ -101,7 +120,7 @@ FocusScope {
                 onDoubleClicked: raiz.abrir(fila.index)
             }
             Rectangle {
-                visible: raiz.elegible
+                visible: fila.seElige
                 x: 16; y: 20
                 width: 24; height: 24; radius: 12
                 color: fila.marcada ? Paleta.acento : Paleta.fondo
@@ -118,7 +137,8 @@ FocusScope {
                     readonly property string valor: fila.datos[modelData.rol] ?? ""
                     readonly property bool enEtiqueta: modelData.etiqueta === true && valor === "Alta"
                     x: modelData.x - 32
-                    width: (index + 1 < raiz.columnas.length ? raiz.columnas[index + 1].x : 1872) - modelData.x - 16
+                    width: (index + 1 < raiz.columnas.length ? raiz.columnas[index + 1].x
+                            : fila.marcada ? raiz.accionesX : 1872) - modelData.x - 16
                     height: 64
                     Rectangle {
                         visible: celda.enEtiqueta
@@ -155,8 +175,9 @@ FocusScope {
         }
     }
     Texto {
-        visible: raiz.elegible && raiz.vacio.vacia !== true && !raiz.hayElegida
+        objectName: "pieLista"
+        visible: raiz.elegible && raiz.conPista && raiz.vacio.vacia !== true && text !== ""
         y: lista.y + lista.height + 20
-        text: "Pulse una fila para ver lo que puede hacer"
+        text: raiz.hayElegida ? raiz.motivo : raiz.pista
     }
 }

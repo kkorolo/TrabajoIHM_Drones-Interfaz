@@ -29,7 +29,7 @@ class MapaVista : public QQuickPaintedItem
     Q_PROPERTY(QVariantMap dron READ dron WRITE ponerDron NOTIFY contenidoCambiado)   // {} = no hay dron
     Q_PROPERTY(QVariantMap destino READ destino WRITE ponerDestino NOTIFY contenidoCambiado)   // línea a donde va
     Q_PROPERTY(QVariantMap imagen READ imagen WRITE ponerImagen NOTIFY contenidoCambiado)
-    Q_PROPERTY(double margenArriba MEMBER m_margenArriba)            // sitio para los botones de arriba, en píxeles
+    Q_PROPERTY(double margenArriba MEMBER m_margenArriba)            // sitio para las herramientas de arriba, en píxeles
     // Puntos que se pintan en el QML (puntos de emergencia, hallazgos) y que también tienen que verse al encuadrar
     Q_PROPERTY(QVariantList otros READ otros WRITE ponerOtros NOTIFY contenidoCambiado)
     Q_PROPERTY(QVariantMap centro READ centro WRITE ponerCentro NOTIFY contenidoCambiado)   // si no hay nada que enseñar
@@ -56,7 +56,6 @@ public:
 
     // El último argumento no se usa: al pasar «vista», el binding del QML se repite cuando el mapa se mueve.
     Q_INVOKABLE QPointF aPantalla(double latitud, double longitud, int vista = 0) const;
-    Q_INVOKABLE QPointF esquinaGeovalla(int vista = 0) const;       // arriba a la izquierda, para su rótulo
     Q_INVOKABLE QVariantMap aTierra(double x, double y) const;      // {latitud, longitud}
 
     Q_INVOKABLE void ampliar(double factor);                        // desde el centro
@@ -130,7 +129,7 @@ private:
     Punto m_centro;                   // lo que se ve en el centro
     double m_metros = 1.7;            // metros por píxel
     double m_metrosEncuadre = 0;      // los del último encuadre automático
-    double m_margenArriba = 60;
+    double m_margenArriba = 34;
     bool m_encuadrado = false;
     bool m_siguiendo = true;
     int m_vista = 0;

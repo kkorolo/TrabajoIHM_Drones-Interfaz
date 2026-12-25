@@ -9,7 +9,7 @@
 Historicos::Historicos(BaseDatos &db, Sesion &sesion, Registro &registro, QObject *parent)
     : Gestor(db, sesion, registro, parent),
       m_vuelos({"id", "mision", "dron", "piloto", "fecha", "estado", "rutaId"}),
-      m_revisiones({"id", "nombre", "estado", "fecha", "sector", "informe", "tieneInforme"})
+      m_revisiones({"id", "nombre", "estado", "fecha", "sector", "informe", "tieneInforme", "motivo"})
 {
     connect(&m_db, &BaseDatos::cambio, this, &Historicos::recargar);
     connect(&m_sesion, &Sesion::entrada, this, [this] {
@@ -47,6 +47,8 @@ void Historicos::recargar()
             const QString pdf = f["informe"].toString();
             f["fecha"] = Formato::fecha(f["fecha"].toString());
             f["tieneInforme"] = !pdf.isEmpty();
+            f["motivo"] = pdf.isEmpty() ? QString("Esta inspección todavía no tiene informe. Se hace en «Inspecciones».")
+                                        : QString();
             f["informe"] = pdf.isEmpty() ? QString("Sin informe") : QFileInfo(pdf).fileName();
             revisiones.append(f);
         }
@@ -95,6 +97,7 @@ QVariantList Historicos::telemetria(int vueloId) const
 static QVariantMap conTextos(QVariantMap f)
 {
     f["fechaHora"] = Formato::fechaHora(f["hora"].toString());
+    f["conPosicion"] = !f["latitud"].isNull();
     f["posicion"] = f["latitud"].isNull() ? QString("—")
                                            : Formato::posicion(f["latitud"].toDouble(), f["longitud"].toDouble());
     for (const char *campo : {"hora", "reconocida_en", "resuelta_en"})
@@ -117,7 +120,15 @@ QVariantMap Historicos::alarma(int alarmaId) const
     if (filas.isEmpty())
         return {};
     QVariantMap f = conTextos(filas.first());
-    f["estado"] = f["resuelta_en"] == "—" ? "Activa" : "Cerrada";
+    const bool activa = f["resuelta_en"] == "—";
+    f["estado"] = activa ? "Activa" : "Cerrada";
+    // Lo que se lee en F08-D
+    f["cuando"] = f["fechaHora"].toString().replace(' ', " · ");
+    f["aparato"] = f["dron"].toString() + " · " + f["piloto"].toString();
+    f["donde"] = f["conPosicion"].toBool() ? f["posicion"].toString() : QString("Sin posición GPS");
+    f["reconocida"] = f["reconocida_en"] != "—" ? f["reconocida_en"].toString() + " · " + f["reconocida_por"].toString()
+                                                : activa ? QString("Todavía no") : QString("No se reconoció");
+    f["resuelta"] = activa ? QString("Todavía no. La alarma sigue activa") : f["resuelta_en"].toString();
     f.insert(Alarmas::ficha(f["codigo"].toString()));
     return f;
 }

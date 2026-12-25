@@ -396,7 +396,27 @@ bool Informes::abrirInforme(int inspeccionId)
                                    {inspeccionId}).toString();
     if (pdf.isEmpty())
         return fallo("Esa inspección todavía no tiene informe.");
-    if (!QFileInfo(pdf).isFile())                            // borrado, movido o en un disco que ya no está
-        return fallo("El informe ya no está en " + pdf);
-    return QDesktopServices::openUrl(QUrl::fromLocalFile(pdf)) || fallo("No se puede abrir el informe.");
+    if (!QFileInfo(pdf).isFile()) {                          // borrado, movido o en un disco que ya no está
+        m_problema = {{"titulo", "No se encuentra el informe"},
+                      {"texto", "El archivo no está en " + pdf + ". Puede que se haya movido o borrado."},
+                      {"remedio", "Para hacerlo otra vez, vaya a la inspección y pulse «Generar informe»."},
+                      {"inspeccion", inspeccionId}};
+    } else if (!QDesktopServices::openUrl(QUrl::fromLocalFile(pdf))) {
+        m_problema = {{"titulo", "No se puede abrir el informe"},
+                      {"texto", "Este ordenador no tiene ningún programa para abrir el PDF. El archivo está en " + pdf + "."},
+                      {"remedio", ""}, {"inspeccion", inspeccionId}};
+    } else {
+        cerrarProblema();
+        return true;
+    }
+    emit cambiado();
+    return false;
+}
+
+void Informes::cerrarProblema()
+{
+    if (m_problema.isEmpty())
+        return;
+    m_problema.clear();
+    emit cambiado();
 }

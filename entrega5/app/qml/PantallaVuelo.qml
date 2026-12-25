@@ -43,7 +43,7 @@ Item {
         visible: Tablero.hayVuelo
         anchors.fill: parent
 
-        Telemetria { x: 32; y: 184; datos: raiz.datos }
+        Telemetria { objectName: "telemetria"; x: 32; y: 176; datos: raiz.datos }
         Pnr { x: 32; y: 304; width: raiz.soloLectura ? 1856 : 1440; datos: raiz.datos }
 
         // Simular situación: en la barra del PNR, con borde discontinuo porque no es del vuelo
@@ -93,7 +93,8 @@ Item {
             fotos: raiz.datos.fotos ?? []
             fuera: raiz.datos.fuera === true
             hechos: raiz.datos.hechos ?? 0
-            leyenda: true
+            pequenos: true
+            conCaminos: true
         }
 
         PanelAsistente { visible: raiz.hayPanel && !raiz.soloLectura; x: 1400; y: 376 }

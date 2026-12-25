@@ -156,11 +156,20 @@ int Asistente::porGrupo() const
     return m_destinos.size() <= sitio ? sitio : sitio - 1;
 }
 
+// El que acaba de volver a alcanzar sigue en gris hasta que pasa la espera de ponerOpciones().
+QString Asistente::motivoDestino(const Vuelo::Destino &d) const
+{
+    return m_listaAbierta && m_vuelven.contains(d.id) ? QString("no llega") : d.motivo;
+}
+
 QList<QVariantMap> Asistente::calcularDestinos() const
 {
     QHash<QString, Vuelo::Destino> ahora;
-    for (const Vuelo::Destino &d : m_vuelo.destinos())
+    for (Vuelo::Destino d : m_vuelo.destinos()) {
+        d.motivo = motivoDestino(d);
+        d.viable = d.motivo.isEmpty();
         ahora.insert(d.id, d);
+    }
     const auto alcanza = [&ahora](const QString &id) { return ahora.value(id).viable; };
     const auto primero = std::find_if(m_destinos.cbegin(), m_destinos.cend(), alcanza);
 
@@ -255,19 +264,32 @@ void Asistente::ponerOpciones()
     m_listaAbierta = true;
     if (m_codigo == "ALM-01") {
         const auto destinos = m_vuelo.destinos();
+        // Uno que no alcanzaba ahora sí: los huecos se ordenan otra vez. Tiene que seguir así un tiempo, como al
+        // cerrar una alarma. Si está justo en el límite, el viento lo cambia a cada momento y la lista no pararía.
+        // Al volver el GPS no se espera: no hay ningún límite.
         QStringList viables;
-        bool otroMas = false;                // uno que no alcanzaba ahora sí: los huecos se ordenan otra vez
+        bool otroMas = !nueva && !m_conGps && m_vuelo.hayGps();
+        m_conGps = m_vuelo.hayGps();
         for (const Vuelo::Destino &d : destinos) {
-            if (d.viable) {
-                viables << d.id;
-                otroMas = otroMas || !m_viables.contains(d.id);
+            if (!d.viable) {
+                m_vuelven.remove(d.id);
+                m_viables.removeAll(d.id);
+                continue;
+            }
+            viables << d.id;
+            if (!nueva && !m_viables.contains(d.id)) {
+                if (!m_vuelven.contains(d.id))
+                    m_vuelven.insert(d.id, 0);
+                otroMas = otroMas || m_vuelven[d.id] >= Umbrales::SEGUNDOS_PARA_RESOLVER;
             }
         }
-        if (nueva || otroMas)
+        if (nueva || otroMas) {
             ordenarDestinos(destinos);
+            m_viables = viables;
+            m_vuelven.clear();
+        }
         if (!nueva && otroMas)
             m_espera = Umbrales::SEGUNDOS_DOBLE_PULSACION;
-        m_viables = viables;
     }
     m_opciones.poner(calcularOpciones());
     if (opcion(m_elegida)["viable"].toBool())

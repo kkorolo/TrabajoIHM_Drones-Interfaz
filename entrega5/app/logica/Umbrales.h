@@ -41,7 +41,10 @@ constexpr double METROS_MISMO_PUNTO = 10.0;  // m [EJEMPLO] foto de la revisión
 constexpr long long BYTES_MAXIMOS_FOTO = 50LL * 1024 * 1024;   // [EJEMPLO]
 constexpr long long BYTES_MAXIMOS_GEOJSON = 5LL * 1024 * 1024; // [EJEMPLO]
 
-// ── Contraseñas ──
+// ── Usuarios y contraseñas ──
+constexpr int LARGO_NOMBRE = 40;             // letras como máximo (fallo 72)
+constexpr int LARGO_USUARIO = 20;
+constexpr int LARGO_CONTRASENA = 8;          // letras como mínimo (D46)
 constexpr int ITERACIONES_PBKDF2 = 600000;   // recomendación de OWASP para PBKDF2 con SHA-256
 
 } // namespace Umbrales

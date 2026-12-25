@@ -38,7 +38,7 @@ Simulacion::Simulacion(BaseDatos &db, Sesion &sesion, Registro &registro, Vuelo 
     connect(&m_vuelo, &Vuelo::estadoCambiado, this, &Simulacion::actualizar);
     // La situación también puede acabar sola: el dron vuelve a entrar en la zona o llega a la ruta.
     connect(&m_vuelo, &Vuelo::datosCambiados, this, [this] {
-        if (m_fuente.fallosActivos() != m_fallosVistos || enManual() != m_manualVisto)
+        if (m_fuente.fallosActivos() != m_fallosVistos || enManual() != m_manualVisto || alcanza() != m_alcanzaVisto)
             actualizar();
     });
     connect(&m_vuelo, &Vuelo::terminado, this, [this] {
@@ -83,6 +83,13 @@ bool Simulacion::enManual() const
            && !(m_vuelo.sinEnlace() && m_vuelo.segundosSinEnlace() >= Umbrales::SEGUNDOS_REGRESO_SIN_ENLACE);
 }
 
+bool Simulacion::alcanza() const
+{
+    // Sin GPS el margen no se puede calcular. Entonces solo se sabe si se ha pedido esa situación.
+    return !m_fuente.fallosActivos().contains(Fallo::BateriaNoAlcanza)
+           && !(m_vuelo.enVuelo() && m_vuelo.hayGps() && m_vuelo.margen() <= 0);
+}
+
 QString Simulacion::motivoNo(const QList<Fallo> &fallos) const
 {
     for (Fallo f : fallos) {
@@ -91,6 +98,9 @@ QString Simulacion::motivoNo(const QList<Fallo> &fallos) const
     }
     if (!m_vuelo.enVuelo() || m_vuelo.aterrizado())
         return "solo en vuelo";
+    // La batería no sube en vuelo (D45): con la alarma más grave no hay sitio para la otra.
+    if (fallos.contains(Fallo::BateriaBaja) && !alcanza())
+        return "ya no alcanza para volver";
     // Estas tres mueven el dron: solo tienen sentido si está siguiendo la ruta.
     const auto activos = m_fuente.fallosActivos();
     const bool mueve = fallos.contains(Fallo::Geovalla) || fallos.contains(Fallo::Ruta) || fallos.contains(Fallo::Altitud);
@@ -105,6 +115,7 @@ void Simulacion::actualizar()
         return;
     m_fallosVistos = m_fuente.fallosActivos();
     m_manualVisto = enManual();
+    m_alcanzaVisto = alcanza();
     const QString codigo = actual();
     QList<QVariantMap> filas;
     for (const Situacion &s : tabla()) {

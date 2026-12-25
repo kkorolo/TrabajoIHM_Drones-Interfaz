@@ -73,11 +73,11 @@ Siguiente, por este orden:
 - [ ] Repetir los guiones `r5b_*` de los fallos 60, 63 y 64. Se corrigieron al final y solo tienen pruebas automáticas.
 - [ ] Figma, por el diseño que falta: cámara fija en F07-03c, diálogos de rutas vacíos (F03-N, F04, F04-I y F12, con y sin ruta), F14 sin hallazgos y con el filtro vacío, F15a sin hallazgos, y el aviso de F06 (fallo 64), cuyo sitio falta confirmar.
 - [ ] Figma, marcos que no cuadran con el programa: volver a casa desde fuera de la zona (F07-06cC), «Seguir volviendo a casa» (F07-03c) y la última orden en F07-03a y F07-03b.
-- [ ] Terminar los fallos 65 a 72 según la especificación, «Cambios del 2026-12-25». Orden: revisar el 66 (con 1, 3, 4, 5, 6 y 9 puntos, con y sin GPS), y después 65, 69, 68, 72, 70 y 71. De 68, 70, 71 y 72 falta la pantalla.
-- [ ] **Gestalt, fallos 73 a 76** (Kyrylo, 2026-12-25). Se hacen los cuatro junto con 65 a 72. El diseñador decide la solución y la escribe en la especificación, el desarrollador la programa y el probador la comprueba.
+- [x] Fallos 65 a 72 programados, con pruebas automáticas (2026-12-25). Falta el probador.
+- [ ] **Fallos 73 a 82** (Gestalt y botones deshabilitados). Diseñados y aprobados por Kyrylo (D47 y D48). Falta programarlos.
 - [ ] Repaso de Gestalt de las pantallas que faltan. Se han mirado 16. Principios del Tema 6: proximidad, similitud, figura y fondo, continuidad, pregnancia y cierre.
-- [ ] Prueba del probador de los fallos 65 a 76 y después otra prueba a mano de Kyrylo con `entrega5/revision/prueba_manual.md`.
-- [ ] Llevar a Figma los marcos de los fallos 65 a 72 (de 286 a 306). El conector dio el límite del plan. En Figma de escritorio, plugin «IHM Drones · Entrega 5»: «Ver estado» debe decir «Fases terminadas: 28 de 30». Después «Continuar» dos veces. No usar «Empezar de nuevo», borra la página.
+- [ ] Prueba del probador de los fallos 65 a 82 y después otra prueba a mano de Kyrylo con `entrega5/revision/prueba_manual.md`.
+- [ ] Llevar a Figma los marcos de los fallos 65 a 72 (de 286 a 306). El conector dio el límite del plan. En Figma de escritorio, plugin «IHM Drones · Entrega 5»: «Ver estado» debe decir «Fases terminadas: 28 de 32». Después «Continuar» cuatro veces. Incluye 73 a 76. No usar «Empezar de nuevo», borra la página.
 - [x] Registro: cualquiera puede ser inspector y la contraseña tiene 8 caracteres como mínimo (Kyrylo, 2026-12-25, D46).
 - [ ] Decidir en el grupo: aviso cuando una alarma se cierra sola, aviso si un punto de emergencia está muy lejos, texto cuando no hay ruta ni zona para poner un hallazgo, y si se puede firmar un informe sin hallazgos.
 - [ ] Decidir en el grupo (D37): punto de emergencia fuera de la geovalla (24), ALM-07 antes de ALM-06 (42), aviso de fin de ruta (45), batería al quitar una situación (48). Confirmar con el diseño D35 y D36.

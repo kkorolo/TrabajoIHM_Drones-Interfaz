@@ -233,21 +233,33 @@ Primera prueba de una persona. Va por `prueba_manual.md`. Le gusta el movimiento
 
 | N.º | Dónde | Qué pasa | Qué tendría que pasar | Gravedad | Estado |
 |---|---|---|---|---|---|
-| 65 | Mapa: F04, F03 y F07 | El rótulo «Geovalla · zona permitida» se pone encima de las herramientas «Waypoint» y «Geovalla». En otros mapas tapa el waypoint 6. En F07 la leyenda «Prevista / Volada» también lo tapa | Ningún rótulo tapa un botón, un waypoint ni otro rótulo | Media | Diseñado. Falta programarlo |
-| 66 | Asistente, elegir destino (F07c) | Con tres puntos de emergencia hay cinco opciones. «Aterrizar aquí» queda debajo de «Volver» y «Confirmar destino» y no se lee. Sin GPS es la única que sirve | Todas las opciones se leen y se pulsan, con cualquier número de puntos | Grave | Programado. Falta revisarlo en pantalla |
-| 67 | Simular situación | Con «La batería no alcanza», al poner «Pérdida de GPS» la batería sube de 20 % a 90 % y la alarma «La batería no alcanza» sigue | La batería no sube en vuelo al cambiar de situación. El dato y la alarma dicen lo mismo | Media | Corregido con pruebas automáticas |
-| 68 | «Fuera de la ruta» (F07-07) | Salen a la vez «Reconocer» y «Volver a la ruta». No se sabe si hay que pulsar los dos ni en qué orden | Está claro qué se pulsa. Un solo paso | Media (diseño) | Lógica hecha. Falta la pantalla |
-| 69 | Telemetría | Los tres grupos (vuelo, dron y misión) solo se separan por el hueco. Cuesta verlos | Un recuadro por grupo (región común), como en E4 | Media (diseño) | Diseñado. Falta programarlo |
-| 70 | Registro de eventos (F08) | Una alarma de la lista no se puede abrir | Se abre su detalle | Media (diseño) | Lógica hecha. Falta la pantalla |
-| 71 | Inspecciones (F11) e histórico de revisiones (F16) | Las dos listas parecen la misma y «Abrir» lleva al mismo sitio | En el histórico se abre el informe, como dice E3 (I11) | Media (diseño) | Lógica hecha. Falta la pantalla |
-| 72 | Acceso (F01) | No se puede crear un usuario | «Registrarse», como dicen E2 (2.1) y E3 (objeto Usuario) | Media (falta) | Lógica hecha, menos comprobar en el paso 2, nombre repetido, 8 caracteres y repetir la contraseña. Falta la pantalla |
+| 65 | Mapa: F04, F03 y F07 | El rótulo «Geovalla · zona permitida» se pone encima de las herramientas «Waypoint» y «Geovalla». En otros mapas tapa el waypoint 6. En F07 la leyenda «Prevista / Volada» también lo tapa | Ningún rótulo tapa un botón, un waypoint ni otro rótulo | Media | Corregido con pruebas automáticas. Falta el probador |
+| 66 | Asistente, elegir destino (F07c) | Con tres puntos de emergencia hay cinco opciones. «Aterrizar aquí» queda debajo de «Volver» y «Confirmar destino» y no se lee. Sin GPS es la única que sirve | Todas las opciones se leen y se pulsan, con cualquier número de puntos | Grave | Corregido con pruebas automáticas. Falta el probador |
+| 67 | Simular situación | Con «La batería no alcanza», al poner «Pérdida de GPS» la batería sube de 20 % a 90 % y la alarma «La batería no alcanza» sigue | La batería no sube en vuelo al cambiar de situación. El dato y la alarma dicen lo mismo | Media | Corregido con pruebas automáticas. Falta el probador |
+| 68 | «Fuera de la ruta» (F07-07) | Salen a la vez «Reconocer» y «Volver a la ruta». No se sabe si hay que pulsar los dos ni en qué orden | Está claro qué se pulsa. Un solo paso | Media (diseño) | Corregido con pruebas automáticas. Falta el probador |
+| 69 | Telemetría | Los tres grupos (vuelo, dron y misión) solo se separan por el hueco. Cuesta verlos | Un recuadro por grupo (región común), como en E4 | Media (diseño) | Corregido con pruebas automáticas. Falta el probador |
+| 70 | Registro de eventos (F08) | Una alarma de la lista no se puede abrir | Se abre su detalle | Media (diseño) | Corregido con pruebas automáticas. Falta el probador |
+| 71 | Inspecciones (F11) e histórico de revisiones (F16) | Las dos listas parecen la misma y «Abrir» lleva al mismo sitio | En el histórico se abre el informe, como dice E3 (I11) | Media (diseño) | Corregido con pruebas automáticas. Falta el probador |
+| 72 | Acceso (F01) | No se puede crear un usuario | «Registrarse», como dicen E2 (2.1) y E3 (objeto Usuario) | Media (falta) | Corregido con pruebas automáticas. Falta el probador |
 
 ### Repaso de Gestalt · 2026-12-25
 Hecho por el coordinador mirando 16 pantallas de la versión actual, con los seis principios del Tema 6. Los fallos 65 y 69 también son de Gestalt (figura y fondo, y proximidad). Lo que sigue es una propuesta: lo decide el diseñador con Kyrylo.
 
 | N.º | Dónde | Principio | Qué pasa | Propuesta | Gravedad | Estado |
 |---|---|---|---|---|---|---|
-| 73 | F04, F14c y F14n | Similitud | Lo elegido («Alta», «Baja», «Waypoint») y la acción principal («Guardar», «Generar informe») son iguales: relleno azul | Que lo elegido se distinga, por ejemplo con ✓ | Media (diseño) | Abierto |
-| 74 | F14c | Proximidad | «Añadir foto» está pegado a «Guardar comentario» y lejos de las fotos | Ponerlo junto a las fotos | Leve (diseño) | Abierto |
-| 75 | F12 | Proximidad | Cada nombre de campo queda casi a la misma distancia del campo de arriba que del suyo. En F03-N está bien | Más aire entre campos, como en F03-N | Leve (diseño) | Abierto |
-| 76 | F07 y F14 | Similitud | La casa es un círculo con H para el piloto y un cuadrado con «Casa» para la inspectora | El mismo símbolo en todos los mapas | Leve (diseño) | Abierto |
+| 73 | F04, F14c y F14n | Similitud | Lo elegido («Alta», «Baja», «Waypoint») y la acción principal («Guardar», «Generar informe») son iguales: relleno azul | Que lo elegido se distinga, por ejemplo con ✓ | Media (diseño) | Diseñado. Falta programarlo |
+| 74 | F14c | Proximidad | «Añadir foto» está pegado a «Guardar comentario» y lejos de las fotos | Ponerlo junto a las fotos | Leve (diseño) | Diseñado. Falta programarlo |
+| 75 | F12 | Proximidad | Cada nombre de campo queda casi a la misma distancia del campo de arriba que del suyo. En F03-N está bien | Más aire entre campos, como en F03-N | Leve (diseño) | Diseñado. Falta programarlo |
+| 76 | F07 y F14 | Similitud | La casa es un círculo con H para el piloto y un cuadrado con «Casa» para la inspectora | El mismo símbolo en todos los mapas | Leve (diseño) | Diseñado. Falta programarlo |
+
+### Segundo repaso de Gestalt · 2026-12-25
+Hecho por el diseñador con unas 60 capturas de la versión de partida, en miniatura. Faltan las pantallas nuevas de los fallos 65 a 72 y F13. Kyrylo los ha aprobado (D47 y D48).
+
+| N.º | Dónde | Principio | Qué pasa | Propuesta | Gravedad | Estado |
+|---|---|---|---|---|---|---|
+| 77 | F07-2C y paso «ACCIÓN» del asistente | Similitud | «ACCIÓN · Elegir dónde aterrizar» es un bloque relleno de Acento, igual que un botón principal, y no se puede pulsar | Texto sin relleno, de 30 px y en negrita | Media (diseño) | Diseñado. Falta programarlo |
+| 78 | F11b | Proximidad | Igual que el 75: 12 px por encima del nombre del campo y 6 por debajo | 40 y 6. El diálogo crece | Leve (diseño) | Diseñado. Falta programarlo |
+| 79 | F04 y F12 | Proximidad | «Falta: …» sale encima de «Volver» o «Cancelar», no del botón deshabilitado | Siempre junto al botón principal. Enlaza con D36 | Leve (diseño) | Diseñado. Falta programarlo |
+| 80 | F06 | Similitud | «Superada» es un círculo Acento con ✓, igual que la fila elegida | ✓ sin círculo relleno | Leve (diseño) | Diseñado. Falta programarlo |
+| 81 | F02-A0, F07-2C, F07-06a y F07e3 | No es de Gestalt | Hay botones y mandos deshabilitados sin motivo | Un aviso con el motivo al pulsarlos (D48) | Media (diseño) | Diseñado. Falta programarlo |
+| 82 | F11b y F13-F | No es de Gestalt | Hay campos obligatorios sin «*» | Poner «*» | Leve (diseño) | Diseñado. Falta programarlo |

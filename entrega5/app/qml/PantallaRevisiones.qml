@@ -1,4 +1,4 @@
-// PantallaRevisiones.qml · F16: histórico de revisiones y sus informes.
+// PantallaRevisiones.qml · F16: histórico de revisiones. «Abrir informe» abre el PDF con el visor del sistema (fallo 71).
 import QtQuick
 import Estacion 1.0
 import "."
@@ -10,6 +10,7 @@ Item {
         if (tabla.hayElegida)
             tabla.forceActiveFocus()
     }
+    Component.onDestruction: Informes.cerrarProblema()
 
     Texto { x: 32; y: 112; tam: 32; fuerte: true; text: "Histórico de revisiones" }
     Row {
@@ -38,7 +39,48 @@ Item {
                    { titulo: "Fecha", x: 828, rol: "fecha" }, { titulo: "Sector", x: 1032, rol: "sector" },
                    { titulo: "Informe", x: 1296, rol: "informe" }]
         vacio: Historicos.vacioRevisiones
-        acciones: [{ x: 1728, texto: "Abrir", principal: true }]
-        onAccion: (posicion, id) => Navegacion.abrirInspeccion(id)
+        accionesX: 1688
+        acciones: (fila) => [{ x: 1688, ancho: 184, principal: true, activa: fila.tieneInforme,
+                               texto: fila.tieneInforme ? "Abrir informe" : "Abrir informe\n(sin informe)" }]
+        rolMotivo: "motivo"
+        onAccion: (posicion, id) => Informes.abrirInforme(id)
+    }
+
+    Loader {
+        anchors.fill: parent
+        z: 200
+        active: Informes.problema.titulo !== undefined
+        sourceComponent: Dialogo {                               // F16-F
+            id: dialogo
+            readonly property var problema: Informes.problema
+            readonly property bool conRemedio: (problema.remedio ?? "") !== ""
+            objectName: "problemaInforme"
+            alto: 360
+            titulo: problema.titulo ?? ""
+            onCerrado: Informes.cerrarProblema()
+            Texto {
+                x: 32; y: 92
+                width: 696
+                wrapMode: Text.Wrap                              // una ruta larga pasa a la línea siguiente
+                text: (dialogo.problema.texto ?? "") + (dialogo.conRemedio ? "\n" + dialogo.problema.remedio : "")
+            }
+            Boton {
+                objectName: "cerrarDialogo"
+                x: dialogo.conRemedio ? 32 : 516; y: 264
+                width: 212; height: 64
+                texto: "Cerrar"
+                principal: !dialogo.conRemedio
+                onPulsado: Informes.cerrarProblema()
+            }
+            Boton {
+                objectName: "irInspeccion"
+                visible: dialogo.conRemedio
+                x: 432; y: 264
+                width: 296; height: 64
+                principal: true
+                texto: "Ir a la inspección"
+                onPulsado: Navegacion.abrirInspeccion(dialogo.problema.inspeccion)
+            }
+        }
     }
 }

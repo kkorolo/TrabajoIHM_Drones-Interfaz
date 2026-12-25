@@ -1017,7 +1017,7 @@ async function comprobar(h0) { let ya = 0;
       const m = await i.getMainComponentAsync(); if (!m || paginaDe(m) !== pg) { ajenas++; if (ajenas < 6) errores.push(c + ': «' + i.name + '» usa un componente de otra página'); continue; }
       if (!visible(i) || (m !== pri && m !== sec && m !== salir && m !== centrarMapa && m !== verAlarmas && m !== botSim) || (enDialogo && !dentro(i, enDialogo))) continue;
       let ok = i.reactions.length > 0 || i.findAll(n => n.reactions && n.reactions.length).length > 0; for (let p = i.parent; p && p !== F; p = p.parent) if (p.reactions && p.reactions.length) ok = true; if (ok) continue; let yo = false; for (let p = i; p && p !== F; p = p.parent) if (PROPIOS.has(p.id)) yo = true; if (yo) { ya++; continue; }
-      const s = m === salir ? 'Salir' : m === centrarMapa ? 'Centrar mapa' : m === verAlarmas ? 'Ver alarmas' : m === botSim ? 'Simulación' : textos(i)[0].characters, k = /^([+−]|Centrar mapa)$/.test(s) || /^(Filtro|Herramienta|Zoom)/.test(i.name) && m === pri ? figmaNo : m === pri && /^(Piloto|Inspector|Alta|Media|Baja)$|\(\d+\)$/.test(s) ? figmaNo : mudos; (k[s] = k[s] || []).push(c);
+      const s = m === salir ? 'Salir' : m === centrarMapa ? 'Centrar mapa' : m === verAlarmas ? 'Ver alarmas' : m === botSim ? 'Simulación' : textos(i)[0].characters, k = /^([+−]|Centrar mapa|✓ .*)$/.test(s) || /^(Filtro|Herramienta|Zoom)/.test(i.name) && m === pri ? figmaNo : m === pri && /^(Piloto|Inspector|Alta|Media|Baja)$|\(\d+\)$/.test(s) ? figmaNo : mudos; (k[s] = k[s] || []).push(c);
     }
     // Iconos: contraste y grosor del trazo. El control del texto solo mira el color, no el grosor ni si la letra tiene el signo
     for (const n of F.findAll(q => ICONOS.test(q.name) && q.type !== 'TEXT' && visible(q))) {
@@ -1268,6 +1268,102 @@ async function cambios() {
   L.push('Cambios del 25-12-2026 hechos: fallos 65, 66, 68, 69, 70, 71 y 72');
 }
 
+// ───────── Repaso con la Gestalt, 2026-12-25 (fallos 73 a 76) ─────────
+// Otra fase al final. Igual que la anterior, se puede repetir sin duplicar nada
+// 73: lo elegido lleva borde grueso y ✓. El relleno Acento queda para la acción principal
+function elegir(b, apagado) { const t = textos(b)[0].characters; if (/^✓ /.test(t)) return; tipo(b, apagado ? dis : sec, '✓ ' + t); if (!apagado) b.strokeWeight = 5; }
+async function elegidos(F) {
+  const l = F.children.concat.apply(F.children, F.children.filter(n => /^(Mapa|Datos de la misión)$/.test(n.name)).map(n => n.children)).filter(n => n.type === 'INSTANCE' && /^(Filtro|Herramienta) /.test(n.name)); if (!l.length) return;
+  const apagada = []; for (const b of l) { const m = await b.getMainComponentAsync(); if (m === pri) elegir(b); else if (m === dis) apagada.push(b); }
+  if (apagada.length === l.length) elegir(apagada[0], true); // lista vacía: sigue elegido «Todas»
+  for (const b of l) if (b.name === 'Herramienta Punto de emergencia') b.resize(296, 56);
+  const o = ['Cargar archivo', 'Usar plantilla', 'Dibujar en el mapa'].map(q => l.find(b => b.name === 'Filtro ' + q)); if (o[0]) o.forEach((b, i) => { b.resize([216, 208, 240][i], 64); b.x = [32, 264, 488][i]; });
+}
+function anilloWaypoint(F) { // el waypoint elegido, con anillo como el hallazgo elegido
+  const m = hijo(F, 'Mapa'), w = m && !hijo(m, 'Anillo de waypoint') && m.children.find(n => /^WP \d+$/.test(n.name) && n.width === 40); if (!w) return;
+  const c = centro(w), t = textos(w)[0], a = caja(m, 'Anillo de waypoint', c[0] - 25, c[1] - 25, 50, 50, null, 'Acento', 4); a.cornerRadius = 25; w.resize(30, 30); w.x = c[0] - 15; w.y = c[1] - 15; w.cornerRadius = 15; w.fills = [pinta('Fondo')]; t.fills = [pinta('Acento')]; centrar(t, 30); centrarY(t, 30);
+}
+// 74: «Añadir foto» debajo de la foto actual
+function fotoCerca(F) {
+  const w = hijo(F, 'Panel de detalle'), b = w && (hijo(w, 'Botón Añadir foto') || hijo(w, 'Añadir foto')); if (!b || b.y === 286) return;
+  const Y = { 296: 364, 344: 408, 356: 420, 416: 480, 448: 512, 496: 556, 524: 584, 660: 720 }; for (const n of w.children) if (Y[Math.round(n.y)]) n.y = Y[Math.round(n.y)];
+  b.y = 286; if (b.name === 'Botón Añadir foto' && b.width < 400) b.resize(358, 56);
+  const e = hijo(w, 'Error'); if (e) { e.x = 390; e.y = 286; const t = textos(e)[0]; t.resize(328, t.height); e.resize(358, 56); }
+}
+// 75: 40 entre un campo y el nombre del siguiente, como en F03-N
+function aire(F) {
+  const p = hijo(F, 'Plan'); if (!p || hijo(p, 'Campo Fecha').y === 312) return; const nom = s => textos(p).find(t => t.parent === p && t.characters === s), pon = (n, y) => { n.y = y; };
+  pon(nom('Sector *'), 152); pon(hijo(p, 'Desplegable Sector'), 180); pon(nom('Fecha *'), 284); pon(hijo(p, 'Campo Fecha'), 312); pon(nom('Elementos a revisar'), 416); pon(hijo(p, 'Campo Elementos a revisar'), 444);
+  const r = nom('Ruta *'); r.fontName = { family: 'Inter', style: 'Regular' }; r.fontSize = 18; r.fills = [pinta('Texto secundario')]; pon(r, 580); for (const t of textos(p)) if (t.parent === p && /^(Sin ruta|Con ruta)/.test(t.characters)) pon(t, 608); else if (t.parent === p && /^(Falta:|Queda Pendiente)/.test(t.characters)) pon(t, 764);
+  for (const b of p.children) if (/^Botón (Vincular|Editar|Crear) ruta$/.test(b.name)) pon(b, 644);
+}
+// 76: la casa es un círculo con una H, encima de la ruta y debajo de los hallazgos
+function casaH(m, c, d, gr, z) { const k = caja(m, 'Casa', c[0] - d / 2, c[1] - d / 2, d, d, 'Fondo', 'Texto', gr), t = txt(k, 'H', 0, 0, z, true), r = m.children.findIndex(n => /^Ruta/.test(n.name)); k.cornerRadius = d / 2; centrar(t, d); centrarY(t, d); m.insertChild(r + 1, k); return k; }
+function casa(F) {
+  if (!/^F1[45]/.test(cod(F))) return; const m = hijo(F, 'Mapa'), v = hijo(F, 'Vista previa del PDF'), q = v && hijo(v, 'Mapa pequeño');
+  if (m) { const k = hijo(m, 'Casa'), t = m.children.find(n => n.type === 'TEXT' && n.characters === 'Casa'); if (k && k.width !== 48) { const c = centro(k); borrar(k); casaH(m, c, 48, 3, 22); } borrar(t); }
+  if (q && !hijo(q, 'Casa')) { const r = q.children.find(n => /^Ruta/.test(n.name)); if (r) { const p = [r.x - 20, r.y + r.height + 12]; casaH(q, p, 24, 2, 16); const l = trazo(q, 'Salida de la casa', 'M ' + p[0] + ' ' + p[1] + ' L ' + r.x + ' ' + (r.y + r.height), 'Acento', r.strokeWeight); q.insertChild(q.children.indexOf(r), l); } else avisos.push('Sin ruta en el mapa del informe: ' + cod(F)); }
+}
+async function repaso() {
+  L = []; const S = porNombre('Selector de prioridad'); for (const c of S.children) for (const b of c.children) if (b.type === 'INSTANCE' && (await b.getMainComponentAsync()) === pri) elegir(b);
+  const A = porNombre('Añadir foto'); if (A) for (const c of A.children) { const b = c.children.find(n => n.type === 'INSTANCE'), t = c.children.find(n => n.type === 'TEXT'); b.resize(358, 56); if (t) t.x = 374; }
+  for (const F of marcos()) { await respiro(cod(F)); await elegidos(F); anilloWaypoint(F); fotoCerca(F); aire(F); casa(F); }
+  cx = 0; cy = Math.max.apply(null, marcos().map(abajo)) + 560; txt(pg, 'E5 · Nueva inspección: errores', 0, cy - 340, 96, true).name = 'E5 rótulo'; { const r = pg.children[pg.children.length - 1]; r.setPluginData('e5', '1'); r.setPluginData('fase', String(nFase)); }
+  const X = await clon('F12-R', 'F12-X · Planificar inspección · errores'), p = hijo(X, 'Plan'), n = hijo(p, 'Campo Nombre'), f = hijo(p, 'Campo Fecha'); textos(n)[0].characters = LMT; textos(f)[0].characters = '32-13-2026'; error(p, n, 'Ya hay una inspección con ese nombre.'); error(p, f, 'Escriba la fecha como dd-mm-aaaa.');
+  await reaccion(hijo(p, 'Botón Guardar'), []); PROPIOS.add(hijo(p, 'Botón Guardar').id); for (const k of ['Campo Nombre', 'Campo Fecha']) { await accion(hijo(p, k), ir('F12-R'), 'F12-X ' + k); await accion(hijo(hijo(N('F12-R'), 'Plan'), k), ir('F12-X'), 'F12-R ' + k); }
+  L.push('Repaso con la Gestalt del 25-12-2026 hecho: fallos 73, 74, 75 y 76');
+}
+
+// ───────── Cambios del 25-12, segundo repaso: fallos 77 a 82 ─────────
+const textoDe = (p, re) => textos(p).find(t => t.parent === p && re.test(t.characters));
+function sinRelleno(F) { // 77: «ACCIÓN» deja de parecer un botón
+  const a = hijo(F, 'Panel de alarma') && hijo(hijo(F, 'Panel de alarma'), 'Acción'); if (!a) return;
+  a.fills = []; const t = textos(a); t[0].x = t[1].x = 0; t[0].fills = [pinta('Texto secundario')]; t[1].fills = [pinta('Texto')];
+}
+function faltaEn(p, b) { // 79: encima del botón deshabilitado. Si no cabe, acaba donde acaba el botón
+  const t = p && textoDe(p, /^Falta:/), n = p && hijo(p, 'Botón ' + b); if (!t || !n) return; t.fontSize = 18; t.x = t.width > n.width ? n.x + n.width - t.width : n.x; t.y = n.y - 32;
+}
+function dialogoAcceso(F) { // 78, 79 y 82
+  const d = hijo(F, 'Diálogo'); if (!/^F11[bc]$/.test(cod(F)) || d.height === 624) return; d.resize(760, 624); d.y = 228;
+  for (const b of ['Cancelar', 'Siguiente', 'Atrás', 'Confirmar']) { const n = hijo(d, 'Botón ' + b); if (n) n.y = 520; } if (cod(F) === 'F11c') return;
+  [[/^Usuario$/, 92], [/^Rol$/, 224], [/^Caduca el$/, 356]].forEach(q => { const t = textoDe(d, q[0]); t.y = q[1]; t.characters += ' *'; }); textoDe(d, /^Dentro de/).y = 456;
+  [['Desplegable Rol', 252], ['Campo Caduca el', 384], ['Campo hora', 384]].forEach(q => { hijo(d, q[0]).y = q[1]; });
+}
+function superada(F) { for (const n of F.findAll(q => q.type === 'FRAME' && q.name === 'Superada')) { n.fills = []; const v = hijo(n, 'Señal'); v.strokes = [pinta('Acento')]; v.strokeWeight = 5; } } // 80
+function etiquetar(F) { const p = hijo(F, 'Panel etiquetar'); if (p) for (const re of [/^Elemento$/, /^Prioridad del hallazgo$/]) { const t = textoDe(p, re); if (t) t.characters += ' *'; } } // 82
+// 81: b es la caja del botón. lado: 'arriba', 'izquierda' o 'pie' (al pie del panel y sin pico). x2 es el borde derecho que no se pasa
+function avisoMotivo(F, b, s, lado, ancho, x2) {
+  const a = caja(F, 'Aviso del motivo', 0, 0, 100, 44, 'Barra', 'Fondo', 2), t = txt(a, s, 16, 11, 18, false, 'Fondo'); a.cornerRadius = 8; if (t.width > ancho - 32) { borrar(t); txt(a, s, 16, 11, 18, false, 'Fondo', ancho - 32); }
+  const u = textos(a)[0], f = /^Falta:/.test(s) && F.findOne(n => n.type === 'TEXT' && n !== u && n.characters === s); a.resize(Math.ceil(u.width) + 32, Math.ceil(u.height) + 22); const mx = b.x + b.w / 2, my = b.y + b.h / 2;
+  a.x = lado === 'izquierda' ? b.x - 10 - a.width : Math.max(32, Math.min((x2 || 1888) - a.width, mx - a.width / 2)); if (f) a.x = cajaDe(f).x - cajaDe(F).x - 16; a.y = lado === 'izquierda' ? my - a.height / 2 : lado === 'pie' ? 930 : b.y - 10 - a.height;
+  if (lado === 'pie') return; const c = lado === 'izquierda' ? [[-10, -8], [-2, 0], [-10, 8]].map(q => [b.x + q[0], my + q[1]]) : [[-8, -10], [8, -10], [0, -2]].map(q => [mx + q[0], b.y + q[1]]);
+  trazo(F, 'Pico del aviso', 'M ' + c[0].join(' ') + ' L ' + c[1].join(' ') + ' L ' + c[2].join(' ') + ' Z', null, 0, 'Barra');
+}
+async function conAviso(base, titulo, buscar, s, lado, ancho, x2) { // copia del marco con el aviso a la vista
+  const F = await clon(base, base + '-Av · ' + titulo + ' · aviso del motivo'), n = buscar(N(base)); if (!n) { avisos.push('Sin botón para el aviso de ' + base); return; }
+  const o = cajaDe(N(base)), c = cajaDe(n), b = { x: c.x - o.x, y: c.y - o.y, w: c.w, h: c.h }; if (lado === 'pie') { b.x = 1400; b.w = 488; }
+  avisoMotivo(F, b, s, lado, ancho, x2); await limpiar(F); for (const q of F.children) PROPIOS.add(q.id); // cualquier pulsación lo quita
+  await reaccion(F, [{ trigger: { type: 'ON_CLICK' }, actions: [ir(base)] }, { trigger: { type: 'AFTER_TIMEOUT', timeout: 5 }, actions: [ir(base)] }]); await accion(n, ir(base + '-Av'), base + ' aviso');
+}
+async function motivos() {
+  L = []; for (const F of marcos()) {
+    await respiro(cod(F)); sinRelleno(F); dialogoAcceso(F); superada(F); etiquetar(F); faltaEn(hijo(F, 'Datos de la misión'), 'Comprobación prevuelo'); faltaEn(hijo(F, 'Plan'), 'Guardar');
+  }
+  cx = 0; cy = Math.max.apply(null, marcos().map(abajo)) + 560; { const r = txt(pg, 'E5 · Botones deshabilitados: aviso con el motivo', 0, cy - 340, 96, true); r.name = 'E5 rótulo'; r.setPluginData('e5', '1'); r.setPluginData('fase', String(nFase)); }
+  const en = (caja, nom) => F => F.findOne(n => n.name === caja).children.find(n => n.name.startsWith(nom)), de = nom => F => F.children.find(n => n.name.startsWith(nom));
+  await conAviso('F02-A0', 'Inicio del piloto', en('Misión activa', 'Botón Elegir misión'), 'No se puede elegir otra misión: hay una alarma de prioridad alta', 'arriba', 392);
+  await conAviso('F04', 'Preparar misión', en('Datos de la misión', 'Botón Comprobación prevuelo'), 'Falta: ruta, geovalla, punto de emergencia', 'arriba', 392);
+  await conAviso('F07a', 'Vuelo, cerrar sesión', de('Cerrar sesión no disponible'), 'No se puede cerrar la sesión: hay una misión en curso', 'izquierda', 832);
+  await conAviso('F07-2C', 'Vuelo, mando', de('Mando Salir de hover'), 'Salir de hover: con una alarma alta, la salida se elige en el panel', 'arriba', 832, 1376);
+  await conAviso('F07c-N', 'Vuelo, opción del asistente', en('Panel de alarma', 'Opción P2'), 'P2: la batería no alcanza', 'pie', 488);
+  await conAviso('F11-CS', 'Inspecciones', en('Fila Línea MT tramo 3', 'Botón Dar acceso'), 'No se puede dar acceso: la inspección está completada', 'arriba', 392);
+  const B = await clon('F11b', 'F11b-F · Dar acceso, falta la fecha'), d = hijo(B, 'Diálogo'), k = hijo(d, 'Campo Caduca el'); await limpiar(B); borrar(textos(k)[0]); borrar(textoDe(d, /^Dentro de/)); tipo(hijo(d, 'Botón Siguiente'), dis); txt(d, 'Falta: fecha', 528, 488, 18, false, 'Texto secundario'); faltaEn(d, 'Siguiente');
+  await accion(k, ir('F11b'), 'F11b-F fecha'); await accion(hijo(d, 'Botón Cancelar'), ir('F11-N'), 'F11b-F cancelar'); await accion(hijo(hijo(N('F11b'), 'Diálogo'), 'Campo Caduca el'), ir('F11b-F'), 'F11b fecha');
+  await conAviso('F11b-F', 'Dar acceso', en('Diálogo', 'Botón Siguiente'), 'Falta: fecha', 'arriba', 392);
+  await conAviso('F15a', 'Informe', F => hijo(F, 'Informe con orden').children.find(n => n.name === 'Hallazgo 1').children.find(n => n.type === 'INSTANCE' && textos(n)[0].characters === '▲'), 'Ya es el primero', 'arriba', 392);
+  L.push('Segundo repaso del 25-12-2026 hecho: fallos 77 a 82');
+}
+
 // ───────── Motor: fases, partes y vuelta después de una caída ─────────
 // Lo que una fase deja para las siguientes se guarda en la página al terminarla. Figma admite 100 KB por dato: va en trozos
 const TROZO = 30000;
@@ -1299,7 +1395,9 @@ const FASES = [
   ['hallazgos', hallazgos], ['fotos del disco', fotos], ['informe y registro', informeYRegistro], ['menú de simulación', menus], ['trayectorias', trayectorias], ['fondo, márgenes y mapa', recolocar, true],
   ['transiciones', transiciones], ['orden de la página', ordenar], ['fotos', async () => { L.push('Fotos puestas: ' + await ponFotos()); }, true],
   ['comprobación', async () => { await wire.loadAsync(); L = L.concat(await comprobar(h0)); }, true],
-  ['cambios del 25-12', cambios, true], ['comprobación de los cambios', async () => { await wire.loadAsync(); L = L.concat(await comprobar(h0)); }, true]
+  ['cambios del 25-12', cambios, true], ['comprobación de los cambios', async () => { await wire.loadAsync(); L = L.concat(await comprobar(h0)); }, true],
+  ['repaso con la Gestalt', repaso, true], ['comprobación del repaso', async () => { await wire.loadAsync(); L = L.concat(await comprobar(h0)); }, true],
+  ['avisos con el motivo', motivos, true], ['comprobación de los avisos', async () => { await wire.loadAsync(); L = L.concat(await comprobar(h0)); }, true]
 ];
 const PARTES = FASES.filter(f => f[2]).length, parteDe = n => 1 + FASES.slice(0, n).filter(f => f[2]).length, OCULTAS_HASTA = 8; // para colorear hacen falta también las capas ocultas
 const ver = u => u ? '«' + u.fase + '»' + (u.punto ? ', en ' + u.punto : '') + ', a los ' + u.seg + ' s' : 'sin datos';

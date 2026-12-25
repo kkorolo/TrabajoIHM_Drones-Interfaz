@@ -52,7 +52,15 @@ public:
     Q_INVOKABLE bool mandoCasa();
     Q_INVOKABLE bool mandoAterrizar();
 
-    void pasarTiempo(double segundos) { m_espera = qMax(0.0, m_espera - segundos); }
+    // Por qué no se puede ir a un destino. Vacío: se puede. Lo dicen igual la lista y las etiquetas del mapa.
+    QString motivoDestino(const Vuelo::Destino &d) const;
+
+    void pasarTiempo(double segundos)
+    {
+        m_espera = qMax(0.0, m_espera - segundos);
+        for (double &s : m_vuelven)
+            s += segundos;
+    }
 
     QString tipo() const { return m_tipo; }
     bool abierto() const { return !m_codigo.isEmpty(); }
@@ -117,7 +125,9 @@ private:
     bool m_listaAbierta = false;
     QStringList m_destinos;          // los que alcanzaban al ordenar: uno por hueco
     QStringList m_noDisponibles;     // los demás: van juntos en un texto
-    QStringList m_viables;           // los que alcanzaban en la última revisión
+    QStringList m_viables;           // los que alcanzan, según la lista
+    QHash<QString, double> m_vuelven;   // los que no alcanzaban y ahora sí: cuántos segundos seguidos llevan
+    bool m_conGps = true;            // en la última revisión
     int m_grupo = 0;                 // qué parte de m_destinos se ve
     double m_espera = 0;             // s sin aceptar pulsaciones: los huecos se acaban de mover (D34)
 };

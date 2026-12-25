@@ -55,7 +55,9 @@ Rectangle {
                 x: 16; y: 112
                 width: 212; height: 56
                 principal: true
+                tam: 20
                 texto: "Reconocer"
+                nota: tarjeta.datos.opcional === true ? "opcional" : ""
                 asunto: tarjeta.datos.codigo
                 onPulsado: Alarmas.reconocer(tarjeta.datos.codigo)
             }

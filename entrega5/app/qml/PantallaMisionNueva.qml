@@ -163,7 +163,6 @@ Item {
         x: 816; y: 232
         width: 1072; height: 816
         datos: Planificador.mapa
-        rotuloDentro: true
         centrable: false
         EtiquetaImagen { visible: Planificador.imagenNombre !== "" }
     }

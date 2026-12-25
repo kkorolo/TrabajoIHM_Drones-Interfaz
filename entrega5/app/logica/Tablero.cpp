@@ -71,9 +71,11 @@ void Tablero::escribir()
     // ALM-01, al elegir: con cuánto se llega a cada sitio.
     QVariantMap etiquetas;
     if (m_asistente.codigo() == "ALM-01" && m_asistente.paso() > 1 && !m_asistente.enManiobra()) {
-        for (const Vuelo::Destino &d : v.destinos())
+        for (const Vuelo::Destino &d : v.destinos()) {
+            const QString motivo = m_asistente.motivoDestino(d);
             etiquetas[d.id] = (d.id == "casa" ? QString("Casa") : d.id) + ": "
-                              + (d.viable ? Formato::numero(d.llegada, 0) + " %" : d.motivo);
+                              + (motivo.isEmpty() ? Formato::numero(d.llegada, 0) + " %" : motivo);
+        }
     }
 
     QVariantMap alarmas;      // dato → prioridad

@@ -16,7 +16,9 @@ Item {
         width: 1224; height: 816
         datos: raiz.vuelo.mapa ?? {}
         trayectoria: raiz.vuelo.trayectoria ?? []
-        rotuloDentro: true
+        conCaminos: true
+        marcas: raiz.alarmas.filter((a) => a.conPosicion).map((a) => ({ id: "alarma_" + a.id, latitud: a.latitud, longitud: a.longitud,
+                                                                        medio: 17.6, texto: a.rotulo, alto: 28 }))
         centrable: false
         Repeater {
             model: raiz.alarmas
@@ -24,7 +26,8 @@ Item {
                 id: marca
                 required property var modelData
                 readonly property point sitio: conPosicion ? mapa.punto(modelData) : Qt.point(0, 0)
-                readonly property bool conPosicion: (modelData.latitud ?? "") !== ""
+                readonly property bool conPosicion: modelData.conPosicion
+                objectName: "alarma_" + modelData.id
                 visible: conPosicion
                 x: sitio.x; y: sitio.y
                 Dibujo {
@@ -32,22 +35,7 @@ Item {
                     linea: Paleta.texto
                     trazo: "M 0 -17.6 L 17.6 0 L 0 17.6 L -17.6 0 Z"
                 }
-                Rectangle {
-                    x: marca.x + width + 40 < mapa.width ? 29 : -29 - width; y: -14
-                    width: rotulo.width + 12; height: 28
-                    color: Paleta.fondo
-                    Texto { id: rotulo; x: 6; y: 3; tam: 18; fuerte: true; text: marca.modelData.rotulo }
-                }
             }
-        }
-        Rectangle {
-            x: 16; y: 768
-            width: 250; height: 32
-            color: Paleta.fondo
-            Rectangle { x: 8; y: 15; width: 26; height: 3; color: Paleta.acento }
-            Texto { x: 42; y: 5; tam: 18; text: "Prevista" }
-            Rectangle { x: 134; y: 12; width: 26; height: 8; color: Paleta.texto }
-            Texto { x: 168; y: 5; tam: 18; text: "Volada" }
         }
     }
     Rectangle {

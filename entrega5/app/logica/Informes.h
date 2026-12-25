@@ -20,6 +20,8 @@ class Informes : public Gestor
     Q_PROPERTY(QString motivoNoExportar READ motivoNoExportar NOTIFY cambiado)
     Q_PROPERTY(QString pdf READ pdf NOTIFY cambiado)                    // último exportado
     Q_PROPERTY(QString json READ json NOTIFY cambiado)
+    // Por qué no se ha abierto el PDF: titulo, texto, remedio (vacío si no lo hay) e inspeccion. Vacío = sin problema.
+    Q_PROPERTY(QVariantMap problema READ problema NOTIFY cambiado)
 
 public:
     Informes(BaseDatos &db, Sesion &sesion, Registro &registro, const QString &carpetaFotos,
@@ -34,6 +36,7 @@ public:
     Q_INVOKABLE bool elegirCarpeta(const QUrl &carpeta);
     Q_INVOKABLE bool exportar();
     Q_INVOKABLE bool abrirInforme(int inspeccionId);   // abre el último PDF con el visor del sistema
+    Q_INVOKABLE void cerrarProblema();
 
     void contenidoCambiado(int inspeccionId);          // la firma vale para lo que se firmó, no para lo que cambie
 
@@ -48,6 +51,7 @@ public:
     QString motivoNoExportar() const;
     QString pdf() const { return m_pdf; }
     QString json() const { return m_json; }
+    QVariantMap problema() const { return m_problema; }
 
 signals:
     void cambiado();
@@ -67,6 +71,7 @@ private:
     QString m_firmadoEn;      // formato de la base
     QString m_pdf;
     QString m_json;
+    QVariantMap m_problema;
 };
 
 #endif

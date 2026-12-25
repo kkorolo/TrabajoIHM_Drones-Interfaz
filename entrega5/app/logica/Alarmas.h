@@ -70,6 +70,9 @@ private:
     QString motivoNoReconocer(const Activa &alarma) const;
     void cerrarTodas();
     void ordenar();
+    void escribir();                // las filas de la lista. Avisa solo si cambia algo
+    QVariantMap mandoDe(const QString &codigo) const;   // el que responde a la alarma. Vacío: no hay
+    QString consejo(const QString &codigo) const;       // lo que la banda dice que hay que hacer
 
     Vuelo &m_vuelo;
     QList<Activa> m_activas;

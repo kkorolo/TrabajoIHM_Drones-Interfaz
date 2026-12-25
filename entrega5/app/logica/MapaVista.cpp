@@ -10,6 +10,7 @@ constexpr double METROS_INICIO = 1.7;     // metros por píxel cuando solo hay u
 constexpr double METROS_CERCA = 0.05, METROS_LEJOS = 20;   // límites del zoom, en metros por píxel
 constexpr double ANCHO_MINIMO = 160;      // px. El dibujo del terreno no se repite más pequeño: serían miles de copias
 constexpr double BORDE_DRON = 80;    // px. [Por confirmar] a esta distancia del borde el mapa sigue al dron
+constexpr double DERECHA = 96;       // px. A la derecha van los botones + y −: el dron y la ruta no pasan por debajo
 constexpr double METROS_GRADO = 111320;
 
 // El terreno de ejemplo se dibujó con esta casa y a esta escala. Así cae donde en el diseño.
@@ -178,8 +179,7 @@ void MapaVista::encuadrar()
         este = qMax(este, q.lon);
         oeste = qMin(oeste, q.lon);
     }
-    // Arriba van las etiquetas y a la derecha, los botones.
-    const double izquierda = 60, derecha = 84, arriba = m_margenArriba, abajo = 34;
+    const double izquierda = 60, derecha = DERECHA, arriba = m_margenArriba, abajo = 34;
     const double medio = (norte + sur) / 2;
     const double metros = puntos.size() == 1 ? METROS_INICIO : qMax(qMax((este - oeste) * METROS_GRADO * achatar(medio) / qMax(width() - izquierda - derecha, 50.0),
                                     (norte - sur) * METROS_GRADO / qMax(height() - arriba - abajo, 50.0)), 0.3);
@@ -229,7 +229,7 @@ void MapaVista::seguirDron()
         return;
     m_siguiendo = true;
     const double bordeX = qMin(BORDE_DRON, width() / 3), bordeY = qMin(BORDE_DRON, height() / 3);
-    const double dx = q.x() - qBound(bordeX, q.x(), width() - bordeX);
+    const double dx = q.x() - qBound(bordeX, q.x(), width() - qMin(DERECHA, width() / 3));
     const double dy = q.y() - qBound(bordeY, q.y(), height() - bordeY);
     if (qAbs(dx) > 0.01 || qAbs(dy) > 0.01)
         mover(aPunto(aTierra(width() / 2 + dx, height() / 2 + dy)), m_metros);
@@ -301,8 +301,6 @@ QPolygonF MapaVista::linea(const QVariantList &puntos) const
         resultado << aPantalla(v.toMap()["latitud"].toDouble(), v.toMap()["longitud"].toDouble());
     return resultado;
 }
-
-QPointF MapaVista::esquinaGeovalla(int) const { return linea(m_geovalla).boundingRect().topLeft(); }
 
 void MapaVista::paint(QPainter *p)
 {

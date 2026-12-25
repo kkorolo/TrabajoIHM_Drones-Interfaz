@@ -6,7 +6,7 @@ INCLUDEPATH += $$PWD
 CLASES = Accesos Alarmas Asistente BaseDatos Bateria DatosEjemplo Estacion Formato FuenteDronDemo Geo Gestor \
          Hallazgos Historicos Imagenes Informes Inspecciones ListaDatos Mapas MapaVista Misiones Navegacion \
          Planificador Prevuelo \
-         Registro Rutas Sesion Simulacion Sonido Tablero Vuelo
+         Registro Rotulos Rutas Sesion Simulacion Sonido Tablero Vuelo
 for(clase, CLASES) {
     HEADERS += $$PWD/$${clase}.h
     SOURCES += $$PWD/$${clase}.cpp

@@ -9,6 +9,7 @@ FocusScope {
     property real ancho: 760
     property real alto: 400
     property real arriba: (1080 - alto) / 2
+    property real techo: 0                   // dónde empieza la capa oscura. Lo de encima se ve y se puede usar
     default property alias contenido: caja.data
     signal cerrado()
 
@@ -28,8 +29,8 @@ FocusScope {
     }
     Keys.onEscapePressed: cerrado()
 
-    Rectangle { anchors.fill: parent; color: Paleta.velo }
-    MouseArea { anchors.fill: parent; hoverEnabled: true; onWheel: (rueda) => rueda.accepted = true }
+    Rectangle { objectName: "velo"; anchors.fill: parent; anchors.topMargin: raiz.techo; color: Paleta.velo }
+    MouseArea { anchors.fill: parent; anchors.topMargin: raiz.techo; hoverEnabled: true; onWheel: (rueda) => rueda.accepted = true }
     Rectangle {
         id: caja
         x: (parent.width - width) / 2

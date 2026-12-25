@@ -58,6 +58,7 @@ Item {
         x: 32; y: 232
         width: 1068; height: 824
         botones: false
+        franja: false
         numeros: false
         // Se encuadra otra vez al añadir un hallazgo: puede quedar lejos de la ruta (fallos 39 y 50).
         datos: ({ clave: Hallazgos.claveMapa, ruta: Hallazgos.rutaVolada })

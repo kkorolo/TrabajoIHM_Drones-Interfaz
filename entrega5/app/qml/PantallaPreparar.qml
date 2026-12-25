@@ -31,12 +31,12 @@ Item {
         x: 32; y: raiz.esPiloto ? 232 : 160
         width: 1224; height: 1048 - y
         datos: Planificador.mapa
-        rotuloDentro: true
         centrable: false
         editable: true
         vertices: raiz.herramienta === "geovalla"
         margenArriba: 108
         elegido: raiz.waypoint
+        herramientas: barraHerramientas
         tramoFuera: Planificador.tramosFuera !== "" ? "Tramo " + Planificador.tramosFuera + " fuera de la zona" : ""
         onPulsado: (latitud, longitud) => {
             raiz.waypoint = 0
@@ -51,6 +51,7 @@ Item {
         onWaypointMovido: (numero, latitud, longitud) => Planificador.moverWaypoint(numero, latitud, longitud)
         onVerticeMovido: (numero, latitud, longitud) => Planificador.moverVertice(numero, latitud, longitud)
         Row {
+            id: barraHerramientas
             x: 16; y: 16
             spacing: 16
             Repeater {

@@ -7,7 +7,7 @@
 
 Registro::Registro(BaseDatos &db, const QString &carpeta, QObject *parent)
     : QObject(parent), m_db(db), m_carpeta(carpeta),
-      m_lista({"id", "hora", "tipo", "severidad", "posicion", "usuario", "accion", "resultado", "mision", "texto", "alarmaId"})
+      m_lista({"id", "hora", "tipo", "severidad", "posicion", "usuario", "accion", "resultado", "mision", "texto", "alarmaId", "esAlarma"})
 {
     connect(&m_db, &BaseDatos::cambio, this, &Registro::recargar);
 }
@@ -122,7 +122,8 @@ QList<QVariantMap> Registro::consultar(int maximo) const
         const QString hora = f["hora"].toString();
         f["fechaHora"] = Formato::fechaHora(hora);
         f["hora"] = semana ? Formato::fechaCorta(hora) : Formato::hora(hora);
-        if (f["tipo"] != "Alarma")
+        f["esAlarma"] = f["tipo"] == "Alarma";   // solo estas filas se abren (fallo 70)
+        if (!f["esAlarma"].toBool())
             f["severidad"] = "—";                // solo las alarmas tienen severidad (F08)
         const QString resultado = f["resultado"].toString();
         f["texto"] = f["accion"].toString() + (resultado.isEmpty() ? "" : " · " + resultado);
@@ -142,6 +143,7 @@ void Registro::recargar()
                                   "Todavía no hay eventos",
                                   "Las alarmas, las órdenes y los vuelos se guardan aquí solos.",
                                   "No hay eventos con esos filtros", "Cambie los filtros para ver los demás.");
+    m_vacio["conAlarmas"] = m_lista.columna("esAlarma").contains("true");
     emit cambiado();
 }
 

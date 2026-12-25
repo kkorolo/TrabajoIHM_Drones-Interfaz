@@ -9,12 +9,14 @@ Item {
     property string error                    // si no está vacío, el borde se pone rojo
     property bool oculto: false              // contraseña
     property bool variasLineas: false
+    property int maximo: 200                 // no deja escribir más
     property int tam: 22
     property alias texto: linea.text
     // Botón principal del formulario. Intro hace lo mismo que él, si se puede pulsar (Formularios, regla común).
     property Item boton: null
     readonly property real altoError: aviso.visible ? aviso.height + 6 : 0   // lo que baja lo de debajo
     signal aceptado()
+    signal editado()                         // ha escrito la persona, no el programa
 
     function escribir() { (variasLineas ? parrafo : linea).forceActiveFocus() }
 
@@ -47,12 +49,15 @@ Item {
         font.family: "Inter"
         font.pixelSize: raiz.tam
         echoMode: raiz.oculto ? TextInput.Password : TextInput.Normal
-        maximumLength: 200
+        maximumLength: raiz.maximo
         onTextChanged: {
             if (parrafo.text !== text)
                 parrafo.text = text
         }
-        onTextEdited: Toque.olvidar()        // solo lo que escribe la persona, no lo que pone el programa (fallo 60)
+        onTextEdited: {                      // solo lo que escribe la persona, no lo que pone el programa (fallo 60)
+            Toque.olvidar()
+            raiz.editado()
+        }
         onAccepted: {
             if (!raiz.visible)
                 return                       // la casilla ya no se ve, pero sigue con el foco

@@ -34,7 +34,7 @@ Las carpetas `build*` también se pueden crear fuera del repositorio.
 
 La base se crea sola la primera vez, en la carpeta de datos de la aplicación. Ahí van también las fotos y los mapas. Los informes y los registros exportados van a `Documentos/EstacionTierra`.
 
-**Usuarios de prueba.** `javier` (piloto), contraseña `piloto-2026`. `elena` (inspectora), contraseña `inspectora-2026`. En la base solo se guarda el resultado de PBKDF2 con una sal distinta para cada uno.
+**Usuarios de prueba.** `javier` (piloto), contraseña `piloto-2026`. `elena` (inspectora), contraseña `inspectora-2026`. En «Registrarse» se crean más. En la base solo se guarda el resultado de PBKDF2 con una sal distinta para cada uno.
 
 ## Abrir con datos de prueba
 Cada carpeta tiene su propia base. Con una carpeta nueva se empieza con los datos de ejemplo.
@@ -93,7 +93,7 @@ Las que tienen nombre en QML se usan con `import Estacion 1.0`. Las órdenes dev
 
 | Clase | Qué hace | Qué enseña al QML |
 |---|---|---|
-| `Sesion` | Entrada en tres pasos y permisos de cada rol | `paso`, `rol`, `nombre`, `puedeCerrar`. `elegirRol`, `comprobarUsuario`, `falta`, `entrar`, `atras`, `cerrar` |
+| `Sesion` | Entrada en tres pasos, «Registrarse» en otros tres y permisos de cada rol | `paso`, `rol`, `usuario`, `nombre`, `puedeCerrar`, `nombreNuevo`, `errores`, `aviso`. `elegirRol`, `comprobarUsuario`, `falta`, `entrar`, `atras`, `cerrar`, `empezarRegistro`, `comprobarDatos`, `crearUsuario`, `corregir` |
 | `Misiones` | Lista de misiones del piloto | `lista`, `drones`, `siguiente`. `filtrar`, `falta`, `crear`, `editar` |
 | `Inspecciones` | Lista de inspecciones. Cada una crea su misión | `lista`, `pendientes`, `sectores`. `filtrar`, `falta`, `crear`, `editar`, `cambiarEstado` |
 | `Accesos` | «Dar acceso» en dos pasos y caducidad | `usuarios`, `resumen`. `elegirRol`, `falta`, `preparar`, `confirmar`, `cancelar` |
@@ -105,8 +105,8 @@ Las que tienen nombre en QML se usan con `import Estacion 1.0`. Las órdenes dev
 | `Asistente` | Pasos de las alarmas altas, con la viabilidad de cada salida | `abierto`, `paso`, `titulo`, `lineas`, `opciones`, `elegida`, `puedeConfirmar`. `reconocer`, `elegir`, `confirmarOpcion`, `confirmar`, `volver`, `abortar` |
 | `Simulacion` | Menú de la demostración. Solo provoca el fallo, no la alarma | `encendida`, `situaciones`. `pulsar`, `todoNormal` |
 | `Hallazgos` | Mapa de la revisión, fotos, prioridad y comentario | `lista`, `totales`, `elegido`, `rutaVolada`, `nuevo`. `abrir`, `filtrar`, `elegir`, `cambiarPrioridad`, `guardarComentario`, `importarFoto`, `elegirFotoNueva`, `ponerPosicionNueva`, `guardarNuevo` |
-| `Informes` | Orden, firma, PDF y JSON | `datos`, `hallazgos`, `firma`, `carpeta`, `puedeExportar`, `pdf`, `json`. `preparar`, `subir`, `bajar`, `firmar`, `borrarFirma`, `elegirCarpeta`, `exportar`, `abrirInforme` |
-| `Historicos` | Vuelos y revisiones | `vuelos`, `revisiones`. `filtrarVuelos`, `filtrarRevisiones`, `vuelo`, `trayectoria`, `telemetria`, `alarmas` |
+| `Informes` | Orden, firma, PDF y JSON | `datos`, `hallazgos`, `firma`, `carpeta`, `puedeExportar`, `pdf`, `json`. `preparar`, `subir`, `bajar`, `firmar`, `borrarFirma`, `elegirCarpeta`, `exportar`, `abrirInforme`, `problema`, `cerrarProblema` |
+| `Historicos` | Vuelos y revisiones | `vuelos`, `revisiones`. `filtrarVuelos`, `filtrarRevisiones`, `vuelo`, `trayectoria`, `telemetria`, `alarmas`, `alarma` |
 | `Registro` | Eventos. Solo se añade, la base impide cambiarlos | `lista`, `tipos`, `severidades`, `misiones`, `falloGuardado`. `filtrar`, `quitarFiltros`, `exportar` (CSV) |
 
 El resto. Si alguna sale al QML, lo dice:
@@ -123,6 +123,7 @@ El resto. Si alguna sale al QML, lo dice:
 | `Tablero` | Los datos de «Vuelo» ya escritos, para el piloto y para la inspectora. Sale al QML |
 | `Mapas` | Descarga de la zona offline. Sale al QML |
 | `MapaVista` | Dibuja el mapa, la geovalla y los caminos. La usa `qml/Mapa.qml` |
+| `Rotulos` | Dónde va cada rótulo que se mueve con el mapa, o si no cabe. La usa `qml/Mapa.qml` |
 | `Rutas`, `Geo`, `Bateria` | Rutas y GeoJSON, distancias y geovalla, batería para volver |
 | `Imagenes` | Comprueba y copia las fotos. Lee la posición y la hora de los JPG |
 | `Formato`, `Umbrales`, `DatosEjemplo` | Fechas y números, límites del programa, datos del primer arranque |

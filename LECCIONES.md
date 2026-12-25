@@ -24,6 +24,10 @@ Cada agente lee «Para todos» y su lista antes de empezar. El coordinador las a
 - El registro anota lo que ha pasado, no lo que se ha pulsado (67).
 - Antes de cambiar la base de datos se mira si el dato se puede sacar de lo que ya guarda (70).
 - El `NOCASE` de SQLite no iguala las letras con tilde. Los usuarios se comparan en C++ (72).
+- Un valor con ruido justo en el límite necesita la misma espera que las alarmas. Si no, la lista salta (66).
+- Una colocación que recuerda su sitio se calcula una vez, cuando han llegado todos los datos (65).
+- Un binding que llama a `modelo.fila()` no se entera si cambian los datos. Se relee con las señales del modelo (70).
+- `QTest::mouseClick` dos veces no hace un doble clic. Se usa `mouseDClick` (70).
 
 ### Probador
 - Se prueba con la base vacía, también en los diálogos (51).
@@ -45,6 +49,9 @@ Cada agente lee «Para todos» y su lista antes de empezar. El coordinador las a
 - Dos botones que hacen cosas distintas no se llaman igual (71).
 - Cada pantalla se repasa con los seis principios de Gestalt del Tema 6. Un mismo aspecto no puede significar dos cosas: elegido y acción principal (73).
 - Al pasar de baja a alta fidelidad se comprueba que no se pierde lo decidido. Los recuadros de la telemetría estaban en E4 (69).
+- El relleno del color principal es solo para la acción. Un texto o un estado con ese relleno parece un botón (73 y 77).
+- El hueco entre campos se calcula con el error dentro. Así nada se mueve cuando sale (75).
+- Un símbolo del mapa se comprueba también en la vista previa y en el PDF (76).
 - El plugin de Figma se amplía con fases al final y sin cambiar `VERSION`. Así «Continuar» solo añade.
 
 ## 2026-11-27

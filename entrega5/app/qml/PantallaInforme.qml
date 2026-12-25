@@ -40,6 +40,7 @@ Item {
                     y: 96
                     width: 856; height: 200
                     botones: false
+                    franja: false
                     numeros: false
                     enabled: false
                     datos: ({ clave: Informes.datos.clave ?? 0, ruta: Informes.datos.ruta ?? [] })

@@ -84,7 +84,9 @@ Rectangle {
         visible: raiz.conReconocer
         x: 1688; y: 8
         width: 200; height: 56
+        tam: 20
         texto: "Reconocer"
+        nota: raiz.alarma.opcional === true ? "opcional" : ""      // la orden del mando también la reconoce (D42)
         asunto: raiz.alarma.codigo ?? ""
         onPulsado: raiz.reconocer()
     }

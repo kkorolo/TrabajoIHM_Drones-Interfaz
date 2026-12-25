@@ -26,6 +26,7 @@ public:
     // Detalle de una alarma, para abrirla desde el registro (fallo 70). Vacío si no existe o no hay sesión.
     // codigo, prioridad, mensaje, causa, consecuencia, accion, fechaHora, hora, posicion, latitud, longitud,
     // reconocida_en, reconocida_por, resuelta_en, seguimiento, estado («Activa» o «Cerrada»), mision, dron, piloto y vuelo_id.
+    // Ya escritos como se leen en F08-D: cuando, aparato, donde, reconocida y resuelta.
     Q_INVOKABLE QVariantMap alarma(int alarmaId) const;
     Q_INVOKABLE QVariantMap vuelo(int vueloId) const;                              // todo lo de F09-V
 

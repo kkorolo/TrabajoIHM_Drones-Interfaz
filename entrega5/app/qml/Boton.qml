@@ -6,6 +6,7 @@ import "."
 Rectangle {
     id: raiz
     property string texto
+    property string nota                     // segunda línea, más pequeña: «opcional»
     property bool principal: false
     property int tam: 22
     signal pulsado()
@@ -43,15 +44,27 @@ Rectangle {
     border.color: enabled ? Paleta.acento : Paleta.borde
     activeFocusOnTab: true
 
-    Texto {
+    Column {
         anchors.centerIn: parent
         width: parent.width - 16
-        text: raiz.texto
-        tam: raiz.tam
-        fuerte: true
-        horizontalAlignment: Text.AlignHCenter
-        wrapMode: Text.WordWrap
-        color: !raiz.enabled ? Paleta.textoSecundario : raiz.principal ? Paleta.fondo : Paleta.acento
+        readonly property color tinta: !raiz.enabled ? Paleta.textoSecundario : raiz.principal ? Paleta.fondo : Paleta.acento
+        Texto {
+            width: parent.width
+            text: raiz.texto
+            tam: raiz.tam
+            fuerte: true
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
+            color: parent.tinta
+        }
+        Texto {
+            visible: raiz.nota !== ""
+            width: parent.width
+            text: raiz.nota
+            tam: 16
+            horizontalAlignment: Text.AlignHCenter
+            color: parent.tinta
+        }
     }
     MouseArea {
         property bool vale: true
