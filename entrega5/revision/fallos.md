@@ -319,3 +319,9 @@ La carpeta de trabajo va en la variable `TRABAJO`. En `$TRABAJO/int` tiene que e
 - `TRABAJO=/carpeta ./r6_hacer.sh` hace la herramienta ampliada.
 - `TRABAJO=/carpeta ./r6_corre.sh guion [datos]` lanza un guion, sin el `r6_` del nombre.
 - Antes de `m_abrir` hay que lanzar `m_informe`, y antes de `k_piloto`, `h_registro`, con la misma carpeta de datos.
+
+#### Encontrados por el diseñador · 2026-12-25
+| N.º | Dónde | Qué pasa | Qué tendría que pasar | Gravedad | Estado |
+|---|---|---|---|---|---|
+| 91 | F06 y F09 | El aviso de error va en rojo directamente sobre el fondo gris, con un contraste de unos 5:1 (calculado) | 7:1 como mínimo. Dentro de un recuadro blanco, como en la especificación | Media | Abierto |
+| 92 | F04, rótulo del mapa | «Tramo … fuera de la zona» dice todos los tramos, aunque sean muchos | Los tres primeros «y N más», como en el panel | Leve | Abierto |

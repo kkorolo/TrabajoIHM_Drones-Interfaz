@@ -1347,9 +1347,38 @@ async function conAviso(base, titulo, buscar, s, lado, ancho, x2) { // copia del
   avisoMotivo(F, b, s, lado, ancho, x2); await limpiar(F); for (const q of F.children) PROPIOS.add(q.id); // cualquier pulsación lo quita
   await reaccion(F, [{ trigger: { type: 'ON_CLICK' }, actions: [ir(base)] }, { trigger: { type: 'AFTER_TIMEOUT', timeout: 5 }, actions: [ir(base)] }]); await accion(n, ir(base + '-Av'), base + ' aviso');
 }
+// D49 a D51: textos que el programa ya tiene
+function alDia(F) {
+  const c = cod(F), m = hijo(F, 'Misión activa'), e = m && hijo(m, 'Botón Elegir misión'), nueva = m && hijo(m, 'Botón Nueva misión');
+  if (/^F02-A0?$/.test(c)) for (const b of [e, nueva]) P(b, { Texto: textos(b)[0].characters.split('\n')[0] + '\n(alarma alta)' });
+  if (/^F09/.test(c)) for (const f of F.children.filter(n => n.name.startsWith('Fila '))) for (const b of f.children.filter(n => n.type === 'INSTANCE')) { const t = textos(b)[0]; if (/\(dron en vuelo\)/.test(t.characters)) { P(b, { Texto: t.characters.replace('(dron en vuelo)', '(alarma alta)') }); b.name = b.name.replace('(dron en vuelo)', '(alarma alta)'); } }
+  if (/^F16/.test(c)) { const t = hijo(F, 'Ayuda'); if (t && /^Pulse una fila/.test(t.characters)) t.characters = 'Pulse una fila para abrir su informe'; }
+  if (c === 'F04-P') textoDe(hijo(F, 'Diálogo'), /^Nombre de la plantilla$/).characters += ' *';
+  const d = /^F04/.test(c) && hijo(F, 'Datos de la misión'), a = d && textoDe(d, /^Altitud \(m\)$/); if (a) a.characters += ' *';
+  if (c === 'F07-2B') { const l = hijo(F, 'Alarmas activas'); hijo(l, 'Alarma Media').y = 80; hijo(l, 'Alarma Alta').y = 276; } // la que falta por reconocer, primero
+}
+async function ejemplo(base, c, nombre, inicio) { // marco de ejemplo: una pulsación vuelve al de partida
+  const F = await clon(base, c + ' · ' + nombre); await limpiar(F); await reaccion(F, [{ trigger: { type: 'ON_CLICK' }, actions: [ir(base)] }]);
+  pg.flowStartingPoints = pg.flowStartingPoints.filter(z => pg.children.some(n => n.id === z.nodeId)).concat([{ nodeId: F.id, name: inicio }]); return F;
+}
+const suyos = F => { for (const q of F.children) PROPIOS.add(q.id); };
+async function ejemplos() {
+  let F = await ejemplo('F04-I', 'F04-I0', 'Preparar misión · inspectora, sin ruta', 'Inspectora · sin ruta'), p = hijo(F, 'Datos de la misión'), m = hijo(F, 'Mapa'); const val = (d, n, s) => { const t = textoDe(d, n), v = textos(d).find(q => q.parent === d && q.x === 312 && Math.abs(q.y - t.y) < 1); v.characters = s; return v; };
+  for (const n of m.children.slice()) if (/^(Geovalla|Ruta|WP \d+|P\d)$/.test(n.name)) borrar(n); const l = hijo(m, 'Franja de leyenda'); l.children.slice().forEach(borrar); txt(l, 'Sin geovalla', 16, 7, 18, false, 'Texto secundario');
+  for (const q of [[/^Longitud$/, '—'], [/^Duración$/, '—'], [/^Consumo$/, '—'], [/^Geovalla$/, 'Sin dibujar'], [/^Puntos de emergencia$/, 'Falta 1 como mínimo']]) val(p, q[0], q[1]); txt(p, 'Pulse en el mapa para poner el primer waypoint', 24, 140, 18, false);
+  tipo(hijo(p, 'Botón Guardar ruta'), dis); txt(p, 'Falta: ruta', 240, 768, 18, false, 'Texto secundario').name = 'Motivo'; faltaEn(p, 'Guardar ruta'); suyos(F);
+  // 84: cinco puntos de emergencia, en dos líneas. Lo de debajo baja
+  F = await ejemplo('F04-M', 'F04-5', 'Preparar misión · cinco puntos de emergencia', 'Preparar · cinco puntos de emergencia'); p = hijo(F, 'Datos de la misión'); m = hijo(F, 'Mapa'); [['P3', 420, 600], ['P4', 760, 330], ['P5', 300, 160]].forEach(q => { const k = hijo(m, 'P1').clone(); m.insertChild(m.children.indexOf(hijo(m, 'P1')) + 1, k); k.name = q[0]; k.x = q[1]; k.y = q[2]; textos(k)[0].characters = q[0]; });
+  { const v = val(p, /^Puntos de emergencia$/, ''), n = txt(p, 'P2 a 90 m · P4 a 110 m · P3 a 120 m y 2 más'.replace(/(P\d) a (\d+) m/g, '$1\u00a0a\u00a0$2\u00a0m').replace(' y 2 más', '\u00a0y\u00a02\u00a0más'), 312, v.y, 20, true, 'Texto', 272); borrar(v); for (const k of p.children) if (k !== n && k.y > 440 && k.y < 700) k.y += n.height - 24; } suyos(F);
+  // 85: tres alarmas. Se ven dos y el texto dice que hay otra
+  F = await ejemplo('F07-2B', 'F07-2D', 'Vuelo · Tres alarmas, una más abajo', 'Tres alarmas'); m = hijo(F, 'Alarmas activas'); textoDe(m, /^Alarmas activas/).characters = 'Alarmas activas (3)'; dato(F, 'Altitud', '124 m'); marcar(F, 'Altitud', 'Media');
+  { const a = hijo(m, 'Alarma Alta'), v = hijo(m, 'Alarma Media'), n = v.clone(); m.insertChild(m.children.indexOf(v), n); borrar(a); v.y = 276; n.y = 80; n.name = 'Alarma Media 2'; textos(hijo(n, 'Prioridad'))[0].characters = 'MEDIA · 10:44'; textoDe(n, /^Viento/).characters = 'Altitud máxima superada'; n.resize(456, 180); } txt(m, 'Hay 1 alarma más abajo', 244, 509, 18, true, 'Texto'); suyos(F);
+  // 64: el aviso se queda
+  F = await ejemplo('F06', 'F06-O', 'Comprobación prevuelo · la misión no empieza', 'La misión no empieza'); m = caja(F, 'Aviso de inicio', 1280, 808, 608, 96, 'Fondo', 'Texto', 4); icono(m, 24, 28, false); txt(m, 'El dron lo lleva otra ventana de la estación. Inicie la misión allí.', 88, 24, 20, true, 'Texto', 496); suyos(F);
+}
 async function motivos() {
   L = []; for (const F of marcos()) {
-    await respiro(cod(F)); sinRelleno(F); dialogoAcceso(F); superada(F); etiquetar(F); faltaEn(hijo(F, 'Datos de la misión'), 'Comprobación prevuelo'); faltaEn(hijo(F, 'Plan'), 'Guardar');
+    await respiro(cod(F)); alDia(F); sinRelleno(F); dialogoAcceso(F); superada(F); etiquetar(F); faltaEn(hijo(F, 'Datos de la misión'), 'Comprobación prevuelo'); faltaEn(hijo(F, 'Plan'), 'Guardar');
   }
   cx = 0; cy = Math.max.apply(null, marcos().map(abajo)) + 560; { const r = txt(pg, 'E5 · Botones deshabilitados: aviso con el motivo', 0, cy - 340, 96, true); r.name = 'E5 rótulo'; r.setPluginData('e5', '1'); r.setPluginData('fase', String(nFase)); }
   const en = (caja, nom) => F => F.findOne(n => n.name === caja).children.find(n => n.name.startsWith(nom)), de = nom => F => F.children.find(n => n.name.startsWith(nom));
@@ -1363,7 +1392,8 @@ async function motivos() {
   await accion(k, ir('F11b'), 'F11b-F fecha'); await accion(hijo(d, 'Botón Cancelar'), ir('F11-N'), 'F11b-F cancelar'); await accion(hijo(hijo(N('F11b'), 'Diálogo'), 'Campo Caduca el'), ir('F11b-F'), 'F11b fecha');
   await conAviso('F11b-F', 'Dar acceso', en('Diálogo', 'Botón Siguiente'), 'Falta: fecha', 'arriba', 392);
   await conAviso('F15a', 'Informe', F => hijo(F, 'Informe con orden').children.find(n => n.name === 'Hallazgo 1').children.find(n => n.type === 'INSTANCE' && textos(n)[0].characters === '▲'), 'Ya es el primero', 'arriba', 392);
-  L.push('Segundo repaso del 25-12-2026 hecho: fallos 77 a 82');
+  cx = 0; cy = Math.max.apply(null, marcos().map(abajo)) + 560; { const r = txt(pg, 'E5 · Datos largos, tres alarmas y misión que no empieza', 0, cy - 340, 96, true); r.name = 'E5 rótulo'; r.setPluginData('e5', '1'); r.setPluginData('fase', String(nFase)); }
+  await ejemplos(); L.push('Segundo repaso del 25-12-2026 hecho: fallos 64 y 77 a 86, y D49 a D51');
 }
 
 // ───────── Motor: fases, partes y vuelta después de una caída ─────────

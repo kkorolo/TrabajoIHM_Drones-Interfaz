@@ -59,6 +59,7 @@ Cada agente lee «Para todos» y su lista antes de empezar. El coordinador las a
 - El relleno del color principal es solo para la acción. Un texto o un estado con ese relleno parece un botón (73 y 77).
 - El hueco entre campos se calcula con el error dentro. Así nada se mueve cuando sale (75).
 - Un símbolo del mapa se comprueba también en la vista previa y en el PDF (76).
+- Un texto de error en rojo solo cumple el contraste dentro de una tarjeta blanca, no sobre el fondo gris (91).
 - El plugin de Figma se amplía con fases al final y sin cambiar `VERSION`. Así «Continuar» solo añade.
 
 ## 2026-11-27

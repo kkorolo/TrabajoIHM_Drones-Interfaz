@@ -78,8 +78,8 @@ Siguiente, por este orden:
 - [ ] Repaso de Gestalt de las pantallas que faltan. Se han mirado 16. Principios del Tema 6: proximidad, similitud, figura y fondo, continuidad, pregnancia y cierre.
 - [x] Prueba del probador de los fallos 65 a 87 (ronda 6, dos vueltas, 2026-12-25).
 - [ ] **Siguiente:** prueba a mano de Kyrylo con `entrega5/revision/prueba_manual.md`, apartado «Lo nuevo» (N01 a N12).
-- [ ] Fallos 89 y 90, leves, al arrastrar la lista de alarmas. El 88 se deja (D51).
-- [ ] Llevar a Figma los marcos de los fallos 65 a 72 y 73 a 82 (de 286 a 316). El conector dio el límite del plan. En Figma de escritorio, plugin «IHM Drones · Entrega 5»: «Ver estado» debe decir «Fases terminadas: 28 de 34». Después «Continuar» seis veces. Incluye 73 a 82. No usar «Empezar de nuevo», borra la página.
+- [ ] Fallos 89 y 90 (lista de alarmas arrastrada), 91 (contraste del aviso en F06 y F09) y 92 (rótulo de tramos). El 88 se deja (D51).
+- [ ] Llevar a Figma los marcos de los fallos 65 a 72 y 73 a 82 y 83 a 87 (de 286 a 320). El conector dio el límite del plan. En Figma de escritorio, plugin «IHM Drones · Entrega 5»: «Ver estado» debe decir «Fases terminadas: 28 de 34». Después «Continuar» seis veces. Incluye 73 a 82. No usar «Empezar de nuevo», borra la página.
 - [x] Registro: cualquiera puede ser inspector y la contraseña tiene 8 caracteres como mínimo (Kyrylo, 2026-12-25, D46).
 - [ ] Decidir en el grupo: aviso cuando una alarma se cierra sola, aviso si un punto de emergencia está muy lejos, texto cuando no hay ruta ni zona para poner un hallazgo, y si se puede firmar un informe sin hallazgos.
 - [ ] Decidir en el grupo (D37): punto de emergencia fuera de la geovalla (24), ALM-07 antes de ALM-06 (42), aviso de fin de ruta (45), batería al quitar una situación (48). Confirmar con el diseño D35 y D36.

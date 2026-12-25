@@ -1,13 +1,13 @@
 # Entrega 5 · Especificación del diseño
 
 Página de Figma: «E5 · Alta fidelidad», en el mismo archivo que la entrega 4. La crea el plugin de `plugin_figma/`. La página «Wireframes» no se cambia.
-Hay 316 marcos de 1920x1080: 60 vienen de la entrega 4 y 256 son nuevos. Los componentes están a la izquierda y cada fila de marcos lleva su rótulo.
-El código está en `e5.js`. `python3 generar.py` le añade las fotos y escribe `e5_final.js`, que es el que abre Figma. Trabaja en 12 partes. Las seis últimas son los cambios del 2026-12-25: los fallos 65 a 72 y su comprobación, los fallos 73 a 76 y la suya, y los fallos 77 a 82 y la suya. En una página ya terminada, «Continuar» solo hace las que faltan y no rehace nada. No se usa «Empezar de nuevo», porque borra la página y lo que se haya cambiado a mano. Se ejecuta «Continuar» hasta que pone «Hecho». Si Figma se cierra, se recarga el archivo y se ejecuta «Continuar» otra vez. Los números que se ven son de ejemplo.
+Hay 320 marcos de 1920x1080: 60 vienen de la entrega 4 y 260 son nuevos. Los componentes están a la izquierda y cada fila de marcos lleva su rótulo.
+El código está en `e5.js`. `python3 generar.py` le añade las fotos y escribe `e5_final.js`, que es el que abre Figma. Trabaja en 12 partes. Las seis últimas son los cambios del 2026-12-25: los fallos 65 a 72 y su comprobación, los fallos 73 a 76 y la suya, y los fallos 77 a 87 y la suya. En una página ya terminada, «Continuar» solo hace las que faltan y no rehace nada. No se usa «Empezar de nuevo», porque borra la página y lo que se haya cambiado a mano. Se ejecuta «Continuar» hasta que pone «Hecho». Si Figma se cierra, se recarga el archivo y se ejecuta «Continuar» otra vez. Los números que se ven son de ejemplo.
 
 La lógica va en C++. El QML solo enseña datos y manda órdenes. Por eso cada pantalla indica sus **datos** (lo que C++ expone) y sus **órdenes** (lo que QML pide a C++).
 
-## Cambios del 2026-12-25 (fallos 65, 66 y 68 a 82)
-Los fallos 65 a 72 salen de la prueba a mano de Kyrylo. Los fallos 73 a 82, de los dos repasos con la Gestalt. Este apartado manda sobre los marcos anteriores. Las medidas van en px y los números de ejemplo son de ejemplo.
+## Cambios del 2026-12-25 (fallos 64 a 66 y 68 a 87)
+Los fallos 65 a 72 salen de la prueba a mano de Kyrylo. Los fallos 73 a 82, de los dos repasos con la Gestalt. El 64 y los fallos 83 a 87, de la ronda 6 de pruebas. Este apartado manda sobre los marcos anteriores. Las medidas van en px y los números de ejemplo son de ejemplo.
 
 ### 65 · Rótulos del mapa: franja de leyenda
 **Decisión.** El rótulo de la geovalla y la leyenda salen del terreno. Van en una franja fija al pie del mapa, donde no se dibuja nada más. Así no pueden tapar nada, con ninguna ruta, zoom ni arrastre.
@@ -539,8 +539,8 @@ Con esto el aviso nunca tapa el dron, los mandos, la banda, el modo ni el conten
 |---|---|---|---|
 | Cerrar sesión | Piloto, todos | `Sesion.puedeCerrar` es falso. Lo pone `Vuelo` desde que empieza la misión hasta «Terminar» | «No se puede cerrar la sesión: hay una misión en curso» |
 | «Continuar», «Entrar» y «Crear usuario» | F01, también al registrarse | `Sesion.falta` | «Falta: usuario», «Falta: contraseña», «Falta: nombre, usuario»… |
-| «Elegir misión» | F02-A0, F02-A | `Navegacion.inicio.puedeElegir`: hay una alarma alta activa | «No se puede elegir otra misión: hay una alarma de prioridad alta» |
-| «Nueva misión» | F02-A0, F02-A | `Navegacion.inicio.puedeCrear`: lo mismo | «No se puede crear una misión: hay una alarma de prioridad alta» |
+| «Elegir misión (alarma alta)» | F02-A0, F02-A | `Navegacion.inicio.puedeElegir`: hay una alarma alta activa | «No se puede elegir otra misión: hay una alarma de prioridad alta» |
+| «Nueva misión (alarma alta)» | F02-A0, F02-A | `Navegacion.inicio.puedeCrear`: lo mismo | «No se puede crear una misión: hay una alarma de prioridad alta» |
 | «Abrir (acceso caducado)» | F03-C | `Misiones`, `puedeAbrir` de la fila | «No se puede abrir: su acceso ha caducado» |
 | Filtros y desplegables de una lista | F03-0, F08-0, F09-0, F11-0, F16-0 | `vacio.filtros` es falso: la lista no tiene ningún dato | «No hay nada que filtrar: la lista está vacía» |
 | «Guardar y preparar» y «Guardar y salir» | F03-N | `Misiones.falta` | «Falta: nombre, dron, fecha, ruta», lo que falte |
@@ -550,6 +550,8 @@ Con esto el aviso nunca tapa el dron, los mandos, la banda, el modo ni el conten
 | «Descargar» | F05 | `Mapas.motivo` | «La zona es demasiado grande para ese nivel de zoom» o «No hay espacio libre suficiente» |
 | «Iniciar misión» | F06-F, F06-X | `Prevuelo.puedeIniciar`. Falla alguna comprobación (`m_fallidas`) | «No se puede iniciar: falta 1 comprobación» o «No se puede iniciar: faltan 2 comprobaciones» |
 | «Iniciar misión» | F06 | `Prevuelo.puedeIniciar`. `Vuelo.enVuelo` | «No se puede iniciar: hay un vuelo en curso» |
+| «Reutilizar ruta (alarma alta)» | F09-A0S, F09-AS | `Navegacion.motivoNoReutilizar`: piloto con una alarma alta | «No se puede reutilizar la ruta: hay una alarma de prioridad alta» |
+| «Abrir (alarma alta)» | F09-A0S, F09-AS | `Navegacion.motivoNoVerVuelo`: lo mismo | «No se puede abrir: hay una alarma de prioridad alta» |
 | Exportar el registro | F08-A0, F08-A | `Navegacion.puedeExportar`: piloto con una alarma alta. Si además la lista está vacía, sale este | «No se puede exportar: hay una alarma de prioridad alta» |
 | Exportar el registro | F08-0, F08-I0 | `Registro.vacio.vacia`: no se ve ninguna fila | «No se puede exportar: la lista está vacía» |
 | «Dar acceso (completada)» | F11 | `Inspecciones`, `puedeDarAcceso` de la fila | «No se puede dar acceso: la inspección está completada» |
@@ -611,12 +613,60 @@ Marcos: los de los botones no cambian. Nuevos, con el aviso a la vista: F02-A0-A
 |---|---|---|
 | F11b | «Usuario *», «Rol *» y «Caduca el *». Este vale para la fecha y la hora | — |
 | F13-F | «Elemento *» y «Prioridad del hallazgo *» | «Descripción» |
+| F04-P (D50) | «Nombre de la plantilla *» | — |
+| F04-W y los demás waypoints (D50) | «Altitud (m) *» | — |
 
 En los errores y en «Falta: …» el nombre va sin «*».
 
 **Motivo.** Coherencia (Nielsen 4) y prevención de errores (Nielsen 5).
 
-Marcos: F11b y F13-F.
+Marcos: F11b, F13-F, F04-P y F04-W.
+
+### 64 y 83 a 87 · Textos y datos que cierran D49, D50 y D51
+**83 · «(alarma alta)».** Con una alarma alta activa, el botón lleva escrito el mismo motivo que dice su aviso. Antes ponía «(dron en vuelo)», y en vuelo sin alarma alta el botón está activo.
+
+| Marco | Botones | Texto |
+|---|---|---|
+| F02-A0 y F02-A | «Elegir misión» y «Nueva misión» | Segunda línea «(alarma alta)» |
+| F09-A0S y F09-AS | «Reutilizar ruta» y «Abrir» | Segunda línea «(alarma alta)» |
+
+**84 y 86 · Datos largos (F04, F04-I y F09-V).** La letra no se encoge nunca. El nombre del dato y su valor van a 20 px.
+- El valor sigue en otra línea de 24 y empuja hacia abajo lo que tiene debajo. En F04 el valor empieza en x 312 y tiene 272 de ancho. En F09-V, x 264 y 320 de ancho.
+- Entre un dato y el siguiente siguen quedando 12. En F09-V la lista de alarmas empieza más abajo y pierde ese alto. Los botones no se mueven.
+- **Puntos de emergencia.** Hasta tres se dicen todos. Con más, los tres más cercanos a la ruta, del más cercano al más lejano, y cuántos quedan: «P2 a 90 m · P4 a 110 m · P3 a 120 m y 2 más». El nombre y su distancia no se separan en dos líneas.
+- **Tramos fuera de la geovalla.** El mismo límite: los tres primeros, en el orden de la ruta, y cuántos quedan. «La ruta sale en el tramo Casa–1, 2–3, 5–6 y 2 más». Vale en F04 y F04-I, en la fila «Geovalla» de F06 y en su consejo. En el mapa se ven todos.
+
+**D50 · F04-I.** A la inspectora solo se le dice «Falta: ruta». La geovalla y los puntos de emergencia no le impiden guardar. En su panel siguen saliendo «Sin dibujar» y «Falta 1 como mínimo». Al piloto se le sigue diciendo todo.
+
+**85 · Lista de alarmas (F07-2A a F07-2D).**
+- Primero van las que faltan por reconocer. Después, las reconocidas. Dentro de cada grupo, el orden de siempre: por prioridad. La banda no cambia: enseña la más importante.
+- Caben dos tarjetas. Las demás se ven arrastrando la lista. Si queda alguna por debajo, a la derecha de «Cerrar» pone «Hay 1 alarma más abajo» o «Hay 2 alarmas más abajo». Va en x 244, y 488, con 228 de ancho, centrado en los 64 de alto. 18 px en negrita, Texto. Al llegar abajo desaparece. No se puede pulsar.
+
+**D49 · «Qué hacer» en el detalle de una alarma (F08-D).** Nombra el botón entre comillas, igual que la banda.
+
+| Alarma | «Qué hacer» |
+|---|---|
+| ALM-01 La batería no alcanza para volver | «Elija dónde aterrizar» |
+| ALM-02 Batería baja | «Termine pronto o pulse «Volver a casa»» |
+| ALM-03 Sin enlace con el dron | «Recupere el enlace. El dron vuelve solo a casa» |
+| ALM-04 Sin posición GPS | «Aterrice en la vertical o pase a manual» |
+| ALM-05 Viento fuerte | «Valore «Volver a casa»» |
+| ALM-06 Fuera de la zona permitida | «Elija cómo salir de esta situación» |
+| ALM-07 Fuera de la ruta | «Pulse «Volver a la ruta»» |
+| ALM-08 Altitud máxima superada | «Descienda con la emisora» |
+
+**D49 · Pie de F16.** «Pulse una fila para abrir su informe». Las demás listas no cambian.
+
+**87 · Doble clic en «Abrir informe».** El segundo clic a menos de 0,5 s no abre el PDF otra vez (D34).
+
+**64 · La misión no empieza (F06).** Si se confirma «Iniciar misión» y la misión no empieza, debajo del panel sale el motivo y **se queda**. Se quita al pulsar otra vez «Iniciar misión» o al salir de la pantalla. El repaso de cada segundo no lo borra.
+- Texto: «El dron lo lleva otra ventana de la estación. Inicie la misión allí.»
+- Recuadro de 608 x 96 en x 1280, y 808. Fondo blanco y borde Texto de 4. El icono de «No superada», 40 x 40, en x 24, y 28. El texto en x 88, y 24, con 496 de ancho, 20 px en negrita, dos líneas.
+- No lleva rojo: el prevuelo no es un formulario. Además, el rojo sobre el fondo de la pantalla no llega a 7:1.
+
+**Motivo.** Nielsen 1 y 4: el botón, el aviso y la banda dicen lo mismo. A pleno sol no se lee una letra encogida. Wickens: lo que falta por atender va primero y nada queda escondido sin decirlo.
+
+Marcos: cambian F02-A0, F02-A, F09-A0S, F09-AS, F16 y sus estados sin fila elegida, F04-P, F04-W y F07-2B. Nuevos: F04-I0 (inspectora sin ruta), F04-5 (cinco puntos de emergencia), F07-2D (tres alarmas) y F06-O (la misión no empieza). Los nuevos son marcos de ejemplo: se abren desde su propio inicio y una pulsación lleva al marco de partida.
 
 ## Formularios: campos, validación y errores
 Este apartado manda sobre los dibujos. Los textos se copian tal cual.
@@ -779,7 +829,7 @@ Todo se guarda en la base de datos en el momento. Las demás pantallas cambian s
 
 ### Listas
 Vale para F03, F08, F09, F10, F11 y F16, y para los diálogos de rutas. En F08 solo se eligen las filas de alarma (fallo 70).
-- Ninguna fila lleva botones hasta que se elige. Antes del clic, cada fila enseña un círculo vacío. Debajo de la lista pone «Pulse una fila para ver lo que puede hacer».
+- Ninguna fila lleva botones hasta que se elige. Antes del clic, cada fila enseña un círculo vacío. Debajo de la lista pone «Pulse una fila para ver lo que puede hacer». En F16 pone «Pulse una fila para abrir su informe».
 - La fila elegida lleva fondo Panel, borde Acento y ✓. Sus botones salen en la misma fila, a la derecha.
 - Teclado: las flechas mueven la fila elegida. Intro hace lo mismo que el botón principal, que es el de la derecha.
 - Doble clic: igual que Intro.
@@ -893,7 +943,7 @@ En F15a, el texto va debajo de «Orden de los hallazgos», en el sitio de las fi
 | F06, F06-F, F06-X, F06-C | Cinco comprobaciones con resultado y motivo, batería estimada al volver, si se puede iniciar | Iniciar misión (con confirmación), volver a editar |
 | F07, todos | Posición, altitud, velocidad, rumbo, batería, minutos, enlace, waypoint actual, modo, margen para volver, ruta, geovalla, casa, puntos de emergencia, cámara, última orden, estado confirmado, mandos disponibles y motivo si no lo están | Hover, salir de hover, volver a casa, aterrizar ya, volver a la ruta (con ALM-06 y ALM-07), abortar, cambiar de cámara, zoom y centrar el mapa |
 | F07 con panel de alarma | Alarma, paso, opciones con distancia y batería de llegada, opción recomendada | Reconocer, elegir opción, confirmar, cancelar |
-| F07-2A, F07-2B, F07-2C | Lista de alarmas activas por prioridad, con hora y reconocimiento | Reconocer cada alarma, cerrar la lista |
+| F07-2A a F07-2D | Lista de alarmas activas, primero las que faltan por reconocer, con hora y reconocimiento. Cuántas quedan más abajo | Reconocer cada alarma, cerrar la lista |
 | F08 y estados | Eventos: hora, tipo, severidad, posición, usuario, acción. De una alarma: misión, prioridad, mensaje, hora, posición, quién y cuándo la reconoció, cuándo se resolvió, causa, consecuencia y qué hacer | Filtrar por fecha, tipo, severidad y misión. Exportar. Abrir el detalle de una alarma |
 | F09 y estados | Vuelos: ruta, estado, fecha | Filtrar por dron, abrir vuelo, reutilizar ruta (abre F03-NH) |
 | F09-V | Vuelo: piloto, dron, duración, distancia, waypoints, ruta prevista, trayectoria volada, alarmas con hora, posición y reconocimiento | Volver, reutilizar ruta |
