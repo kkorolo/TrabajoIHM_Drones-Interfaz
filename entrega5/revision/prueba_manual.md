@@ -1,5 +1,7 @@
 # Prueba a mano de la aplicación
 
+**La lista que se usa ahora es `lista_prueba_final.md` (2026-12-25).** Aquí quedan más casos, por si hacen falta.
+
 Para una persona con ratón, teclado y altavoces. Las pruebas automáticas ya pasan. Aquí se mira lo que no pueden ver: si suena, si se entiende y si es cómodo.
 
 **Antes de empezar**

@@ -68,16 +68,16 @@ Siguiente, por este orden:
 - [x] Probar otra vez las partes 1 a 3 (ronda 3, 2026-12-23).
 - [x] Probar las partes 4 a 7 (ronda 2, 2026-12-23).
 - [x] Prueba completa con Qt Test, sin pantalla (ronda 4, 2026-12-23).
-- [ ] **Siguiente:** probar en un ordenador de verdad con ratón, teclado, sonido y los diálogos de archivos del sistema. Compilar con el Qt del laboratorio.
+- [ ] Probar en un ordenador de verdad con ratón, teclado, sonido y los diálogos de archivos del sistema: va dentro de `lista_prueba_final.md`. Aparte, compilar con el Qt del laboratorio.
 - [x] Fallos 50 a 64 corregidos, menos el marco de Figma del 53 (Kyrylo, 2026-12-25).
 - [x] Repetidos los guiones `r5b_*` de los fallos 60, 63 y 64 (ronda 6, 2026-12-25). Se corrigieron al final y solo tienen pruebas automáticas.
 - [ ] Figma, por el diseño que falta: cámara fija en F07-03c, diálogos de rutas vacíos (F03-N, F04, F04-I y F12, con y sin ruta), F14 sin hallazgos y con el filtro vacío, F15a sin hallazgos, y el aviso de F06 (fallo 64), cuyo sitio falta confirmar.
 - [ ] Figma, marcos que no cuadran con el programa: volver a casa desde fuera de la zona (F07-06cC), «Seguir volviendo a casa» (F07-03c) y la última orden en F07-03a y F07-03b.
-- [x] Fallos 65 a 72 programados, con pruebas automáticas (2026-12-25). Falta el probador.
-- [x] Fallos 73 a 82 programados, con pruebas automáticas (D47 a D50, 2026-12-25). Falta el probador.
+- [x] Fallos 65 a 72 programados y comprobados por el probador (2026-12-25).
+- [x] Fallos 73 a 82 programados y comprobados por el probador (D47 a D50, 2026-12-25).
 - [ ] Repaso de Gestalt de las pantallas que faltan. Se han mirado 16. Principios del Tema 6: proximidad, similitud, figura y fondo, continuidad, pregnancia y cierre.
 - [x] Prueba del probador de los fallos 65 a 87 (ronda 6, dos vueltas, 2026-12-25).
-- [ ] **Siguiente:** prueba a mano de Kyrylo con `entrega5/revision/prueba_manual.md`, apartado «Lo nuevo» (N01 a N12).
+- [ ] **SIGUIENTE SESIÓN:** prueba a mano de Kyrylo con `entrega5/revision/lista_prueba_final.md` (35 pasos, una hora). Apuntar los fallos desde el 94 y corregirlos en la misma sesión.
 - [ ] Fallo 93, leve: texto del error al exportar el registro (F08).
 - [x] Fallos 89 a 92 corregidos, con pruebas automáticas (2026-12-25). Falta el probador y mirar el 90 en una pantalla real. El 88 se deja (D51).
 - [ ] Llevar a Figma los marcos de los fallos 65 a 72 y 73 a 82 y 83 a 91 (de 286 a 324). El conector dio el límite del plan. En Figma de escritorio, plugin «IHM Drones · Entrega 5»: «Ver estado» debe decir «Fases terminadas: 28 de 34». Después «Continuar» seis veces. Incluye 73 a 82. No usar «Empezar de nuevo», borra la página.

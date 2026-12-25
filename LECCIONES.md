@@ -227,3 +227,14 @@ Cada agente lee «Para todos» y su lista antes de empezar. El coordinador las a
 - El desarrollador puede empezar por la lógica mientras el diseñador dibuja. No tocan los mismos archivos.
 - El conector de Figma tiene un límite en el plan gratuito. La especificación no puede depender de él.
 - Al parar a mitad, primero se paran los agentes, después se compila y se pasan las pruebas, y solo entonces se guarda.
+
+## 2026-12-25 (tarde y noche) — Entrega 5: trabajo con agentes (Kyrylo)
+- Se hace push a `main` en cada etapa comprobada: compila y pasan todas las pruebas. Ni por tiempo ni con algo a medias.
+- Antes del push se compila una copia limpia de lo que se va a subir, no la carpeta donde trabaja el agente. La copia lleva también `entrega5/fotos`.
+- Volver atrás en la conversación (rewind) o cerrar el programa corta a los agentes y se pierde lo que no han guardado.
+- Las pruebas se parten en grupos que corren a la vez. Se pasan todas y se tarda alrededor de un minuto.
+- Si el coordinador y la especificación dicen cosas distintas, el agente lo avisa y no elige solo. Así salió D52.
+- Un mensaje de error solo pide lo que se puede hacer en esa pantalla (93).
+- Un botón deshabilitado que dice el motivo ayuda más que uno que no responde (D48, idea de Kyrylo).
+- Para probar a mano se da una lista con pasos numerados, por partes, con lo que tiene que pasar en cada uno. Se abre siempre la última versión y se cierran las antiguas.
+- Las horas prometidas se quedaron cortas. Se cuenta también la prueba y la segunda vuelta de correcciones.

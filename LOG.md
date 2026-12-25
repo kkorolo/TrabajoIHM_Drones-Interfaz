@@ -248,3 +248,12 @@ Kyrylo preguntó si se habían aplicado las leyes de la Gestalt y el resto de la
 - En Figma no se ha dibujado nada. Lo hace Kyrylo con el plugin.
 - Forma de trabajar con Kyrylo: push a `main` después de cada etapa comprobada.
 - Asistente: Claude Code (Kyrylo) como coordinador, con agentes diseñador, desarrollador y probador. Especificación, plugin de Figma, código C++ y QML, pruebas y documentación.
+
+## 2026-12-25 (noche) · Kyrylo · Entrega 5: fallos 89 a 92 y lista de la prueba final
+- Corregidos los fallos 89 a 92: aviso de alarmas escondidas al arrastrar la lista, iconos sueltos, errores en un recuadro blanco y límite de tres tramos «y N más» (D52). El probador no los ha comprobado.
+- Fallo 93, leve, abierto: el error al exportar el registro pide elegir otra carpeta y ahí no se puede.
+- Pruebas: 239 de lógica y 93 de interfaz, todas correctas, sin avisos al compilar.
+- Especificación y plugin de Figma al día (34 fases, 324 marcos). Solo probado en el simulador del plugin.
+- Kyrylo no ha hecho todavía la prueba a mano. Elige la lista de 35 pasos, guardada en `entrega5/revision/lista_prueba_final.md`. Es la tarea de la próxima sesión, junto con las correcciones.
+- Confirmado: «Registrarse» está hecho (D46, fallo 72).
+- Asistente: Claude Code (Kyrylo) como coordinador, con agentes diseñador y desarrollador. Código C++ y QML, pruebas, especificación, plugin de Figma y documentación.
