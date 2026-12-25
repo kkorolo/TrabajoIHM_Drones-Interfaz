@@ -94,6 +94,13 @@ QVariantList Hallazgos::leerRutaVolada(BaseDatos &db, int inspeccionId)
     return vuelo.isNull() ? QVariantList() : Rutas::leerTrayectoria(db, vuelo.toInt());
 }
 
+QVariantList Hallazgos::leerRutaPrevista(BaseDatos &db, int inspeccionId)
+{
+    const QVariant ruta = db.valor("SELECT ruta_id FROM misiones WHERE inspeccion_id = ?", {inspeccionId});
+    const DatosRuta r = ruta.isNull() ? DatosRuta() : Rutas::leer(db, ruta.toInt());
+    return r.waypoints.isEmpty() ? QVariantList() : Geo::aLista(r.waypoints) + QVariantList{Geo::aMapa(r.casa())};
+}
+
 void Hallazgos::recargar()
 {
     QList<QVariantMap> filas;
@@ -105,6 +112,8 @@ void Hallazgos::recargar()
         if (!i.isEmpty())
             m_titulo = i.first()["nombre"].toString() + " · " + i.first()["estado"].toString();
         filas = leer(m_db, m_inspeccionId, m_carpetaFotos, "numero");
+        if (m_rutaVolada.isEmpty())
+            m_posiciones = leerRutaPrevista(m_db, m_inspeccionId);
         for (QVariantMap &f : filas) {
             const QString p = f["prioridad"].toString();
             f["entra"] = m_filtro.isEmpty() || p == m_filtro;
@@ -158,6 +167,30 @@ bool Hallazgos::elegir(int hallazgoId)
 QVariantMap Hallazgos::elegido() const
 {
     return m_lista.fila(m_lista.posicionDe(m_elegido));
+}
+
+QVariantList Hallazgos::posiciones() const
+{
+    QVariantList todas = m_posiciones;
+    if (m_nuevo["hayPosicion"].toBool())
+        todas.append(QVariantMap{{"latitud", m_nuevo["latitud"]}, {"longitud", m_nuevo["longitud"]}});
+    return todas;
+}
+
+QString Hallazgos::claveMapa() const
+{
+    const QString clave = QString("%1·%2").arg(m_inspeccionId).arg(m_lista.cuenta());
+    return m_nuevo["posicionDeFoto"].toBool() ? clave + "·" + m_nuevo["archivo"].toString() : clave;
+}
+
+QVariantMap Hallazgos::vacio() const
+{
+    if (m_totales["todas"].toInt() == 0)
+        return {{"titulo", "Todavía no hay hallazgos."}, {"texto", "Cree uno con «Nuevo hallazgo desde foto»."}};
+    if (!m_filtro.isEmpty() && m_totales[m_filtro].toInt() == 0)
+        return {{"titulo", "No hay hallazgos de prioridad " + m_filtro.toLower() + "."},
+                {"texto", "Quite el filtro con «Todas» para ver los demás."}};
+    return {};
 }
 
 // ── Cambios ───────────────────────────────────────────────
@@ -237,6 +270,7 @@ bool Hallazgos::elegirFotoNueva(const QUrl &archivo)
     const Imagenes::DatosCamara camara = Imagenes::leerCamara(m_carpetaFotos + "/" + nombre);
     m_nuevo = {{"archivo", nombre}, {"original", archivo.fileName()},
                {"foto", QUrl::fromLocalFile(m_carpetaFotos + "/" + nombre)}, {"hayPosicion", camara.hayPosicion},
+               {"posicionDeFoto", camara.hayPosicion},      // no cambia aunque después se ponga otra en el mapa
                {"posicion", camara.hayPosicion ? Formato::posicion(camara.latitud, camara.longitud) + " (de la foto)" : QString()},
                {"latitud", camara.latitud}, {"longitud", camara.longitud},
                {"hora", Formato::aBase(camara.hora.isValid() ? camara.hora : QDateTime::currentDateTime())}};

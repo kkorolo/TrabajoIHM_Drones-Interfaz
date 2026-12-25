@@ -1,0 +1,39 @@
+# Fallo 56: «La batería no alcanza», «Aterrizar aquí» sin confirmar (paso 3) y entra «Pérdida de GPS». No debe salir ninguna orden
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_noAlcanza
+pasar 10
+pulsar reconocer
+pasar 1
+pulsar botonAsistente
+pasar 1
+pulsar opcion_aqui
+pasar 1
+pulsar Confirmar destino
+pasar 1
+ver sin_confirmar
+textos
+captura 5b_aqui_1
+sql SELECT accion,resultado FROM eventos WHERE tipo='Orden' ORDER BY id
+pulsar simular
+pulsar situacion_gps
+pasar 5
+ver gps_encima
+captura 5b_aqui_2
+pasar 30
+sql SELECT accion,resultado FROM eventos WHERE tipo='Orden' ORDER BY id
+eco dos clics en Reconocer
+dosclics reconocer
+pasar 1
+ver reconocida_gps
+captura 5b_aqui_3
+pasar 30
+ver espera_30
+sql SELECT accion,resultado FROM eventos WHERE tipo='Orden' ORDER BY id
+pulsar simular
+pulsar situacion_normal
+pasar 5
+ver normal
+captura 5b_aqui_4
+sql SELECT accion,resultado FROM eventos WHERE tipo='Orden' ORDER BY id

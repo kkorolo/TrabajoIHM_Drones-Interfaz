@@ -1,0 +1,40 @@
+# Misma carpeta a1, programa nuevo: el 13 se sigue viendo y se puede pulsar (39). Después, moverlo antes de guardar
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+pulsar accion_1
+pasar 1
+captura 50b_1_reabierto
+rect hallazgo_13
+rect hallazgo_1
+pulsar hallazgo_13
+pasar 1
+leer campoComentario
+captura 50b_2_elegido
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+pulsar accion_1
+pasar 1
+eco segundo lejano, corregido en el mapa antes de guardar
+foto /private/tmp/claude-501/s/139058311804/scratchpad/prob/arch/foto_15km.jpg
+pasar 1
+captura 50b_3_15km
+rect marcaNueva
+rect hallazgo_1
+rect hallazgo_13
+pulsarEn mapa 600 500
+pasar 1
+rect marcaNueva
+escribir campoElemento Corregido
+pulsar prioridad_Baja
+pulsar guardarHallazgo
+pasar 1
+captura 50b_4_corregido_guardado
+rect hallazgo_14
+rect hallazgo_1
+rect hallazgo_13
+sql SELECT numero,latitud,longitud FROM hallazgos WHERE numero>12

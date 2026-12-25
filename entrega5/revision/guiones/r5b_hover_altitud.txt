@@ -1,0 +1,24 @@
+# Hover, «Altitud máxima» y quitarla: el dron sigue parado. Y lo mismo en un regreso y en un aterrizaje
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_altitud
+pasar 15
+ver altitud
+leer valor_altitud
+pulsar mando_hover
+pasar 3
+ver hover
+rect dron
+pulsar simular
+pulsar situacion_normal
+pasar 20
+ver quitada
+rect dron
+textos
+captura 5b_hover_1
+pulsar mando_hover
+pasar 15
+ver sale_de_hover
+textos
+rect dron

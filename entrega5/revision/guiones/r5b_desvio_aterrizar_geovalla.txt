@@ -1,0 +1,20 @@
+# «aterrizar» en curso y después la situación «geovalla»: el dron no se desvía
+entrar piloto
+despegar 60
+pulsar mando_aterrizar
+pasar 1
+pulsar confirmar
+pasar 3
+ver t3
+rect dron
+pulsar simular
+pasar 1
+captura 5b_dv_aterrizar_geovalla
+pulsar situacion_geovalla
+pasar 1
+tecla Esc
+pasar 6
+ver t10
+rect dron
+pasar 90
+ver fin

@@ -71,6 +71,13 @@ public:
     virtual QList<Fallo> fallosPosibles() const { return {}; }
     virtual QList<Fallo> fallosActivos() const { return {}; }
     virtual void provocar(Fallo fallo, bool activo) { Q_UNUSED(fallo) Q_UNUSED(activo) }
+    // «Todo normal»: quita los fallos y devuelve la batería. Quitar uno solo no la devuelve en vuelo (D45).
+    virtual void todoNormal()
+    {
+        const auto activos = fallosActivos();
+        for (Fallo f : activos)
+            provocar(f, false);
+    }
 
 signals:
     void datos(const Telemetria &telemetria);

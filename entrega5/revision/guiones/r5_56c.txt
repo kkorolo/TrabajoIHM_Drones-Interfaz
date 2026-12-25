@@ -1,0 +1,34 @@
+# Cruce: ALM-06 reconocida (paso 2) y encima «Pérdida de GPS» o «La batería no alcanza»
+entrar piloto
+despegar 60
+pulsar simular
+pasar 1
+pulsar situacion_geovalla
+pasar 1
+tecla Esc
+pasar 25
+pulsar reconocer
+pasar 1
+pulsar simular
+pasar 1
+pulsar situacion_gps
+pasar 1
+tecla Esc
+pasar 5
+captura c1b_1_gps_sobre_geovalla
+ver
+pulsar Confirmar opción
+pasar 1
+ver tras_confirmar_opcion
+captura c1b_2_volver_a_la_ruta_sin_gps
+pulsar confirmar
+pasar 3
+ver tras_confirmar
+pulsar simular
+pasar 1
+pulsar situacion_noAlcanza
+pasar 1
+tecla Esc
+pasar 5
+captura c1b_3
+ver

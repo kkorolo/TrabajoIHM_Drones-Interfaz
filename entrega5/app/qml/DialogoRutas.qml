@@ -6,6 +6,9 @@ import "."
 Dialogo {
     id: raiz
     property string accion
+    property string vacioTitulo              // sin rutas guardadas: qué pasa y qué hacer (fallo 51)
+    property string vacioTexto
+    readonly property bool vacia: Planificador.plantillas.cuenta === 0
     property int elegida: 0                  // posición, desde 1
     readonly property int filas: Math.max(1, Math.min(5, Planificador.plantillas.cuenta))
     signal usada(int rutaId)
@@ -20,7 +23,12 @@ Dialogo {
     alto: 248 + filas * 80
     Keys.onDownPressed: mover(1)
     Keys.onUpPressed: mover(-1)
-    Keys.onReturnPressed: if (elegida > 0) usada(Planificador.plantillas.fila(elegida - 1).id)
+    function usar() {
+        if (elegida > 0)
+            usada(Planificador.plantillas.fila(elegida - 1).id)
+    }
+    Keys.onReturnPressed: usar()
+    Keys.onEnterPressed: usar()              // el Intro del teclado numérico
 
     ListView {
         id: lista
@@ -67,8 +75,10 @@ Dialogo {
             }
         }
     }
+    Texto { visible: raiz.vacia; x: 32; y: 108; width: 896; elide: Text.ElideRight; tam: 22; fuerte: true; text: raiz.vacioTitulo }
+    Texto { visible: raiz.vacia; x: 32; y: 148; width: 896; elide: Text.ElideRight; tam: 20; color: Paleta.textoSecundario; text: raiz.vacioTexto }
     Texto {
-        visible: raiz.elegida === 0
+        visible: !raiz.vacia && raiz.elegida === 0
         x: 32; y: 116 + raiz.filas * 80
         color: Paleta.textoSecundario
         text: "Pulse una ruta para elegirla"

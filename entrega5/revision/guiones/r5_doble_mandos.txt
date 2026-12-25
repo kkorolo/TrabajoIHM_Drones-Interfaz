@@ -1,0 +1,36 @@
+# Doble clic en «Aterrizar ya» y «Enlace recuperado» (carpeta dc4)
+entrar piloto
+despegar 60
+doble mando_aterrizar
+pasar 1
+ver aterrizar
+captura dm_01
+doble confirmar
+pasar 2
+ver confirmar
+doble botonAsistente
+pasar 2
+ver abortar
+captura dm_02
+doble mando_hover
+pasar 2
+ver salir_hover
+pulsar simular
+pasar 1
+pulsar situacion_enlace
+pasar 1
+tecla Esc
+pasar 15
+doble reconocer
+pasar 1
+ver reconocer
+pulsar simular
+pasar 1
+doble situacion_normal
+pasar 1
+tecla Esc
+pasar 2
+ver recuperado
+doble Continuar el vuelo
+pasar 2
+ver continuar

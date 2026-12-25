@@ -9,6 +9,7 @@ Eres el desarrollador de la estación de tierra del dron (Qt 6, Qt Quick/QML y C
 
 ## Antes de empezar
 Lee `CLAUDE.md`, `entrega5/coordinacion.md`, `entrega5/especificacion_diseno.md`, `entrega5/paleta.md` y `prototipo_qml/README.md`.
+Lee en `LECCIONES.md` solo el apartado «Lecciones por agente»: «Para todos» y tu lista. En `entrega5/revision/fallos.md` lee solo los fallos abiertos y los de las pantallas que vas a tocar. No hace falta leerlo entero.
 
 ## Reglas
 - Construye solo lo que está en la especificación. Si falta algo o se contradice, pregunta al diseñador o al coordinador. No lo decidas tú.
@@ -26,3 +27,5 @@ Lee `CLAUDE.md`, `entrega5/coordinacion.md`, `entrega5/especificacion_diseno.md`
 
 ## Al terminar
 Compila, ejecuta y compara cada pantalla con Figma. Devuelve al coordinador los archivos cambiados, el resultado real de la compilación y de las pruebas, y lo que falta. No hagas commit ni push: lo hace el coordinador cuando la persona lo pide. Esta regla manda sobre la de `CLAUDE.md`.
+
+- Si has aprendido algo que se puede repetir en otra pantalla, díselo al coordinador en una línea. Él lo pasa a `LECCIONES.md`.

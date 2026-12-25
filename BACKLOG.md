@@ -69,7 +69,15 @@ Siguiente, por este orden:
 - [x] Probar las partes 4 a 7 (ronda 2, 2026-12-23).
 - [x] Prueba completa con Qt Test, sin pantalla (ronda 4, 2026-12-23).
 - [ ] **Siguiente:** probar en un ordenador de verdad con ratón, teclado, sonido y los diálogos de archivos del sistema. Compilar con el Qt del laboratorio.
-- [ ] Fallos leves abiertos 50 a 53 (`entrega5/revision/fallos.md`).
+- [x] Fallos 50 a 64 corregidos, menos el marco de Figma del 53 (Kyrylo, 2026-12-25).
+- [ ] Repetir los guiones `r5b_*` de los fallos 60, 63 y 64. Se corrigieron al final y solo tienen pruebas automáticas.
+- [ ] Figma, por el diseño que falta: cámara fija en F07-03c, diálogos de rutas vacíos (F03-N, F04, F04-I y F12, con y sin ruta), F14 sin hallazgos y con el filtro vacío, F15a sin hallazgos, y el aviso de F06 (fallo 64), cuyo sitio falta confirmar.
+- [ ] Figma, marcos que no cuadran con el programa: volver a casa desde fuera de la zona (F07-06cC), «Seguir volviendo a casa» (F07-03c) y la última orden en F07-03a y F07-03b.
+- [ ] Terminar los fallos 65 a 72 según la especificación, «Cambios del 2026-12-25». Orden: revisar el 66 (con 1, 3, 4, 5, 6 y 9 puntos, con y sin GPS), y después 65, 69, 68, 72, 70 y 71. De 68, 70, 71 y 72 falta la pantalla.
+- [ ] Prueba del probador de los fallos 65 a 72 y después otra prueba a mano de Kyrylo con `entrega5/revision/prueba_manual.md`.
+- [ ] Llevar a Figma los marcos de los fallos 65 a 72 (de 286 a 306). El conector dio el límite del plan. En Figma de escritorio, plugin «IHM Drones · Entrega 5»: «Ver estado» debe decir «Fases terminadas: 28 de 30». Después «Continuar» dos veces. No usar «Empezar de nuevo», borra la página.
+- [ ] Decidir en el grupo: si cualquiera puede registrarse como inspector (D46) y si vale el mínimo de 8 caracteres en la contraseña.
+- [ ] Decidir en el grupo: aviso cuando una alarma se cierra sola, aviso si un punto de emergencia está muy lejos, texto cuando no hay ruta ni zona para poner un hallazgo, y si se puede firmar un informe sin hallazgos.
 - [ ] Decidir en el grupo (D37): punto de emergencia fuera de la geovalla (24), ALM-07 antes de ALM-06 (42), aviso de fin de ruta (45), batería al quitar una situación (48). Confirmar con el diseño D35 y D36.
 - [ ] Figma: poner el orden de la telemetría como en E4 (D25), si Kyrylo está de acuerdo.
 - [ ] Diseño que falta: borrar la firma, borrar la geovalla o un punto de emergencia, crear un sector y avisar de un comentario sin guardar.
@@ -91,6 +99,14 @@ Hecho:
 - [x] Diseño en alta fidelidad en Figma, con el plugin 3.1 (2026-12-23).
 - [x] Lógica en C++ con SQLite y todas las pantallas en QML, primera versión (2026-12-23).
 - [x] Histórico de alarmas y eventos en SQLite (2026-12-23).
+
+Diseño alternativo (idea de Kyrylo, 2026-12-25). Se empieza después de revisar la aplicación. Solo Figma, no se programa:
+- [ ] Comprobar si el archivo de Figma admite otra página.
+- [ ] Añadir a `.claude/agents/disenador.md` cuándo se usa el skill `frontend-design` y sus límites: contraste de 7:1, colores de alarma solo para alarmas, mandos siempre visibles y las mismas funciones, datos y textos.
+- [ ] 2 o 3 propuestas de paleta, letra y «Vuelo». Kyrylo elige una.
+- [ ] 5 pantallas en una página nueva: acceso, elegir misión, vuelo, vuelo con alarma y hallazgos. Las páginas «Wireframes» y «E5 · Alta fidelidad» no se tocan.
+- [ ] Comparar con la versión actual y decidir si se dibuja el resto.
+- [ ] Alejandra: dejar el skill también para Codex.
 
 ## Defensa (10 %)
 - [ ] Reflexión de 1 página «qué haría distinto».

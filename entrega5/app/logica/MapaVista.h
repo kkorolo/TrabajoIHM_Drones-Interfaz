@@ -44,6 +44,8 @@ class MapaVista : public QQuickPaintedItem
     Q_PROPERTY(qreal grosorVolada MEMBER m_grosorVolada NOTIFY contenidoCambiado)
 
     Q_PROPERTY(int vista READ vista NOTIFY vistaCambiada)          // sube cada vez que el mapa se mueve o se amplía
+    // false: todavía no hay nada que enseñar y no se sabe dónde está el mapa. No se puede pulsar en él (fallo 62).
+    Q_PROPERTY(bool encuadrado READ encuadrado NOTIFY vistaCambiada)
     Q_PROPERTY(bool siguiendo READ siguiendo NOTIFY vistaCambiada)
     Q_PROPERTY(bool puedeAcercar READ puedeAcercar NOTIFY vistaCambiada)
     Q_PROPERTY(bool puedeAlejar READ puedeAlejar NOTIFY vistaCambiada)
@@ -77,6 +79,7 @@ public:
     QVariantList tonos() const { return m_tonos; }
     QVariantMap colores() const { return m_colores; }
     int vista() const { return m_vista; }
+    bool encuadrado() const { return m_encuadrado; }
     bool siguiendo() const { return m_siguiendo; }
     bool puedeAcercar() const;
     bool puedeAlejar() const;
@@ -113,6 +116,7 @@ protected:
 private:
     void contenido();                 // algo ha cambiado: avisa y repinta
     void mover(const Punto &centro, double metros);
+    double limiteLejos() const;       // metros por píxel hasta los que se puede alejar
     void seguirDron();
     QPolygonF linea(const QVariantList &puntos) const;
 
@@ -125,6 +129,7 @@ private:
 
     Punto m_centro;                   // lo que se ve en el centro
     double m_metros = 1.7;            // metros por píxel
+    double m_metrosEncuadre = 0;      // los del último encuadre automático
     double m_margenArriba = 60;
     bool m_encuadrado = false;
     bool m_siguiendo = true;

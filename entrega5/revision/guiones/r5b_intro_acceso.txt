@@ -1,0 +1,43 @@
+# Dos Intro seguidos en «Dar acceso»: se ve el resumen y no se concede. Va con la carpeta de r5b_e_0 (inspección sin acceso)
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar nuevaInspeccion
+pasar 1
+escribir campoNombre Peñaltar
+escribir campoFecha 27-12-2026
+pulsar campoSector
+pasar 1
+pulsar Sector 1
+pasar 1
+pulsar vincularRuta
+pasar 1
+pulsar ruta_0
+pulsar usarRuta
+pulsar guardar
+pasar 1
+pagina
+pulsar Peñaltar
+pasar 1
+pulsar Dar acceso
+pasar 1
+pulsar rolAcceso
+pasar 1
+pulsar Piloto
+pasar 1
+pulsar usuarioAcceso
+pasar 1
+pulsar Javier
+pasar 1
+escribir horaAcceso 23:50
+tecla Return
+tecla Return
+captura 5b_acc_1
+sql SELECT COUNT(*) AS accesos FROM accesos
+textos
+pasar 1
+tecla Return
+pasar 1
+captura 5b_acc_2
+sql SELECT COUNT(*) AS accesos FROM accesos
+textos

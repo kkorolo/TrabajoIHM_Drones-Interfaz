@@ -1,0 +1,27 @@
+# Base vacía en diálogos e informe: Peñaltar volada sin ningún hallazgo (carpeta copia de e1 antes del hallazgo)
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar Peñaltar
+pasar 1
+pulsar accion_1
+pasar 1
+captura vi_1_F14
+pulsar filtro_Alta
+pasar 1
+captura vi_2_filtro
+pulsar generarInforme
+pasar 1
+pagina
+captura vi_3_F15a
+textos
+pulsar pasarAFirmar
+pasar 1
+arrastrar cajaFirma 200 40
+pasar 1
+captura vi_4_F15b
+textos
+pulsar exportar
+pasar 1
+captura vi_5
+salidaLs

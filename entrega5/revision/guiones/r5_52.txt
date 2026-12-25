@@ -1,0 +1,65 @@
+# Fallo 52 (base de ejemplo, carpeta a3): un hallazgo a 1,5 km, vista previa del informe, orden, firma y PDF
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+pulsar accion_1
+pasar 1
+foto /private/tmp/claude-501/s/139058311804/scratchpad/prob/arch/foto_lejos.jpg
+pasar 1
+escribir campoElemento Apoyo 9
+pulsar prioridad_Media
+pasar 1
+pulsar guardarHallazgo
+pasar 1
+pulsar generarInforme
+pasar 1
+captura 52_1_F15a
+rect puntoInforme_1
+rect puntoInforme_2
+rect puntoInforme_3
+rect puntoInforme_4
+rect puntoInforme_5
+rect puntoInforme_6
+rect puntoInforme_7
+rect puntoInforme_8
+rect puntoInforme_9
+rect puntoInforme_10
+rect puntoInforme_11
+rect puntoInforme_12
+rect puntoInforme_13
+eco bajar el primero
+pulsar bajar_0
+pasar 1
+captura 52_2_bajado
+rect puntoInforme_1
+rect puntoInforme_2
+rect puntoInforme_3
+rect puntoInforme_13
+eco subirlo
+pulsar subir_1
+pasar 1
+rect puntoInforme_1
+rect puntoInforme_2
+rect puntoInforme_3
+rect puntoInforme_13
+eco doble clic en ▼ de la fila 3
+doble bajar_2
+pasar 1
+textos
+rect puntoInforme_3
+rect puntoInforme_4
+rect puntoInforme_5
+rect puntoInforme_13
+pulsar pasarAFirmar
+pasar 1
+arrastrar cajaFirma 200 40
+pasar 1
+captura 52_3_F15b
+rect puntoInforme_1
+rect puntoInforme_13
+pulsar exportar
+pasar 1
+captura 52_4_exportado
+salidaLs

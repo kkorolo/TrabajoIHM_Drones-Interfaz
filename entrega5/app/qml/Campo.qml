@@ -51,10 +51,11 @@ Item {
         onTextChanged: {
             if (parrafo.text !== text)
                 parrafo.text = text
-            if (activeFocus)
-                Toque.olvidar()
         }
+        onTextEdited: Toque.olvidar()        // solo lo que escribe la persona, no lo que pone el programa (fallo 60)
         onAccepted: {
+            if (!raiz.visible)
+                return                       // la casilla ya no se ve, pero sigue con el foco
             raiz.aceptado()
             if (raiz.boton && raiz.boton.enabled && raiz.boton.visible)
                 raiz.boton.pulsado()
@@ -82,10 +83,11 @@ Item {
             font.family: "Inter"
             font.pixelSize: raiz.tam
             onTextChanged: {
-                if (linea.text !== text && raiz.variasLineas)
+                // Lo que pone el programa pasa antes por «linea». Si aquí es distinto, lo ha escrito la persona.
+                if (linea.text !== text && raiz.variasLineas) {
                     linea.text = text
-                if (activeFocus)
                     Toque.olvidar()
+                }
             }
             // Que se vea siempre la línea en la que se escribe
             onCursorRectangleChanged: {

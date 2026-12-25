@@ -33,9 +33,9 @@ Rectangle {
             Texto { x: 8; y: 6; width: 424; elide: Text.ElideRight; tam: 16; text: raiz.foto.pie ?? "" }
         }
     }
-    Campo { id: elemento; objectName: "etiquetaElemento"; x: 24; y: 232; width: 440; height: 48; tam: 20 }
+    Campo { id: elemento; objectName: "etiquetaElemento"; x: 24; y: 232; width: 440; height: 48; tam: 20; boton: guardar }
     Texto { x: 24; y: 208; tam: 18; color: Paleta.textoSecundario; text: "Elemento" }
-    Campo { id: descripcion; objectName: "etiquetaDescripcion"; x: 24; y: 314; width: 440; height: 48; tam: 20 }
+    Campo { id: descripcion; objectName: "etiquetaDescripcion"; x: 24; y: 314; width: 440; height: 48; tam: 20; boton: guardar }
     Texto { x: 24; y: 290; tam: 18; color: Paleta.textoSecundario; text: "Descripción" }
     Texto { x: 24; y: 374; tam: 18; color: Paleta.textoSecundario; text: "Prioridad del hallazgo" }
     SelectorPrioridad { x: 24; y: 400; elegida: raiz.prioridad; onElegir: (p) => raiz.prioridad = p }

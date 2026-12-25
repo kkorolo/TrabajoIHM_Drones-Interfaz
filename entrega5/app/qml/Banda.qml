@@ -85,6 +85,7 @@ Rectangle {
         x: 1688; y: 8
         width: 200; height: 56
         texto: "Reconocer"
+        asunto: raiz.alarma.codigo ?? ""
         onPulsado: raiz.reconocer()
     }
 }

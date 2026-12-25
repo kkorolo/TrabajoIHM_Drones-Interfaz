@@ -15,7 +15,17 @@ FocusScope {
     anchors.fill: parent
     z: 200
     focus: true
-    Component.onCompleted: forceActiveFocus()
+    // Al cerrarse, el foco vuelve a donde estaba: Intro sigue haciendo lo del formulario.
+    property Item antes: null
+    Component.onCompleted: {
+        antes = Window.activeFocusItem
+        forceActiveFocus()
+    }
+    Component.onDestruction: {
+        Toque.destapar()
+        if (antes)
+            antes.forceActiveFocus()
+    }
     Keys.onEscapePressed: cerrado()
 
     Rectangle { anchors.fill: parent; color: Paleta.velo }

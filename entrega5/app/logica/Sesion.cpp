@@ -1,5 +1,7 @@
 #include "Sesion.h"
 
+#include "Umbrales.h"
+
 #include <QCryptographicHash>
 #include <QPasswordDigestor>
 #include <QRandomGenerator>
@@ -27,9 +29,10 @@ bool Sesion::darDeAlta(BaseDatos &db, const QString &usuario, const QString &nom
                        {usuario, nombre, rol, sal, calcularHash(contrasena, sal, iteraciones), iteraciones});
 }
 
-bool Sesion::fallo(const QString &mensaje)
+bool Sesion::fallo(const QString &mensaje, const QString &campo)
 {
     m_error = mensaje;
+    m_campoError = campo;
     emit cambiada();
     return false;
 }
@@ -97,6 +100,62 @@ bool Sesion::entrar(const QString &contrasena)
     emit cambiada();
     emit entrada();
     m_registro.anotar("Sesión", "Información", "Sesión iniciada como " + m_rol);
+    return true;
+}
+
+// ── Registrarse (D46, fallo 72) ───────────────────────────
+
+void Sesion::borrarError()
+{
+    m_error.clear();
+    m_campoError.clear();
+    emit cambiada();
+}
+
+QString Sesion::faltaRegistro(const QString &nombre, const QString &usuario, const QString &contrasena,
+                              const QString &rol) const
+{
+    QStringList faltan;
+    if (nombre.trimmed().isEmpty())
+        faltan << "nombre";
+    if (usuario.trimmed().isEmpty())
+        faltan << "usuario";
+    if (contrasena.trimmed().isEmpty())      // solo espacios es como no poner ninguna
+        faltan << "contraseña";
+    if (rol != "piloto" && rol != "inspector")
+        faltan << "rol";
+    return faltan.isEmpty() ? QString() : "Falta: " + faltan.join(", ");
+}
+
+// Se compara aquí y no en SQLite: su NOCASE no iguala «Íñigo» e «íñigo».
+bool Sesion::existe(const QString &usuario) const
+{
+    for (const auto &f : m_db.filas("SELECT usuario FROM usuarios")) {
+        if (f["usuario"].toString().compare(usuario, Qt::CaseInsensitive) == 0)
+            return true;
+    }
+    return false;
+}
+
+bool Sesion::registrar(const QString &nombre, const QString &usuario, const QString &contrasena, const QString &rol)
+{
+    if (m_paso == "dentro")
+        return false;
+    const QString falta = faltaRegistro(nombre, usuario, contrasena, rol);
+    if (!falta.isEmpty())
+        return fallo(falta);
+    // Los espacios de los lados sobran, como al entrar. Los de la contraseña cuentan: se guarda como se escribe.
+    const QString corto = usuario.trimmed();
+    if (std::any_of(corto.begin(), corto.end(), [](QChar c) { return c.isSpace(); }))
+        return fallo("El usuario no puede llevar espacios.", "usuario");
+    if (existe(corto))
+        return fallo("Ese usuario ya existe. Elija otro.", "usuario");
+    if (!darDeAlta(m_db, corto, nombre.simplified(), rol, contrasena, Umbrales::ITERACIONES_PBKDF2))
+        return fallo(existe(corto) ? "Ese usuario ya existe. Elija otro." : "No se ha podido guardar el usuario.",
+                     "usuario");      // otra ventana ha podido crearlo a la vez
+    borrarError();
+    // La contraseña no se escribe en ningún sitio, ni aquí ni en los avisos.
+    m_registro.anotar("Sesión", "Información", "Usuario registrado: " + corto, "Rol: " + rol);
     return true;
 }
 

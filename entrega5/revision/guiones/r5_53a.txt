@@ -1,0 +1,34 @@
+# Fallo 53, regla «Cámara»: pérdida de enlace a mitad de vuelo (carpeta c1)
+entrar piloto
+despegar 60
+leer tituloVideo
+pulsar simular
+pulsar situacion_enlace
+pasar 3
+captura 53a_1_sin_enlace
+textos
+pasar 7
+rect tituloVideo
+leer estadoVuelo
+pasar 10
+captura 53a_2_20s_sin_enlace
+textos
+pulsar reconocer
+pasar 1
+captura 53a_2b_F07-03b
+pulsar simular
+pulsar situacion_normal
+pasar 2
+leer tituloVideo
+leer estadoVuelo
+captura 53a_3_F07-03c
+textos
+eco el piloto la cambia y se queda
+pulsar camara
+pasar 5
+leer tituloVideo
+leer estadoVuelo
+pulsar Continuar el vuelo
+pasar 5
+leer tituloVideo
+leer estadoVuelo

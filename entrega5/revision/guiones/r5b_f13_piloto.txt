@@ -1,0 +1,18 @@
+# Dos ventanas, 1 de 2 (piloto). Carpeta con r5_e_1 ya hecho. Vuela Peñaltar, hace fotos con Hover y vuelve
+entrar piloto
+despegar 0 Peñaltar
+esperar 14
+pulsar mando_hover
+esperar 5
+pulsar mando_hover
+esperar 8
+pulsar mando_hover
+esperar 5
+pulsar mando_hover
+esperar 8
+pulsar mando_casa
+esperar 60
+ver tierra
+pulsar botonAsistente
+pasar 1
+pagina

@@ -1,0 +1,11 @@
+# Fallo 60, inspectora: dos clics en «Crear ruta» (F12)
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar nuevaInspeccion
+pasar 1
+dosclics editarRuta
+pasar 1
+pagina
+captura 60b_1
+textos

@@ -218,3 +218,22 @@ Kyrylo preguntó si se habían aplicado las leyes de la Gestalt y el resto de la
 - No se pudo hacer `git push` desde la sesión: GitHub bloquea las subidas. Los commits se pasan al ordenador de Isaac en un paquete y él los sube.
 - Asistente: Claude (Isaac), con agentes desarrollador y probador. Código C++ y QML de las correcciones, pruebas automáticas, pruebas del programa y documentación.
 
+## 2026-12-25 · Kyrylo · Entrega 5: fallos 50 a 64 y lecciones para los agentes
+- Primera prueba en macOS tras el trabajo de Isaac y Luisa. Compila con Qt 6.12. Una prueba de interfaz fallaba porque tocaba el mapa antes de su primer dibujo. Era de la prueba, no del programa.
+- Corregidos los fallos 50 a 64, salvo el 53, que es del marco de Figma (D38). El grave era el 56: con dos alarmas altas, una no se podía reconocer. Estaba desde el principio.
+- Dos correcciones trajeron fallos nuevos (54 y 63) y se corrigieron también.
+- Pruebas: 158 de lógica y 55 de interfaz, todas correctas, sin avisos al compilar. El probador comprobó del 50 al 62. El último caso del 60, el 63 y el 64 solo tienen pruebas automáticas.
+- Decisiones D38 a D41 en `entrega5/coordinacion.md`.
+- `LECCIONES.md` tiene un apartado «Lecciones por agente». Los agentes lo leen al empezar y el coordinador lo actualiza después de cada prueba.
+- Instalado el plugin oficial `frontend-design` en el proyecto (`.claude/settings.json`). Kyrylo quiere un diseño alternativo solo en Figma, después de revisar la aplicación. Plan en `BACKLOG.md`.
+- Sin probar: ratón de una persona, sonido y diálogos de archivos del sistema.
+- Asistente: Claude Code (Kyrylo) como coordinador, con agentes diseñador, desarrollador y probador. Código C++ y QML de las correcciones, pruebas, textos de la especificación y documentación.
+
+## 2026-12-25 (tarde) · Kyrylo · Entrega 5: prueba a mano y fallos 65 a 72
+- Kyrylo ha probado la aplicación a mano por primera vez. Le gustan el movimiento del dron, los waypoints y el informe. De ahí salen los fallos 65 a 72. El más grave es el 66: con cinco destinos, «Aterrizar aquí» quedaba debajo de los botones.
+- Guía para probar a mano: `entrega5/revision/prueba_manual.md`, 23 casos (P01 a P23). Los resultados caso por caso están sin rellenar.
+- Decisiones D42 a D46 en `entrega5/coordinacion.md`. D42 y D44 las tiene que revisar Kyrylo.
+- Diseño de los fallos 65 a 72 escrito en `entrega5/especificacion_diseno.md`, apartado «Cambios del 2026-12-25». El plugin de Figma está preparado. Los marcos no están en Figma, porque el conector dio el límite del plan.
+- Programa: hecho el 67. Del 68, 70, 71 y 72 está la lógica y faltan las pantallas. El 66 está escrito, pero la sesión se cortó antes de revisarlo. El 65 y el 69 están sin empezar.
+- Pruebas al cerrar: 211 de lógica y 68 de interfaz, todas correctas, sin avisos al compilar.
+- Asistente: Claude Code (Kyrylo) como coordinador, con agentes diseñador y desarrollador. Especificación, plugin de Figma, código C++ y QML, pruebas y documentación.

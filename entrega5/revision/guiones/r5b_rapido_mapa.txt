@@ -1,0 +1,33 @@
+# Uso rápido sin que pase el tiempo (el reloj no avanza, así que todo cae dentro de los 0,5 s). No debe perderse ningún clic
+entrar piloto
+pulsar nuevaMision
+pasar 1
+escribir campoNombre Rapida
+escribir campoFecha 27-12-2026
+pulsar usarPlantilla
+pasar 1
+pulsar ruta_0
+pulsar usarRuta
+leer origenRuta
+pulsar guardarYPreparar
+pagina
+eco cuatro waypoints seguidos, los dos últimos a 20 px, sin esperar
+pulsarEn mapa 300 300
+pulsarEn mapa 330 300
+pulsarEn mapa 350 300
+pulsarEn mapa 360 320
+sql SELECT COUNT(*) AS w FROM waypoints w JOIN misiones m ON m.ruta_id=w.ruta_id WHERE m.nombre='Rapida'
+eco punto de emergencia y, sin esperar, dos clics en el mapa
+pulsar Punto de emergencia
+pulsarEn mapa 700 200
+pulsarEn mapa 760 220
+textos
+captura 5b_rap_1
+eco pulsar un waypoint y borrarlo sin esperar
+pulsar waypoint_13
+pulsar borrarWaypoint
+pulsar waypoint_13
+pulsar borrarWaypoint
+sql SELECT COUNT(*) AS w FROM waypoints w JOIN misiones m ON m.ruta_id=w.ruta_id WHERE m.nombre='Rapida'
+pasar 1
+captura 5b_rap_2

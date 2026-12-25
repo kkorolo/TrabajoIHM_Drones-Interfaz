@@ -32,6 +32,7 @@ signals:
 private:
     void actualizar();
     void quitarFallos();
+    bool enManual() const;            // el dron está siguiendo la ruta, que se sepa
     QString motivoNo(const QList<Fallo> &fallos) const;
     QString actual() const;           // código de la situación que se está simulando
 
@@ -40,6 +41,7 @@ private:
     const bool m_encendida;
     ListaDatos m_situaciones;
     QList<Fallo> m_fallosVistos;
+    bool m_manualVisto = false;
     QString m_elegida;                // la última que se ha pedido en el menú
     QString m_texto = "Simular situación";
 };

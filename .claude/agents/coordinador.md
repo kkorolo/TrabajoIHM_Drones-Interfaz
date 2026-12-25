@@ -19,6 +19,7 @@ Haz `git pull --ff-only`. Lee `CLAUDE.md`, `BACKLOG.md`, la última fecha de `LO
 6. Si el desarrollador tiene una duda de diseño, pásala al `disenador` y escribe la respuesta en la especificación.
 7. El trabajo va por partes pequeñas. Cuando una parte está terminada, encarga su prueba al `probador`. Cuando el desarrollador lo ha terminado todo, encárgale la prueba completa. Él manda los fallos al `desarrollador` y te manda el resumen. Dos vueltas como máximo. Lo que siga abierto lo decides tú.
 8. Comprueba que el programa es igual que Figma y que no hay lógica en el QML. Después actualiza `entrega5/coordinacion.md`.
+9. Después de cada prueba, pasa a `LECCIONES.md`, apartado «Lecciones por agente», lo que se pueda repetir. Una línea por lección, con sus fallos. Junta las repetidas y quita las que ya no valgan.
 
 ## Reglas
 - Dos agentes nunca tocan los mismos archivos a la vez.

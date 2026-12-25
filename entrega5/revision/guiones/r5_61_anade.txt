@@ -1,0 +1,17 @@
+# Duda a, ventana 2 (carpeta d1)
+esperar 8
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+pulsar accion_1
+pasar 1
+foto /private/tmp/claude-501/s/139058311804/scratchpad/prob/arch/foto_lejos.jpg
+pasar 1
+escribir campoElemento Apoyo 9
+pulsar prioridad_Media
+pasar 1
+pulsar guardarHallazgo
+esperar 2
+sql SELECT COUNT(*) AS n FROM hallazgos WHERE inspeccion_id=1

@@ -1,0 +1,33 @@
+# Fallo 53: «Aterrizar ya» confirmado, y salida de la geovalla con «Volver a la ruta» (carpeta c3)
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_geovalla
+pasar 60
+leer bandaTexto
+leer tituloVideo
+leer estadoVuelo
+pulsar reconocer
+pasar 1
+textos
+pulsar Confirmar opción
+pasar 1
+captura 53c_0_confirmar_ruta
+textos
+pulsar confirmar
+pasar 5
+leer tituloVideo
+leer estadoVuelo
+captura 53c_0b_volviendo_a_la_ruta
+pasar 30
+leer estadoVuelo
+pulsar mando_aterrizar
+pasar 1
+leer tituloVideo
+captura 53c_1_aterrizar_pedido
+textos
+pulsar confirmar
+pasar 3
+leer tituloVideo
+leer estadoVuelo
+captura 53c_2_aterrizando

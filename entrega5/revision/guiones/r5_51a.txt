@@ -1,0 +1,16 @@
+# Fallo 51 (carpeta v1). Primera apertura: se borran los datos de ejemplo
+exec PRAGMA foreign_keys=OFF
+exec DELETE FROM informes
+exec DELETE FROM fotos
+exec DELETE FROM hallazgos
+exec DELETE FROM accesos
+exec DELETE FROM telemetria
+exec DELETE FROM alarmas
+exec DELETE FROM vuelos
+exec DELETE FROM misiones
+exec DELETE FROM inspecciones
+exec DELETE FROM waypoints
+exec DELETE FROM geovallas
+exec DELETE FROM puntos_emergencia
+exec DELETE FROM rutas
+sql SELECT (SELECT COUNT(*) FROM misiones) AS misiones, (SELECT COUNT(*) FROM rutas) AS rutas

@@ -1,10 +1,294 @@
 # Entrega 5 · Especificación del diseño
 
 Página de Figma: «E5 · Alta fidelidad», en el mismo archivo que la entrega 4. La crea el plugin de `plugin_figma/`. La página «Wireframes» no se cambia.
-Hay 286 marcos de 1920x1080: 60 vienen de la entrega 4 y 226 son nuevos. Los componentes están a la izquierda y cada fila de marcos lleva su rótulo.
-El código está en `e5.js`. `python3 generar.py` le añade las fotos y escribe `e5_final.js`, que es el que abre Figma. Trabaja en 6 partes: se ejecuta «Continuar» hasta que pone «Hecho». Si Figma se cierra, se recarga el archivo y se ejecuta «Continuar» otra vez. Los números que se ven son de ejemplo.
+Hay 306 marcos de 1920x1080: 60 vienen de la entrega 4 y 246 son nuevos. Los componentes están a la izquierda y cada fila de marcos lleva su rótulo.
+El código está en `e5.js`. `python3 generar.py` le añade las fotos y escribe `e5_final.js`, que es el que abre Figma. Trabaja en 8 partes. Las dos últimas son los cambios del 2026-12-25: en una página ya terminada, «Continuar» solo hace esas dos y no rehace nada. No se usa «Empezar de nuevo», porque borra la página y lo que se haya cambiado a mano. Se ejecuta «Continuar» hasta que pone «Hecho». Si Figma se cierra, se recarga el archivo y se ejecuta «Continuar» otra vez. Los números que se ven son de ejemplo.
 
 La lógica va en C++. El QML solo enseña datos y manda órdenes. Por eso cada pantalla indica sus **datos** (lo que C++ expone) y sus **órdenes** (lo que QML pide a C++).
+
+## Cambios del 2026-12-25 (fallos 65, 66, 68, 69, 70, 71 y 72)
+Salen de la prueba a mano de Kyrylo. Este apartado manda sobre los marcos anteriores. Las medidas van en px y los números de ejemplo son de ejemplo.
+
+### 65 · Rótulos del mapa: franja de leyenda
+**Decisión.** El rótulo de la geovalla y la leyenda salen del terreno. Van en una franja fija al pie del mapa, donde no se dibuja nada más. Así no pueden tapar nada, con ninguna ruta, zoom ni arrastre.
+
+**Medidas.** La franja está dentro del recuadro del mapa, abajo, a todo el ancho y con 36 de alto. Fondo blanco y una línea de 1 px (Borde) arriba. El terreno, y todo lo que va encima, ocupa el alto del mapa menos 36. Vale también para encuadrar, arrastrar, ampliar y seguir al dron. El recuadro del mapa no cambia de tamaño. En «Vuelo» son 568: 532 de terreno y 36 de franja.
+
+| Elemento de la franja | Muestra | Texto, 18 px |
+|---|---|---|
+| Geovalla | Línea discontinua de 26 x 4, Texto secundario | «Geovalla · zona permitida» |
+| Geovalla con ALM-06 | Recuadro rojo de 26 de alto, con una línea blanca continua de 26 x 6 | «Fuera de la zona permitida», blanco y en negrita, dentro del recuadro |
+| Sin geovalla todavía | Ninguna | «Sin geovalla», Texto secundario |
+| Ruta prevista | Línea de 26 x 3, Acento | «Prevista» |
+| Camino volado | Línea de 26 x 8, Texto | «Volada» |
+| Zona del mapa offline | Línea de 26 x 4, Acento | «Zona que se descarga» |
+
+El primer elemento empieza en x 16. Entre muestra y texto hay 8. Entre un elemento y el siguiente, 32. El orden es el de la tabla.
+
+| Mapa | Qué lleva la franja |
+|---|---|
+| F07, F13 y F09-V | Geovalla, Prevista y Volada |
+| F03-N, F04, F04-I y F12 | Geovalla |
+| F05 | Geovalla y «Zona que se descarga». A la derecha, a 16 del borde, «Arrastre las esquinas para cambiarla» mientras se puede cambiar |
+| F14 y F15 | Sin franja. No tienen geovalla y el mapa ocupa todo el recuadro |
+
+Desaparecen el rótulo de la geovalla y la leyenda de encima del mapa, los dos rótulos de F05 y las opciones para ponerlos dentro o fuera.
+
+**Encuadre automático.** Márgenes dentro del terreno: izquierda 60, derecha 96, abajo 34 y arriba 34. En F04 y F04-I, arriba 108, por las herramientas. Al seguir al dron, el margen es de 80 y a la derecha de 96. Así el dron no pasa por debajo de los botones + y −.
+
+**Rótulos que se mueven con el mapa.** Son «DRN-01», «P2: 22 %», «Tramo 8–10 fuera de la zona» y los de las alarmas de F09-V. Una sola regla para todos:
+
+1. Se colocan en este orden: dron, puntos de aterrizaje, tramo fuera y alarmas.
+2. Obstáculos: botones y herramientas, waypoints (con 4 de margen), casa y puntos de emergencia, fotos, el símbolo del dron y los rótulos ya colocados. La línea de la ruta no cuenta.
+3. Cada rótulo prueba ocho sitios alrededor de su punto, a 8 de su símbolo: arriba izquierda, arriba derecha, abajo izquierda, abajo derecha, debajo, encima, izquierda y derecha. Los de los puntos de aterrizaje empiezan por «debajo».
+4. Se queda en el primero que cabe entero en el terreno y no pisa ningún obstáculo.
+5. Mientras su sitio siga libre, no se cambia. Así no salta de lado con cada posición nueva.
+6. **Si no cabe en ninguno, el rótulo no se enseña.** Vuelve a salir cuando hay sitio. El símbolo no se quita nunca. No se pierde ningún dato: el del dron está en la telemetría, el de los destinos en el panel, el del tramo en el panel de F04 y el de la alarma en la lista de F09-V.
+
+Los botones y las herramientas van siempre por encima. Si la persona arrastra el mapa y un waypoint queda debajo de un botón, se mueve el mapa otra vez. El encuadre automático no lo deja nunca ahí.
+
+**Motivo.** Nielsen 8 y Wickens (menos elementos encima de lo que se vigila). E3: nada tapa el dron ni los mandos.
+
+### 66 · Elegir destino, con cualquier número de puntos
+**Decisión.** Lo que se puede pulsar va junto y arriba. Los destinos no viables dejan de ser recuadros y se juntan en un texto gris al final, con el motivo. «Aterrizar aquí» sale siempre, debajo de los destinos viables. No hay que desplazar nada.
+
+**Medidas del panel (488 x 568).**
+
+| Parte | x | y | Ancho | Alto |
+|---|---|---|---|---|
+| «Paso 2 de 3 · dron en hover», 18 px | 24 | 24 | 440 | 22 |
+| «Elegir destino», 30 px | 24 | 52 | 440 | 36 |
+| Huecos | 24 | 104 | 440 | 364 como máximo |
+| «Volver» | 24 | 488 | 152 | 56 |
+| «Confirmar destino» | 192 | 488 | 272 | 56 |
+
+Hay cinco huecos como mucho, con 16 entre ellos.
+
+| Huecos usados | Alto de cada uno | y de cada hueco | Título, 22 px | Detalle, 18 px |
+|---|---|---|---|---|
+| Hasta 4 | 76 | 104, 196, 288 y 380 | y 10 | y 42 |
+| 5 | 60 | 104, 180, 256, 332 y 408 | y 5 | y 32 |
+
+**Qué va en cada hueco, en este orden.**
+1. Destinos viables, del que llega con más batería al que llega con menos. Entre ellos está Casa, si alcanza.
+2. Si no caben todos, un botón para ver los demás.
+3. «Aterrizar aquí».
+4. El texto de los no disponibles, si hay alguno.
+
+Regla para programarlo. V son los destinos viables y N los no viables. Sitio para destinos: S = 4 si N es 0, y S = 3 si N es mayor que 0. Si V cabe en S, salen todos. Si no cabe, salen S − 1 y el botón de ver los demás.
+
+Con ALM-01, Casa sale siempre como no disponible: la alarma salta porque la batería no alcanza para volver.
+
+| Caso | Huecos |
+|---|---|
+| 3 opciones: P1, Casa y aquí | P1, Aterrizar aquí, texto «No disponibles» |
+| 4 opciones (F07c) | P2, P1, Aterrizar aquí, texto «No disponibles» |
+| 5 opciones, tres puntos viables (F07c-5) | P2, P3, P1, Aterrizar aquí, texto «No disponibles» |
+| 5 opciones, sin GPS, caso de Kyrylo (F07c-G) | Aterrizar aquí, texto «No disponibles» |
+| 6 opciones, cuatro puntos viables (F07c-6) | P2, P3, «Ver otros 2 destinos», Aterrizar aquí, texto «No disponibles» |
+| 6 opciones, segundo grupo (F07c-6b) | P1, P4, «Ver los primeros destinos», Aterrizar aquí, texto «No disponibles» |
+
+Con más puntos, el botón pasa de grupo en grupo y en el último vuelve al primero.
+
+**Textos exactos.**
+
+| Elemento | Título | Detalle |
+|---|---|---|
+| Primer destino viable | «P2 · llega con 22 %» | «RECOMENDADO · a 0,6 km», en negrita |
+| Otro destino viable | «P1 · llega con 15 %» | «a 0,9 km» |
+| «Aterrizar aquí» | «Aterrizar aquí» | «En la vertical del dron» |
+| «Aterrizar aquí», sin ningún destino viable | «Aterrizar aquí» | «Única opción · en la vertical del dron», en negrita |
+| Ver los demás | «Ver otros 3 destinos». Con uno, «Ver otro destino» | Sin detalle. Texto en Acento, centrado |
+| Último grupo de destinos | «Ver los primeros destinos» | Sin detalle |
+| No disponibles, 18 px, Texto secundario, sin borde ni fondo | «No disponibles: P1, P3 y Casa». Con uno, «No disponible: Casa» | El motivo: «Sin GPS» o «La batería no alcanza» |
+
+Con más de cinco no disponibles, el texto es «No disponibles: P1, P3, P4, P5 y 2 más».
+
+**Comportamiento.**
+- Al abrir sale elegida la primera opción. La elegida lleva borde de 5 en Acento y ✓ a la derecha.
+- El orden se decide al abrir el panel y no cambia mientras está abierto. Los números sí se actualizan. Si la batería baja, ninguna opción se mueve debajo del dedo.
+- Si un destino deja de ser viable con el panel abierto, se queda en su hueco, gris y sin poder pulsarse. Su título pasa a «P2 · no llega» y la etiqueta del mapa a «P2: no llega». Sin GPS, el título es solo «P2». Su detalle dice «No disponible: la batería no alcanza» o «No disponible: sin GPS». Si era el elegido, no queda ninguno elegido.
+- El programa nunca cambia la elección por otra. Sin elección, el botón sale deshabilitado con «Confirmar destino» y, debajo, «(elija uno)».
+- Si un destino pasa a ser viable, los huecos se ordenan otra vez. La elección se conserva y no se acepta ninguna pulsación durante 0,5 s (D34).
+- «Ver otros N destinos» cambia solo los huecos de destinos. Al cambiar de grupo se quita la elección, si era un destino. Nunca se confirma algo que no se ve.
+- Al volver de la confirmación, sale el grupo donde está la opción elegida.
+- Si «Aterrizar aquí» es la única, sale elegida, pero también pide confirmar.
+
+**Los demás asistentes** usan las mismas medidas de huecos y botones. En ALM-04 y ALM-06 las opciones son órdenes fijas: cada una se queda en su sitio y la que no se puede usar sale en gris con su motivo, como hasta ahora (F07-06bN). ALM-03 con el enlace recuperado no cambia.
+
+**Motivo.** Es una emergencia: lo que sirve se ve sin buscarlo (E3, P10: ordenar, recomendar y mostrar los no viables. R05). Fitts: huecos más altos si hay pocos. Norman: no se confunde un botón con otro que se ha movido.
+
+Marcos: F07c, F07c-P1 y F07c-A cambian. Nuevos: F07c-5 (cinco opciones), F07c-G (sin GPS), F07c-6 y F07c-6b (seis opciones, primer y segundo grupo) y F07c-N (la elegida deja de ser viable).
+
+### 68 · Alarmas media y baja: qué hay que pulsar
+**Decisión.** La banda dice el nombre del botón que responde a la alarma, entre comillas, y ese botón va resaltado en los mandos. «Reconocer» lleva debajo «opcional». Mandar la orden también reconoce (D42). No hay panel nuevo: el asistente es solo para las altas (E3).
+
+| Alarma | Texto de la banda | Si el mando no se puede usar | Mando resaltado | Órdenes que también la reconocen |
+|---|---|---|---|---|
+| ALM-07 Fuera de la ruta | «Fuera de la ruta · Pulse «Volver a la ruta» · 10:33» | «Fuera de la ruta · Vuelva con la emisora · 10:33» | Volver a la ruta | Volver a la ruta |
+| ALM-02 Batería baja | «Batería baja · Termine pronto o pulse «Volver a casa» · 10:36» | «Batería baja · Valore «Aterrizar ya» · 10:36» | Volver a casa | Volver a casa, y Aterrizar ya al confirmarla |
+| ALM-05 Viento fuerte | «Viento fuerte · Valore «Volver a casa» · 10:38» | «Viento fuerte · Valore aterrizar · 10:38» | Volver a casa | Volver a casa |
+| ALM-08 Altitud máxima superada | «Altitud máxima superada · Descienda con la emisora · 10:40» | No cambia | Ninguno | Ninguna. No hay orden para bajar |
+
+Mientras el dron hace lo que se le ha pedido, la banda lo dice en vez de repetir la petición: «Fuera de la ruta · Volviendo a la ruta · 10:33», «Batería baja · Volviendo a casa · 10:36», «Viento fuerte · Volviendo a casa · 10:38». Si está aterrizando, «… · Aterrizando · 10:36».
+
+**Botón de la banda.** 200 x 56, en x 1688, igual que ahora. Dos líneas: «Reconocer», 20 px en negrita, y «opcional», 16 px. «Opcional» solo sale si hay un mando resaltado que se puede usar. Si no lo hay, pone solo «Reconocer». Por eso en ALM-08 nunca sale. La lista de alarmas («Ver N alarmas») sigue la misma regla. En las altas no sale nunca: ahí reconocer es el paso 1 y es obligatorio.
+
+**Cuándo reconoce la orden.**
+- Al aceptarse la orden, no al pulsar. «Aterrizar ya» reconoce ALM-02 al pulsar «Confirmar». Si se cancela, no reconoce nada.
+- Las mismas reglas que el botón: si hay una alta sin reconocer, la media o la baja sigue sin reconocer.
+- La banda pasa a «RECONOCIDA 10:34», con la hora de la orden, y se quita el sonido. La alarma sigue hasta que acaba el problema: reconocer no es resolver (E3).
+- En el registro salen las dos filas: la orden y «Fuera de la ruta · Reconocida», con el nombre del piloto.
+- «Hover» no reconoce ninguna alarma.
+
+**ALM-08 es distinta.** La estación no tiene orden para bajar. La banda manda a la emisora, no se resalta ningún mando y el único botón es «Reconocer». La alarma se cierra sola al bajar del límite.
+
+**Motivo.** Norman, visibilidad: el texto y el botón se llaman igual. Un solo paso para resolver. E3: solo las altas abren panel.
+
+### 69 · Telemetría en tres recuadros
+**Decisión.** Un recuadro blanco por grupo, con borde oscuro, como en la entrega 4. Dentro, los datos van sin borde propio y se separan con una línea fina. No llevan título: en la entrega 4 no lo llevaban, cada dato ya tiene su nombre y «Misión» saldría dos veces.
+
+**Medidas.** El bloque pasa de y 184 y alto 100 a **y 176 y alto 116**. Queda a 16 de la banda y a 12 del PNR. No se mueve nada más.
+
+| Recuadro | x en la pantalla | Ancho | Datos: x dentro del recuadro y ancho |
+|---|---|---|---|
+| Vuelo | 32 | 932 | Posición GPS 8 y 192. Altitud 212 y 150. Velocidad 374 y 150. Brújula 536 y 388 |
+| Dron | 988 | 388 | Batería 8 y 180. Enlace 200 y 180 |
+| Misión | 1400 | 488 | Misión 8 y 190. Modo 210 y 270 |
+
+- Entre recuadros hay 24. Borde de 2 px, color Texto. Fondo blanco.
+- Cada dato mide 100 de alto y va en y 8. Lo de dentro no cambia de sitio.
+- La brújula pasa de 400 a 388. Su centro está en 194.
+- En la brújula, una cifra de la escala que no cabe entera no se enseña.
+- Entre dos datos del mismo recuadro hay una línea de 1 px, color Borde, en el medio del hueco de 12. Va de y 20 a y 96.
+
+| Estado | Cómo se ve |
+|---|---|
+| Normal | Dato sin fondo ni borde |
+| Con alarma | El dato entero se rellena con el color de su prioridad y pone «Batería · ALTA». El recuadro del grupo no cambia de color |
+| Dato viejo | El dato se rellena con Panel, texto en Texto secundario y «hace 4 s». El recuadro sigue blanco |
+| MANUAL | El dato «Modo» se rellena con Acento y texto blanco |
+| Sin GPS | «Posición» con su alarma. Los demás datos, igual que ahora |
+
+Igual en F07 y en F13.
+
+**Motivo.** Gestalt, región común. El piloto mira la telemetría de reojo y tiene que saber en qué grupo está el dato (Kyrylo, entrega 1).
+
+### 70 · Registro de eventos: abrir una alarma
+**Decisión.** Solo se abren las filas de tipo «Alarma». Las demás ya enseñan todo lo que se guarda de ellas. Se usa el patrón de siempre: se pulsa la fila, queda elegida y sale «Abrir».
+
+**Lista (F08).**
+- Las filas de alarma llevan el círculo a la izquierda. Las demás no lo llevan, no se pueden pulsar y el cursor no cambia.
+- Columnas en x: Hora 88, Tipo 212. Severidad 352, Posición 512, Usuario 772 y Acción 952 no cambian.
+- Fila elegida: fondo Panel, borde Acento, ✓ y «Abrir» en x 1728, de 144 x 48. El texto de «Acción» se corta con «…» antes del botón.
+- Las flechas pasan de una alarma a otra y se saltan las demás filas. Intro y doble clic abren.
+- Debajo de la lista: «Pulse una alarma para ver su detalle». No sale si no hay ninguna alarma en la lista.
+- Las filas «Activa», «Reconocida» y «Resuelta» de una alarma abren el mismo detalle.
+- Cada evento de tipo «Alarma» guarda desde ahora qué alarma es. En los eventos antiguos se busca por misión, mensaje y hora. Si no se encuentra, «Abrir» sale deshabilitado con «(sin detalle)».
+
+**Detalle (F08-D).** Diálogo de 960 x 672 centrado en x. En el piloto va en y 284 y en la inspectora en y 248. La capa oscura empieza debajo de la banda (y 160) y, en la inspectora, debajo de la barra (y 88). Así la banda se ve y se puede usar con el detalle abierto (E3, P08).
+
+| Parte | x | y | Contenido |
+|---|---|---|---|
+| Prioridad | 32 | 32 | Recuadro de 148 x 48 con el color, el icono y «ALTA», «MEDIA» o «BAJA», como en la banda |
+| Mensaje, 28 px en negrita | 196 | 39 | «La batería no alcanza para volver» |
+| Datos, 20 px. Nombre en x 32 y valor en x 272. Una fila cada 36 | 32 | 112 | Los seis de abajo |
+| Línea | 32 | 340 | 896 x 1, Borde |
+| «Qué significa», 22 px en negrita | 32 | 360 | |
+| Causa, Consecuencia y Qué hacer. Nombre en x 32 y valor en x 272, ancho 656. Una fila cada 56, dos líneas como mucho | 32 | 400 | Del catálogo, por el código de la alarma |
+| «Cerrar», principal, 212 x 64 | 716 | 584 | Cierra y vuelve a la lista con la fila elegida |
+
+| Dato | Sale de | Si falta |
+|---|---|---|
+| Misión | El vuelo de la alarma | — |
+| Dron y piloto | El vuelo de la alarma: «DRN-01 · Javier» | — |
+| Fecha y hora | `hora`: «25-12-2026 · 11:17» | — |
+| Posición | `latitud` y `longitud` | «Sin posición GPS» |
+| Reconocida | `reconocida_en` y `reconocida_por`: «11:17 · Javier» | Si sigue activa, «Todavía no». Si ya está resuelta, «No se reconoció» |
+| Resuelta | `resuelta_en`: «11:19» | «Todavía no. La alarma sigue activa» |
+
+- Es solo lectura: no lleva «Reconocer» ni ningún campo (E3, P14). Una alarma activa se atiende en la banda o en el panel.
+- El estado («Activa» o «Cerrada») no lleva fila propia. Ya lo dice «Resuelta» (un dato, un sitio).
+- El código ALM-01 no se enseña. E3 pide alarmas sin códigos.
+- Si la alarma cambia con el detalle abierto, los datos cambian solos.
+- Se cierra con «Cerrar», con Escape y al cambiar de página.
+- La inspectora ve el mismo detalle.
+
+Marcos: F08 y sus estados cambian. Nuevos: F08-S y F08-D (piloto), F08-IS y F08-ID (inspectora). En Figma las dos filas de alarma llevan al marco con la de las 10:42 elegida. En la aplicación queda elegida la que se pulsa.
+
+### 71 · Histórico de revisiones: abrir el informe
+**Decisión.** En «Inspecciones», «Abrir» lleva a trabajar en la inspección y no cambia. En el histórico, el botón se llama **«Abrir informe»** y abre el PDF (E3, I11. D44). Con nombres distintos se ve que hacen cosas distintas.
+
+| Caso | Botón de la fila elegida | Qué pasa |
+|---|---|---|
+| Hay informe | «Abrir informe», principal, 184 x 48 en x 1688 | Se abre el último PDF exportado, con el visor del sistema. La aplicación no cambia de pantalla |
+| No hay informe | «Abrir informe» con «(sin informe)» debajo, deshabilitado, 16 px | Debajo de la lista: «Esta inspección todavía no tiene informe. Se hace en «Inspecciones».» |
+| El archivo ya no existe | «Abrir informe», principal | Diálogo F16-F. Se comprueba al pulsar |
+| El sistema no puede abrirlo | «Abrir informe», principal | El mismo diálogo, con otro título y otro texto |
+
+Doble clic e Intro hacen lo mismo que el botón. Si está deshabilitado, no hacen nada.
+
+**Diálogo F16-F, 760 x 360.** Título 28 px en (32, 32). Texto 20 px en (32, 92), ancho 696. Botones de 64 de alto en y 264: «Cerrar» en x 32, de 212, y el principal «Ir a la inspección» en x 432, de 296.
+
+| Título | Texto |
+|---|---|
+| «No se encuentra el informe» | «El archivo no está en /Informes/Linea_MT_tramo3.pdf. Puede que se haya movido o borrado.» En otra línea: «Para hacerlo otra vez, vaya a la inspección y pulse «Generar informe».» |
+| «No se puede abrir el informe» | «Este ordenador no tiene ningún programa para abrir el PDF. El archivo está en /Informes/Linea_MT_tramo3.pdf.» Solo lleva «Cerrar», en x 516 |
+
+«Ir a la inspección» abre F14 de esa inspección. Una ruta larga pasa a la línea siguiente. No se usa el rojo: no es una alarma ni un error de formulario.
+
+Las misiones que crea el piloto no salen en estas listas. No son inspecciones (D14). Por eso «Misión de ejemplo» no aparece.
+
+Marcos: F16-S, F16-CS, F16-ES y F16-ECS cambian. Nuevos: F16-F y F16-V. F16-V solo existe en Figma: representa el visor del sistema y no se programa.
+
+### 72 · Registrarse
+**Decisión.** Registro en tres pasos, con la misma tarjeta que la entrada: rol, nombre y usuario, y contraseña. Al terminar sale el paso de la contraseña de la entrada, con el rol y el usuario ya puestos. Origen: entrega 2 (2.1) y entrega 3 (objeto Usuario). `[Por confirmar]` por el grupo si cualquiera puede registrarse como inspector (D46).
+
+**F01, paso 1 de la entrada.** La tarjeta pasa de 760 x 376 a **760 x 472**, centrada (y 304). Lo de dentro no se mueve. Se añade, dentro de la tarjeta: una línea de 664 x 1 en (48, 336), el texto «¿Todavía no tiene usuario?», 20 px, en (88, 380) y el botón secundario «Registrarse», 240 x 64, en (432, 360). Solo sale en este paso.
+
+| Marco | Paso | Tarjeta | Contenido |
+|---|---|---|---|
+| F01-R1 | «Registrarse · paso 1 de 3» | 760 x 456, y 312 | «¿Qué rol va a tener?». Botones «Piloto» e «Inspector» y sus textos, donde están en F01. «Atrás», 212 x 64, en (48, 344) |
+| F01-R2 | «Registrarse · paso 2 de 3» | 760 x 624, y 228 | «Se registra como piloto» o «Se registra como inspector». «Nombre *» en y 228 y «Usuario *» en y 364, los dos de 664 x 64 en x 48. Botones en y 500: «Atrás» y «Continuar» |
+| F01-R3 | «Registrarse · paso 3 de 3» | 760 x 624, y 228 | «Se registra como piloto: marta». «Contraseña *» en y 228 y «Repita la contraseña *» en y 364. Botones en y 500: «Atrás» y «Crear usuario» |
+
+El título, el paso, la pregunta y los botones llevan los tamaños de la entrada. «Falta: …» va debajo del botón principal, en y 576. Nombre de campo con ayuda, en la misma línea: «Usuario * · sin espacios» y «Contraseña * · 8 caracteres como mínimo».
+
+| Campo | Regla | Error, debajo del campo |
+|---|---|---|
+| Nombre | Obligatorio | Botón deshabilitado y «Falta: nombre» |
+| Nombre | 40 caracteres como máximo | El campo no deja escribir más |
+| Nombre | No se repite. El registro de eventos y «Dar acceso» enseñan el nombre | «Ya hay alguien con ese nombre. Añada un apellido.» |
+| Usuario | Obligatorio | «Falta: usuario» |
+| Usuario | 20 caracteres como máximo | El campo no deja escribir más |
+| Usuario | Sin espacios en medio | «El usuario no puede llevar espacios.» |
+| Usuario | No se repite en ningún rol. Mayúsculas y minúsculas son iguales | «Ese usuario ya existe. Elija otro.» |
+| Contraseña | Obligatoria | «Falta: contraseña» |
+| Contraseña | 8 caracteres como mínimo. `[Por confirmar]` | «Escriba 8 caracteres como mínimo.» |
+| Repita la contraseña | Obligatoria | «Falta: repetir la contraseña» |
+| Repita la contraseña | Igual que la anterior | «Las dos contraseñas no son iguales. Escríbalas otra vez.» |
+| Guardar | La base de datos lo guarda | «No se ha podido guardar el usuario. Inténtelo otra vez.» Debajo de «Repita la contraseña» |
+
+- Si faltan dos campos, se dicen los dos: «Falta: nombre, usuario» en F01-R2 y «Falta: contraseña, repetir la contraseña» en F01-R3. El rol se elige en F01-R1, así que «Falta: usuario, rol» no llega a salir en pantalla.
+- El nombre y el usuario se comprueban al pulsar «Continuar» en F01-R2, no al final. Así el error sale en su paso. Se vuelven a comprobar al crear.
+- Los espacios del principio y del final del nombre y del usuario se quitan.
+- Las reglas se miran en C++ al pulsar el botón. Si fallan dos campos, salen los dos errores y el foco va al primero.
+- Si falla el paso 3, se vacían las dos contraseñas y el foco va a la primera.
+- «Atrás» vuelve al paso anterior y conserva el nombre y el usuario. Nunca conserva la contraseña. Desde F01-R1 vuelve a F01. Si se vuelve hasta F01, se borra todo.
+- Cada campo sale con el foco puesto en el primero. Intro hace lo mismo que el botón principal, si está activo.
+- La doble pulsación no pasa dos pasos (D34).
+- No se piden más datos. No se guarda nada hasta «Crear usuario».
+- Repetir la contraseña no es un dato nuevo. Evita que un error al teclear deje a la persona sin entrar, porque no hay forma de recuperarla.
+
+**Al terminar.** El usuario se guarda, con la contraseña cifrada como las demás. Registrarse no inicia la sesión. Se abre el paso 3 de la entrada, con el rol y el usuario ya elegidos: «Entra como piloto: marta», el foco en la contraseña y «Entrar». Encima de la tarjeta, en (580, 204) y de 760 x 56, sale el aviso «Usuario creado. Escriba la contraseña para entrar.» Se va al entrar o al pulsar «Atrás». Después se entra como siempre: el piloto a F02-V y la inspectora a F10-0. En el registro se anota «Usuario nuevo: marta, piloto», tipo «Sesión». La contraseña no se anota nunca. El usuario nuevo sale ya en «Dar acceso».
+
+Se pide la contraseña otra vez a propósito: comprueba que la persona la sabe justo después de crearla.
+
+**Órdenes.** Empezar registro, elegir rol, comprobar nombre y usuario, crear usuario y volver atrás. **Datos.** Paso, rol, nombre, usuario, error de cada campo y qué falta.
+
+Marcos nuevos: F01-R1, F01-R2, F01-R2X (con errores), F01-R3, F01-R3X (no son iguales), los del inspector F01-RI2 y F01-RI3, y el final F01-RF y F01-RIF.
+
+**Motivo.** Mismo patrón de pasos que la entrada (coherencia, Nielsen 4). Cada error dice cómo arreglarlo (Nielsen 9).
 
 ## Formularios: campos, validación y errores
 Este apartado manda sobre los dibujos. Los textos se copian tal cual.
@@ -18,7 +302,7 @@ Este apartado manda sobre los dibujos. Los textos se copian tal cual.
 | 2 | Usuario | Sí | Existe un usuario con ese nombre y ese rol | «No hay ningún piloto con ese usuario. Revíselo o vuelva atrás para cambiar de rol.» Con el otro rol: «No hay ningún inspector con ese usuario. Revíselo o vuelva atrás para cambiar de rol.» |
 | 3 | Contraseña | Sí | Es la de ese usuario | «La contraseña no es correcta. Escríbala otra vez.» |
 
-El campo de la contraseña no aparece hasta que el usuario existe. «Atrás» vuelve al paso anterior. La tarjeta va en el centro de la pantalla y su contenido centrado. El rol elegido es un texto («Entra como piloto»), no un campo. Los botones «Piloto» e «Inspector» miden 240x64. `[Por confirmar]` Qué pasa tras muchos fallos seguidos. No hay bloqueo diseñado.
+El campo de la contraseña no aparece hasta que el usuario existe. «Atrás» vuelve al paso anterior. La tarjeta va en el centro de la pantalla y su contenido centrado. El rol elegido es un texto («Entra como piloto»), no un campo. Los botones «Piloto» e «Inspector» miden 240x64. «Registrarse» sale en el paso 1. Sus campos y errores están en «72 · Registrarse». `[Por confirmar]` Qué pasa tras muchos fallos seguidos. No hay bloqueo diseñado.
 
 ### Nueva misión, piloto (F03-N)
 Se abre con «Nueva misión», desde Inicio y desde «Elegir misión».
@@ -134,7 +418,7 @@ Todo se guarda en la base de datos en el momento. Las demás pantallas cambian s
 | Barra de estado | Barra, con texto blanco. La página actual va en blanco o subrayada |
 | Ruta prevista | Línea fina en Acento |
 | Trayectoria volada | Línea gruesa en Texto. Los waypoints pasados van rellenos |
-| Geovalla | Línea discontinua en Texto secundario. Con ALM-06, línea continua y gruesa en Alarma/Alta, con el rótulo «Fuera de la zona permitida» |
+| Geovalla | Línea discontinua en Texto secundario. Con ALM-06, línea continua y gruesa en Alarma/Alta. En la franja de leyenda pone «Fuera de la zona permitida» |
 | Casa, P1 y P2 | Fondo blanco y borde Texto |
 | Fondo de la pantalla | Fondo de pantalla. Encima van las tarjetas blancas con borde |
 | Rojo, naranja y amarillo | Solo alarmas, con una excepción: los errores de los formularios van en rojo. La prioridad también va con palabra e icono (triángulo, rombo, triángulo hacia abajo) |
@@ -163,14 +447,14 @@ Todo se guarda en la base de datos en el momento. Las demás pantallas cambian s
 | Banda | Alarma más importante: prioridad, mensaje, hora, hora de reconocimiento. Número de alarmas activas | Reconocer (media y baja), abrir la lista con «Ver N alarmas» |
 
 ### Listas
-Vale para F03, F09, F10, F11 y F16, y para los diálogos de rutas.
+Vale para F03, F08, F09, F10, F11 y F16, y para los diálogos de rutas. En F08 solo se eligen las filas de alarma (fallo 70).
 - Ninguna fila lleva botones hasta que se elige. Antes del clic, cada fila enseña un círculo vacío. Debajo de la lista pone «Pulse una fila para ver lo que puede hacer».
 - La fila elegida lleva fondo Panel, borde Acento y ✓. Sus botones salen en la misma fila, a la derecha.
 - Teclado: las flechas mueven la fila elegida. Intro hace lo mismo que el botón principal, que es el de la derecha.
 - Doble clic: igual que Intro.
 - Una acción que no se puede hacer sale deshabilitada, con el motivo entre paréntesis.
 - Al cambiar de filtro se quita la fila elegida, si ya no está en la lista.
-- Lista vacía: el texto dice qué hacer. Si está vacía por un filtro, dice «Quite el filtro con «Todas» para ver las demás.» Sin ningún registro, los filtros salen deshabilitados.
+- Lista vacía: el texto dice qué hacer. Si está vacía por un filtro, dice «Quite el filtro con «Todas» para ver las demás.» En el filtro de dron dice «Quite el filtro con «Todos» para ver los demás.» En el registro de eventos (F08) dice «Cambie los filtros para ver los demás.» Sin ningún registro, los filtros salen deshabilitados.
 
 | Lista vacía | Texto |
 |---|---|
@@ -180,6 +464,20 @@ Vale para F03, F09, F10, F11 y F16, y para los diálogos de rutas.
 | Inspecciones (F11-0) | «Todavía no hay inspecciones. Cree la primera con «Nueva inspección».» |
 | Revisiones (F16-0) | «Todavía no hay revisiones. Las inspecciones completadas salen aquí solas.» |
 | Eventos (F08-0, F08-I0) | «Todavía no hay eventos. Las alarmas, las órdenes y los vuelos se guardan aquí solos.» |
+| «Usar plantilla» (F03-N) | «Todavía no hay plantillas. Use «Cargar archivo» o «Dibujar en el mapa».» |
+| «Cargar ruta» del piloto (F04) | «Todavía no hay rutas guardadas. Dibuje una en el mapa y pulse «Guardar como plantilla».» |
+| «Cargar ruta» de la inspectora (F04-I) | «Todavía no hay rutas guardadas. Dibuje la ruta en el mapa.» |
+| «Vincular ruta» (F12), sin ruta | «Todavía no hay rutas guardadas. Cree una con «Crear ruta».» |
+| «Vincular ruta» (F12), con ruta | «Todavía no hay rutas guardadas. Cambie la que tiene con «Editar ruta».» |
+| Hallazgos (F14), sin ninguno | «Todavía no hay hallazgos. Cree uno con «Nuevo hallazgo desde foto».» |
+| Hallazgos (F14), filtro sin ninguno | «No hay hallazgos de prioridad baja. Quite el filtro con «Todas» para ver los demás.» Con «alta» o «media» según el filtro |
+| Informe (F15a), sin hallazgos | «Este informe no tiene hallazgos. Para añadirlos, pulse «Volver a la revisión».» |
+
+En los diálogos de rutas, el texto va en el sitio de las filas, en dos líneas: la primera frase a 22 px en negrita y la segunda a 20 px. El diálogo mide lo mismo que con una fila. No sale «Pulse una ruta para elegirla» y solo queda «Cancelar». La inspectora no tiene «Guardar como plantilla», por eso su texto no lo nombra.
+
+En F14, el texto sustituye a «Elija un hallazgo en el mapa» en el panel de detalle, con el mismo tamaño y color: 22 px, Texto secundario, centrado. Son dos líneas, una por frase, en y 435 y 467 del panel, con x 16 y ancho 732. Si no hay ningún hallazgo, sale siempre el primer texto, aunque haya un filtro puesto.
+
+En F15a, el texto va debajo de «Orden de los hallazgos», en el sitio de las filas: x 968, y 216, ancho 920, 20 px, color Texto. Va sobre el fondo de la pantalla, y ahí Texto secundario no llega a 7:1. `[Por confirmar]` Si se puede firmar un informe sin hallazgos. Ahora se puede.
 
 **Datos de ejemplo.** Al instalar solo hay un registro por lista: «Línea MT tramo 3», con su vuelo, su revisión y sus 12 hallazgos. «Peñaltar» es la misión que se crea en el recorrido.
 
@@ -188,7 +486,7 @@ Vale para F03, F09, F10, F11 y F16, y para los diálogos de rutas.
 |---|---|---|---|---|
 | Barra de estado | 0 | 0 | 1920 | 88 |
 | Banda de alarmas | 0 | 88 | 1920 | 72 |
-| Telemetría, tarjetas sueltas | 32 | 184 | 1856 | 100 |
+| Telemetría, tres recuadros | 32, 988 y 1400 | 176 | 932, 388 y 488 | 116 |
 | PNR | 32 | 304 | 1440. En F13, 1856 | 48 |
 | Simular situación | 1496 | 304 | 392 | 48 |
 | Vídeo sin panel | 32 | 376 | 1012 | 568 |
@@ -199,17 +497,18 @@ Vale para F03, F09, F10, F11 y F16, y para los diálogos de rutas.
 | Mandos | 32, 344 y 656 | 968 | 296 | 80 |
 | Orden y estado | 1000 | 968 | 888 | 80 |
 
-- Entre bloques distintos hay 24 px. Entre la telemetría y el PNR, 20 px. Entre las tarjetas de un mismo grupo de telemetría, 12 px. Entre grupos, 42 px. Dentro de los paneles, 24 px.
+- Entre bloques distintos hay 24 px. Entre la banda y la telemetría, 16 px. Entre la telemetría y el PNR, 12 px. Entre los datos de un mismo recuadro de telemetría, 12 px. Entre recuadros, 24 px. Dentro de los paneles, 24 px.
 - En las demás pantallas hay 24 px entre el mapa y el panel.
 - **PNR.** Recuadro blanco de borde oscuro, con la palabra «PNR» en un bloque oscuro. Si la batería no alcanza («Faltan 11 % para volver»), el borde, el bloque y el texto van en rojo.
-- **Modo.** Con MANUAL, la tarjeta «Modo» va en Acento con texto blanco. Por eso no hay otro aviso de modo manual.
+- **Modo.** Con MANUAL, el dato «Modo» va en Acento con texto blanco. Por eso no hay otro aviso de modo manual.
 - **Orden y estado.** Dos líneas que no se cortan. Si no se ha mandado nada, pone «Sin órdenes enviadas».
+- **Cámara.** Al empezar un regreso o un aterrizaje, el vídeo pasa solo a «Cámara fija», también si el dron vuelve solo por perder el enlace (F07-03c). Es la cámara de pilotaje, y con ella se supervisa el aterrizaje (entrega 2, CU1). Sin enlace no cambia (F07-03b), porque el regreso no está confirmado. El piloto puede cambiarla con el botón del vídeo.
 - Los avisos cortos, como «Foto guardada · 10:31», salen encima del vídeo.
 
 ### Mapa y geovalla
-- El mapa llena su recuadro. La geovalla es otra cosa: rodea la ruta, la casa, P1 y P2 con un margen. Está fija al terreno y no cambia durante el vuelo.
+- El mapa llena su recuadro, menos la franja de leyenda de 36 px que va al pie. Los rótulos siguen la regla del fallo 65. La geovalla es otra cosa: rodea la ruta, la casa, P1 y P2 con un margen. Está fija al terreno y no cambia durante el vuelo.
 - El mapa se arrastra y se amplía con + y −, con la rueda y con dos dedos. La geovalla se mueve con él.
-- Cuando el dron se acerca al borde del recuadro, el mapa se mueve para seguirlo. El dron nunca sale del mapa. `[Por confirmar]` La distancia al borde. La propuesta es 80 px.
+- Cuando el dron se acerca al borde del recuadro, el mapa se mueve para seguirlo. El dron nunca sale del mapa. `[Por confirmar]` La distancia al borde. La propuesta es 80 px, y 96 px a la derecha, por los botones.
 - Si el piloto arrastra el mapa, deja de seguir al dron hasta que pulsa «Centrar mapa». Si el dron va a salir del recuadro, vuelve a seguirlo.
 - Fuera de la geovalla (ALM-06), el dron y su trayectoria se ven fuera del borde rojo, dentro del mapa. Nunca encima del vídeo.
 
@@ -233,6 +532,7 @@ Vale para F03, F09, F10, F11 y F16, y para los diálogos de rutas.
 - Mientras está abierto puede tapar el dron y el panel de alarma. Se admite porque es solo de la demostración y se cierra al elegir.
 - Solo hay una situación a la vez. Al elegir otra se quita la anterior. La activa lleva ✓ y el botón dice cuál es, por ejemplo «Simulando: viento fuerte».
 - El menú solo provoca el fallo. La alarma la detecta la lógica normal, así que puede tardar un poco.
+- **«Batería baja» no se puede elegir si la batería ya no alcanza para volver.** Sale en gris, sin círculo activo ni cursor de mano, y en el sitio de «Alarma de prioridad media» pone «No disponible: ya no alcanza para volver». La batería no sube en vuelo (D45), así que la alarma más grave no deja sitio a la otra. Vuelve a estar disponible con «Todo normal». Marcos F07-D2 y F07-D9.
 - «Todo normal» quita el fallo. La alarma se cierra cuando la lógica ve que ya no hay causa.
 - El menú se cierra al elegir, con «Cerrar» y con Escape.
 
@@ -252,6 +552,7 @@ Vale para F03, F09, F10, F11 y F16, y para los diálogos de rutas.
 ## 2. Pantallas: datos y órdenes
 | Marcos | Datos | Órdenes |
 |---|---|---|
+| F01-R1, -R2, -R2X, -R3, -R3X, F01-RI2, F01-RI3, F01-RF, F01-RIF | Paso, rol, nombre, usuario, error de cada campo, qué falta, aviso | Empezar registro, elegir rol, comprobar nombre y usuario, crear usuario, volver atrás |
 | F01, F01-U, -UX, -P, -PX y los mismos del inspector: F01-I, -IX, -IP, -IPX | Paso, rol elegido, usuario, error | Elegir rol, comprobar usuario, entrar, volver atrás |
 | F02, F02-V, F02-M, F02-T, F02-A0, F02-A | Misión activa, estado, descripción, acceso hasta, quién ha dado el acceso | Volver al vuelo, elegir misión, nueva misión |
 | F03-N y estados | Datos del formulario, vista previa del archivo, errores, qué falta | Cargar archivo, usar plantilla, dibujar, añadir imagen, guardar y salir, guardar y preparar |
@@ -262,7 +563,7 @@ Vale para F03, F09, F10, F11 y F16, y para los diálogos de rutas.
 | F07, todos | Posición, altitud, velocidad, rumbo, batería, minutos, enlace, waypoint actual, modo, margen para volver, ruta, geovalla, casa, puntos de emergencia, cámara, última orden, estado confirmado, mandos disponibles y motivo si no lo están | Hover, salir de hover, volver a casa, aterrizar ya, volver a la ruta (con ALM-06 y ALM-07), abortar, cambiar de cámara, zoom y centrar el mapa |
 | F07 con panel de alarma | Alarma, paso, opciones con distancia y batería de llegada, opción recomendada | Reconocer, elegir opción, confirmar, cancelar |
 | F07-2A, F07-2B, F07-2C | Lista de alarmas activas por prioridad, con hora y reconocimiento | Reconocer cada alarma, cerrar la lista |
-| F08 y estados | Eventos: hora, tipo, severidad, posición, usuario, acción | Filtrar por fecha, tipo, severidad y misión. Exportar |
+| F08 y estados | Eventos: hora, tipo, severidad, posición, usuario, acción. De una alarma: misión, prioridad, mensaje, hora, posición, quién y cuándo la reconoció, cuándo se resolvió, causa, consecuencia y qué hacer | Filtrar por fecha, tipo, severidad y misión. Exportar. Abrir el detalle de una alarma |
 | F09 y estados | Vuelos: ruta, estado, fecha | Filtrar por dron, abrir vuelo, reutilizar ruta (abre F03-NH) |
 | F09-V | Vuelo: piloto, dron, duración, distancia, waypoints, ruta prevista, trayectoria volada, alarmas con hora, posición y reconocimiento | Volver, reutilizar ruta |
 | F10 | Trabajo pendiente: inspección y estado | Abrir inspección |
@@ -272,7 +573,7 @@ Vale para F03, F09, F10, F11 y F16, y para los diálogos de rutas.
 | F13, F13-F, F13-G, F13-A | Los mismos datos que F07, solo lectura. Foto nueva con hora y posición | Etiquetar hallazgo (elemento, descripción, prioridad). Ninguna orden al dron |
 | F14 y estados | Ruta volada, hallazgos: posición, prioridad, fotos, hora, comentario | Filtrar por prioridad, elegir hallazgo, cambiar prioridad, guardar comentario, añadir foto, pasar de foto, crear hallazgo desde una foto |
 | F15a a F15d, F15a-F, F15b-K, F15c-K | Hallazgos con todas sus fotos del informe y su orden, firma, carpeta, si se puede exportar | Subir, bajar, firmar, borrar firma, cambiar carpeta, exportar PDF y JSON |
-| F16 y estados | Revisiones: nombre, estado, fecha, sector, informe | Filtrar, abrir |
+| F16 y estados | Revisiones: nombre, estado, fecha, sector, informe, si hay informe | Filtrar, abrir el informe, ir a la inspección si el archivo ya no está |
 
 **Mapa de F14.** Los 12 puntos se pueden pulsar, también con un hallazgo ya abierto. Con un filtro puesto solo responden los puntos rellenos y el filtro no se pierde al abrir uno. Los puntos vacíos no responden y el cursor no cambia.
 
@@ -282,13 +583,13 @@ Textos y prioridades del catálogo de la entrega 3. El mensaje lleva la hora. El
 | Alarma | Prioridad | Marcos | Qué hace la interfaz |
 |---|---|---|---|
 | ALM-01 La batería no alcanza para volver | Alta | F07-01, F07-01r y F07b a F07e3 | Hover automático y tres pasos |
-| ALM-02 Batería baja | Media | F07-02, F07-02r | Banda con «Reconocer». Se resalta «Volver a casa» |
+| ALM-02 Batería baja | Media | F07-02, F07-02r | Banda con «Reconocer · opcional». Se resalta «Volver a casa», que también la reconoce |
 | ALM-03 Sin enlace | Alta | F07-03a, b, c | Datos atenuados, con «hace 4 s». Mandos deshabilitados «(sin enlace)». A los 10 s se avisa del regreso automático. Al recuperar el enlace se elige qué hacer |
 | ALM-04 Sin posición GPS | Alta | F07-04a a F07-04e, F07-04M | «Volver a casa» deshabilitado «(sin GPS)». Margen para volver vacío, con «Margen no disponible sin GPS». Aterrizar en la vertical o pasar a manual |
-| ALM-05 Viento fuerte | Media | F07-05, F07-05r | Se recalcula el margen para volver. Se resalta «Volver a casa» |
+| ALM-05 Viento fuerte | Media | F07-05, F07-05r | Se recalcula el margen para volver. Se resalta «Volver a casa», que también la reconoce |
 | ALM-06 Fuera de la zona permitida | Alta | F07-06a a F07-06g, F07-06M | Hover automático. Geovalla en rojo hasta que el dron entra. Cuatro salidas: «Volver a la ruta» (recomendada y elegida al abrir), «Volver a casa», «Aterrizar aquí» y «Salir con la emisora». Una salida no viable va en gris con el motivo, por ejemplo «No disponible: la batería no alcanza» (F07-06bN) |
-| ALM-07 Fuera de la ruta | Baja | F07-07, F07-07r, F07-07v, F07-07f | Se resalta la orden «Volver a la ruta», al lado de los mandos de siempre. La manda el piloto. El dron va al punto más cercano y la alarma se cierra al llegar |
-| ALM-08 Altitud máxima superada | Media | F07-08, F07-08r | Pide descender. Se hace con la emisora |
+| ALM-07 Fuera de la ruta | Baja | F07-07, F07-07r, F07-07v, F07-07f | Se resalta la orden «Volver a la ruta», al lado de los mandos de siempre. Es el único paso: también la reconoce. La manda el piloto. El dron va al punto más cercano y la alarma se cierra al llegar |
+| ALM-08 Altitud máxima superada | Media | F07-08, F07-08r | Pide descender. Se hace con la emisora. No hay orden, solo «Reconocer» |
 
 **Dos alarmas a la vez.** La banda enseña la más importante. «Ver 2 alarmas» abre la lista en el sitio del vídeo, sin tapar el mapa, el panel ni los mandos. La de prioridad alta se reconoce primero.
 
@@ -306,15 +607,20 @@ Las transiciones de la entrega 4 se conservan. Estos son los recorridos nuevos.
 | Reutilizar ruta | F09 → F09-S → F03-NH → F04-L |
 | Abrir un vuelo | F09 → F09-S → F09-V |
 | El dron se mueve | F07m → F07-R2 → F07-R3 → F07-R4 → F07a. Inspectora: F13-R3 → F13-R4 → F13 |
-| Batería baja, viento y altitud | F07-0x → «Reconocer» → F07-0xr |
+| Batería baja, viento y altitud | F07-0x → «Volver a casa» → F07e-C. Con «Reconocer» → F07-0xr |
 | Sin enlace | F07-03a → F07-03b → (6 s) → F07-03c → F07e-C, F07a o F07d-S |
 | Sin GPS | F07-04a → F07-04b → F07-04c → F07-04d → (2,5 s) → F07-04e → F02-T. Manual: F07-04bM → F07-04cM → F07-04M |
 | Fuera de la zona | F07-06a → F07-06b → F07-06c → F07-06d → (4 s) → F07-06f → F07a. Casa: F07-06bC → F07-06cC → F07e-C. Aterrizar: F07-06bA → F07-06cA → F07-06e → F07-06g. Manual: F07-06bM → F07-06cM → F07-06M |
-| Fuera de la ruta | F07-07 → F07-07v → (3 s) → F07-07f → F07a |
+| Fuera de la ruta | F07-07 → F07-07v → (3 s) → F07-07f → F07a. Sin pulsar antes «Reconocer» |
+| Registrarse | F01 → F01-R1 → F01-R2 → F01-R3 → F01-RF → F02-V. Inspector: F01-R1 → F01-RI2 → F01-RI3 → F01-RIF → F10-0 |
+| Ver una alarma del registro | F08 → F08-S → F08-D → «Cerrar» → F08-S |
+| Informe que ya no está | F16-ES → F16-F → «Ir a la inspección» → F14a |
 | Dos alarmas | F07b → F07-2A → F07b2 → F07-2B → F07-2C |
 | Fotos | F14c-T → F14f → F14c-F → F15a-F. Hallazgo nuevo: F14a → F14h → F14n → F14n-G |
 | Seguir vuelo | F11-V → F13-R3 → F13-R4 → F13 → (5 s) → F13-F → F13-G. «Ahora no» lleva a F13-A |
 
+- Si el enlace vuelve antes de 10 s, el dron no ha empezado a volver. El panel de F07-03c dice solo «Elija qué hacer.» y la primera opción es «Volver a casa», en vez de «Seguir volviendo a casa».
+- Cuando el vuelo termina, la inspectora sale sola de F13 a «Inspecciones», con el aviso «El vuelo ha terminado».
 - El icono de salida lleva a F01. No está disponible en vuelo ni con una alarma.
 - Los tiempos son del prototipo. En la aplicación manda el estado real.
 - En F04, pulsar el mapa pone el waypoint. En Figma aparece la ruta entera de una vez.
@@ -328,6 +634,9 @@ Las transiciones de la entrega 4 se conservan. Estos son los recorridos nuevos.
 | Barra oscura y contenido claro | Separa la navegación del trabajo. El fondo claro se lee mejor a pleno sol |
 | El rojo, el naranja y el amarillo no se usan en hallazgos ni en el prevuelo | Si el color de alarma sale en otros sitios, deja de avisar. Un fallo de prevuelo lleva icono, texto y borde grueso |
 | Las alarmas media y baja no abren panel | Entrega 3: solo las altas tienen asistente. Así no se tapa nada |
+| «Reconocer» opcional en las medias y bajas | Kyrylo no sabía si había que pulsarlo antes de «Volver a la ruta». Actuar ya reconoce (D42) |
+| Leyenda en una franja al pie del mapa | Encima del terreno siempre acababa tapando algo: un botón, un waypoint o el dron |
+| Los destinos no viables, en un texto | Con cinco opciones tapaban la única que servía |
 | Un solo «Reconocer» por alarma | Un dato y una acción, en un solo sitio |
 | «Ver 2 alarmas» en vez de «+1 alarma» | El usuario no veía que era un botón. El verbo, el borde, el icono y la flecha lo dicen. «Reconocer» no lleva icono ni flecha |
 | Inicio de sesión en tres pasos | Primero se elige lo más importante, el rol. El error de usuario sale antes de escribir la contraseña |
@@ -354,6 +663,7 @@ Las transiciones de la entrega 4 se conservan. Estos son los recorridos nuevos.
 - `[Por confirmar]` Modo después de «Volver a la ruta». El diseño vuelve a MANUAL.
 - `[Por confirmar]` Si ALM-07 y ALM-08 se pueden provocar con el simulador del profesor.
 - `[Por confirmar]` Lo marcado en el apartado de formularios: fallos seguidos al entrar, formato del archivo de la misión, imagen del mapa, fotos y ruta sin terminar.
+- `[Por confirmar]` Si cualquiera puede registrarse como inspector, y el mínimo de 8 caracteres de la contraseña.
 - `[Por confirmar]` Lista final de comprobaciones prevuelo.
 - `[Por confirmar]` Reserva de batería del 20 % (F06). Sale de la entrega 3, asignación de funciones, «Calcular viabilidad y PNR». Sigue pendiente de respuesta del profesor.
 - `[Por confirmar]` Velocidad y altitud sin GPS (ALM-04). El diseño las sigue enseñando. Si el simulador las calcula con el GPS, pasan a «Sin señal». El waypoint es el último conocido.

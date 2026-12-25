@@ -1,0 +1,17 @@
+# Fallo 55 (carpeta c5): enlace perdido 2 s, se recupera, y el piloto pulsa «Volver a casa» en los mandos
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_enlace
+pasar 2
+pulsar simular
+pulsar situacion_normal
+pasar 3
+captura 55_1_recuperado
+leer estadoVuelo
+pulsar mando_casa
+pasar 5
+captura 55_2_volver_a_casa
+leer ordenVuelo
+leer estadoVuelo
+textos

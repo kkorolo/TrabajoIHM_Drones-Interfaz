@@ -1,0 +1,24 @@
+# Fallo 64, 2 de 2: tres segundos después, el piloto prepara Peñaltar y confirma «Iniciar misión»
+entrar piloto
+pulsar elegirMision
+pasar 1
+pulsar Peñaltar
+pasar 1
+pulsar accion_0
+pasar 1
+pulsar descargarMapa
+pasar 1
+pulsar descargar
+esperar 6
+pulsar volverALaMision
+pasar 1
+pulsar seguir
+pasar 1
+pulsar iniciarMision
+pasar 1
+captura ini_dialogo
+pulsar confirmarInicio
+esperar 2
+captura ini_despues
+textos
+sql SELECT COUNT(*) AS vuelos FROM vuelos WHERE mision_id=3

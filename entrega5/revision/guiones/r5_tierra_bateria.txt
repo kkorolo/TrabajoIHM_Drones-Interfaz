@@ -1,0 +1,28 @@
+# Cruce: «Aterrizar ya» y batería que no alcanza bajando. En tierra, ¿se puede terminar?
+entrar piloto
+despegar 60
+pulsar mando_aterrizar
+pasar 1
+pulsar confirmar
+pasar 2
+pulsar simular
+pasar 1
+pulsar situacion_noAlcanza
+pasar 1
+tecla Esc
+pasar 40
+ver tierra
+captura c3b_1_tierra_gps
+pulsar simular
+pasar 1
+captura c3b_2_menu
+textos
+pulsar cerrarSimulacion
+pasar 1
+pulsar reconocerBanda
+pasar 1
+ver reconocida
+captura c3b_3_reconocida
+pulsar botonAsistente
+pasar 1
+pagina

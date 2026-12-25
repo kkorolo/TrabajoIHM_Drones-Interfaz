@@ -13,6 +13,7 @@ Prevuelo::Prevuelo(BaseDatos &db, Sesion &sesion, Registro &registro, Misiones &
 
 bool Prevuelo::comprobar(int misionId)
 {
+    borrarError();
     if (!evaluar(misionId))
         return false;
     QStringList resultados;
@@ -128,6 +129,7 @@ bool Prevuelo::pedirInicio()
 {
     if (!puedeIniciar())
         return fallo("«Iniciar misión» no está disponible.");
+    borrarError();
     const QVariantMap m = m_db.filas("SELECT m.nombre, m.ruta_id, d.identificador FROM misiones m"
                                      " JOIN drones d ON d.id = m.dron_id WHERE m.id = ?", {m_misionId}).first();
     const DatosRuta ruta = Rutas::leer(m_db, m["ruta_id"].toInt());

@@ -1,0 +1,33 @@
+# Duda a, ventana 1 (carpeta d1): informe abierto mientras otra ventana añade un hallazgo lejano (r5_61_anade). Se lanzan a la vez
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+pulsar accion_1
+pasar 1
+pulsar generarInforme
+pasar 1
+captura dos_1_antes
+rect puntoInforme_1
+rect puntoInforme_12
+esperar 25
+captura dos_2_despues
+rect puntoInforme_1
+rect puntoInforme_12
+rect puntoInforme_13
+textos
+eco cambiar el orden
+pulsar bajar_0
+pasar 1
+rect puntoInforme_13
+eco volver a la revisión y entrar otra vez
+pulsar volver
+pasar 1
+captura dos_3_F14
+rect hallazgo_13
+pulsar generarInforme
+pasar 1
+captura dos_4_informe_otra_vez
+rect puntoInforme_1
+rect puntoInforme_13

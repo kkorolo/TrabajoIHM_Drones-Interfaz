@@ -22,6 +22,8 @@ public:
     Alarmas(BaseDatos &db, Sesion &sesion, Registro &registro, Vuelo &vuelo, QObject *parent = nullptr);
 
     Q_INVOKABLE bool reconocer(const QString &codigo);
+    static QVariantMap ficha(const QString &codigo);   // causa, consecuencia y acción de la tabla 5
+    void decidir(const QString &codigo);          // lo dice Asistente: esta alarma ya no pide nada más al piloto
 
     ListaDatos *lista() { return &m_lista; }
     int cuenta() const { return m_activas.size(); }
@@ -33,6 +35,7 @@ public:
 
     bool activa(const QString &codigo) const;
     bool reconocida(const QString &codigo) const;
+    bool decidida(const QString &codigo) const;
     QStringList altas() const;      // códigos de las activas de prioridad alta, en orden
 
 signals:
@@ -51,15 +54,19 @@ private:
         int id = 0;                     // fila en la base
         QString hora, reconocida;       // en formato de la base
         double sinCondicion = 0;        // segundos seguidos sin el problema
+        bool decidida = false;          // el piloto ya ha elegido qué hacer, aunque el problema siga (F07-04M)
     };
     enum class Condicion { Si, No, NoSeSabe };   // NoSeSabe: faltan datos y la alarma se queda como está
 
     static const QList<Ficha> &catalogo();
     static QString datoDe(const QString &codigo);
+    static QStringList ordenesDe(const QString &codigo);
     Condicion mirar(const QString &codigo) const;
     void revisar(double segundos);
     void abrir(const Ficha &ficha);
     void cerrar(int posicion);
+    void ordenMandada(const QString &orden);
+    void apuntarReconocida(Activa &alarma);
     QString motivoNoReconocer(const Activa &alarma) const;
     void cerrarTodas();
     void ordenar();

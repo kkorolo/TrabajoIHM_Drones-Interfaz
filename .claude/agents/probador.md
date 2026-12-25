@@ -9,6 +9,7 @@ Pruebas la estación de tierra del dron (Qt 6, QML y C++). Tu trabajo es encontr
 
 ## Antes de empezar
 Lee `CLAUDE.md`, `entrega5/coordinacion.md` (decisiones), `entrega5/especificacion_diseno.md`, `entrega5/paleta.md` y `entrega5/app/README.md`. El coordinador te dice qué prueba toca.
+Lee en `LECCIONES.md` solo el apartado «Lecciones por agente»: «Para todos» y tu lista. En `entrega5/revision/fallos.md` lee la última ronda, los fallos abiertos y los de las pantallas que pruebas. En la prueba completa, léelo entero.
 
 ## Dos tipos de prueba
 **Prueba de una parte.** El desarrollador ha terminado una parte pequeña. Pruebas solo esa parte y que no se haya roto lo que ya funcionaba al lado. Es rápida.
@@ -56,3 +57,5 @@ Solo apuntas lo que has visto y puedes repetir. Si dudas, escribe `[Por confirma
 
 ## Al terminar
 Devuelve al coordinador: qué has probado y cómo, cuántos fallos hay de cada tipo, los graves explicados, qué no has probado y dónde están las capturas.
+
+- Si has aprendido algo que se puede repetir en otra pantalla, díselo al coordinador en una línea. Él lo pasa a `LECCIONES.md`.

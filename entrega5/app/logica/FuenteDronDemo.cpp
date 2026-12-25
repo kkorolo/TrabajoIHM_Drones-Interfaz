@@ -168,6 +168,13 @@ void FuenteDronDemo::provocar(Fallo fallo, bool activo)
     if (activo == tiene(fallo))
         return;
     const bool deBateria = fallo == Fallo::BateriaBaja || fallo == Fallo::BateriaNoAlcanza;
+    const bool mueve = fallo == Fallo::Geovalla || fallo == Fallo::Ruta || fallo == Fallo::Altitud;
+    // Estas tres apartan al dron mientras sigue la ruta. Un regreso o un aterrizaje no se desvían (fallo 57).
+    if (activo && mueve && volando() && m_estado != EstadoDron::EnVuelo)
+        return;
+    // La batería no sube en vuelo (D45, fallo 67): si ya no alcanza, no pasa a ser solo «baja».
+    if (activo && fallo == Fallo::BateriaBaja && tiene(Fallo::BateriaNoAlcanza) && volando())
+        return;
     if (activo) {
         if (deBateria) {
             if (!tiene(Fallo::BateriaBaja) && !tiene(Fallo::BateriaNoAlcanza))
@@ -183,7 +190,7 @@ void FuenteDronDemo::provocar(Fallo fallo, bool activo)
             m_fallos -= {Fallo::Geovalla, Fallo::Ruta};                  // el dron solo va a un sitio
             m_destino = fallo == Fallo::Geovalla ? puntoFueraDeZona() : puntoFueraDeRuta();
         }
-        if (fallo == Fallo::Geovalla || fallo == Fallo::Ruta || fallo == Fallo::Altitud)
+        if (mueve)
             m_corrigiendo = false;
         m_fallos.insert(fallo);
         return;
@@ -192,12 +199,24 @@ void FuenteDronDemo::provocar(Fallo fallo, bool activo)
     // ruta, sigue allí hasta que el piloto lo trae: la situación acaba sola al volver (quitarCorregidos).
     if ((fallo == Fallo::Geovalla || fallo == Fallo::Ruta) && volando())
         return;
+    // Lo mismo con la altitud si está parado: no sale solo del hover. Baja cuando el piloto lo saca de él.
+    if (fallo == Fallo::Altitud && m_estado == EstadoDron::Hover)
+        return;
+    // La batería gastada no vuelve al cambiar de situación. Solo la devuelve «Todo normal» (D45, fallo 67).
+    if (deBateria && volando())
+        return;
     m_fallos.remove(fallo);
     if (deBateria)
         m_bateria = m_bateriaAntes;
-    // Parado en hover no cambiaría de altitud: se le deja seguir.
-    if (fallo == Fallo::Altitud && m_estado == EstadoDron::Hover)
-        m_estado = EstadoDron::EnVuelo;
+}
+
+void FuenteDronDemo::todoNormal()
+{
+    if (tiene(Fallo::BateriaBaja) || tiene(Fallo::BateriaNoAlcanza)) {
+        m_fallos -= {Fallo::BateriaBaja, Fallo::BateriaNoAlcanza};
+        m_bateria = m_bateriaAntes;
+    }
+    FuenteDron::todoNormal();
 }
 
 // ── Movimiento ────────────────────────────────────────────

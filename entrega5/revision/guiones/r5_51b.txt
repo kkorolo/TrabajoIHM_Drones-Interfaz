@@ -1,0 +1,100 @@
+# Fallo 51 (carpeta v1, después de r5_51a): los cinco textos con la base vacía, y hacer lo que dicen
+entrar piloto
+pulsar nuevaMision
+pasar 1
+pulsar usarPlantilla
+pasar 1
+captura 51_1_usar_plantilla
+textos
+eco flechas, Intro y pulsar en el hueco: nada
+tecla Down
+tecla Return
+pasar 1
+rect cancelarDialogo
+tecla Esc
+pasar 1
+rect cancelarDialogo
+escribir campoNombre Dibujada
+escribir campoFecha 27-12-2026
+pulsar dibujarRuta
+pasar 1
+pulsar guardarYPreparar
+pasar 1
+pagina
+pulsar cargarRuta
+pasar 1
+captura 51_2_cargar_piloto
+textos
+pulsar cancelarDialogo
+pasar 1
+eco se hace lo que dice el texto
+pulsar herramienta_waypoint
+pulsarEn mapa 500 560
+pulsarEn mapa 420 380
+pulsarEn mapa 700 300
+pulsarEn mapa 860 480
+pasar 1
+eco Entrar aquí como inspectora daría lo mismo: primero los textos de la inspectora
+pulsar volver
+pasar 1
+pulsar salir
+pasar 1
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar nuevaInspeccion
+pasar 1
+pulsar vincularRuta
+pasar 1
+captura 51_3_vincular_sin_ruta
+textos
+pulsar cancelarDialogo
+pasar 1
+pulsar editarRuta
+pasar 1
+pagina
+pulsar cargarRuta
+pasar 1
+captura 51_4_cargar_inspectora
+textos
+pulsar cancelarDialogo
+pasar 1
+pulsar herramienta_waypoint
+pulsarEn mapa 500 560
+pulsarEn mapa 420 380
+pulsarEn mapa 700 300
+pasar 1
+pulsar seguir
+pasar 1
+pagina
+pulsar vincularRuta
+pasar 1
+captura 51_5_vincular_con_ruta
+textos
+pulsar cancelarDialogo
+pasar 1
+pulsar salir
+pasar 1
+eco el piloto hace lo que dice el texto: dibuja y guarda como plantilla
+entrar piloto
+pulsar elegirMision
+pasar 1
+pulsar Dibujada
+pasar 1
+pulsar accion_0
+pasar 1
+pulsar cargarRuta
+pasar 1
+textos
+pulsar cancelarDialogo
+pasar 1
+pulsar guardarPlantilla
+pasar 1
+escribir nombrePlantilla Mi plantilla
+pulsar guardarDialogo
+pasar 1
+captura 51_6_plantilla_guardada
+pulsar cargarRuta
+pasar 1
+captura 51_7_con_una
+textos

@@ -186,7 +186,7 @@ void Vuelo::recibir(const Telemetria &t)
             if (m_datos.estado != EstadoDron::Hover)
                 m_foto.clear();
             if (m_datos.estado == EstadoDron::Regreso || m_datos.estado == EstadoDron::Aterrizando)
-                m_camaraFija = true;        // la cámara fija mira hacia abajo y ayuda a aterrizar
+                m_camaraFija = true;        // la cámara fija es la de pilotaje: con ella se supervisa el aterrizaje (E2, CU1)
             m_registro.anotar("Vuelo", "Información", "Estado del dron: " + estadoTexto(), "", true);
         }
         if (!sinEnlace())
@@ -554,6 +554,7 @@ bool Vuelo::volverACasa()
     m_destino = "casa";
     anotarOrden("volver a casa", EstadoDron::Regreso);
     m_fuente.volverACasa();
+    emit ordenMandada("volver a casa");
     return true;
 }
 
@@ -563,6 +564,7 @@ bool Vuelo::volverALaRuta()
         return false;
     anotarOrden("volver a la ruta", EstadoDron::VolviendoRuta);
     m_fuente.volverARuta(puntoVuelta());
+    emit ordenMandada("volver a la ruta");
     return true;
 }
 
@@ -623,6 +625,7 @@ bool Vuelo::aterrizarAqui()
     m_destino = "aquí";
     anotarOrden("aterrizar aquí", EstadoDron::Aterrizando);
     m_fuente.aterrizarAqui();
+    emit ordenMandada("aterrizar aquí");
     return true;
 }
 

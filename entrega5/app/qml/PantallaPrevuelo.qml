@@ -75,6 +75,9 @@ Item {
         }
     }
 
+    // Por qué no ha empezado la misión, debajo del panel: dentro no cabe con el consejo más largo (fallo 64)
+    AvisoError { x: 1280; y: 808; width: 608; texto: Prevuelo.error }
+
     Loader {
         anchors.fill: parent
         active: Prevuelo.resumen.lineaMision !== undefined

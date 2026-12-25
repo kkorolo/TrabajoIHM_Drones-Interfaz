@@ -1,0 +1,19 @@
+# Mando «Aterrizar ya» sin confirmar y entra una alarma alta. ¿Sale la orden sola?
+entrar piloto
+despegar 60
+pulsar mando_aterrizar
+pasar 1
+ver pedido
+captura 5b_mando_1
+pulsar simular
+pulsar situacion_gps
+pasar 5
+ver gps
+captura 5b_mando_2
+pulsar reconocer
+pasar 1
+ver reconocida
+captura 5b_mando_3
+pasar 30
+sql SELECT accion,resultado FROM eventos WHERE tipo='Orden' ORDER BY id
+nombres

@@ -1,0 +1,150 @@
+# Desde qué distancia deja de verse: hallazgo al norte de la ruta, en F14 y en la vista previa (carpeta a4). La posición se cambia con SQL
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+pulsar accion_1
+pasar 1
+foto /private/tmp/claude-501/s/139058311804/scratchpad/prob/arch/foto_lejos.jpg
+pasar 1
+escribir campoElemento Apoyo 9
+pulsar prioridad_Media
+pasar 1
+pulsar guardarHallazgo
+pasar 1
+eco latitud 39.475
+exec UPDATE hallazgos SET latitud=39.475, longitud=-0.345 WHERE numero=13
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+pulsar accion_1
+pasar 1
+rect hallazgo_1
+rect hallazgo_13
+pulsar generarInforme
+pasar 1
+captura 52b_39.475
+rect puntoInforme_1
+rect puntoInforme_13
+eco latitud 39.480
+exec UPDATE hallazgos SET latitud=39.480, longitud=-0.345 WHERE numero=13
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+pulsar accion_1
+pasar 1
+rect hallazgo_1
+rect hallazgo_13
+pulsar generarInforme
+pasar 1
+captura 52b_39.480
+rect puntoInforme_1
+rect puntoInforme_13
+eco latitud 39.485
+exec UPDATE hallazgos SET latitud=39.485, longitud=-0.345 WHERE numero=13
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+pulsar accion_1
+pasar 1
+rect hallazgo_1
+rect hallazgo_13
+pulsar generarInforme
+pasar 1
+captura 52b_39.485
+rect puntoInforme_1
+rect puntoInforme_13
+eco latitud 39.490
+exec UPDATE hallazgos SET latitud=39.490, longitud=-0.345 WHERE numero=13
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+pulsar accion_1
+pasar 1
+rect hallazgo_1
+rect hallazgo_13
+pulsar generarInforme
+pasar 1
+captura 52b_39.490
+rect puntoInforme_1
+rect puntoInforme_13
+eco latitud 39.500
+exec UPDATE hallazgos SET latitud=39.500, longitud=-0.345 WHERE numero=13
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+pulsar accion_1
+pasar 1
+rect hallazgo_1
+rect hallazgo_13
+pulsar generarInforme
+pasar 1
+captura 52b_39.500
+rect puntoInforme_1
+rect puntoInforme_13
+eco latitud 39.52
+exec UPDATE hallazgos SET latitud=39.52, longitud=-0.345 WHERE numero=13
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+pulsar accion_1
+pasar 1
+rect hallazgo_1
+rect hallazgo_13
+pulsar generarInforme
+pasar 1
+captura 52b_39.52
+rect puntoInforme_1
+rect puntoInforme_13
+eco latitud 39.56
+exec UPDATE hallazgos SET latitud=39.56, longitud=-0.345 WHERE numero=13
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+pulsar accion_1
+pasar 1
+rect hallazgo_1
+rect hallazgo_13
+pulsar generarInforme
+pasar 1
+captura 52b_39.56
+rect puntoInforme_1
+rect puntoInforme_13
+eco latitud 39.58
+exec UPDATE hallazgos SET latitud=39.58, longitud=-0.345 WHERE numero=13
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+pulsar accion_1
+pasar 1
+rect hallazgo_1
+rect hallazgo_13
+pulsar generarInforme
+pasar 1
+captura 52b_39.58
+rect puntoInforme_1
+rect puntoInforme_13
+eco latitud 39.60
+exec UPDATE hallazgos SET latitud=39.60, longitud=-0.345 WHERE numero=13
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+pulsar accion_1
+pasar 1
+rect hallazgo_1
+rect hallazgo_13
+pulsar generarInforme
+pasar 1
+captura 52b_39.60
+rect puntoInforme_1
+rect puntoInforme_13

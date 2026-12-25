@@ -128,6 +128,8 @@ Item {
         sourceComponent: DialogoRutas {
             titulo: "Vincular ruta guardada"
             accion: "Vincular"
+            vacioTitulo: "Todavía no hay rutas guardadas."
+            vacioTexto: Planificador.hayRuta ? "Cambie la que tiene con «Editar ruta»." : "Cree una con «Crear ruta»."
             onCerrado: raiz.conRutas = false
             onUsada: (rutaId) => { Planificador.cargarRuta(rutaId); raiz.conRutas = false }
         }

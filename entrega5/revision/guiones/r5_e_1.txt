@@ -1,0 +1,40 @@
+# Peñaltar entera por la interfaz (carpeta e1). 1: la inspectora crea la inspección y da acceso
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar nuevaInspeccion
+pasar 1
+escribir campoNombre Peñaltar
+escribir campoFecha 27-12-2026
+pulsar campoSector
+pasar 1
+pulsar Sector 1
+pasar 1
+pulsar vincularRuta
+pasar 1
+pulsar ruta_0
+pasar 1
+pulsar usarRuta
+pasar 1
+pulsar guardar
+pasar 1
+pagina
+pulsar Peñaltar
+pasar 1
+pulsar Dar acceso
+pasar 1
+pulsar rolAcceso
+pasar 1
+pulsar Piloto
+pasar 1
+pulsar usuarioAcceso
+pasar 1
+pulsar Javier
+pasar 1
+escribir horaAcceso 23:50
+pulsar seguirAcceso
+pasar 1
+pulsar seguirAcceso
+pasar 1
+sql SELECT * FROM accesos
+sql SELECT id,nombre,estado FROM inspecciones

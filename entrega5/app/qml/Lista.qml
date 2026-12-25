@@ -93,7 +93,8 @@ FocusScope {
                 anchors.fill: parent
                 enabled: raiz.elegible
                 cursorShape: Qt.PointingHandCursor
-                onClicked: {
+                onClicked: (raton) => {
+                    Toque.apuntar(mapToItem(null, raton.x, raton.y))      // sus botones salen ahora, quizá justo aquí (D34)
                     raiz.elegida = fila.datos.id
                     raiz.forceActiveFocus()
                 }

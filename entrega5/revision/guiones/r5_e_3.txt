@@ -1,0 +1,26 @@
+# 3: la inspectora añade un hallazgo lejano a una inspección que no tiene ninguno (como r4_e_h3 y r4_e_h5)
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar Peñaltar
+pasar 1
+pulsar accion_1
+pasar 1
+pagina
+captura e3_1_F14
+foto /private/tmp/claude-501/s/139058311804/scratchpad/prob/arch/foto_lejos.jpg
+pasar 1
+captura e3_2_F14n
+rect marcaNueva
+escribir campoElemento Apoyo 9
+pulsar prioridad_Media
+pasar 1
+doble guardarHallazgo
+pasar 1
+pagina
+captura e3_3_guardado
+rect hallazgo_1
+pulsar generarInforme
+pasar 1
+captura e3_4_F15a
+rect puntoInforme_1

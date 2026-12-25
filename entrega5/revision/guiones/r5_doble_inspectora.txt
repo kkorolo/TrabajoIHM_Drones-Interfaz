@@ -1,0 +1,109 @@
+# Doble clic en cada botón de paso de la inspectora (copia de la carpeta e1)
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+eco nuevaInspeccion
+doble nuevaInspeccion
+pasar 1
+pagina
+captura di_01
+escribir campoNombre Doble
+escribir campoFecha 27-12-2026
+pulsar campoSector
+pasar 1
+doble Sector 1
+pasar 1
+captura di_02
+eco editarRuta
+doble editarRuta
+pasar 1
+pagina
+captura di_03
+pulsar cargarRuta
+pasar 1
+pulsar ruta_0
+pasar 1
+doble usarRuta
+pasar 1
+captura di_04
+eco guardar ruta
+doble seguir
+pasar 1
+pagina
+captura di_05
+eco volver al plan
+pulsar editarRuta
+pasar 1
+doble volver
+pasar 1
+pagina
+captura di_06
+eco guardar
+doble guardar
+pasar 1
+pagina
+captura di_07
+sql SELECT id,nombre FROM inspecciones
+eco revisar Peñaltar
+pulsar Peñaltar
+pasar 1
+captura di_08
+doble accion_1
+pasar 1
+pagina
+captura di_09
+eco generarInforme
+doble generarInforme
+pasar 1
+pagina
+captura di_10
+eco pasarAFirmar
+doble pasarAFirmar
+pasar 1
+captura di_11
+eco atras
+doble atras
+pasar 1
+pagina
+captura di_12
+pulsar pasarAFirmar
+pasar 1
+arrastrar cajaFirma 200 40
+pasar 1
+eco exportar
+doble exportar
+pasar 1
+captura di_13
+salidaLs
+doble irAlHistorico
+pasar 1
+pagina
+captura di_14
+eco revisión y vuelta
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+doble accion_1
+pasar 1
+pulsar generarInforme
+pasar 1
+doble volver
+pasar 1
+pagina
+captura di_15
+foto /private/tmp/claude-501/s/139058311804/scratchpad/prob/arch/foto_lejos.jpg
+pasar 1
+doble cancelarHallazgo
+pasar 1
+pagina
+captura di_16
+pulsar hallazgo_1
+pasar 1
+doble guardarComentario
+pasar 1
+captura di_17
+doble salir
+pasar 1
+pagina
+captura di_18

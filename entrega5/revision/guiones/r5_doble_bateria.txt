@@ -1,0 +1,27 @@
+# Doble clic en los pasos de «La batería no alcanza», GPS y enlace (carpeta dc3)
+entrar piloto
+despegar 60
+pulsar simular
+pasar 1
+doble situacion_noAlcanza
+pasar 1
+tecla Esc
+pasar 10
+ver
+doble reconocer
+pasar 1
+ver reconocer
+captura db_01
+doble botonAsistente
+pasar 1
+ver elegir_destino
+captura db_02
+nombres
+doble Confirmar destino
+pasar 1
+ver opcion
+captura db_03
+doble confirmar
+pasar 2
+ver confirmar
+captura db_04

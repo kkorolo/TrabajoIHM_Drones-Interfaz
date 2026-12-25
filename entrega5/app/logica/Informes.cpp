@@ -46,8 +46,10 @@ void Informes::recargar()
             m_datos["ruta"] = Hallazgos::leerRutaVolada(m_db, m_inspeccionId);
         }
         filas = Hallazgos::leer(m_db, m_inspeccionId, m_carpetaFotos, "orden");
+        QVariantList posiciones;       // el mapa de la vista previa las encuadra todas (fallo 52)
         for (int k = 0; k < filas.size(); ++k) {
             QVariantMap &h = filas[k];
+            posiciones.append(QVariantMap{{"latitud", h["latitud"]}, {"longitud", h["longitud"]}});
             const QString descripcion = h["descripcion"].toString();
             h["titulo"] = h["elemento"].toString() + (descripcion.isEmpty() ? "" : " · " + descripcion);
             QStringList partes = {h["posicion"].toString(), "Prioridad " + h["prioridad"].toString().toLower()};
@@ -58,6 +60,13 @@ void Informes::recargar()
             filas[k]["puedeSubir"] = k > 0;
             filas[k]["puedeBajar"] = k + 1 < filas.size();
         }
+        if (m_datos["ruta"].toList().isEmpty())
+            posiciones += Hallazgos::leerRutaPrevista(m_db, m_inspeccionId);
+        m_datos["posiciones"] = posiciones;
+        // Al cambiar, el mapa se encuadra otra vez: ha entrado un hallazgo, quizá desde otra ventana (fallo 61).
+        m_datos["clave"] = QString("%1·%2").arg(m_inspeccionId).arg(filas.size());
+        if (filas.isEmpty())
+            m_datos["vacio"] = "Este informe no tiene hallazgos. Para añadirlos, pulse «Volver a la revisión».";
     }
     m_hallazgos.poner(filas);
     emit cambiado();
@@ -387,7 +396,7 @@ bool Informes::abrirInforme(int inspeccionId)
                                    {inspeccionId}).toString();
     if (pdf.isEmpty())
         return fallo("Esa inspección todavía no tiene informe.");
-    if (!QFileInfo::exists(pdf))
+    if (!QFileInfo(pdf).isFile())                            // borrado, movido o en un disco que ya no está
         return fallo("El informe ya no está en " + pdf);
     return QDesktopServices::openUrl(QUrl::fromLocalFile(pdf)) || fallo("No se puede abrir el informe.");
 }

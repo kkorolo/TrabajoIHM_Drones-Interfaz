@@ -1,0 +1,54 @@
+# Fallos 20 y 21 otra vez (base de ejemplo, carpeta m1): misión dibujada, volver a abrirla y descargar su mapa
+entrar piloto
+pulsar nuevaMision
+escribir campoNombre Dibujada
+escribir campoFecha 27-12-2026
+pulsar dibujarRuta
+pasar 1
+pulsar guardarYPreparar
+pasar 1
+pulsar herramienta_waypoint
+pulsarEn mapa 500 560
+pulsarEn mapa 420 380
+pulsarEn mapa 700 300
+pulsarEn mapa 860 480
+pulsar herramienta_geovalla
+pulsarEn mapa 250 150
+pulsarEn mapa 1050 150
+pulsarEn mapa 1050 600
+pulsarEn mapa 250 600
+pulsar herramienta_emergencia
+pulsarEn mapa 340 700
+pasar 1
+captura 20_1_dibujada
+pulsar volver
+pasar 1
+pulsar Dibujada
+pasar 1
+pulsar accion_0
+pasar 1
+captura 20_2_reabierta
+rect mapa
+rect lugar_P1
+rect lugar_casa
+rect waypoint_1
+rect waypoint_3
+pulsar descargarMapa
+pasar 1
+captura 21_1_F05
+eco nivel 19
+pulsar nivel
+pasar 1
+pulsar Hasta 19
+pasar 1
+leer valor_Espacio necesario
+doble descargar
+pasar 1
+captura 21_2_descargando
+textos
+pasar 3
+textos
+esperar 40
+captura 21_3_terminada
+leer valor_Espacio necesario
+textos

@@ -58,8 +58,10 @@ Rectangle {
                     anchors.fill: parent
                     enabled: situacion.datos.disponible
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: {
+                    onClicked: (raton) => {
+                        Toque.apuntar(mapToItem(null, raton.x, raton.y))
                         raiz.cerrar()
+                        Toque.destapar()
                         Simulacion.pulsar(situacion.datos.codigo)
                     }
                 }

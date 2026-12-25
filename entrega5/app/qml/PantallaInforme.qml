@@ -42,7 +42,8 @@ Item {
                     botones: false
                     numeros: false
                     enabled: false
-                    datos: ({ clave: Navegacion.elegida, ruta: Informes.datos.ruta ?? [] })
+                    datos: ({ clave: Informes.datos.clave ?? 0, ruta: Informes.datos.ruta ?? [] })
+                    encuadrarTambien: Informes.datos.posiciones ?? []
                     centro: Informes.hallazgos.cuenta > 0 ? Informes.hallazgos.fila(0) : {}
                     Repeater {
                         model: Informes.hallazgos
@@ -83,6 +84,7 @@ Item {
     Item {
         visible: !raiz.firmando
         Texto { x: 968; y: 160; tam: 24; fuerte: true; text: "Orden de los hallazgos" }
+        Texto { x: 968; y: 216; width: 920; wrapMode: Text.WordWrap; tam: 20; text: Informes.datos.vacio ?? "" }
         ListView {
             x: 968; y: 216
             width: 920; height: 728

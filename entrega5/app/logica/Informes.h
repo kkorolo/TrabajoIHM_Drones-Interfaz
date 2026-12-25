@@ -9,7 +9,7 @@
 class Informes : public Gestor
 {
     Q_OBJECT
-    Q_PROPERTY(QVariantMap datos READ datos NOTIFY cambiado)            // nombre, fecha, sector, elementos
+    Q_PROPERTY(QVariantMap datos READ datos NOTIFY cambiado)            // nombre, fecha, sector, elementos, ruta, posiciones, clave, vacio
     Q_PROPERTY(ListaDatos *hallazgos READ hallazgos CONSTANT)           // en el orden del informe
     Q_PROPERTY(QVariantList firma READ firma NOTIFY cambiado)
     Q_PROPERTY(QString firmado READ firmado NOTIFY cambiado)            // «Elena · 18-12-2026 10:00». Vacío = sin firmar

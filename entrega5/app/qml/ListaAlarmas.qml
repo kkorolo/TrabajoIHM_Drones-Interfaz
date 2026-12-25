@@ -56,6 +56,7 @@ Rectangle {
                 width: 212; height: 56
                 principal: true
                 texto: "Reconocer"
+                asunto: tarjeta.datos.codigo
                 onPulsado: Alarmas.reconocer(tarjeta.datos.codigo)
             }
         }

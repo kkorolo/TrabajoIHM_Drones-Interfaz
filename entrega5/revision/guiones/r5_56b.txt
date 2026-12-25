@@ -1,0 +1,19 @@
+# Fallo 56: cómo se reconoce ALM-04 desde «Ver 2 alarmas». Las órdenes que fallan son la prueba: no hay dónde reconocerla
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_noAlcanza
+pasar 10
+pulsar reconocer
+pasar 1
+pulsar simular
+pulsar situacion_gps
+pasar 5
+pulsar verAlarmas
+pasar 1
+captura 56b_1_lista
+nombres
+pulsar reconocer_ALM-04
+pasar 1
+ver reconocida
+captura 56b_2

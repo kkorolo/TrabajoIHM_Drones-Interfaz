@@ -1,0 +1,30 @@
+# Fallo 60 que queda: misión nueva y dos clics (150 ms) en «Guardar» de «Guardar como plantilla» después de escribir el nombre
+entrar piloto
+pulsar nuevaMision
+pasar 1
+escribir campoNombre Doble
+escribir campoFecha 27-12-2026
+pulsar usarPlantilla
+pasar 1
+pulsar ruta_0
+pasar 1
+pulsar usarRuta
+pasar 1
+pulsar guardarYPreparar
+pasar 1
+pulsar guardarPlantilla
+pasar 1
+escribir nombrePlantilla Dos
+captura 5b_pl_1
+dosclics guardarDialogo
+pasar 1
+captura 5b_pl_2
+sql SELECT COUNT(*) AS w FROM waypoints w JOIN misiones m ON m.ruta_id=w.ruta_id WHERE m.nombre='Doble'
+eco nombre repetido: ¿se conserva lo escrito?
+pulsar guardarPlantilla
+pasar 1
+escribir nombrePlantilla dos
+pulsar guardarDialogo
+pasar 1
+leer nombrePlantilla
+captura 5b_pl_3

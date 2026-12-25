@@ -1,0 +1,31 @@
+# Duda b (misma carpeta): inspección sin ruta volada ni hallazgos. ¿Salta el mapa al primer clic?
+sql SELECT COUNT(*) AS muestras FROM telemetria WHERE vuelo_id=(SELECT MAX(id) FROM vuelos)
+sql SELECT id,nombre,estado FROM inspecciones
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar Peñaltar
+pasar 1
+captura b2_0_lista
+pulsar accion_1
+pasar 1
+pagina
+captura b2_1_F14
+foto /private/tmp/claude-501/s/139058311804/scratchpad/prob/arch/foto_sin.jpg
+pasar 1
+captura b2_2_foto
+pulsarEn mapa 200 200
+pasar 1
+captura b2_3_clic1
+rect marcaNueva
+pulsarEn mapa 800 600
+pasar 1
+captura b2_4_clic2
+rect marcaNueva
+escribir campoElemento Apoyo 1
+pulsar prioridad_Media
+pulsar guardarHallazgo
+pasar 1
+captura b2_5_guardado
+rect hallazgo_1
+textos

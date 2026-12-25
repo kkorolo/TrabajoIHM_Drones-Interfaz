@@ -35,6 +35,7 @@ public:
     QList<Fallo> fallosPosibles() const override;
     QList<Fallo> fallosActivos() const override { return m_fallos.values(); }
     void provocar(Fallo fallo, bool activo) override;
+    void todoNormal() override;
 
 private:
     bool tiene(Fallo f) const { return m_fallos.contains(f); }

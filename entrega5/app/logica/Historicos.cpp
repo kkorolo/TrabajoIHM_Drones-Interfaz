@@ -1,5 +1,6 @@
 #include "Historicos.h"
 
+#include "Alarmas.h"
 #include "Formato.h"
 #include "Rutas.h"
 
@@ -90,22 +91,44 @@ QVariantList Historicos::telemetria(int vueloId) const
     return muestras;
 }
 
+// Una fila de la tabla «alarmas» con sus textos. La usan F09-V y el detalle que se abre desde el registro.
+static QVariantMap conTextos(QVariantMap f)
+{
+    f["fechaHora"] = Formato::fechaHora(f["hora"].toString());
+    f["posicion"] = f["latitud"].isNull() ? QString("—")
+                                           : Formato::posicion(f["latitud"].toDouble(), f["longitud"].toDouble());
+    for (const char *campo : {"hora", "reconocida_en", "resuelta_en"})
+        f[campo] = f[campo].toString().isEmpty() ? QString("—") : Formato::hora(f[campo].toString());
+    f["rotulo"] = f["mensaje"].toString() + " · " + f["hora"].toString();          // en el mapa
+    f["cabecera"] = f["prioridad"].toString().toUpper() + " · " + f["hora"].toString();
+    f["seguimiento"] = (f["reconocida_en"] == "—" ? QString("Sin reconocer") : "Reconocida " + f["reconocida_en"].toString())
+                       + " · cerrada " + f["resuelta_en"].toString();
+    return f;
+}
+
+QVariantMap Historicos::alarma(int alarmaId) const
+{
+    if (m_sesion.usuarioId() == 0)
+        return {};
+    const auto filas = m_db.filas("SELECT a.*, m.nombre AS mision, d.identificador AS dron, u.nombre AS piloto"
+                                  " FROM alarmas a JOIN vuelos v ON v.id = a.vuelo_id JOIN misiones m ON m.id = v.mision_id"
+                                  " JOIN drones d ON d.id = v.dron_id JOIN usuarios u ON u.id = v.piloto_id WHERE a.id = ?",
+                                  {alarmaId});
+    if (filas.isEmpty())
+        return {};
+    QVariantMap f = conTextos(filas.first());
+    f["estado"] = f["resuelta_en"] == "—" ? "Activa" : "Cerrada";
+    f.insert(Alarmas::ficha(f["codigo"].toString()));
+    return f;
+}
+
 QVariantList Historicos::alarmas(int vueloId) const
 {
     QVariantList lista;
     if (m_sesion.usuarioId() == 0)
         return lista;
-    for (QVariantMap f : m_db.filas("SELECT * FROM alarmas WHERE vuelo_id = ? ORDER BY id", {vueloId})) {
-        f["posicion"] = f["latitud"].isNull() ? QString("—")
-                                               : Formato::posicion(f["latitud"].toDouble(), f["longitud"].toDouble());
-        for (const char *campo : {"hora", "reconocida_en", "resuelta_en"})
-            f[campo] = f[campo].toString().isEmpty() ? QString("—") : Formato::hora(f[campo].toString());
-        f["rotulo"] = f["mensaje"].toString() + " · " + f["hora"].toString();          // en el mapa
-        f["cabecera"] = f["prioridad"].toString().toUpper() + " · " + f["hora"].toString();
-        f["seguimiento"] = (f["reconocida_en"] == "—" ? QString("Sin reconocer") : "Reconocida " + f["reconocida_en"].toString())
-                           + " · cerrada " + f["resuelta_en"].toString();
-        lista.append(f);
-    }
+    for (const QVariantMap &f : m_db.filas("SELECT * FROM alarmas WHERE vuelo_id = ? ORDER BY id", {vueloId}))
+        lista.append(conTextos(f));
     return lista;
 }
 

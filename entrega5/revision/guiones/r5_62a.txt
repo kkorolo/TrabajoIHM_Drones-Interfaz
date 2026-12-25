@@ -1,0 +1,5 @@
+# Duda b, camino real (carpeta b1, después de r5_e_1 copiada): el piloto inicia y el programa se cierra enseguida
+entrar piloto
+despegar 0 Peñaltar
+sql SELECT COUNT(*) AS muestras FROM telemetria WHERE vuelo_id=(SELECT MAX(id) FROM vuelos)
+sql SELECT id,nombre,estado FROM inspecciones

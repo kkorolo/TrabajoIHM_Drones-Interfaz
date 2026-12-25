@@ -86,8 +86,14 @@ Rectangle {
     MouseArea {
         property point antes
         property bool movido: false
+        property bool vale: true
         anchors.fill: parent
-        onPressed: (raton) => { antes = Qt.point(raton.x, raton.y); movido = false }
+        enabled: vista.encuadrado            // sin encuadrar, un clic daría una posición falsa (fallo 62)
+        onPressed: (raton) => {
+            antes = Qt.point(raton.x, raton.y)
+            movido = false
+            vale = !Toque.repetida(mapToItem(null, raton.x, raton.y))      // D34, fallo 60
+        }
         onPositionChanged: (raton) => {
             if (!movido && Math.abs(raton.x - antes.x) + Math.abs(raton.y - antes.y) < 8)
                 return
@@ -96,7 +102,7 @@ Rectangle {
             antes = Qt.point(raton.x, raton.y)
         }
         onClicked: (raton) => {
-            if (!movido) {
+            if (!movido && vale) {
                 const p = vista.aTierra(raton.x, raton.y)
                 raiz.pulsado(p.latitud, p.longitud)
             }

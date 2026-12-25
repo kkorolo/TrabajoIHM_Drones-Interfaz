@@ -1,0 +1,26 @@
+# Intro en «Nuevo hallazgo»: guarda una sola vez, también con dos Intro. Sin prioridad no guarda
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pulsar accion_1
+pagina
+foto /private/tmp/claude-501/s/139058311804/scratchpad/prob/arch/foto_cerca.jpg
+pasar 1
+escribir campoElemento Sin prioridad
+tecla Return
+pasar 1
+sql SELECT COUNT(*) AS n FROM hallazgos
+captura 5b_intro_1
+pulsar prioridad_Alta
+escribir campoElemento Con Intro
+tecla Return
+tecla Return
+pasar 1
+sql SELECT numero,elemento,prioridad FROM hallazgos ORDER BY id DESC LIMIT 2
+captura 5b_intro_2
+tecla Return
+pasar 1
+sql SELECT COUNT(*) AS n FROM hallazgos
+pagina
+textos

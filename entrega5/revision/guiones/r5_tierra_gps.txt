@@ -1,0 +1,28 @@
+# Cruce: «Aterrizar ya» y pérdida de GPS bajando. En tierra, ¿se puede terminar?
+entrar piloto
+despegar 60
+pulsar mando_aterrizar
+pasar 1
+pulsar confirmar
+pasar 2
+pulsar simular
+pasar 1
+pulsar situacion_gps
+pasar 1
+tecla Esc
+pasar 40
+ver tierra
+captura c3_1_tierra_gps
+pulsar simular
+pasar 1
+captura c3_2_menu
+textos
+pulsar cerrarSimulacion
+pasar 1
+pulsar reconocer
+pasar 1
+ver reconocida
+captura c3_3_reconocida
+pulsar botonAsistente
+pasar 1
+pagina

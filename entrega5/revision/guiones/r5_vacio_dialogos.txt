@@ -1,0 +1,20 @@
+# Base vacía (carpeta v2, después de r5_51a) en desplegables y diálogos: sin drones, sin sectores, registro sin filas
+exec DELETE FROM sectores
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar nuevaInspeccion
+pasar 1
+pulsar campoSector
+pasar 1
+captura vd_1_sector_vacio
+textos
+tecla Esc
+pasar 1
+pulsar cancelar
+pasar 1
+pulsar pestana_registro
+pasar 1
+nombres
+textos
+captura vd_2_registro

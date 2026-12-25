@@ -1,0 +1,28 @@
+# Cruce: «La batería no alcanza» reconocida (paso 2) y encima «Pérdida de GPS». Las órdenes que fallan son la prueba: no hay dónde reconocerla
+entrar piloto
+despegar 60
+pulsar simular
+pasar 1
+pulsar situacion_noAlcanza
+pasar 1
+tecla Esc
+pasar 10
+pulsar reconocer
+pasar 1
+pulsar simular
+pasar 1
+pulsar situacion_gps
+pasar 1
+tecla Esc
+pasar 5
+ver
+captura c1_1_gps_sobre_bateria
+textos
+pasar 20
+ver tras_25s
+nombres
+pulsar reconocerBanda
+pasar 1
+ver tras_reconocer
+captura c1_2_reconocida
+textos

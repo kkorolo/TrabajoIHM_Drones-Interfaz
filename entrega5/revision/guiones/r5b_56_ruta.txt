@@ -1,0 +1,35 @@
+# Fallo 56: «Fuera de la zona», «Volver a la ruta» sin confirmar y entra «La batería no alcanza». Después, volver a la ruta con las dos
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_geovalla
+pasar 25
+pulsar reconocer
+pasar 1
+pulsar Confirmar opción
+pasar 1
+ver sin_confirmar
+captura 5b_ruta_1
+pulsar simular
+pulsar situacion_noAlcanza
+pasar 5
+ver bateria_encima
+captura 5b_ruta_2
+pasar 20
+sql SELECT accion,resultado FROM eventos WHERE tipo='Orden' ORDER BY id
+pulsar reconocer
+pasar 1
+ver reconocida_bateria
+captura 5b_ruta_3
+nombres
+sql SELECT accion,resultado FROM eventos WHERE tipo='Orden' ORDER BY id
+eco sigue por la confirmación guardada de la geovalla, si es la que se ve
+pulsar confirmar
+pasar 3
+ver tras_confirmar
+captura 5b_ruta_4
+pasar 40
+ver a_los_40
+captura 5b_ruta_5
+textos
+sql SELECT accion,resultado FROM eventos WHERE tipo='Orden' ORDER BY id

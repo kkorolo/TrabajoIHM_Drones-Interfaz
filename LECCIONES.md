@@ -1,5 +1,51 @@
 # LECCIONES — lecciones de las sesiones
 
+## Lecciones por agente
+Cada agente lee «Para todos» y su lista antes de empezar. El coordinador las actualiza después de cada prueba. Solo entra lo que se puede repetir en otra pantalla. Una línea por lección, con sus fallos (`entrega5/revision/fallos.md`). Si dos dicen lo mismo, se juntan.
+
+### Para todos
+- Se arregla un fallo y se mira lo de al lado. Quitar un rótulo de encima de la ruta lo puso encima del de la geovalla (11).
+- Si un fallo sale en una pantalla, se busca en las demás que usan lo mismo. El punto fuera del mapa salió en cuatro sitios (20, 39, 50 y 52).
+- Dos vistas que enseñan lo mismo leen el mismo dato. Si cada una elige por su cuenta, acaban distintas (3, 44, 49 y 56).
+- Una lista se prueba y se diseña con una opción, con cinco y con más de las que caben (66).
+
+### Desarrollador
+- Todo punto nuevo que se pinta en un mapa entra también en el encuadre (20, 39, 50 y 52).
+- El mapa no se mueve mientras la persona pulsa en él para poner algo (50).
+- Un botón que sale donde estaba otro recibe el segundo clic de un doble clic. Lleva la protección de D34 (10, 22, 33 y 36). También el mapa, las filas, las opciones, el teclado y el botón que sigue igual pero actúa sobre otra cosa (60 y 63).
+- Un texto que cambia el programa no cuenta como escrito por la persona (60).
+- Un mapa sin encuadrar no acepta clics: daría una posición falsa (62). El límite del zoom no corta el encuadre automático (54 y 58).
+- Si la lógica rechaza una orden, la pantalla enseña el motivo (64).
+- Intro y Escape se prueban en cada formulario, lista y desplegable (19, 27, 30 y 34).
+- El dron no cambia de estado sin una orden o una protección de a bordo (40 y 49).
+- Una prueba no toca el mapa antes de que se dibuje por primera vez. En un ordenador pasa y en otro falla (`crearUnaMisionDibujadaYVolarla`).
+- Cada corrección lleva una prueba que falla sin ella.
+- Quitar una situación simulada no deshace lo que ya ha pasado en el vuelo. Solo «Todo normal» empieza de nuevo (67).
+- El registro anota lo que ha pasado, no lo que se ha pulsado (67).
+- Antes de cambiar la base de datos se mira si el dato se puede sacar de lo que ya guarda (70).
+- El `NOCASE` de SQLite no iguala las letras con tilde. Los usuarios se comparan en C++ (72).
+
+### Probador
+- Se prueba con la base vacía, también en los diálogos (51).
+- Se prueban datos lejanos o fuera de sitio: una foto en otra ciudad, un punto fuera de la geovalla (24, 39, 50, 52, 54 y 58).
+- Se cruzan situaciones: todas las parejas de alarmas, en los dos órdenes y en cada paso del asistente (3, 40, 44, 49, 56 y 63).
+- Doble clic en cada botón de paso (10, 22, 33 y 36).
+- Cada fallo se apunta cuando se ve, no al final.
+- Si el programa y un marco no coinciden, se mira también E4 antes de decir cuál está mal (53).
+- Se mira la captura entera: qué hay debajo de cada rótulo y de cada botón. Cinco rondas no vieron el 65 ni el 66, y una persona los vio en su primera prueba.
+- Se comprueba que el número de la tarjeta y la alarma dicen lo mismo (67).
+
+### Diseñador
+- Cada lista y cada diálogo con lista lleva su estado vacío, con un texto que dice qué hacer (51).
+- El texto no manda a un botón que ese rol no tiene (51).
+- Al copiar un marco se revisa lo que no cambia solo: la cámara, el modo y la última orden (53).
+- Cada situación necesita su final dibujado: qué se ve al acabar la ruta o al recuperar el enlace (45 y 53).
+- Un rótulo fijo del mapa va en una franja fuera del terreno, no encima (65).
+- El texto de una alarma nombra el botón exacto que hay que pulsar. Si no hay orden, no la promete (68).
+- Dos botones que hacen cosas distintas no se llaman igual (71).
+- Al pasar de baja a alta fidelidad se comprueba que no se pierde lo decidido. Los recuadros de la telemetría estaban en E4 (69).
+- El plugin de Figma se amplía con fases al final y sin cambiar `VERSION`. Así «Continuar» solo añade.
+
 ## 2026-11-27
 - **Se evalúa el proceso, no solo el código.** Entregas 1–4 (documentos y prototipos) = 60 %, aplicación = 30 %, defensa = 10 %. No se empieza por el QML: primero usuarios, requisitos y escenarios.
 - **Cada decisión de la interfaz se apoya** en un requisito, un escenario o una prueba con usuarios. Sin eso no se puede contestar en la defensa «de dónde sale esta pantalla».
@@ -154,3 +200,13 @@
 - Un botón que aparece en el mismo sitio que el anterior recibe el segundo clic de un doble clic. La protección vale para todos los botones de paso, no solo para los mandos.
 - La prueba completa encuentra lo que las pruebas por partes no ven: dos alarmas que se cruzan (fallo 49).
 
+## 2026-12-25 — Entrega 5: lecciones para los agentes (Kyrylo)
+- Los agentes no aprenden solos. Aprenden de lo que leen al empezar. Por eso las lecciones están en un apartado para ellos.
+- Un repaso con las lecciones encontró más que la lista de fallos: de 4 fallos leves se pasó a 1 grave que estaba desde el principio (56).
+- Corregir trae fallos nuevos (54 y 63). Lo corregido se vuelve a probar antes de darlo por bueno.
+- Antes de empezar se dice cuándo se para. Si no, siempre queda otro fallo leve.
+- Una persona ve en media hora lo que las pruebas automáticas no miran: lo que se tapa, lo que confunde y lo que falta. La prueba a mano va antes, no al final.
+- Se repasan los requisitos de E2 y E3 contra el programa. «Registrarse» estaba escrito y no se había hecho (72).
+- El desarrollador puede empezar por la lógica mientras el diseñador dibuja. No tocan los mismos archivos.
+- El conector de Figma tiene un límite en el plan gratuito. La especificación no puede depender de él.
+- Al parar a mitad, primero se paran los agentes, después se compila y se pasan las pruebas, y solo entonces se guarda.

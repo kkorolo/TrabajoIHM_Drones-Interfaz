@@ -35,7 +35,17 @@ Alarmas::Alarmas(BaseDatos &db, Sesion &sesion, Registro &registro, Vuelo &vuelo
                "horaReconocida", "puedeReconocer", "motivo", "banda", "bandaInspectora", "dato"})
 {
     connect(&m_vuelo, &Vuelo::revisado, this, &Alarmas::revisar);
+    connect(&m_vuelo, &Vuelo::ordenMandada, this, &Alarmas::ordenMandada);
     connect(&m_vuelo, &Vuelo::terminado, this, &Alarmas::cerrarTodas);
+}
+
+QVariantMap Alarmas::ficha(const QString &codigo)
+{
+    for (const Ficha &f : catalogo()) {
+        if (f.codigo == codigo)
+            return {{"causa", f.causa}, {"consecuencia", f.consecuencia}, {"accion", f.accion}};
+    }
+    return {};
 }
 
 bool Alarmas::activa(const QString &codigo) const
@@ -48,6 +58,21 @@ bool Alarmas::reconocida(const QString &codigo) const
 {
     return std::any_of(m_activas.begin(), m_activas.end(),
                        [&](const Activa &a) { return a.ficha.codigo == codigo && !a.reconocida.isEmpty(); });
+}
+
+bool Alarmas::decidida(const QString &codigo) const
+{
+    return std::any_of(m_activas.begin(), m_activas.end(),
+                       [&](const Activa &a) { return a.ficha.codigo == codigo && a.decidida; });
+}
+
+void Alarmas::decidir(const QString &codigo)
+{
+    for (Activa &a : m_activas) {
+        if (a.ficha.codigo == codigo)
+            a.decidida = true;
+    }
+    ordenar();
 }
 
 QStringList Alarmas::altas() const
@@ -236,6 +261,9 @@ void Alarmas::ordenar()
         // el panel del asistente. Así la banda y el panel enseñan la misma alarma (fallo 44).
         if (ra && pa == 0 && (a.ficha.codigo == "ALM-03") != (b.ficha.codigo == "ALM-03"))
             return a.ficha.codigo == "ALM-03";
+        // La que ya está decidida va detrás: el panel pide decidir la otra (fallo 56).
+        if (ra && a.decidida != b.decidida)
+            return b.decidida;
         return ra ? a.id < b.id : a.id > b.id;
     });
     QList<QVariantMap> filas;
@@ -260,6 +288,40 @@ void Alarmas::ordenar()
 // ── Reconocer ─────────────────────────────────────────────
 // Reconocer no es resolver (E3): quita el sonido, pero la alarma sigue hasta que acaba el problema.
 
+void Alarmas::apuntarReconocida(Activa &alarma)
+{
+    alarma.reconocida = Formato::ahora();
+    m_db.ejecutar("UPDATE alarmas SET reconocida_en = ?, reconocida_por = ? WHERE id = ?",
+                  {alarma.reconocida, m_sesion.nombre(), alarma.id});
+    m_registro.anotar("Alarma", alarma.ficha.prioridad, alarma.ficha.mensaje, "Reconocida");
+}
+
+// Órdenes que hacen lo que pide la acción de cada alarma media o baja (E3, tabla 5).
+// ALM-08 no tiene ninguna: se baja con la emisora.
+QStringList Alarmas::ordenesDe(const QString &codigo)
+{
+    static const QHash<QString, QStringList> ordenes = {
+        {"ALM-02", {"volver a casa", "aterrizar aquí"}},     // «Valorar terminar o volver»
+        {"ALM-05", {"volver a casa"}},                       // «Valorar volver»
+        {"ALM-07", {"volver a la ruta"}}};
+    return ordenes.value(codigo);
+}
+
+// Quien manda la orden que resuelve la alarma ya la ha visto: se reconoce a la vez (D42, fallo 68).
+void Alarmas::ordenMandada(const QString &orden)
+{
+    bool cambios = false;
+    for (Activa &a : m_activas) {
+        // Con una alta sin reconocer no se reconoce ninguna otra, igual que con el botón.
+        if (!ordenesDe(a.ficha.codigo).contains(orden) || !motivoNoReconocer(a).isEmpty())
+            continue;
+        apuntarReconocida(a);
+        cambios = true;
+    }
+    if (cambios)
+        ordenar();
+}
+
 bool Alarmas::reconocer(const QString &codigo)
 {
     if (!permitido(Permiso::Pilotar))
@@ -271,10 +333,7 @@ bool Alarmas::reconocer(const QString &codigo)
         // Las altas llegan aquí desde el panel (Asistente).
         if (!motivo.isEmpty() && (m_activas[i].ficha.prioridad != "Alta" || !m_activas[i].reconocida.isEmpty()))
             return fallo(motivo);
-        m_activas[i].reconocida = Formato::ahora();
-        m_db.ejecutar("UPDATE alarmas SET reconocida_en = ?, reconocida_por = ? WHERE id = ?",
-                      {m_activas[i].reconocida, m_sesion.nombre(), m_activas[i].id});
-        m_registro.anotar("Alarma", m_activas[i].ficha.prioridad, m_activas[i].ficha.mensaje, "Reconocida");
+        apuntarReconocida(m_activas[i]);
         ordenar();
         emit revisadas();
         return true;

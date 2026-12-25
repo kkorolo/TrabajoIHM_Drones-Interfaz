@@ -1,0 +1,92 @@
+# Fallo 50 en «Línea MT tramo 3» (base de ejemplo, carpeta a1): foto lejana, mover la marca, cancelar, guardar
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+pulsar accion_1
+pasar 1
+captura 50a_1_antes
+rect mapa
+rect hallazgo_1
+rect hallazgo_12
+eco foto lejana
+foto /private/tmp/claude-501/s/139058311804/scratchpad/prob/arch/foto_lejos.jpg
+pasar 1
+captura 50a_2_lejos
+rect marcaNueva
+rect hallazgo_1
+rect hallazgo_12
+textos
+eco pulsar en el mapa tres veces: el mapa no se mueve
+pulsarEn mapa 500 200
+pasar 1
+rect marcaNueva
+rect hallazgo_1
+pulsarEn mapa 20 800
+pasar 1
+rect marcaNueva
+rect hallazgo_1
+pulsarEn mapa 700 300
+pasar 1
+captura 50a_3_movida
+rect marcaNueva
+rect hallazgo_1
+rect hallazgo_12
+eco cancelar: vuelve al encuadre de antes
+pulsar cancelarHallazgo
+pasar 1
+captura 50a_4_cancelado
+rect marcaNueva
+rect hallazgo_1
+rect hallazgo_12
+eco foto sin posición
+foto /private/tmp/claude-501/s/139058311804/scratchpad/prob/arch/foto_sin.jpg
+pasar 1
+captura 50a_5_sin_posicion
+rect marcaNueva
+rect hallazgo_1
+pulsarEn mapa 40 780
+pasar 1
+rect marcaNueva
+rect hallazgo_1
+pulsar cancelarHallazgo
+pasar 1
+rect hallazgo_1
+eco foto cercana
+foto /private/tmp/claude-501/s/139058311804/scratchpad/prob/arch/foto_cerca.jpg
+pasar 1
+rect marcaNueva
+rect hallazgo_1
+pulsar cancelarHallazgo
+pasar 1
+rect hallazgo_1
+eco foto lejana otra vez, y guardar con doble clic
+foto /private/tmp/claude-501/s/139058311804/scratchpad/prob/arch/foto_lejos.jpg
+pasar 1
+rect marcaNueva
+rect hallazgo_1
+escribir campoElemento Apoyo 9
+pulsar prioridad_Media
+pasar 1
+doble guardarHallazgo
+pasar 1
+pagina
+captura 50a_6_guardado
+rect hallazgo_13
+rect hallazgo_1
+eco filtros y pulsar los puntos
+pulsar filtro_Baja
+pasar 1
+captura 50a_7_filtro_baja
+rect hallazgo_13
+rect hallazgo_1
+pulsar filtro_Media
+pasar 1
+pulsar hallazgo_1
+pasar 1
+pulsar hallazgo_13
+pasar 1
+captura 50a_8_elegido
+textos
+sql SELECT id,numero,elemento,prioridad,latitud,longitud,hora FROM hallazgos WHERE numero=13

@@ -1,0 +1,6 @@
+# Elegir una fila y pulsar su botón sin esperar
+entrar piloto
+pulsar elegirMision
+pulsar Misión de ejemplo
+pulsar accion_0
+pagina

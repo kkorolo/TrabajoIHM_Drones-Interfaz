@@ -16,8 +16,14 @@ class Hallazgos : public Gestor
     Q_PROPERTY(QVariantMap totales READ totales NOTIFY cambiado)     // {todas, Alta, Media, Baja}
     Q_PROPERTY(QVariantMap elegido READ elegido NOTIFY cambiado)     // vacío = «Elige un hallazgo en el mapa»
     Q_PROPERTY(QVariantList rutaVolada READ rutaVolada NOTIFY cambiado)
-    // Dónde está cada hallazgo. El mapa encuadra la ruta volada y todos ellos: todos se ven y se pulsan (fallo 39).
+    // Dónde está cada hallazgo, y el nuevo si ya tiene posición. Sin ruta volada, también la prevista (fallo 62). El mapa encuadra la ruta volada y todos ellos:
+    // todos se ven y se pulsan (fallos 39 y 50).
     Q_PROPERTY(QVariantList posiciones READ posiciones NOTIFY cambiado)
+    // Al cambiar, el mapa se encuadra otra vez: con otra inspección, con un hallazgo más o menos, y con una foto nueva
+    // que trae su posición. Al poner la posición con el ratón no cambia, para no mover el mapa debajo (fallo 50).
+    Q_PROPERTY(QString claveMapa READ claveMapa NOTIFY cambiado)
+    // Qué se lee si no hay hallazgos que elegir: {titulo, texto}. Vacío = sí los hay (fallo 59).
+    Q_PROPERTY(QVariantMap vacio READ vacio NOTIFY cambiado)
     Q_PROPERTY(QVariantMap nuevo READ nuevo NOTIFY cambiado)         // hallazgo que se está creando
 
 public:
@@ -45,7 +51,9 @@ public:
     QVariantMap totales() const { return m_totales; }
     QVariantMap elegido() const;
     QVariantList rutaVolada() const { return m_rutaVolada; }
-    QVariantList posiciones() const { return m_posiciones; }
+    QVariantList posiciones() const;
+    QString claveMapa() const;
+    QVariantMap vacio() const;
     QVariantMap nuevo() const { return m_nuevo; }
 
     // Filas de una inspección con todas sus fotos («fotos», la más nueva primero). También las usa el informe.
@@ -55,6 +63,7 @@ public:
     static int insertar(BaseDatos &db, int inspeccionId, const QString &elemento, const QString &descripcion,
                         const QString &prioridad, const QVariantMap &foto);
     static QVariantList leerRutaVolada(BaseDatos &db, int inspeccionId);
+    static QVariantList leerRutaPrevista(BaseDatos &db, int inspeccionId);   // la de su misión, con la casa
 
 signals:
     void cambiado();

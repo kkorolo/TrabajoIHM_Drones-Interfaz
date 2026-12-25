@@ -1,0 +1,31 @@
+# Fallo 53: enlace perdido pocos segundos, sin que el dron vuelva (la cámara no cambia). Después «Volver a casa» (carpeta c2)
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_enlace
+pasar 2
+pulsar simular
+pulsar situacion_normal
+pasar 3
+leer tituloVideo
+leer estadoVuelo
+textos
+pasar 30
+leer tituloVideo
+leer estadoVuelo
+eco volver a casa
+pulsar mando_casa
+pasar 0.2
+leer tituloVideo
+captura 53b_1_casa_pedida
+textos
+pasar 3
+leer tituloVideo
+leer estadoVuelo
+captura 53b_2_volviendo
+pulsar camara
+pasar 5
+leer tituloVideo
+pasar 200
+leer tituloVideo
+leer estadoVuelo

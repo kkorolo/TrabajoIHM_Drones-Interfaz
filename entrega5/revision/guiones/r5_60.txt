@@ -1,0 +1,42 @@
+# Fallo 60 (base de ejemplo): dos clics con 150 ms entre ellos, como una persona. El segundo cae en el mapa de F04 y pone un waypoint
+entrar piloto
+pulsar nuevaMision
+pasar 1
+escribir campoNombre Doble
+escribir campoFecha 27-12-2026
+pulsar usarPlantilla
+pasar 1
+pulsar ruta_0
+pasar 1
+pulsar usarRuta
+pasar 1
+leer origenRuta
+eco dos clics en «Guardar y preparar»
+dosclics guardarYPreparar
+pasar 1
+pagina
+captura 60_1_F04
+rect waypoint_13
+rect waypoint_14
+textos
+eco Volver: ¿queda guardado?
+sql SELECT m.nombre, COUNT(*) AS waypoints FROM misiones m JOIN waypoints w ON w.ruta_id=m.ruta_id WHERE m.nombre='Doble'
+eco dos clics en «Cancelar» del diálogo «Cargar ruta»
+pulsar cargarRuta
+pasar 1
+dosclics cancelarDialogo
+pasar 1
+captura 60_2_cancelar_dialogo
+sql SELECT m.nombre, COUNT(*) AS waypoints FROM misiones m JOIN waypoints w ON w.ruta_id=m.ruta_id WHERE m.nombre='Doble'
+eco dos clics en «Guardar» de «Guardar como plantilla»
+pulsar guardarPlantilla
+pasar 1
+escribir nombrePlantilla Dos
+dosclics guardarDialogo
+pasar 1
+captura 60_3_guardar_plantilla
+sql SELECT m.nombre, COUNT(*) AS waypoints FROM misiones m JOIN waypoints w ON w.ruta_id=m.ruta_id WHERE m.nombre='Doble'
+pulsar volver
+pasar 1
+pagina
+sql SELECT m.nombre, COUNT(*) AS waypoints FROM misiones m JOIN waypoints w ON w.ruta_id=m.ruta_id WHERE m.nombre='Doble'

@@ -27,6 +27,7 @@ Rectangle {
         width: 440; height: 96
         principal: true
         texto: "Reconocer"
+        asunto: Asistente.codigo
         onPulsado: Asistente.reconocer()
     }
 
@@ -91,31 +92,70 @@ Rectangle {
         }
     }
 
-    // Opciones para elegir
+    // Opciones para elegir. Hay cinco huecos como mucho, siempre por encima de los botones (fallo 66).
+    // Qué va en cada uno y en qué orden lo decide Asistente. Aquí solo se elige el alto: con cinco son más bajos.
     Column {
+        id: huecos
+        readonly property bool bajos: Asistente.opciones.cuenta > 4
         visible: raiz.tipo === "opciones"
         x: 24; y: 104
-        spacing: 12
+        spacing: 16
         Repeater {
             model: Asistente.opciones
             Rectangle {
                 id: opcion
                 required property var model
                 readonly property var datos: model
-                readonly property bool marcada: Asistente.elegida === datos.opcion
-                objectName: "opcion_" + datos.opcion
-                width: 440; height: 80
-                color: datos.viable ? Paleta.fondo : Paleta.panel
-                border.width: marcada ? 5 : 2
+                readonly property bool recuadro: datos.tipo === "opcion" || datos.tipo === "mas"
+                readonly property bool marcada: recuadro && Asistente.elegida === datos.opcion
+                objectName: recuadro ? "opcion_" + datos.opcion : datos.tipo === "texto" ? "noDisponibles" : ""
+                width: 440; height: huecos.bajos ? 60 : 76
+                color: !recuadro ? "transparent" : datos.viable ? Paleta.fondo : Paleta.panel
+                border.width: !recuadro ? 0 : marcada ? 5 : 2
                 border.color: datos.viable ? Paleta.acento : Paleta.borde
-                Texto { x: 16; y: 10; tam: 22; fuerte: true; color: opcion.datos.viable ? Paleta.texto : Paleta.textoSecundario; text: opcion.datos.titulo }
-                Texto { x: 16; y: 44; width: 370; elide: Text.ElideRight; tam: 18; fuerte: opcion.datos.recomendada; color: Paleta.textoSecundario; text: opcion.datos.detalle }
-                Texto { visible: opcion.marcada; x: 392; y: 22; tam: 30; fuerte: true; color: Paleta.acento; text: "✓" }
+                Texto {
+                    visible: opcion.datos.tipo === "opcion"
+                    x: 16; y: huecos.bajos ? 5 : 10
+                    tam: 22
+                    fuerte: true
+                    color: opcion.datos.viable ? Paleta.texto : Paleta.textoSecundario
+                    text: opcion.datos.titulo
+                }
+                Texto {
+                    visible: opcion.datos.tipo === "opcion"
+                    x: 16; y: huecos.bajos ? 32 : 42
+                    width: 370
+                    elide: Text.ElideRight
+                    tam: 18
+                    fuerte: opcion.datos.fuerte
+                    color: Paleta.textoSecundario
+                    text: opcion.datos.detalle
+                }
+                Texto { visible: opcion.marcada; x: 392; anchors.verticalCenter: parent.verticalCenter; tam: 30; fuerte: true; color: Paleta.acento; text: "✓" }
+                Texto { visible: opcion.datos.tipo === "mas"; anchors.centerIn: parent; tam: 22; fuerte: true; color: Paleta.acento; text: opcion.datos.titulo }
+                // Los no disponibles: un texto, para que no parezca algo que se pulsa
+                Texto {
+                    visible: opcion.datos.tipo === "texto"
+                    y: huecos.bajos ? 5 : 10
+                    width: 440
+                    elide: Text.ElideRight
+                    tam: 18
+                    color: Paleta.textoSecundario
+                    text: opcion.datos.titulo + "\n" + opcion.datos.detalle
+                }
                 MouseArea {
                     anchors.fill: parent
-                    enabled: opcion.datos.viable
+                    enabled: opcion.recuadro && opcion.datos.viable
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: Asistente.elegir(opcion.datos.opcion)
+                    property bool vale: true
+                    // D34: sale donde estaba «Reconocer». Y dos clics en «Ver otros destinos» no pasan dos grupos.
+                    onPressed: (raton) => {
+                        const donde = mapToItem(null, raton.x, raton.y)
+                        vale = !Toque.repetida(donde)
+                        if (vale)
+                            Toque.apuntar(donde)
+                    }
+                    onClicked: if (vale) Asistente.elegir(opcion.datos.opcion)
                 }
             }
         }
@@ -151,8 +191,8 @@ Rectangle {
     Boton {
         objectName: "volverAsistente"
         visible: raiz.tipo === "confirmar" || raiz.tipo === "opciones"
-        x: 24; y: 480
-        width: raiz.tipo === "confirmar" ? 212 : 152; height: 64
+        x: 24; y: raiz.tipo === "confirmar" ? 480 : 488
+        width: raiz.tipo === "confirmar" ? 212 : 152; height: raiz.tipo === "confirmar" ? 64 : 56
         texto: raiz.tipo === "confirmar" ? "Cancelar" : "Volver"
         onPulsado: Asistente.volver()
     }
@@ -162,11 +202,12 @@ Rectangle {
         readonly property bool enOpciones: raiz.tipo === "opciones"
         visible: Asistente.boton !== ""
         x: enOpciones ? 192 : 24
-        y: enOpciones ? 480 : raiz.tipo === "accion" ? 326 : 464
+        y: enOpciones ? 488 : raiz.tipo === "accion" ? 326 : 464
         width: enOpciones ? 272 : 440
-        height: enOpciones ? 64 : raiz.tipo === "accion" ? 80 : 72
+        height: enOpciones ? 56 : raiz.tipo === "accion" ? 80 : 72
         principal: enOpciones || raiz.tipo === "accion" || raiz.tipo === "terminada"
         enabled: !enOpciones || Asistente.puedeConfirmar
+        tam: enOpciones && !enabled ? 18 : 22    // con «(elija uno)» son dos líneas
         texto: Asistente.boton
         onPulsado: Asistente.pulsarBoton()
     }

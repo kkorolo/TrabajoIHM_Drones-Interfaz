@@ -1,0 +1,39 @@
+# Cruce: sin enlace más de 10 s (el dron vuelve solo) y después «Fuera de la ruta»
+entrar piloto
+despegar 60
+pulsar simular
+pasar 1
+pulsar situacion_enlace
+pasar 1
+tecla Esc
+pasar 14
+pulsar simular
+pasar 1
+captura c2_1_menu
+textos
+pulsar situacion_ruta
+pasar 1
+tecla Esc
+pasar 4
+rect dron
+ver t1
+pasar 4
+rect dron
+ver t2
+pasar 4
+rect dron
+ver t3
+pasar 4
+rect dron
+ver t4
+pasar 4
+rect dron
+ver t5
+pasar 4
+rect dron
+ver t6
+captura c2_2_ruta
+pasar 40
+ver fin
+captura c2_3_fin
+sql SELECT hora,tipo,accion,resultado FROM eventos ORDER BY id DESC LIMIT 14

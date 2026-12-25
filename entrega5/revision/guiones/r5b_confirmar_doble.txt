@@ -1,0 +1,26 @@
+# Geovalla y batería: dos clics en «Confirmar» la vuelta a la ruta. El segundo no debe actuar en el panel de la batería
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_geovalla
+pasar 26
+pulsar simular
+pulsar situacion_noAlcanza
+pasar 6
+pulsar reconocer
+pasar 1
+pulsar reconocer
+pasar 1
+dosclics Confirmar opción
+ver opcion
+pasar 1
+dosclics confirmar
+ver confirmar
+pasar 2
+ver t2
+captura 5b_cd
+eco y con los mandos «Aterrizar ya», con dos altas activas
+pulsar mando_aterrizar
+pasar 1
+ver mando
+sql SELECT accion FROM eventos WHERE tipo='Orden' ORDER BY id

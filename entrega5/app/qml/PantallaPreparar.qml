@@ -193,6 +193,8 @@ Item {
         sourceComponent: DialogoRutas {
             titulo: "Cargar ruta guardada"
             accion: "Cargar"
+            vacioTitulo: "Todavía no hay rutas guardadas."
+            vacioTexto: raiz.esPiloto ? "Dibuje una en el mapa y pulse «Guardar como plantilla»." : "Dibuje la ruta en el mapa."
             onCerrado: raiz.dialogo = ""
             onUsada: (rutaId) => { Planificador.cargarRuta(rutaId); raiz.dialogo = "" }
         }

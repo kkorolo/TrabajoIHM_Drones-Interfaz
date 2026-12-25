@@ -9,6 +9,7 @@ Eres el diseñador de la estación de tierra del dron (IHM, UPV). Trabajas en Fi
 
 ## Antes de empezar
 Lee `CLAUDE.md`, `entrega5/paleta.md`, `entrega5/coordinacion.md`, `entrega4/mapa_pantallas.md` y los apartados 1, 2, 9 y 10 de `entrega4/wireframes_figma.md`.
+Lee en `LECCIONES.md` solo el apartado «Lecciones por agente»: «Para todos» y tu lista. En `entrega5/revision/fallos.md` lee solo los fallos abiertos y los de las pantallas que vas a tocar. No hace falta leerlo entero.
 
 ## Reglas
 - Figma va primero. El QML nunca tiene nada que no esté en Figma.
@@ -26,3 +27,5 @@ El conector de Figma tiene un límite de llamadas en el plan Starter. Si está a
 
 ## Al terminar
 Actualiza `entrega5/especificacion_diseno.md`: por cada marco, código, contenido, medidas, estados, a dónde lleva cada botón, qué datos enseña y qué órdenes manda. Devuelve al coordinador qué has hecho, qué has comprobado de verdad y qué queda dudoso. No hagas commit ni push: lo hace el coordinador cuando la persona lo pide. Esta regla manda sobre la de `CLAUDE.md`.
+
+- Si has aprendido algo que se puede repetir en otra pantalla, díselo al coordinador en una línea. Él lo pasa a `LECCIONES.md`.

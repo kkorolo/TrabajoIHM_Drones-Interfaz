@@ -1,0 +1,28 @@
+# Fallo 54 (base de ejemplo, carpeta a5): foto de Madrid y corregir la posición pulsando en el mapa, como dice la pantalla
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+pulsar accion_1
+pasar 1
+captura 54_1_antes
+foto /private/tmp/claude-501/s/139058311804/scratchpad/prob/arch/foto_madrid.jpg
+pasar 1
+captura 54_2_madrid
+rect marcaNueva
+rect hallazgo_1
+eco corregir pulsando donde estaba el 1 en el mapa de antes
+pulsarEn mapa 100 702
+pasar 1
+captura 54_3_pulsado
+rect marcaNueva
+textos
+escribir campoElemento Corregido
+pulsar prioridad_Media
+pulsar guardarHallazgo
+pasar 1
+captura 54_4_guardado
+rect hallazgo_1
+rect hallazgo_13
+sql SELECT numero,latitud,longitud FROM hallazgos WHERE numero=13

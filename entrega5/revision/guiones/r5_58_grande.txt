@@ -1,0 +1,46 @@
+# Datos lejanos: misión desde archivo «grande» (madrid: toda en otra ciudad. grande: unos 30 km. emergencia_lejos: P9 a 300 km)
+entrar piloto
+pulsar nuevaMision
+pasar 1
+escribir campoNombre Lejana
+escribir campoFecha 27-12-2026
+importar /private/tmp/claude-501/s/139058311804/scratchpad/prob/arch/grande.geojson
+pasar 1
+captura l_grande_1_F03N
+textos
+pulsar guardarYPreparar
+pasar 1
+captura l_grande_2_F04
+rect mapa
+rect waypoint_1
+rect waypoint_6
+rect lugar_casa
+textos
+pulsar descargarMapa
+pasar 1
+captura l_grande_3_F05
+textos
+pulsar volver
+pasar 1
+pagina
+exec INSERT INTO mapas_offline (nombre, norte, sur, este, oeste, zoom, fecha) VALUES ('Z', 60, 10, 20, -20, 17, '2026-12-17')
+pulsar seguir
+pasar 1
+captura l_grande_4_F06
+pagina
+textos
+pulsar iniciarMision
+pasar 1
+pulsar confirmarInicio
+pasar 30
+pagina
+captura l_grande_5_F07
+rect dron
+rect mapaVuelo
+rect waypoint_1
+ver
+pasar 200
+ver
+rect dron
+rect waypoint_1
+captura l_grande_6_F07

@@ -187,6 +187,8 @@ Item {
         sourceComponent: DialogoRutas {
             titulo: "Usar plantilla"
             accion: "Usar"
+            vacioTitulo: "Todavía no hay plantillas."
+            vacioTexto: "Use «Cargar archivo» o «Dibujar en el mapa»."
             onCerrado: raiz.conPlantillas = false
             onUsada: (rutaId) => { Planificador.cargarRuta(rutaId); raiz.conPlantillas = false }
         }

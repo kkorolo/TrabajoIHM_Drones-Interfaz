@@ -1,0 +1,27 @@
+# Dos ventanas, 2 de 2 (inspectora). Etiqueta la foto con Intro. Dos Intro seguidos no guardan dos ni etiquetan la siguiente
+entrar inspectora
+esperar 3
+pulsar pestana_inspecciones
+pasar 1
+pulsar Peñaltar
+pasar 1
+pulsar accion_1
+esperar 14
+pagina
+captura 5b_f13_1
+escribir etiquetaElemento Apoyo 3
+tecla Return
+esperar 1
+sql SELECT COUNT(*) AS n FROM hallazgos WHERE inspeccion_id=2
+pulsar prioridad_Alta
+escribir etiquetaElemento Apoyo 3
+tecla Return
+tecla Return
+esperar 1
+captura 5b_f13_2
+sql SELECT numero,elemento,prioridad FROM hallazgos WHERE inspeccion_id=2
+textos
+esperar 95
+pagina
+captura 5b_f13_3
+sql SELECT numero,elemento,prioridad FROM hallazgos WHERE inspeccion_id=2

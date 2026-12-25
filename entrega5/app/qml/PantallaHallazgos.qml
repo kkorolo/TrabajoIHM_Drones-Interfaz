@@ -59,8 +59,8 @@ Item {
         width: 1068; height: 824
         botones: false
         numeros: false
-        // Se encuadra otra vez al añadir un hallazgo: puede quedar lejos de la ruta (fallo 39).
-        datos: ({ clave: Hallazgos.inspeccionId + "·" + Hallazgos.lista.cuenta, ruta: Hallazgos.rutaVolada })
+        // Se encuadra otra vez al añadir un hallazgo: puede quedar lejos de la ruta (fallos 39 y 50).
+        datos: ({ clave: Hallazgos.claveMapa, ruta: Hallazgos.rutaVolada })
         encuadrarTambien: Hallazgos.posiciones
         centro: Hallazgos.lista.cuenta > 0 ? Hallazgos.lista.fila(0) : {}
         onPulsado: (latitud, longitud) => { if (raiz.creando) Hallazgos.ponerPosicionNueva(latitud, longitud) }
@@ -129,7 +129,8 @@ Item {
         // ── Ninguno elegido ──
         Item {
             visible: !raiz.creando && raiz.elegidoId === 0
-            Texto { x: 16; y: 435; width: 732; horizontalAlignment: Text.AlignHCenter; tam: 22; color: Paleta.textoSecundario; text: "Elija un hallazgo en el mapa" }
+            Texto { x: 16; y: 435; width: 732; horizontalAlignment: Text.AlignHCenter; tam: 22; color: Paleta.textoSecundario; text: Hallazgos.vacio.titulo ?? "Elija un hallazgo en el mapa" }
+            Texto { x: 16; y: 467; width: 732; horizontalAlignment: Text.AlignHCenter; tam: 22; color: Paleta.textoSecundario; text: Hallazgos.vacio.texto ?? "" }
             AvisoError { x: 16; y: 744; width: 420; texto: raiz.fotoMala }
             Boton { objectName: "nuevoHallazgo"; x: 16; y: 808; width: 356; tam: 20; texto: "Nuevo hallazgo desde foto"; onPulsado: elegirFoto.open() }
         }
@@ -224,7 +225,7 @@ Item {
                 Component.onCompleted: elemento.escribir()
                 Texto { x: 16; y: 16; tam: 28; fuerte: true; text: "Nuevo hallazgo" }
                 Foto { x: 16; y: 64; archivo: raiz.nuevo.foto ?? ""; pie: raiz.nuevo.original ?? "" }
-                Campo { id: elemento; objectName: "campoElemento"; x: 16; y: 316; width: 732; nombre: "Elemento *" }
+                Campo { id: elemento; objectName: "campoElemento"; x: 16; y: 316; width: 732; nombre: "Elemento *"; boton: guardar }
                 Campo { id: descripcion; objectName: "campoDescripcion"; x: 16; y: 424; width: 732; height: 96; variasLineas: true; nombre: "Descripción" }
                 Texto { visible: raiz.nuevo.hayPosicion === true; x: 16; y: 548; fuerte: true; text: "Posición: " + (raiz.nuevo.posicion ?? "") }
                 Texto { visible: raiz.nuevo.hayPosicion === true; x: 16; y: 580; tam: 18; color: Paleta.textoSecundario; text: "Para cambiarla, pulse en el mapa" }
@@ -238,6 +239,7 @@ Item {
                 Texto { x: 388; y: 772; tam: 18; color: Paleta.textoSecundario; text: formulario.falta }
                 Boton { objectName: "cancelarHallazgo"; x: 16; y: 808; width: 212; texto: "Cancelar"; onPulsado: Hallazgos.cancelarNuevo() }
                 Boton {
+                    id: guardar
                     objectName: "guardarHallazgo"
                     x: 388; y: 808
                     width: 360

@@ -1,0 +1,38 @@
+# Doble clic en los pasos del asistente (carpeta dc2)
+entrar piloto
+despegar 60
+pulsar simular
+pasar 1
+doble situacion_geovalla
+pasar 1
+captura da_01
+tecla Esc
+pasar 25
+ver geovalla
+doble reconocer
+pasar 1
+ver reconocer
+captura da_02
+doble Confirmar opción
+pasar 1
+ver confirmar_opcion
+captura da_03
+doble volverAsistente
+pasar 1
+ver cancelar
+captura da_04
+doble Aterrizar aquí
+pasar 1
+captura da_05
+doble Confirmar opción
+pasar 1
+ver confirmar_opcion2
+captura da_06
+doble confirmar
+pasar 2
+ver confirmar
+captura da_07
+doble botonAsistente
+pasar 2
+ver abortar
+captura da_08

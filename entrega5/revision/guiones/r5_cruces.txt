@@ -1,0 +1,25 @@
+# Plantilla de los cruces: A y B son dos situaciones. Se han pasado las 56 parejas de 8 situaciones, con «ack» y sin él
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_A
+pasar 25
+ack
+pasar 1
+ver A
+pulsar simular
+pasar 1
+pulsar situacion_B
+pasar 1
+tecla Esc
+pasar 20
+ver B
+pulsar simular
+pasar 1
+pulsar situacion_normal
+pasar 1
+tecla Esc
+pasar 8
+ver N8
+pasar 60
+ver N60

@@ -23,6 +23,10 @@ public:
     Q_INVOKABLE QVariantList trayectoria(int vueloId) const;                       // camino volado
     Q_INVOKABLE QVariantList telemetria(int vueloId) const;                        // una muestra por segundo
     Q_INVOKABLE QVariantList alarmas(int vueloId) const;
+    // Detalle de una alarma, para abrirla desde el registro (fallo 70). Vacío si no existe o no hay sesión.
+    // codigo, prioridad, mensaje, causa, consecuencia, accion, fechaHora, hora, posicion, latitud, longitud,
+    // reconocida_en, reconocida_por, resuelta_en, seguimiento, estado («Activa» o «Cerrada»), mision, dron, piloto y vuelo_id.
+    Q_INVOKABLE QVariantMap alarma(int alarmaId) const;
     Q_INVOKABLE QVariantMap vuelo(int vueloId) const;                              // todo lo de F09-V
 
     ListaDatos *vuelos() { return &m_vuelos; }

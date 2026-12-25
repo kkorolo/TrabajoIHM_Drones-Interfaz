@@ -1,0 +1,40 @@
+# Foto de otra ciudad (Madrid, unos 300 km), base de ejemplo, carpeta a2
+entrar inspectora
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+pulsar accion_1
+pasar 1
+foto /private/tmp/claude-501/s/139058311804/scratchpad/prob/arch/foto_madrid.jpg
+pasar 1
+captura 50c_1_madrid
+rect mapa
+rect marcaNueva
+rect hallazgo_1
+textos
+escribir campoElemento Madrid
+pulsar prioridad_Media
+pasar 1
+pulsar guardarHallazgo
+pasar 1
+captura 50c_2_madrid_guardado
+rect hallazgo_13
+rect hallazgo_1
+rect hallazgo_12
+pulsar filtro_Todas
+pasar 1
+pulsar pestana_inspecciones
+pasar 1
+pulsar Línea MT tramo 3
+pasar 1
+pulsar accion_1
+pasar 1
+captura 50c_3_madrid_reabierto
+rect hallazgo_13
+rect hallazgo_1
+pulsar generarInforme
+pasar 1
+captura 50c_4_madrid_informe
+rect puntoInforme_1
+rect puntoInforme_13

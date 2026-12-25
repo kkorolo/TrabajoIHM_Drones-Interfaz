@@ -1,0 +1,99 @@
+--- app/pruebas_interfaz/tst_interfaz.cpp
++++ tst_r5.cpp
+@@ -11,6 +11,7 @@
+ #include <QQuickItem>
+ #include <QQuickWindow>
+ #include <QTemporaryDir>
++#include <QDirIterator>
+ #include <QtTest>
+ 
+ static QStringList avisosQml;      // cualquier aviso del QML hace fallar la prueba
+@@ -67,7 +68,7 @@
+     {
+         QString error;
+         const QString datos = qEnvironmentVariable("DATOS", carpeta.path() + "/datos");   // DATOS: otra carpeta
+-        e = Estacion::crear(datos, carpeta.path() + "/salida", dron, true, error, 1000);
++        e = Estacion::crear(datos, qEnvironmentVariable("SALIDA", carpeta.path() + "/salida"), dron, true, error, 1000);
+         if (!e)
+             qFatal("%s", qPrintable(error));
+         e->registrarEnQml();
+@@ -1497,6 +1498,13 @@
+     }
+ };
+ 
++static void textos(QQuickItem *raiz, QStringList &l)
++{
++    if (!raiz->isVisible() || raiz->opacity() == 0) return;
++    const QString t = raiz->property("text").toString();
++    if (!t.isEmpty()) l << QString("%1 [%2] (%3,%4 %5x%6)%7").arg(t.left(160), raiz->objectName()).arg(int(raiz->mapToScene({0,0}).x())).arg(int(raiz->mapToScene({0,0}).y())).arg(int(raiz->width())).arg(int(raiz->height())).arg(raiz->isEnabled() ? "" : " DESHAB");
++    for (QQuickItem *h : raiz->childItems()) textos(h, l);
++}
+ // Ejecuta un guion de texto, una orden por línea. Sirve para llegar a una pantalla concreta y sacar su captura.
+ // Las órdenes están en el README. Devuelve cuántas líneas han fallado.
+ static int guion(const QString &archivo)
+@@ -1547,6 +1555,59 @@
+             if (item)
+                 qInfo("%s = %s", qPrintable(resto), qPrintable((item->property("text").isValid() ? item->property("text")
+                                                                                                     : item->property("texto")).toString()));
++        } else if (orden == "imagen") {
++            qInfo("imagen -> %d", p.e->planificador.ponerImagen(QUrl::fromLocalFile(resto)));
++        } else if (orden == "foto") {
++            QObject *pagina = p.buscar("pantalla")->property("item").value<QObject *>();
++            bien = QMetaObject::invokeMethod(pagina, "ponerFoto", Q_ARG(QVariant, QVariant(QUrl::fromLocalFile(resto))));
++        } else if (orden == "carpeta") {
++            qInfo("carpeta -> %d", p.e->informes.elegirCarpeta(QUrl::fromLocalFile(resto)));
++        } else if (orden == "pagina") {
++            qInfo("PAGINA = %s", qPrintable(p.e->navegacion.pagina()));
++        } else if (orden == "sql") {
++            for (const QVariantMap &f : p.e->db.filas(resto)) {
++                QStringList l; for (auto it = f.begin(); it != f.end(); ++it) l << it.key() + "=" + it.value().toString();
++                qInfo("SQL | %s", qPrintable(l.join(" | ")));
++            }
++        } else if (orden == "exec") {
++            bien = p.e->db.ejecutar(resto);
++        } else if (orden == "textos") {
++            QStringList l; textos(p.ventana->contentItem(), l);
++            qInfo("TEXTOS:\n  %s", qPrintable(l.join("\n  ")));
++        } else if (orden == "activo") {
++            QQuickItem *item = p.buscar(resto); bien = item;
++            if (item) qInfo("%s activo=%d visible=%d", qPrintable(resto), item->isEnabled(), item->isVisible());
++        } else if (orden == "doble") {
++            QQuickItem *item = p.buscar(resto);
++            if (!item) item = p.porTexto(p.ventana->contentItem(), resto);
++            bien = item;
++            if (item) { QTest::mouseDClick(p.ventana, Qt::LeftButton, {}, item->mapToScene({item->width()/2, item->height()/2}).toPoint()); QCoreApplication::processEvents(); }
++        } else if (orden == "dosclics") {
++            QQuickItem *item = p.buscar(resto);
++            if (!item) item = p.porTexto(p.ventana->contentItem(), resto);
++            bien = item;
++            if (item) { const QPoint c = item->mapToScene({item->width()/2, item->height()/2}).toPoint(); QTest::mouseClick(p.ventana, Qt::LeftButton, {}, c); QTest::qWait(150); QTest::mouseClick(p.ventana, Qt::LeftButton, {}, c); QCoreApplication::processEvents(); }
++        } else if (orden == "ack") {
++            bien = p.buscar("reconocer") ? p.pulsar("reconocer") : p.pulsar("reconocerBanda");
++        } else if (orden == "ver") {
++            QStringList l;
++            for (const char *n : {"textoSimular", "bandaPrioridad", "bandaTexto", "bandaReconocida", "bandaVacia", "cabeceraAsistente", "tituloAsistente", "accionAsistente", "ordenVuelo", "estadoVuelo", "valor_modo", "tituloVideo"}) {
++                QQuickItem *i = p.buscar(n);
++                const QString t = i ? i->property("text").toString() : QString();
++                if (!t.isEmpty()) l << t;
++            }
++            qInfo("VER %s | %s", qPrintable(resto), qPrintable(l.join(" | ")));
++        } else if (orden == "eco") {
++            qInfo("ECO %s", qPrintable(resto));
++        } else if (orden == "importar") {
++            qInfo("importar -> %d", p.e->planificador.importar(QUrl::fromLocalFile(resto)));
++        } else if (orden == "rect") {
++            QQuickItem *item = p.buscar(resto);
++            if (item) { const QPointF c = item->mapToScene({0, 0}); qInfo("RECT %s = %.0f,%.0f %.0fx%.0f", qPrintable(resto), c.x(), c.y(), item->width(), item->height()); }
++            else qInfo("RECT %s = no se ve", qPrintable(resto));
++        } else if (orden == "salidaLs") {
++            QDirIterator it(qEnvironmentVariable("SALIDA", p.carpeta.path() + "/salida"), QDir::Files, QDirIterator::Subdirectories);
++            while (it.hasNext()) qInfo("SALIDA %s", qPrintable(it.next()));
+         } else if (orden == "nombres") {
+             QStringList nombres;
+             p.nombres(p.ventana->contentItem(), nombres);
+@@ -1572,4 +1633,4 @@
+     return QTest::qExec(&pruebas, argc, argv);
+ }
+ 
+-#include "tst_interfaz.moc"
++#include "tst_r5.moc"

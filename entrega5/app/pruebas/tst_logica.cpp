@@ -7,6 +7,7 @@
 #include "Imagenes.h"
 #include "Sonido.h"
 
+#include <QDesktopServices>
 #include <QImage>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -27,6 +28,19 @@ public:
     void irYAterrizar(const Punto &) override {}
     void aterrizarAqui() override {}
     void volverARuta(const Punto &) override {}
+};
+
+// Fuente que obedece en el acto y cuenta los aterrizajes. Los fallos los pone la prueba en «t», en cualquier estado.
+class FuenteObediente : public FuenteFija
+{
+public:
+    int aterrizajes = 0;
+    void hover() override { t.estado = EstadoDron::Hover; }
+    void pasarAManual() override { t.estado = EstadoDron::EnVuelo; }
+    void volverACasa() override { t.estado = EstadoDron::Regreso; }
+    void irYAterrizar(const Punto &) override { t.estado = EstadoDron::Regreso; }
+    void aterrizarAqui() override { t.estado = EstadoDron::Aterrizando; ++aterrizajes; }
+    void volverARuta(const Punto &) override { t.estado = EstadoDron::VolviendoRuta; }
 };
 
 // Una estación completa con el dron de demostración.
@@ -123,6 +137,80 @@ static QByteArray json(const char *texto) { return QByteArray(texto).replace('\'
 
 static QString dentroDe(int dias) { return QDate::currentDate().addDays(dias).toString("dd-MM-yyyy"); }
 static const QVariantList TRAZO = {QVariant(QVariantList{QVariantMap{{"x", 0.1}, {"y", 0.5}}, QVariantMap{{"x", 0.9}, {"y", 0.4}}})};
+
+// Hace de visor de PDF: apunta lo que se abre y no abre nada de verdad.
+class Visor : public QObject
+{
+    Q_OBJECT
+public:
+    QList<QUrl> abiertos;
+public slots:
+    void abrir(const QUrl &url) { abiertos << url; }
+};
+
+// ALM-01 con la lista de destinos abierta. Los puntos están al este del dron, cada 40 m: el último es el más cercano.
+struct Destinos
+{
+    QTemporaryDir carpeta;
+    FuenteObediente fuente;
+    std::unique_ptr<Estacion> e;
+    double porMinuto = 0, porMetro = 0;      // % de batería
+
+    explicit Destinos(int puntos, int alcanzan)
+    {
+        QString error;
+        e = Estacion::crear(carpeta.path(), carpeta.path(), fuente, true, error, 1000);
+        e->sesion.elegirRol("piloto");
+        e->sesion.comprobarUsuario("javier");
+        e->sesion.entrar("piloto-2026");
+        const int mision = e->misiones.lista()->fila(0)["id"].toInt();
+        const int ruta = e->db.valor("SELECT ruta_id FROM misiones WHERE id = ?", {mision}).toInt();
+        const Punto dron = Rutas::leer(e->db, ruta).waypoints.at(2);
+        e->db.ejecutar("DELETE FROM puntos_emergencia");
+        for (int i = 1; i <= puntos; ++i) {
+            const Punto p = Geo::desplazar(dron, 40 * (puntos - i + 1), 0);
+            e->db.ejecutar("INSERT INTO puntos_emergencia VALUES (?,?,?,?)", {ruta, QString("P%1").arg(i), p.lat, p.lon});
+        }
+        fuente.t = {39.46, -0.345, 0, 0, 0, 25, 22, 98, 14, EstadoDron::EnTierra, 0};
+        fuente.enviar();
+        if (!e->vuelo.iniciar(mision))
+            qFatal("No despega");
+        fuente.t.latitud = dron.lat;
+        fuente.t.longitud = dron.lon;
+        fuente.t.altitud = 60;
+        fuente.t.viento = 30;                // mucho viento de cara: cada metro gasta batería
+        pasar(0.2);
+        porMinuto = e->vuelo.bateria() / 22;
+        const Vuelo::Destino d = e->vuelo.destinos().last();
+        porMetro = (e->vuelo.bateria() - d.llegada) / d.metros;
+        bateria(alcanzan);
+        pasar(1);
+        abrir();
+    }
+    void bateria(int alcanzan) { fuente.t.autonomia = porMetro * (40 * alcanzan + 20) / porMinuto; }
+    void pasar(double segundos)
+    {
+        for (int i = 0; i < qRound(segundos * 10); ++i) {
+            fuente.enviar();
+            e->pasarTiempo(0.1);
+        }
+    }
+    // Reconoce lo que haya y llega a la lista de destinos
+    void abrir()
+    {
+        for (int i = 0; i < 4 && e->asistente.tipo() == "reconocer"; ++i)
+            e->asistente.reconocer();
+        e->asistente.verOpciones();
+    }
+    QStringList filas() const
+    {
+        QStringList lista;
+        for (const auto &f : e->asistente.opciones()->filas())
+            lista << (f["tipo"] == "opcion" ? f["opcion"].toString() + (f["viable"].toBool() ? "" : " no")
+                      : f["tipo"] == "vacio" ? QString("-") : f["titulo"].toString());
+        return lista;
+    }
+};
 
 class PruebasLogica : public QObject
 {
@@ -695,8 +783,13 @@ private slots:
         QCOMPARE(e.vuelo.mandoHover()["motivo"].toString(), "alarma activa");
         QVERIFY(e.asistente.reconocer());
         QCOMPARE(e.asistente.paso(), 2);
-        QCOMPARE(e.asistente.opciones()->cuenta(), 4);       // P1, P2, casa y aquí
+        QCOMPARE(e.asistente.opciones()->cuenta(), 0);       // todavía no se han pedido los destinos
+        e.asistente.verOpciones();
+        QCOMPARE(e.asistente.opciones()->cuenta(), 4);       // P2, P1, aquí y el texto de los no disponibles
         QVERIFY(e.asistente.opciones()->fila(0)["recomendada"].toBool());
+        QCOMPARE(e.asistente.elegida(), "P2");               // la primera sale ya elegida
+        QCOMPARE(e.asistente.opciones()->fila(3)["titulo"].toString(), "No disponible: Casa");
+        QCOMPARE(e.asistente.opciones()->fila(3)["detalle"].toString(), "La batería no alcanza");
         QVERIFY(!e.asistente.elegir("casa"));                // no viable
         QVERIFY(e.asistente.elegida() != "casa");
         QVERIFY(e.asistente.elegir("P2"));
@@ -718,6 +811,132 @@ private slots:
         QVERIFY(!e.asistente.abierto());
         QCOMPARE(b.alarmas(), QStringList());
         QVERIFY(b.eventos("ir a P2 y aterrizar") >= 1);
+    }
+
+    // Fallo 66: cinco huecos como mucho, con cualquier número de puntos. Lo que sirve va arriba.
+    void huecosDeLosDestinos_data()
+    {
+        QTest::addColumn<int>("puntos");
+        QTest::addColumn<int>("alcanzan");
+        QTest::addColumn<QList<QStringList>>("grupos");
+        const QString casa = "No disponible: Casa";
+        using G = QList<QStringList>;
+        QTest::newRow("1") << 1 << 1 << G{{"P1", "aqui", casa}};
+        QTest::newRow("1, no alcanza") << 1 << 0 << G{{"aqui", "No disponibles: P1 y Casa"}};
+        QTest::newRow("3") << 3 << 3 << G{{"P3", "P2", "P1", "aqui", casa}};
+        QTest::newRow("3, uno alcanza") << 3 << 1 << G{{"P3", "aqui", "No disponibles: P1, P2 y Casa"}};
+        QTest::newRow("4") << 4 << 4 << G{{"P4", "P3", "Ver otros 2 destinos", "aqui", casa},
+                                          {"P2", "P1", "Ver los primeros destinos", "aqui", casa}};
+        QTest::newRow("5") << 5 << 5 << G{{"P5", "P4", "Ver otros 3 destinos", "aqui", casa},
+                                          {"P3", "P2", "Ver otro destino", "aqui", casa},
+                                          {"P1", "-", "Ver los primeros destinos", "aqui", casa}};
+        QTest::newRow("5, ninguno") << 5 << 0 << G{{"aqui", "No disponibles: P1, P2, P3, P4 y 2 más"}};
+        QTest::newRow("6, tres") << 6 << 3 << G{{"P6", "P5", "P4", "aqui", "No disponibles: P1, P2, P3 y Casa"}};
+        QTest::newRow("9") << 9 << 9 << G{{"P9", "P8", "Ver otros 7 destinos", "aqui", casa},
+                                          {"P7", "P6", "Ver otros 5 destinos", "aqui", casa},
+                                          {"P5", "P4", "Ver otros 3 destinos", "aqui", casa},
+                                          {"P3", "P2", "Ver otro destino", "aqui", casa},
+                                          {"P1", "-", "Ver los primeros destinos", "aqui", casa}};
+        QTest::newRow("9, dos") << 9 << 2 << G{{"P9", "P8", "aqui", "No disponibles: P1, P2, P3, P4 y 4 más"}};
+    }
+    void huecosDeLosDestinos()
+    {
+        QFETCH(int, puntos);
+        QFETCH(int, alcanzan);
+        QFETCH(QList<QStringList>, grupos);
+        Destinos d(puntos, alcanzan);
+        Asistente &a = d.e->asistente;
+        QCOMPARE(a.tipo(), "opciones");
+        for (int i = 0; i < grupos.size(); ++i) {
+            QCOMPARE(d.filas(), grupos[i]);
+            // Al abrir sale elegida la primera. Al cambiar de grupo no queda ninguna.
+            QCOMPARE(a.elegida(), i == 0 ? grupos[0].first() : QString());
+            QCOMPARE(a.puedeConfirmar(), i == 0);
+            QCOMPARE(a.boton(), i == 0 ? "Confirmar destino" : "Confirmar destino\n(elija uno)");
+            if (grupos.size() > 1)
+                QVERIFY(a.elegir("mas"));
+        }
+        QCOMPARE(d.filas(), grupos[0]);                      // del último se vuelve al primero
+        QVERIFY(!a.elegir("casa"));
+        QVERIFY(!a.elegir(""));                              // ni el texto ni un hueco vacío se eligen
+        const auto aqui = a.opciones()->fila(grupos[0].indexOf("aqui"));
+        QCOMPARE(aqui["detalle"].toString(), alcanzan > 0 ? "En la vertical del dron" : "Única opción · en la vertical del dron");
+        QCOMPARE(aqui["fuerte"].toBool(), alcanzan == 0);
+        if (alcanzan > 0) {
+            const auto primera = a.opciones()->fila(0);
+            QVERIFY(primera["detalle"].toString().startsWith("RECOMENDADO · a "));
+            QVERIFY(!a.opciones()->fila(1)["detalle"].toString().contains("RECOMENDADO"));
+        } else {
+            QCOMPARE(a.elegida(), "aqui");                   // la única también pide confirmar
+            QVERIFY(a.confirmarOpcion());
+            QCOMPARE(a.tipo(), "confirmar");
+            QCOMPARE(d.fuente.aterrizajes, 0);
+        }
+    }
+
+    // Fallo 66: con la lista abierta nada se mueve debajo del dedo.
+    void destinoQueDejaDeAlcanzar()
+    {
+        Destinos d(3, 3);
+        Asistente &a = d.e->asistente;
+        QVERIFY(a.elegir("P1"));                             // el más lejano
+        d.bateria(2);
+        d.pasar(0.3);
+        QCOMPARE(d.filas(), QStringList({"P3", "P2", "P1 no", "aqui", "No disponible: Casa"}));
+        QCOMPARE(a.opciones()->fila(2)["titulo"].toString(), "P1 · no llega");
+        QCOMPARE(a.opciones()->fila(2)["detalle"].toString(), "No disponible: la batería no alcanza");
+        QCOMPARE(d.e->tablero.datos()["etiquetas"].toMap()["P1"].toString(), "P1: no llega");
+        QCOMPARE(a.elegida(), "");                           // no elige otra por la persona
+        QVERIFY(!a.puedeConfirmar() && !a.confirmarOpcion());
+        QCOMPARE(a.boton(), "Confirmar destino\n(elija uno)");
+        QVERIFY(!a.elegir("P1"));
+        QVERIFY(a.elegir("P2"));
+
+        // Se estaba confirmando y deja de alcanzar: vuelve a la lista, sin nada elegido.
+        QVERIFY(a.confirmarOpcion());
+        d.bateria(1);
+        d.pasar(0.3);
+        QCOMPARE(a.tipo(), "opciones");
+        QCOMPARE(a.elegida(), "");
+        QCOMPARE(d.filas(), QStringList({"P3", "P2 no", "P1 no", "aqui", "No disponible: Casa"}));
+
+        d.bateria(0);                                        // ya ninguno: aterrizar aquí es la única
+        d.pasar(0.3);
+        QCOMPARE(a.opciones()->fila(3)["detalle"].toString(), "Única opción · en la vertical del dron");
+        a.volver();                                          // al abrirla otra vez, el orden es el de ahora
+        a.verOpciones();
+        QCOMPARE(d.filas(), QStringList({"aqui", "No disponibles: P1, P2, P3 y Casa"}));
+        QCOMPARE(a.elegida(), "aqui");
+    }
+
+    void destinoQueVuelveAAlcanzar()
+    {
+        Destinos d(3, 1);
+        Asistente &a = d.e->asistente;
+        QCOMPARE(d.filas(), QStringList({"P3", "aqui", "No disponibles: P1, P2 y Casa"}));
+        QVERIFY(a.elegir("aqui"));
+        d.fuente.t.viento = 0;                               // amaina: ahora llegan todos
+        d.pasar(0.1);
+        QCOMPARE(d.filas(), QStringList({"P3", "P2", "P1", "aqui", "No disponible: Casa"}));
+        QCOMPARE(a.elegida(), "aqui");                       // la elección se conserva
+        QVERIFY(!a.elegir("P2"));                            // los huecos se acaban de mover (D34)
+        QVERIFY(!a.confirmarOpcion());
+        d.pasar(0.6);
+        QVERIFY(a.elegir("P2") && a.confirmarOpcion());
+    }
+
+    void laVueltaEnsenaElGrupoElegido()
+    {
+        Destinos d(6, 6);
+        Asistente &a = d.e->asistente;
+        QVERIFY(a.elegir("aqui") && a.elegir("mas"));
+        QCOMPARE(a.elegida(), "aqui");                       // esa se sigue viendo: no se quita
+        QVERIFY(a.elegir("P3") && a.confirmarOpcion());
+        a.volver();
+        QCOMPARE(d.filas().first(), "P4");
+        QCOMPARE(a.elegida(), "P3");
+        QVERIFY(a.confirmarOpcion() && a.confirmar());
+        QCOMPARE(d.e->vuelo.estadoTexto().isEmpty(), false);
     }
 
     void enlacePerdidoYRecuperado()
@@ -881,7 +1100,9 @@ private slots:
         QVERIFY(e.asistente.reconocer());
         b.dron.provocar(Fallo::BateriaNoAlcanza, true);
         b.pasar(1);
-        QCOMPARE(e.asistente.codigo(), "ALM-06");            // uno abierto a la vez
+        QCOMPARE(e.asistente.codigo(), "ALM-01");            // sin reconocer: es la de la banda (D35)
+        QVERIFY(e.asistente.reconocer());
+        QCOMPARE(e.asistente.codigo(), "ALM-06");            // y vuelve a la que saltó antes, en su paso 2
         QCOMPARE(e.asistente.opciones()->fila(1)["motivo"].toString(), "no llega");
         QVERIFY(!e.asistente.elegir("casa"));
         QVERIFY(e.asistente.elegir("ruta"));
@@ -1195,6 +1416,8 @@ private slots:
         QVERIFY(s.pulsar("viento"));                         // cambia a la simple, no la quita
         QCOMPARE(marcadas(), QStringList{"viento"});
         QVERIFY(s.pulsar("viento"));
+        QCOMPARE(marcadas(), QStringList{"noAlcanza"});      // la batería gastada sigue gastada (D45)
+        QVERIFY(s.pulsar("normal"));
         QCOMPARE(marcadas(), QStringList{"normal"});
     }
 
@@ -1416,6 +1639,480 @@ private slots:
     }
 
     // ── Fallos de la ronda 4 del probador ─────────────────
+
+    // Dos alarmas altas: todas las parejas, en los dos órdenes y con la primera en cada paso (fallo 56).
+    void dosAltasBandaYPanelIguales_data()
+    {
+        QTest::addColumn<QString>("primera");
+        QTest::addColumn<QString>("segunda");
+        QTest::addColumn<QString>("paso");
+        const QStringList altas = {"ALM-01", "ALM-03", "ALM-04", "ALM-06"};
+        for (const QString &a : altas) {
+            for (const QString &b : altas) {
+                for (const char *paso : {"reconocer", "elegir", "confirmar", "maniobra"}) {
+                    if (a == b || (a == "ALM-03" && (QString(paso) == "confirmar" || QString(paso) == "maniobra")))
+                        continue;                            // sin enlace no se puede mandar nada
+                    if (b == "ALM-01" && QString(paso) == "maniobra")
+                        continue;                            // aterrizando no se mira si alcanza la batería
+                    QTest::newRow(qPrintable(a + " y " + b + ", " + paso)) << a << b << paso;
+                }
+            }
+        }
+    }
+    void dosAltasBandaYPanelIguales()
+    {
+        QFETCH(QString, primera);
+        QFETCH(QString, segunda);
+        QFETCH(QString, paso);
+        QTemporaryDir carpeta;
+        FuenteObediente fuente;
+        QString error;
+        auto e = Estacion::crear(carpeta.path(), carpeta.path(), fuente, true, error, 1000);
+        e->sesion.elegirRol("piloto");
+        e->sesion.comprobarUsuario("javier");
+        e->sesion.entrar("piloto-2026");
+        fuente.t = {39.46, -0.345, 0, 0, 0, 25, 22, 98, 14, EstadoDron::EnTierra, 0};
+        fuente.enviar();
+        QVERIFY(e->vuelo.iniciar(e->misiones.lista()->fila(0)["id"].toInt()));
+        const Punto dentro = e->vuelo.datosRuta().waypoints.at(2);
+        double norte = -90;
+        for (const Punto &g : e->vuelo.datosRuta().geovalla)
+            norte = qMax(norte, g.lat);
+        fuente.t.latitud = dentro.lat;
+        fuente.t.longitud = dentro.lon;
+        fuente.t.altitud = 60;
+        QString distinta;                                    // si alguna vez la banda enseña una y el panel, otra
+        auto pasar = [&](double segundos) {
+            for (int i = 0; i < qRound(segundos * 10); ++i) {
+                fuente.enviar();
+                e->pasarTiempo(0.1);
+                const QString banda = e->alarmas.principal()["codigo"].toString();
+                if (!e->alarmas.altas().isEmpty() && e->asistente.codigo() != banda)
+                    distinta = banda + " / " + e->asistente.codigo();
+                if (!e->vuelo.ordenPendiente().isEmpty() && e->asistente.tipo() != "confirmar")
+                    distinta = "queda una orden pendiente sin panel";
+            }
+        };
+        auto poner = [&](const QString &codigo) {
+            if (codigo == "ALM-01")
+                fuente.t.autonomia = 22 * 0.12;
+            else if (codigo == "ALM-04")
+                fuente.t.satelites = 0;
+            else if (codigo == "ALM-06")
+                fuente.t.latitud = norte + 0.0005;
+            // Sin enlace o sin GPS no se detecta la otra: salta cuando vuelve, y las dos están abiertas 2 s.
+            fuente.t.enlace = codigo == "ALM-03" ? 0 : 98;
+            if (codigo != "ALM-03" && codigo != "ALM-04")
+                fuente.t.satelites = 14;
+        };
+        pasar(1);
+        poner(primera);
+        pasar(1);
+        Asistente &a = e->asistente;
+        QCOMPARE(a.codigo(), primera);
+        if (paso != "reconocer")
+            QVERIFY(a.reconocer());
+        if (paso == "confirmar" || paso == "maniobra") {
+            a.verOpciones();
+            QVERIFY(a.elegir("aqui") && a.confirmarOpcion());
+            QCOMPARE(a.tipo(), "confirmar");
+            if (paso == "maniobra")
+                QVERIFY(a.confirmar());
+        }
+        pasar(0.5);
+        const int antes = fuente.aterrizajes;
+        const QString tipo = a.tipo();
+
+        poner(segunda);
+        pasar(0.3);
+        QCOMPARE(e->alarmas.principal()["codigo"].toString(), segunda);
+        QCOMPARE(a.codigo(), segunda);                       // el panel cambia a la nueva, que se puede reconocer
+        QCOMPARE(a.tipo(), "reconocer");
+        QVERIFY(e->vuelo.ordenPendiente().isEmpty());
+        QVERIFY(!a.confirmar());                             // la confirmación de la otra ya no vale aquí
+        QCOMPARE(fuente.aterrizajes, antes);
+
+        QVERIFY(a.reconocer());
+        QVERIFY(e->alarmas.reconocida(segunda));
+        if (paso == "reconocer" && e->alarmas.activa(primera)) {
+            QCOMPARE(a.codigo(), primera);                   // falta reconocer la primera
+            QCOMPARE(a.tipo(), "reconocer");
+            QVERIFY(a.reconocer());
+            QCOMPARE(e->alarmas.sonido(), "");
+        } else if (a.codigo() == primera && primera != "ALM-03") {
+            QCOMPARE(a.tipo(), tipo);                        // sigue en el paso en que estaba
+        }
+        pasar(5);
+        QCOMPARE(fuente.aterrizajes, antes);                 // nada se manda solo
+        QCOMPARE(distinta, "");
+        QVERIFY(a.codigo().isEmpty() || e->alarmas.activa(a.codigo()) || a.enManiobra() || a.tipo() == "recuperado");
+    }
+
+    void volverALaRutaNoResuelveLaBateria()                  // al entrar, el panel de ALM-01 no dice «Pilote con la emisora»
+    {
+        Banco b;
+        Estacion &e = *b.e;
+        b.despegar(60);
+        QVERIFY(e.simulacion.pulsar("geovalla"));
+        QVERIFY(b.hasta([&] { return e.alarmas.fueraDeZona(); }, 60));
+        QVERIFY(e.asistente.reconocer());
+        b.dron.provocar(Fallo::BateriaNoAlcanza, true);
+        b.pasar(1);
+        QVERIFY(e.asistente.reconocer());
+        QVERIFY(e.asistente.elegir("ruta") && e.asistente.confirmarOpcion() && e.asistente.confirmar());
+        QVERIFY(b.hasta([&] { return !e.alarmas.activa("ALM-06"); }, 60));
+        for (int i = 0; i < 20; ++i) {
+            b.pasar(1);
+            QCOMPARE(e.asistente.codigo(), "ALM-01");
+            QCOMPARE(e.asistente.tipo(), "accion");          // sigue pidiendo elegir dónde aterrizar
+            QVERIFY(e.asistente.titulo() != "Parando el dron");
+        }
+    }
+
+    void sinEnlaceNingunaSituacionDesviaElRegreso()          // fallo 57
+    {
+        for (const QString s : {"ruta", "geovalla", "altitud"}) {
+            Banco b;
+            Estacion &e = *b.e;
+            b.despegar(60);
+            QVERIFY(e.simulacion.pulsar("enlace"));
+            b.pasar(14);                                     // a los 10 s ya vuelve solo
+            for (const auto &f : e.simulacion.situaciones()->filas()) {
+                if (f["codigo"] == s) {
+                    QVERIFY(!f["disponible"].toBool());
+                    QCOMPARE(f["motivo"].toString(), "el dron no está en vuelo manual");
+                }
+            }
+            QVERIFY(!e.simulacion.pulsar(s));
+            b.dron.provocar(s == "ruta" ? Fallo::Ruta : s == "geovalla" ? Fallo::Geovalla : Fallo::Altitud, true);
+            b.pasar(5);
+            QVERIFY(e.simulacion.pulsar("normal"));
+            QVERIFY(b.hasta([&] { return e.vuelo.aterrizado(); }));
+            QVERIFY(e.vuelo.distanciaCasa() < 5);            // en casa, no donde estaba
+        }
+    }
+
+    void quitarLaAltitudNoSueltaElHover()                    // el mismo caso que el fallo 40
+    {
+        Banco b;
+        Estacion &e = *b.e;
+        b.despegar(60);
+        QVERIFY(e.simulacion.pulsar("altitud"));
+        QVERIFY(b.hasta([&] { return e.alarmas.activa("ALM-08"); }, 60));
+        QVERIFY(e.vuelo.pulsarHover());
+        b.pasar(5);
+        QVERIFY(e.simulacion.pulsar("normal"));
+        b.pasar(10);
+        QCOMPARE(e.vuelo.estado(), EstadoDron::Hover);       // nadie lo ha mandado mover
+        QVERIFY(e.vuelo.pulsarHover());                      // el piloto lo saca: baja y la situación acaba
+        QVERIFY(b.hasta([&] { return !e.alarmas.activa("ALM-08"); }, 120));
+        QCOMPARE(e.simulacion.texto(), "Simular situación");
+    }
+
+    void elPanelNoDiceSoloSiLoMandaElPiloto()                // fallo 55
+    {
+        Banco b;
+        Estacion &e = *b.e;
+        b.despegar(60);
+        QVERIFY(e.simulacion.pulsar("enlace"));
+        b.pasar(3);
+        QVERIFY(e.simulacion.pulsar("normal"));
+        b.pasar(3);
+        QCOMPARE(e.asistente.tipo(), "recuperado");
+        QVERIFY(e.asistente.mandoCasa());
+        b.pasar(2);
+        QCOMPARE(e.asistente.tipo(), "maniobra");
+        QCOMPARE(e.asistente.titulo(), "Maniobra en curso");
+
+        // Si ha vuelto él solo, sí lo dice y sigue pidiendo elegir.
+        Banco c;
+        c.despegar(60);
+        QVERIFY(c.e->simulacion.pulsar("enlace"));
+        c.pasar(13);
+        QVERIFY(c.e->simulacion.pulsar("normal"));
+        c.pasar(3);
+        QCOMPARE(c.e->asistente.tipo(), "recuperado");
+        QCOMPARE(c.e->asistente.lineas().first().toMap()["texto"].toString(),
+                 "El dron está volviendo solo a casa. Elija qué hacer.");
+    }
+
+    // ── Prueba a mano de Kyrylo ───────────────────────────
+
+    void laBateriaNoSubeAlCambiarDeSituacion_data()          // fallo 67 (D45)
+    {
+        QTest::addColumn<QString>("primera");
+        QTest::addColumn<QString>("segunda");
+        for (const char *a : {"bateria", "noAlcanza", "doble"}) {
+            for (const char *b : {"bateria", "noAlcanza", "enlace", "gps", "viento", "geovalla", "ruta", "altitud", "doble"})
+                QTest::newRow(qPrintable(QString("%1 y %2").arg(a, b))) << a << b;   // también la misma dos veces
+        }
+    }
+    void laBateriaNoSubeAlCambiarDeSituacion()
+    {
+        QFETCH(QString, primera);
+        QFETCH(QString, segunda);
+        Banco b;
+        Estacion &e = *b.e;
+        b.despegar(60);
+        const double llena = e.vuelo.bateria();
+        QVERIFY(e.simulacion.pulsar(primera));
+        b.pasar(3);
+        double anterior = e.vuelo.bateria();
+        QVERIFY(anterior < llena - 30);
+        // El dato y las alarmas dicen lo mismo. Sin GPS o sin enlace no se puede calcular y la alarma se queda.
+        auto iguales = [&] {
+            if (e.vuelo.sinEnlace() || !e.vuelo.hayGps())
+                return true;
+            return e.alarmas.activa("ALM-01") == (e.vuelo.margen() <= 0)
+                   && e.alarmas.activa("ALM-02") == (e.vuelo.margen() > 0 && e.vuelo.bateria() < Umbrales::BATERIA_BAJA);
+        };
+        QVERIFY(iguales());
+        auto vigilar = [&](double segundos) {
+            for (int i = 0; i < segundos * 10; ++i) {
+                b.pasar(0.1);
+                QVERIFY2(e.vuelo.bateria() <= anterior + 1e-6, qPrintable(QString("Sube a %1").arg(e.vuelo.bateria())));
+                anterior = e.vuelo.bateria();
+            }
+        };
+        e.simulacion.pulsar(segunda);                        // las que mueven el dron pueden no estar disponibles
+        vigilar(6);
+        if (QTest::currentTestFailed())
+            return;
+        QVERIFY(iguales());
+        // La misma otra vez la quita. Vuelve el GPS o el enlace, pero no la batería.
+        e.simulacion.pulsar(segunda);
+        vigilar(6);
+        if (QTest::currentTestFailed())
+            return;
+        QVERIFY(iguales());
+        QVERIFY(e.simulacion.texto() != "Simular situación");    // el botón dice que sigue
+        // «Todo normal» la devuelve y las alarmas de batería se van.
+        QVERIFY(e.simulacion.pulsar("normal"));
+        b.pasar(4);
+        QVERIFY(e.vuelo.bateria() > anterior + 30);
+        QVERIFY(!e.alarmas.activa("ALM-01") && !e.alarmas.activa("ALM-02"));
+    }
+
+    void elRegistroNoDiceQueSeHaQuitadoLaBateria()           // fallo 67: se anota lo que pasa
+    {
+        Banco b;
+        b.despegar(60);
+        QVERIFY(b.e->simulacion.pulsar("noAlcanza"));
+        b.pasar(1);
+        QVERIFY(b.e->simulacion.pulsar("noAlcanza"));
+        QCOMPARE(b.eventos("Fallo de la demostración quitado"), 0);
+        QVERIFY(b.e->simulacion.pulsar("bateria"));          // no puede pasar a ser solo «baja»
+        QCOMPARE(b.eventos("Fallo provocado en la demostración"), 1);
+        QCOMPARE(b.e->simulacion.texto(), "Simulando: batería insuficiente");
+    }
+
+    void mandarLaOrdenReconoceLaAlarma_data()                // fallo 68 (D42)
+    {
+        QTest::addColumn<QString>("situacion");
+        QTest::addColumn<QString>("codigo");
+        QTest::addColumn<QString>("orden");
+        QTest::addColumn<bool>("reconoce");
+        QTest::newRow("batería baja, casa") << "bateria" << "ALM-02" << "casa" << true;
+        QTest::newRow("batería baja, aterrizar") << "bateria" << "ALM-02" << "aterrizar" << true;
+        QTest::newRow("batería baja, hover") << "bateria" << "ALM-02" << "hover" << false;
+        QTest::newRow("viento, casa") << "viento" << "ALM-05" << "casa" << true;
+        QTest::newRow("viento, aterrizar") << "viento" << "ALM-05" << "aterrizar" << false;
+        QTest::newRow("fuera de la ruta, ruta") << "ruta" << "ALM-07" << "ruta" << true;
+        QTest::newRow("fuera de la ruta, casa") << "ruta" << "ALM-07" << "casa" << false;
+        QTest::newRow("altitud, casa") << "altitud" << "ALM-08" << "casa" << false;
+    }
+    void mandarLaOrdenReconoceLaAlarma()
+    {
+        QFETCH(QString, situacion);
+        QFETCH(QString, codigo);
+        QFETCH(QString, orden);
+        QFETCH(bool, reconoce);
+        Banco b;
+        Estacion &e = *b.e;
+        b.despegar(60);
+        QVERIFY(e.simulacion.pulsar(situacion));
+        QVERIFY(b.hasta([&] { return e.alarmas.activa(codigo); }, 60));
+        QVERIFY(!e.alarmas.reconocida(codigo));
+        if (orden == "aterrizar") {
+            QVERIFY(e.asistente.mandoAterrizar());
+            QVERIFY(!e.alarmas.reconocida(codigo));          // pedirlo no es mandarlo
+            QVERIFY(e.asistente.confirmar());
+        } else {
+            QVERIFY(orden == "casa" ? e.asistente.mandoCasa() : orden == "ruta" ? e.vuelo.volverALaRuta() : e.vuelo.pulsarHover());
+        }
+        QCOMPARE(e.alarmas.reconocida(codigo), reconoce);
+        QVERIFY(e.alarmas.activa(codigo));                   // reconocer no es resolver
+        QCOMPARE(b.eventos("Reconocida"), reconoce ? 1 : 0);
+        if (reconoce) {
+            QCOMPARE(e.alarmas.sonido(), "");
+            const auto f = e.db.filas("SELECT * FROM alarmas WHERE codigo = ? ORDER BY id DESC LIMIT 1", {codigo}).first();
+            QCOMPARE(f["reconocida_por"].toString(), "Javier");
+            QVERIFY(!f["reconocida_en"].toString().isEmpty());
+            const auto ev = e.db.filas("SELECT * FROM eventos WHERE resultado = 'Reconocida'").first();
+            QCOMPARE(ev["usuario"].toString(), "Javier");
+            QVERIFY(!ev["hora"].toString().isEmpty());
+        }
+    }
+
+    void soloReconoceUnaOrdenDelPiloto()                     // fallo 68: ni las automáticas ni las rechazadas
+    {
+        Banco b;
+        Estacion &e = *b.e;
+        b.despegar(60);
+        QVERIFY(e.simulacion.pulsar("viento"));
+        b.pasar(1);
+        QVERIFY(e.alarmas.activa("ALM-05"));
+        QVERIFY(e.simulacion.pulsar("enlace"));
+        b.pasar(1);
+        QVERIFY(!e.vuelo.volverACasa());                     // sin enlace no sale
+        b.pasar(14);                                         // vuelve solo
+        QVERIFY(!e.alarmas.reconocida("ALM-05"));
+
+        // Una alta sin reconocer va primero, y la orden no la reconoce a ella.
+        Banco c;
+        c.despegar(60);
+        c.dron.provocar(Fallo::BateriaBaja, true);
+        c.pasar(1);
+        QVERIFY(c.e->alarmas.activa("ALM-02"));
+        c.dron.provocar(Fallo::Gps, true);
+        c.pasar(1);
+        QVERIFY(c.e->vuelo.aterrizarAqui());
+        QVERIFY(!c.e->alarmas.reconocida("ALM-04"));
+        QVERIFY(!c.e->alarmas.reconocida("ALM-02"));
+    }
+
+    void unaAlarmaSeAbreDesdeSuEvento()                      // fallo 70
+    {
+        Banco b;
+        Estacion &e = *b.e;
+        b.despegar(30);
+        for (int vez = 0; vez < 2; ++vez) {                  // la misma alarma dos veces: cada evento abre la suya
+            QVERIFY(e.simulacion.pulsar("viento"));
+            QVERIFY(b.hasta([&] { return e.alarmas.activa("ALM-05"); }, 10));
+            if (vez == 0)
+                QVERIFY(e.alarmas.reconocer("ALM-05"));
+            QTest::qWait(5);                                 // la hora se guarda con milisegundos
+            QVERIFY(e.simulacion.pulsar("normal"));
+            QVERIFY(b.hasta([&] { return !e.alarmas.activa("ALM-05"); }, 10));
+            QTest::qWait(5);
+        }
+        const auto ids = e.db.filas("SELECT id FROM alarmas WHERE codigo = 'ALM-05' ORDER BY id DESC LIMIT 2");
+        const int segunda = ids[0]["id"].toInt(), primera = ids[1]["id"].toInt();
+        QList<int> abiertas;                                 // de la más nueva a la más vieja
+        for (const auto &f : e.registro.lista()->filas()) {
+            if (f["tipo"] == "Alarma")
+                abiertas << f["alarmaId"].toInt();
+            else
+                QCOMPARE(f["alarmaId"].toInt(), 0);
+        }
+        QCOMPARE(abiertas, QList<int>({segunda, segunda, primera, primera, primera}));
+
+        const QVariantMap a = e.historicos.alarma(primera);
+        QCOMPARE(a["codigo"].toString(), "ALM-05");
+        QCOMPARE(a["mensaje"].toString(), "Viento fuerte");
+        QCOMPARE(a["accion"].toString(), "Valore volver");
+        QVERIFY(!a["causa"].toString().isEmpty() && !a["consecuencia"].toString().isEmpty());
+        QCOMPARE(a["reconocida_por"].toString(), "Javier");
+        QCOMPARE(a["estado"].toString(), "Cerrada");
+        QCOMPARE(a["mision"].toString(), "Misión de ejemplo");
+        QCOMPARE(e.historicos.alarma(segunda)["reconocida_en"].toString(), "—");
+        QVERIFY(e.historicos.alarma(0).isEmpty());
+
+        // Todos los eventos de alarma tienen la suya, también tras cerrar y abrir el programa con la misma base.
+        b.abrir();
+        QVERIFY(b.e->historicos.alarma(primera).isEmpty());  // sin sesión no se ve
+        b.piloto();
+        int cuantas = 0;
+        for (const auto &f : b.e->registro.lista()->filas()) {
+            if (f["tipo"] == "Alarma") {
+                ++cuantas;
+                QCOMPARE(b.e->historicos.alarma(f["alarmaId"].toInt())["mensaje"].toString(), f["accion"].toString());
+            }
+        }
+        QCOMPARE(cuantas, 5);
+    }
+
+    void abrirElInformeExportado()                           // fallo 71 (D44)
+    {
+        Banco b;
+        b.inspectora();
+        Visor visor;
+        QDesktopServices::setUrlHandler("file", &visor, "abrir");
+        Informes &i = b.e->informes;
+        const int id = b.e->db.valor("SELECT id FROM inspecciones WHERE nombre = 'Línea MT tramo 3'").toInt();
+        QVERIFY(!i.abrirInforme(id));
+        QCOMPARE(i.error(), "Esa inspección todavía no tiene informe.");
+        QCOMPARE(b.e->historicos.revisiones()->fila(0)["tieneInforme"].toBool(), false);
+
+        QVERIFY(i.preparar(id) && i.firmar(TRAZO) && i.exportar());
+        QVERIFY(i.exportar());                               // dos informes: se abre el último
+        const QString pdf = i.pdf();
+        QVERIFY(i.abrirInforme(id));
+        QCOMPARE(i.error(), "");
+        QCOMPARE(visor.abiertos, QList<QUrl>{QUrl::fromLocalFile(pdf)});
+
+        QVERIFY(QFile::rename(pdf, pdf + ".movido"));
+        QVERIFY(!i.abrirInforme(id));
+        QCOMPARE(i.error(), "El informe ya no está en " + pdf);
+        QVERIFY(QDir().mkdir(pdf));                          // una carpeta con ese nombre no es el informe
+        QVERIFY(!i.abrirInforme(id));
+        QCOMPARE(visor.abiertos.size(), 1);
+
+        b.piloto();
+        QVERIFY(!i.abrirInforme(id));                        // solo la inspectora
+        QDesktopServices::unsetUrlHandler("file");
+    }
+
+    void registrarse()                                       // fallo 72 (D46)
+    {
+        Banco b;
+        Sesion &s = b.e->sesion;
+        const QString clave = " Clave ñ secreta ";
+        const int antes = b.e->db.valor("SELECT COUNT(*) FROM usuarios").toInt();
+
+        QCOMPARE(s.faltaRegistro("", " ", "   ", ""), "Falta: nombre, usuario, contraseña, rol");
+        QCOMPARE(s.faltaRegistro("Ana", "ana", "x", "jefe"), "Falta: rol");
+        QVERIFY(!s.registrar(" ", "ana", clave, "piloto"));
+        QCOMPARE(s.error(), "Falta: nombre");
+        QVERIFY(!s.registrar("Ana", "ana maría", clave, "piloto"));
+        QCOMPARE(s.error(), "El usuario no puede llevar espacios.");
+        QCOMPARE(s.campoError(), "usuario");
+        for (const char *repetido : {"javier", " JAVIER ", "Elena"}) {
+            QVERIFY(!s.registrar("Otro", repetido, clave, "piloto"));
+            QCOMPARE(s.error(), "Ese usuario ya existe. Elija otro.");
+        }
+        QCOMPARE(b.e->db.valor("SELECT COUNT(*) FROM usuarios").toInt(), antes);
+
+        QVERIFY(s.registrar("  Íñigo   Ruiz ", " íñigo ", clave, "inspector"));
+        QCOMPARE(s.error(), "");
+        QCOMPARE(s.paso(), "rol");                           // no entra solo
+        QVERIFY(!s.registrar("Otro", "ÍÑIGO", clave, "piloto"));
+        const auto u = b.e->db.filas("SELECT * FROM usuarios WHERE usuario = 'íñigo'").first();
+        QCOMPARE(u["nombre"].toString(), "Íñigo Ruiz");
+        QCOMPARE(u["iteraciones"].toInt(), Umbrales::ITERACIONES_PBKDF2);
+        QCOMPARE(u["sal"].toByteArray().size(), 16);
+        QCOMPARE(u["hash"].toByteArray().size(), 32);
+
+        // El evento, sin la contraseña en ninguna tabla ni en los archivos de la base
+        QCOMPARE(b.eventos("Usuario registrado: íñigo"), 1);
+        for (const char *archivo : {"/datos/estacion.sqlite", "/datos/estacion.sqlite-wal"}) {
+            QFile f(b.carpeta.path() + archivo);
+            if (f.open(QIODevice::ReadOnly))
+                QVERIFY(!f.readAll().contains(clave.trimmed().toUtf8()));
+        }
+
+        // Entra con su rol, su contraseña tal cual y sus permisos. También después de reiniciar.
+        b.abrir();
+        Sesion &t = b.e->sesion;
+        QVERIFY(t.elegirRol("piloto") && !t.comprobarUsuario("íñigo"));
+        t.atras();
+        QVERIFY(t.elegirRol("inspector") && t.comprobarUsuario("íñigo"));
+        QVERIFY(!t.entrar(clave.trimmed()));
+        QVERIFY(t.entrar(clave));
+        QCOMPARE(t.nombre(), "Íñigo Ruiz");
+        QVERIFY(t.puede(Permiso::GestionarInspecciones) && !t.puede(Permiso::Pilotar));
+        QVERIFY(!t.registrar("Eva", "eva", clave, "piloto"));    // con la sesión abierta, no
+    }
 
     void conAlm06ElEnlaceRecuperadoNoMandaElDron()           // fallo 49 (D12, D35)
     {

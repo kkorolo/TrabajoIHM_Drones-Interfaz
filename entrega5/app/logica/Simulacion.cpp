@@ -1,5 +1,7 @@
 #include "Simulacion.h"
 
+#include "Umbrales.h"
+
 #include <algorithm>
 
 namespace {
@@ -36,7 +38,7 @@ Simulacion::Simulacion(BaseDatos &db, Sesion &sesion, Registro &registro, Vuelo 
     connect(&m_vuelo, &Vuelo::estadoCambiado, this, &Simulacion::actualizar);
     // La situación también puede acabar sola: el dron vuelve a entrar en la zona o llega a la ruta.
     connect(&m_vuelo, &Vuelo::datosCambiados, this, [this] {
-        if (m_fuente.fallosActivos() != m_fallosVistos)
+        if (m_fuente.fallosActivos() != m_fallosVistos || enManual() != m_manualVisto)
             actualizar();
     });
     connect(&m_vuelo, &Vuelo::terminado, this, [this] {
@@ -74,6 +76,13 @@ QString Simulacion::actual() const
     return codigo;
 }
 
+// Sin enlace el estado que se ve es el último recibido. A los 10 s el dron ya vuelve solo a casa (fallo 57).
+bool Simulacion::enManual() const
+{
+    return m_vuelo.estado() == EstadoDron::EnVuelo
+           && !(m_vuelo.sinEnlace() && m_vuelo.segundosSinEnlace() >= Umbrales::SEGUNDOS_REGRESO_SIN_ENLACE);
+}
+
 QString Simulacion::motivoNo(const QList<Fallo> &fallos) const
 {
     for (Fallo f : fallos) {
@@ -85,7 +94,7 @@ QString Simulacion::motivoNo(const QList<Fallo> &fallos) const
     // Estas tres mueven el dron: solo tienen sentido si está siguiendo la ruta.
     const auto activos = m_fuente.fallosActivos();
     const bool mueve = fallos.contains(Fallo::Geovalla) || fallos.contains(Fallo::Ruta) || fallos.contains(Fallo::Altitud);
-    if (mueve && !activos.contains(fallos.first()) && m_vuelo.estado() != EstadoDron::EnVuelo)
+    if (mueve && !activos.contains(fallos.first()) && !enManual())
         return "el dron no está en vuelo manual";
     return QString();
 }
@@ -95,6 +104,7 @@ void Simulacion::actualizar()
     if (!m_encendida)
         return;
     m_fallosVistos = m_fuente.fallosActivos();
+    m_manualVisto = enManual();
     const QString codigo = actual();
     QList<QVariantMap> filas;
     for (const Situacion &s : tabla()) {
@@ -128,14 +138,16 @@ bool Simulacion::pulsar(const QString &codigo)
             return fallo("No disponible (" + motivo + ").");
         borrarError();
         const bool provocar = actual() != s.codigo;
-        m_registro.anotar("Simulación", "Información",
-                          (provocar ? "Fallo provocado en la demostración: " : "Fallo de la demostración quitado: ") + s.nombre);
         quitarFallos();                 // solo hay una situación a la vez
         m_elegida = provocar ? s.codigo : QString();
         if (provocar) {
             for (Fallo f : s.fallos)
                 m_fuente.provocar(f, true);
         }
+        // Se anota lo que ha pasado, no lo que se ha pulsado. La batería gastada, por ejemplo, no se quita (D45).
+        if (provocar == (actual() == s.codigo))
+            m_registro.anotar("Simulación", "Información",
+                              (provocar ? "Fallo provocado en la demostración: " : "Fallo de la demostración quitado: ") + s.nombre);
         actualizar();
         return true;
     }
@@ -146,7 +158,7 @@ bool Simulacion::todoNormal()
 {
     if (!m_encendida)
         return fallo("El modo de demostración está apagado.");
-    quitarFallos();
+    m_fuente.todoNormal();
     m_elegida.clear();
     m_registro.anotar("Simulación", "Información", "Demostración: todo normal");
     actualizar();

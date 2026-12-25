@@ -31,6 +31,7 @@ public:
     void ponerUsuario(const QString &nombre);                 // lo llama Sesion. Vacío = nadie
     void ponerVuelo(int misionId, const Punto &posicion);     // lo llama Vuelo. 0 = sin vuelo
 
+    // En la lista, «alarmaId» es la alarma de la que habla el evento (0 = ninguna). Se abre con Historicos.alarma().
     // campo: "fecha", "tipo", "severidad" o "mision". valor: el texto elegido en su desplegable.
     Q_INVOKABLE void elegir(const QString &campo, const QString &valor);
     void quitarFiltros();

@@ -1,0 +1,11 @@
+# 2: el piloto vuela 100 s, vuelve a casa y aterriza
+entrar piloto
+despegar 100 Peñaltar
+pulsar mando_casa
+pasar 200
+leer estadoVuelo
+textos
+pulsar botonAsistente
+pasar 1
+pagina
+sql SELECT id,nombre,estado FROM inspecciones

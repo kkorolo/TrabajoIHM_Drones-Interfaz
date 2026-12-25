@@ -1,0 +1,136 @@
+# («Guardar y preparar» y los diálogos de F04 van en r5_60) Doble clic en cada botón de paso del piloto (carpeta dc1, base de ejemplo). Después de cada uno: página y qué se ve
+eco rol
+doble rol_piloto
+pasar 1
+leer textoAcceso
+escribir campoAcceso javier
+eco continuar usuario
+doble continuar
+pasar 1
+textos
+escribir campoAcceso piloto-2026
+eco continuar contraseña
+doble continuar
+pasar 1
+pagina
+captura dc_01_inicio
+eco elegirMision
+doble elegirMision
+pasar 1
+pagina
+captura dc_02
+eco nuevaMision
+doble nuevaMision
+pasar 1
+pagina
+captura dc_03
+escribir campoNombre Doble
+escribir campoFecha 27-12-2026
+eco usarPlantilla y Usar
+doble usarPlantilla
+pasar 1
+captura dc_04
+pulsar ruta_0
+pasar 1
+doble usarRuta
+pasar 1
+rect cancelarDialogo
+leer origenRuta
+leer campoNombre
+eco guardarYPreparar
+pulsar guardarYPreparar
+pasar 1
+pagina
+captura dc_05
+sql SELECT id,nombre FROM misiones
+eco guardar plantilla
+doble guardarPlantilla
+pasar 1
+escribir nombrePlantilla Dos
+pulsar guardarDialogo
+pasar 1
+captura dc_06
+sql SELECT id,nombre FROM rutas WHERE plantilla=1
+eco cargar ruta
+doble cargarRuta
+pasar 1
+captura dc_07
+pulsar cancelarDialogo
+pasar 1
+captura dc_08
+eco descargarMapa
+doble descargarMapa
+pasar 1
+pagina
+captura dc_09
+eco descargar hasta terminar
+doble descargar
+esperar 25
+captura dc_10
+eco volverALaMision
+rect volverALaMision
+doble volverALaMision
+pasar 1
+pagina
+captura dc_11
+eco seguir (prevuelo)
+doble seguir
+pasar 1
+pagina
+captura dc_12
+eco volverAEditar
+doble volverAEditar
+pasar 1
+pagina
+captura dc_13
+doble seguir
+pasar 1
+eco iniciar
+doble iniciarMision
+pasar 1
+pagina
+captura dc_14
+eco confirmarInicio
+doble confirmarInicio
+pasar 1
+pagina
+captura dc_15
+sql SELECT COUNT(*) AS vuelos FROM vuelos
+pasar 30
+eco cámara
+doble camara
+pasar 1
+leer tituloVideo
+eco hover
+doble mando_hover
+pasar 2
+ver
+eco simular
+doble simular
+pasar 1
+captura dc_16
+tecla Esc
+pasar 1
+eco casa
+doble mando_casa
+pasar 2
+ver
+captura dc_17
+eco abortar
+doble botonAsistente
+pasar 2
+ver
+eco casa otra vez hasta tierra
+doble mando_casa
+pasar 150
+ver
+eco terminar
+doble botonAsistente
+pasar 1
+pagina
+captura dc_18
+eco salir
+doble salir
+pasar 1
+pagina
+captura dc_19

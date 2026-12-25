@@ -171,6 +171,7 @@ signals:
     void trayectoriaCambiada();
     void revisado(double segundos);   // Alarmas mira los datos en cada paso
     void terminado();
+    void ordenMandada(const QString &orden);   // una orden del piloto ya ha salido. Las automáticas no avisan
 
 private:
     bool puedeMandar(const QVariantMap &mando);

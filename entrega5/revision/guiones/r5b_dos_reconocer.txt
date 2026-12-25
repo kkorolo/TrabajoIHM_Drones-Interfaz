@@ -1,0 +1,15 @@
+# Dos alarmas altas sin reconocer y doble clic en «Reconocer»: ¿se reconocen las dos sin ver la segunda? (D34)
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_geovalla
+pasar 26
+pulsar simular
+pulsar situacion_gps
+pasar 6
+ver antes
+dosclics reconocer
+pasar 1
+ver despues
+captura 5b_dosrec
+sql SELECT codigo, reconocida_en FROM alarmas WHERE prioridad='ALTA' OR codigo IN ('ALM-04','ALM-06')

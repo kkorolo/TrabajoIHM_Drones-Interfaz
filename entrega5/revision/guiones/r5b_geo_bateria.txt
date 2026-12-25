@@ -1,0 +1,47 @@
+# «Salida de la geovalla» sin reconocer y encima «La batería no alcanza». Tras «Volver a la ruta» el panel debe pedir dónde aterrizar
+entrar piloto
+despegar 60
+pulsar simular
+pulsar situacion_geovalla
+pasar 26
+pulsar simular
+pulsar situacion_noAlcanza
+pasar 6
+ver las_dos
+pulsar reconocer
+pasar 1
+ver r1
+pulsar reconocer
+pasar 1
+ver r2
+captura 5b_gb_1
+nombres
+pulsar Confirmar opción
+pasar 1
+ver confirmar
+pulsar confirmar
+pasar 3
+ver volviendo
+captura 5b_gb_2
+pasar 15
+ver t18
+captura 5b_gb_3
+pasar 20
+ver t38
+captura 5b_gb_4
+textos
+eco destino y confirmar seguidos, sin esperar
+pulsar botonAsistente
+esperar 1
+nombres
+pulsar opcion_P2
+pulsar Confirmar destino
+esperar 1
+ver destino
+pulsar confirmar
+pasar 3
+ver final
+captura 5b_gb_5
+pasar 120
+ver tierra
+sql SELECT accion,resultado FROM eventos WHERE tipo='Orden' ORDER BY id

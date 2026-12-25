@@ -58,6 +58,15 @@ Diseño en Figma → la persona lo aprueba → código QML y C++ → el probador
 | D35 | **Orden en la banda.** Entre dos alarmas de la misma prioridad sin reconocer, va la más nueva. Entre dos altas reconocidas, va antes «Sin enlace» (ALM-03), porque sin enlace no se puede mandar nada. La banda y el panel enseñan siempre la misma. `[Por confirmar]` con el diseño (fallos 3 y 44) |
 | D36 | **Detalles sin marco en el diseño**, hechos así hasta que el diseño diga otra cosa: «Falta: …» va debajo del botón principal (fallo 8). El rótulo DRN-01 lleva fondo blanco como los demás rótulos (fallo 11). Con un vuelo en curso, el prevuelo dice «Hay un vuelo en curso» y deja «Iniciar misión» deshabilitado (fallo 28). `[Por confirmar]` |
 | D37 | **Sin cambiar por ahora:** punto de emergencia fuera de la geovalla (fallo 24), ALM-07 que salta antes de salir de la geovalla (fallo 42, hay que cambiar una regla), aviso de fin de ruta (fallo 45, no está en el diseño) y la batería al quitar una situación (fallo 48). Doble clic en una fila no abre nada (fallo 26, D2). `[Por confirmar]` por el grupo |
+| D38 | **Cámara fija al volver a casa o aterrizar**, también si el dron vuelve solo por perder el enlace. El programa está bien. Se corrige el marco F07-03c en Figma (diseñador, fallo 53, 2026-12-25) |
+| D39 | **El panel enseña siempre la alarma de la banda.** Cada alarma alta guarda su paso y vuelve a él. Al cambiar de alarma se cancela la orden sin confirmar (fallo 56, sigue D35, coordinador, 2026-12-25) |
+| D40 | **D34 vale para todo lo que se pulsa:** mapa, marcas, filas, opciones y teclado, no solo los botones (fallos 60 y 63, coordinador, 2026-12-25) |
+| D41 | **Diálogos de rutas, F14 y F15a vacíos:** textos en la especificación. El QML va por delante de Figma hasta que se dibujen sus marcos (fallos 51 y 59, coordinador, 2026-12-25) |
+| D42 | **Actuar también reconoce.** En las alarmas media y baja, mandar la orden que las resuelve las reconoce a la vez. «Reconocer» queda para quien solo quiere darse por enterado. Las altas siguen con su asistente, y las medias y bajas siguen sin panel (E3) (fallo 68, coordinador, a revisar por Kyrylo) |
+| D43 | **Telemetría con un recuadro por grupo:** vuelo, dron y misión. Vuelve lo de E4 (Gestalt, región común) (Kyrylo, 2026-12-25) |
+| D44 | **Inspecciones es para trabajar. El histórico de revisiones es para abrir informes** (E3, I11) (fallo 71, coordinador, a revisar por Kyrylo) |
+| D45 | **La batería no sube en vuelo.** Al cambiar de situación se queda como está. Solo «Todo normal» la devuelve. Cambia la parte de la batería de D37 (fallo 67, coordinador) |
+| D46 | **«Registrarse» en el acceso:** nombre, usuario, contraseña y rol (E2, 2.1. E3, objeto Usuario). `[Por confirmar]` por el grupo: si cualquiera puede registrarse como inspector |
 
 ### Menú «Simulación» (D8)
 Es una herramienta de la demostración, no un mando del dron. No va junto a los mandos ni usa los colores de alarma. Solo provoca el fallo. La alarma la detecta la lógica normal, igual que en un vuelo real.
@@ -90,9 +99,9 @@ Quién crea qué (E3): el piloto planifica e inicia misiones. La inspectora crea
 ## Desarrollo
 | Parte | Estado |
 |---|---|
-| Lógica y base de datos en C++, con pruebas | Hecha. 114 pruebas de lógica y 29 de interfaz (2026-12-23, Isaac) |
+| Lógica y base de datos en C++, con pruebas | Hecha. 211 pruebas de lógica y 68 de interfaz (2026-12-25, Kyrylo) |
 | Pantallas en QML | Primera versión de todas hecha (2026-12-23) |
-| Prueba de las pantallas contra el diseño | Rondas 1 a 4 hechas, con la prueba completa (2026-12-23). Quedan 10 fallos abiertos de 53, ninguno grave |
+| Prueba de las pantallas contra el diseño | Rondas 1 a 5 hechas (2026-12-25). Abiertos a propósito: 24, 26, 42, 43, 45 y 48 (D37). El 53 es de Figma. Falta la prueba a mano |
 | Conexión con el simulador del profesor | No se hace. Kyrylo dice que no existe (2026-12-23). Se usa el dron de demostración propio |
 
 ## Partes de la interfaz

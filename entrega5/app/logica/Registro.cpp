@@ -7,7 +7,7 @@
 
 Registro::Registro(BaseDatos &db, const QString &carpeta, QObject *parent)
     : QObject(parent), m_db(db), m_carpeta(carpeta),
-      m_lista({"id", "hora", "tipo", "severidad", "posicion", "usuario", "accion", "resultado", "mision", "texto"})
+      m_lista({"id", "hora", "tipo", "severidad", "posicion", "usuario", "accion", "resultado", "mision", "texto", "alarmaId"})
 {
     connect(&m_db, &BaseDatos::cambio, this, &Registro::recargar);
 }
@@ -87,7 +87,13 @@ QStringList Registro::misiones() const
 
 QList<QVariantMap> Registro::consultar(int maximo) const
 {
-    QString sql = "SELECT e.*, COALESCE(m.nombre, '') AS mision FROM eventos e"
+    // El evento no guarda el id de su alarma, pero se sabe cuál es: la última con ese mensaje, en esa misión, que ya
+    // había saltado. No puede haber dos iguales activas a la vez. Así también se abren las alarmas ya guardadas y la
+    // base de datos no cambia (fallo 70).
+    QString sql = "SELECT e.*, COALESCE(m.nombre, '') AS mision,"
+                  " CASE WHEN e.tipo = 'Alarma' THEN COALESCE((SELECT a.id FROM alarmas a JOIN vuelos v ON v.id = a.vuelo_id"
+                  " WHERE a.mensaje = e.accion AND a.hora <= e.hora AND (e.mision_id IS NULL OR v.mision_id = e.mision_id)"
+                  " ORDER BY a.id DESC LIMIT 1), 0) ELSE 0 END AS alarmaId FROM eventos e"
                   " LEFT JOIN misiones m ON m.id = e.mision_id WHERE 1 = 1";
     QVariantList valores;
     // El día se elige en hora local y la base guarda UTC: se convierten los dos límites.

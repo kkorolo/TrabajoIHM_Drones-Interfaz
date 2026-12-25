@@ -8,6 +8,7 @@
 namespace {
 constexpr double METROS_INICIO = 1.7;     // metros por píxel cuando solo hay un punto o ninguno
 constexpr double METROS_CERCA = 0.05, METROS_LEJOS = 20;   // límites del zoom, en metros por píxel
+constexpr double ANCHO_MINIMO = 160;      // px. El dibujo del terreno no se repite más pequeño: serían miles de copias
 constexpr double BORDE_DRON = 80;    // px. [Por confirmar] a esta distancia del borde el mapa sigue al dron
 constexpr double METROS_GRADO = 111320;
 
@@ -120,6 +121,7 @@ void MapaVista::ponerClave(const QVariant &v)
     m_clave = v;
     m_encuadrado = false;
     m_siguiendo = true;
+    emit vistaCambiada();
     contenido();
 }
 
@@ -140,14 +142,18 @@ QVariantMap MapaVista::aTierra(double x, double y) const
 void MapaVista::mover(const Punto &centro, double metros)
 {
     m_centro = {qBound(-85.0, centro.lat, 85.0), qBound(-180.0, centro.lon, 180.0)};
-    m_metros = qBound(METROS_CERCA, metros, METROS_LEJOS);
+    m_metros = qBound(METROS_CERCA, metros, limiteLejos());
     ++m_vista;
     emit vistaCambiada();
     update();
 }
 
+// Un punto a cientos de kilómetros también tiene que caber: el encuadre automático puede pasar del límite del zoom,
+// y se puede volver a alejar hasta él (fallos 54 y 58).
+double MapaVista::limiteLejos() const { return qMax(METROS_LEJOS, m_metrosEncuadre); }
+
 bool MapaVista::puedeAcercar() const { return m_metros > METROS_CERCA; }
-bool MapaVista::puedeAlejar() const { return m_metros < METROS_LEJOS; }
+bool MapaVista::puedeAlejar() const { return m_metros < limiteLejos(); }
 
 void MapaVista::encuadrar()
 {
@@ -159,6 +165,7 @@ void MapaVista::encuadrar()
         puntos.append(m_casa);
     if (puntos.isEmpty()) {
         m_encuadrado = !m_centroInicial.isEmpty();
+        m_metrosEncuadre = METROS_INICIO;
         if (m_encuadrado)
             mover(aPunto(m_centroInicial), METROS_INICIO);
         return;                      // sin nada que enseñar, se hará cuando llegue el contenido
@@ -177,6 +184,7 @@ void MapaVista::encuadrar()
     const double metros = puntos.size() == 1 ? METROS_INICIO : qMax(qMax((este - oeste) * METROS_GRADO * achatar(medio) / qMax(width() - izquierda - derecha, 50.0),
                                     (norte - sur) * METROS_GRADO / qMax(height() - arriba - abajo, 50.0)), 0.3);
     m_encuadrado = true;
+    m_metrosEncuadre = metros;
     mover({medio + (arriba - abajo) / 2 * metros / METROS_GRADO,
            (este + oeste) / 2 + (derecha - izquierda) / 2 * metros / (METROS_GRADO * achatar(medio))}, metros);
     seguirDron();
@@ -188,7 +196,7 @@ void MapaVista::ampliarEn(double factor, double x, double y)
 {
     // El punto que está bajo el ratón no se mueve.
     const Punto fijo = aPunto(aTierra(x, y));
-    const double metros = qBound(METROS_CERCA, m_metros / factor, METROS_LEJOS);
+    const double metros = qBound(METROS_CERCA, m_metros / factor, limiteLejos());
     mover({fijo.lat + (y - height() / 2) * metros / METROS_GRADO,
            fijo.lon - (x - width() / 2) * metros / (METROS_GRADO * achatar(m_centro.lat))}, metros);
     seguirDron();
@@ -260,7 +268,9 @@ void MapaVista::pintarTerreno(QPainter &p, const QRectF &zona, const Punto &cent
     p.setClipRect(zona, Qt::IntersectClip);
     p.fillRect(zona, color(0));
     // Píxel (0, 0) del dibujo del terreno, en píxeles de aquí.
-    const double escala = METROS_TERRENO / metros;
+    double escala = METROS_TERRENO / metros;
+    while (ANCHO * escala < ANCHO_MINIMO)
+        escala *= 2;                 // desde muy lejos es solo un fondo, y así se dibuja rápido
     const double x0 = zona.center().x() + (CASA_TERRENO.lon - centro.lon) * METROS_GRADO * achatar(CASA_TERRENO.lat) / metros
                       - CASA_X * escala;
     const double y0 = zona.center().y() - (CASA_TERRENO.lat - centro.lat) * METROS_GRADO / metros - CASA_Y * escala;
