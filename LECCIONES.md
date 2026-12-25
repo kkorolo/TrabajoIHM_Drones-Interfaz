@@ -61,6 +61,8 @@ Cada agente lee «Para todos» y su lista antes de empezar. El coordinador las a
 - El hueco entre campos se calcula con el error dentro. Así nada se mueve cuando sale (75).
 - Un símbolo del mapa se comprueba también en la vista previa y en el PDF (76).
 - Un texto de error en rojo solo cumple el contraste dentro de una tarjeta blanca, no sobre el fondo gris (91).
+- En Figma los botones se buscan por su texto, no por el nombre de la capa. El simulador, con nombres inventados, no detecta ese error.
+- El plugin enseña el texto del error en «Ver estado». No se pulsa otra orden mientras trabaja, porque la corta.
 - El plugin de Figma se amplía con fases al final y sin cambiar `VERSION`. Así «Continuar» solo añade.
 
 ## 2026-11-27
@@ -238,3 +240,7 @@ Cada agente lee «Para todos» y su lista antes de empezar. El coordinador las a
 - Un botón deshabilitado que dice el motivo ayuda más que uno que no responde (D48, idea de Kyrylo).
 - Para probar a mano se da una lista con pasos numerados, por partes, con lo que tiene que pasar en cada uno. Se abre siempre la última versión y se cierran las antiguas.
 - Las horas prometidas se quedaron cortas. Se cuenta también la prueba y la segunda vuelta de correcciones.
+- Con poco tiempo, a cada agente se le pide solo lo que hace falta para entregar. Lo demás se deja para después.
+- Antes de escribir un documento se pregunta quién lo hace. La memoria y el manual ya los llevaba Alejandra.
+- El guion de una demostración se pasa entero en el programa antes de escribirlo. Así salió el fallo 94 y se cambió el orden.
+- Las instrucciones para una persona dicen también cuándo hay que esperar y qué mensaje significa «terminado».

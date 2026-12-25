@@ -12,7 +12,7 @@ Lista elegida por Kyrylo (2026-12-25). Es la tarea de la próxima sesión: proba
 - Piloto: `javier` / `piloto-2026`. Inspectora: `elena` / `inspectora-2026`. Son usuarios de prueba.
 - Un vuelo dura unos dos minutos. Si termina, se aterriza y se empieza la misión otra vez.
 - «Simular situación» pone los fallos. «Todo normal» los quita.
-- La persona dice el número del paso, qué ha pulsado y qué ha visto, mejor con una captura. El asistente apunta cada fallo en `fallos.md`, desde el 94.
+- La persona dice el número del paso, qué ha pulsado y qué ha visto, mejor con una captura. El asistente apunta cada fallo en `fallos.md`, desde el 95.
 - **Con solo 20 minutos:** pasos 5, 9 y 10, y después la parte 4.
 
 ## 1. Acceso (5 min)

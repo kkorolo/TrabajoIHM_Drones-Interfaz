@@ -81,7 +81,7 @@ Siguiente, por este orden:
 - [ ] **SIGUIENTE SESIÓN:** prueba a mano de Kyrylo con `entrega5/revision/lista_prueba_final.md` (35 pasos, una hora). Apuntar los fallos desde el 94 y corregirlos en la misma sesión.
 - [ ] Fallos 93 (texto del error al exportar el registro, F08) y 94 (alarma de más al volver de la geovalla), leves.
 - [x] Fallos 89 a 92 corregidos, con pruebas automáticas (2026-12-25). Falta el probador y mirar el 90 en una pantalla real. El 88 se deja (D51).
-- [ ] Llevar a Figma los marcos de los fallos 65 a 72 y 73 a 82 y 83 a 91 (de 286 a 324). El conector dio el límite del plan. En Figma de escritorio, plugin «IHM Drones · Entrega 5»: «Ver estado» debe decir «Fases terminadas: 28 de 34». Después «Continuar» seis veces. Incluye 73 a 82. No usar «Empezar de nuevo», borra la página.
+- [x] Marcos de los fallos 65 a 91 en Figma, con el plugin: 34 de 34 fases, sin errores (Kyrylo, 2026-12-25).
 - [x] Registro: cualquiera puede ser inspector y la contraseña tiene 8 caracteres como mínimo (Kyrylo, 2026-12-25, D46).
 - [ ] Decidir en el grupo: aviso cuando una alarma se cierra sola, aviso si un punto de emergencia está muy lejos, texto cuando no hay ruta ni zona para poner un hallazgo, y si se puede firmar un informe sin hallazgos.
 - [ ] Decidir en el grupo (D37): punto de emergencia fuera de la geovalla (24), ALM-07 antes de ALM-06 (42), aviso de fin de ruta (45), batería al quitar una situación (48). Confirmar con el diseño D35 y D36.
@@ -93,7 +93,7 @@ Siguiente, por este orden:
 - [ ] Manual de usuario breve.
 - [x] Guion de la demostración con fallos provocados: `entrega5/IHM_E5_Guion_demostracion.pdf` (2026-12-25). Recorrido entero comprobado con Qt Test. Falta ensayarlo una persona, con sonido.
 - [ ] Apartado «Cambios respecto a entregas anteriores» y declaración de uso de IA.
-- [ ] Etiqueta git `entrega5`.
+- [ ] **Para entregar:** memoria final de Alejandra, con el manual y la declaración de IA. Después, etiqueta git `entrega5` y subida a PoliformaT.
 
 Preguntas para Isaac (Kyrylo se las deja, 2026-12-23):
 - [x] ¿Vale el orden Batería, Enlace, Misión y Modo? Sí (Isaac).

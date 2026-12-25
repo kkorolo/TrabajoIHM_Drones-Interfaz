@@ -1147,6 +1147,12 @@ function solapes() {
 // Se puede repetir: cada cambio mira antes si ya está hecho
 const FRANJA = 36;
 function mueveA(p, n, x, y) { p.appendChild(n); n.x = x; n.y = y; return n; }
+// Los nombres de las capas de la entrega 4 pueden no coincidir con su texto (F07c: el botón «Confirmar destino» conserva su nombre de antes). Se busca por el nombre y, si no, por el texto
+const rotulo = n => { const t = textos(n)[0]; return t ? t.characters.replace(/^✓ /, '').split('\n')[0] : ''; };
+const boton = (p, s) => p ? hijo(p, 'Botón ' + s) || p.children.find(n => n.type === 'INSTANCE' && rotulo(n) === s) : undefined;
+// Un elemento que falla se apunta como aviso y no para la fase
+async function intenta(donde, f) { try { return await f(); } catch (e) { avisos.push(donde + ': ' + motivo(e)); return null; } }
+async function intentaTodo(F, l) { await respiro(cod(F)); for (const f of l) await intenta(cod(F) + ', ' + f.name, () => f(F)); }
 // 65: la leyenda y el nombre de la geovalla, en una franja al pie del mapa
 function franja(F) {
   const m = hijo(F, 'Mapa'); if (!m || hijo(m, 'Franja de leyenda')) return; const c = cod(F), g = m.children.find(n => n.name.startsWith('Geovalla')), plan = /^(F03-N|F04|F05|F12)/.test(c), vuela = /^(F07|F13|F09-V)/.test(c); if (!plan && !vuela) return;
@@ -1175,18 +1181,18 @@ function telemetria(F) {
 // 66: huecos de 76 (hasta cuatro) o de 60 (cinco), con 16 entre ellos
 function hueco(o, i, n) { const h = n > 4 ? 60 : 76, t = textos(o).filter(z => z.name !== 'Marca elegido'), v = textos(o).find(z => z.name === 'Marca elegido'); o.x = 24; o.y = 104 + i * (h + 16); o.resize(440, h); if (t.length > 1) { t[0].y = n > 4 ? 5 : 10; t[1].y = n > 4 ? 32 : 42; } else if (t.length) centrarY(t[0], h); if (v) centrarY(v, h); }
 function noDisponibles(o, quien, porque) { const t = textos(o); o.name = 'No disponibles'; o.fills = []; o.strokes = []; t.forEach(z => { z.x = 0; z.fontSize = 18; z.fontName = { family: 'Inter', style: 'Regular' }; z.fills = [pinta('Texto secundario')]; }); t[0].characters = quien; t[1].characters = porque; }
-function botonesOpciones(p) { for (const b of p.children.filter(n => n.type === 'INSTANCE' && /^Botón (Volver|Confirmar (opción|destino))/.test(n.name))) { b.y = 488; b.resize(b.width, 56); } }
+function botonesOpciones(p) { for (const b of p.children.filter(n => n.type === 'INSTANCE' && /^(Volver|Confirmar (opción|destino))$/.test(rotulo(n)))) { b.y = 488; b.resize(b.width, 56); } }
 function opcionesDe(F) {
-  const p = hijo(F, 'Panel de alarma'), L = p ? p.children.filter(n => n.name.startsWith('Opción ')).sort((a, b) => a.y - b.y) : []; if (!L.length || hijo(p, 'No disponibles') || (L.length < 4 && Math.round(L[0].height) === 76)) return;
-  if (/^F07c/.test(cod(F))) { const i = L.findIndex(o => /^Opción Casa/.test(o.name)), z = L.splice(i, 1)[0]; noDisponibles(z, 'No disponible: Casa', 'La batería no alcanza'); L.push(z); }
-  L.forEach((o, i) => hueco(o, i, L.length)); botonesOpciones(p);
+  const p = hijo(F, 'Panel de alarma'), L = p ? p.children.filter(n => n.name.startsWith('Opción ')).sort((a, b) => a.y - b.y) : []; if (L.length) botonesOpciones(p); if (!L.length || hijo(p, 'No disponibles') || (L.length < 4 && Math.round(L[0].height) === 76)) return;
+  if (/^F07c/.test(cod(F))) { const i = L.findIndex(o => /^Opción Casa/.test(o.name)), z = i < 0 ? null : L.splice(i, 1)[0]; if (z) { noDisponibles(z, 'No disponible: Casa', 'La batería no alcanza'); L.push(z); } else avisos.push('Sin la opción Casa en ' + F.name); }
+  L.forEach((o, i) => hueco(o, i, L.length));
 }
 // l: [título, detalle, tipo]. tipo: '', 'rec', 'mas' (ver los demás), 'no' (texto) o 'gris' (ha dejado de ser viable). k: la elegida, o -1
 function ponOpciones(F, l, k) {
   const p = hijo(F, 'Panel de alarma'); p.children.filter(n => /^(Opción |No disponibles)/.test(n.name)).forEach(borrar); // p es de una copia hecha en esta fase
   l.forEach((q, i) => { const on = i === k, z = q[2] || '', gris = z === 'gris', o = caja(p, 'Opción ' + q[0], 24, 0, 440, 76, gris ? 'Panel' : 'Fondo', gris ? 'Borde' : 'Acento', on ? 5 : 2);
     const a = txt(o, q[0], 16, 0, 22, true, gris ? 'Texto secundario' : z === 'mas' ? 'Acento' : 'Texto'); if (z === 'mas') centrar(a, 440); else txt(o, q[1], 16, 0, 18, z === 'rec', 'Texto secundario'); if (on) txt(o, '✓', 392, 0, 30, true, 'Acento').name = 'Marca elegido'; if (z === 'no') noDisponibles(o, q[0], q[1]); hueco(o, i, l.length); });
-  if (k < 0) { const b = p.children.find(n => /^Botón Confirmar/.test(n.name)); tipo(b, dis, 'Confirmar destino\n(elija uno)'); textos(b)[0].fontSize = 18; } return p;
+  if (k < 0) { const b = boton(p, 'Confirmar destino'); if (b) { tipo(b, dis, 'Confirmar destino\n(elija uno)'); textos(b)[0].fontSize = 18; } else avisos.push('Sin «Confirmar destino» en ' + F.name); } return p;
 }
 function etiquetaMapa(m, junto, s, y) { const w = hijo(m, junto), e = caja(m, 'Etiqueta ' + s, 0, 0, 10, 26, 'Fondo', 'Texto', 1), t = txt(e, s, 6, 2, 18, true); e.resize(t.width + 12, 26); e.x = w.x + 24 - e.width / 2; e.y = w.y + 56; return e; }
 function puntoMapa(F, nom, x, y, s) { const m = hijo(F, 'Mapa'), q = hijo(m, 'P1').clone(); m.insertChild(m.children.indexOf(hijo(m, 'P2')) + 1, q); q.name = nom; q.x = x; q.y = y; const t = textos(q)[0]; t.characters = nom; t.x = 24 - t.width / 2; if (s) etiquetaMapa(m, nom, nom + ': ' + s); }
@@ -1194,7 +1200,7 @@ function puntoMapa(F, nom, x, y, s) { const m = hijo(F, 'Mapa'), q = hijo(m, 'P1
 const PIDE = [['Fuera de la ruta', 'Vuelva a la ruta', 'Pulse «Volver a la ruta»'], ['Batería baja', 'Valore terminar o volver', 'Termine pronto o pulse «Volver a casa»'], ['Viento fuerte', 'Valore volver', 'Valore «Volver a casa»'], ['Altitud máxima superada', 'Descienda', 'Descienda con la emisora']];
 function bandaClara(F) {
   const b = hijo(F, 'Banda de alarmas'); if (!b || /^F13/.test(cod(F))) return; conOcultas(() => { for (const t of textos(b)) for (const q of PIDE) if (t.characters.startsWith(q[0] + ' · ' + q[1] + ' · ')) {
-    t.characters = t.characters.replace(q[1], cod(F) === 'F07-07v' ? 'Volviendo a la ruta' : q[2]); const r = F.children.find(n => n.name === 'Botón Reconocer'); if (!r || q[0].startsWith('Altitud')) continue; const z = textos(r)[0]; P(r, { Texto: 'Reconocer\nopcional' }); r.name = 'Botón Reconocer'; z.fontSize = 18; if (z.setRangeFontSize) { z.setRangeFontSize(0, 9, 20); z.setRangeFontSize(10, 18, 16); } } });
+    t.characters = t.characters.replace(q[1], cod(F) === 'F07-07v' ? 'Volviendo a la ruta' : q[2]); const r = boton(F, 'Reconocer'); if (!r || q[0].startsWith('Altitud')) continue; const z = textos(r)[0]; P(r, { Texto: 'Reconocer\nopcional' }); r.name = 'Botón Reconocer'; z.fontSize = 18; if (z.setRangeFontSize) { z.setRangeFontSize(0, 9, 20); z.setRangeFontSize(10, 18, 16); } } });
 }
 // 70: las filas de alarma se pueden elegir
 function filasAlarma(F) {
@@ -1213,11 +1219,11 @@ function detalleAlarma(F, y0, y) { // la capa oscura no tapa la banda (E3, P08)
 }
 // 71: «Abrir informe»
 function abrirInforme(F, hay) {
-  const r = F.children.find(n => n.name.startsWith('Fila ')), b = r && r.children.find(n => n.name === 'Botón Abrir'); if (!b) return; const h = textos(hijo(F, 'Cabecera')).find(t => t.characters === 'Acciones'); if (h) h.x = 1656;
+  const r = F.children.find(n => n.name.startsWith('Fila ')), b = r && boton(r, 'Abrir'); if (!b) return; const h = textos(hijo(F, 'Cabecera')).find(t => t.characters === 'Acciones'); if (h) h.x = 1656;
   b.name = 'Botón Abrir informe'; b.resize(184, 48); b.x = 1656; if (hay) P(b, { Texto: 'Abrir informe' }); else { tipo(b, dis, 'Abrir informe\n(sin informe)'); textos(b)[0].fontSize = 16; txt(F, 'Esta inspección todavía no tiene informe. Se hace en «Inspecciones».', 32, r.y + 84, 20).name = 'Ayuda'; } return b;
 }
 // 72: registrarse, con la misma tarjeta que la entrada
-function invitar(F) { const t = hijo(F, 'Tarjeta'); if (!t || hijo(t, 'Botón Registrarse')) return; t.resize(760, 472); t.y = 304; caja(t, 'Línea', 48, 336, 664, 1, 'Borde'); txt(t, '¿Todavía no tiene usuario?', 88, 380, 20); bot(sec, t, 432, 360, 240, 64, 'Registrarse'); }
+function invitar(F) { const t = hijo(F, 'Tarjeta'); if (!t || boton(t, 'Registrarse')) return; t.resize(760, 472); t.y = 304; caja(t, 'Línea', 48, 336, 664, 1, 'Borde'); txt(t, '¿Todavía no tiene usuario?', 88, 380, 20); bot(sec, t, 432, 360, 240, 64, 'Registrarse'); }
 async function registro(c, nombre, n, rol, usuario) {
   const F = await clon('F01', c + ' · ' + nombre); F.children.slice().forEach(borrar); const h = n === 1 ? 456 : 624, t = caja(F, 'Tarjeta', 580, (1080 - h) / 2, 760, h, 'Fondo', 'Borde', 2);
   enMedio(txt(t, 'Estación de tierra · Dron de inspección', 0, 40, 28, true), 760); enMedio(txt(t, 'Registrarse · paso ' + n + ' de 3', 0, 84, 20, false, 'Texto secundario'), 760); enMedio(txt(t, n === 1 ? '¿Qué rol va a tener?' : 'Se registra como ' + rol + (usuario ? ': ' + usuario : ''), 0, n === 1 ? 144 : 132, 24, true), 760); return t;
@@ -1238,32 +1244,32 @@ async function pasosRegistro() {
 async function destinosNuevos() {
   const AQ = ['Aterrizar aquí', 'En la vertical del dron'], NO = ['No disponible: Casa', 'La batería no alcanza', 'no'], P2 = ['P2 · llega con 22 %', 'RECOMENDADO · a 0,6 km', 'rec'], P3 = ['P3 · llega con 18 %', 'a 0,8 km'], P1 = ['P1 · llega con 15 %', 'a 0,9 km'], P4 = ['P4 · llega con 9 %', 'a 1,1 km'];
   const copia = async (c, nom) => { const F = await clon('F07c', c + ' · Vuelo · Elegir destino: ' + nom); await limpiar(F); await enlaces(c, [['Volver', 'F07b2'], ['Volver a casa\n(no llega)', ATRAS]].slice(0, 1)); await clic(c, 'Aterrizar ya', 'F07d-A'); return F; }, op = (F, i) => hijo(F, 'Panel de alarma').children.filter(n => n.name.startsWith('Opción '))[i];
-  let F = await copia('F07c-5', 'cinco opciones'); puntoMapa(F, 'P3', 300, 330, '18 %'); ponOpciones(F, [P2, P3, P1, AQ, NO], 0); await clic('F07c-5', 'Confirmar destino', 'F07d');
-  F = await copia('F07c-6', 'seis opciones'); puntoMapa(F, 'P3', 300, 330, '18 %'); puntoMapa(F, 'P4', 520, 200, '9 %'); ponOpciones(F, [P2, P3, ['Ver otros 2 destinos', '', 'mas'], AQ, NO], 0); await clic('F07c-6', 'Confirmar destino', 'F07d');
-  F = await copia('F07c-6b', 'seis opciones, segundo grupo'); puntoMapa(F, 'P3', 300, 330, '18 %'); puntoMapa(F, 'P4', 520, 200, '9 %'); ponOpciones(F, [P1, P4, ['Ver los primeros destinos', '', 'mas'], AQ, NO], -1); await accion(op(F, 2), ir('F07c-6'), 'F07c-6b'); await accion(op(N('F07c-6'), 2), ir('F07c-6b'), 'F07c-6');
-  F = await copia('F07c-G', 'sin GPS, solo aquí'); ponOpciones(F, [['Aterrizar aquí', 'Única opción · en la vertical del dron', 'rec'], ['No disponibles: P1, P2, P3 y Casa', 'Sin GPS', 'no']], 0); { const m = hijo(F, 'Mapa'); m.children.filter(n => /^Etiqueta (P\d|Casa)/.test(n.name)).forEach(borrar); puntoMapa(F, 'P3', 300, 330); } marcar(F, 'Posición GPS', 'Alta'); { const p = ponPNR(F, 'F07-04b'); p.y = 304; } mando(F, 'Volver a casa', dis, 'Volver a casa\n(sin GPS)'); textos(hijo(F, 'Simulación'))[0].characters = 'Simulando: sin GPS'; await clic('F07c-G', 'Confirmar destino', 'F07d-A');
-  F = await copia('F07c-N', 'la elegida deja de ser viable'); ponOpciones(F, [['P2 · no llega', 'No disponible: la batería no alcanza', 'gris'], P1, AQ, NO], -1); { const m = hijo(F, 'Mapa'); m.children.filter(n => /^Etiqueta P2/.test(n.name)).forEach(borrar); etiquetaMapa(m, 'P2', 'P2: no llega'); } await accion(op(F, 1), ir('F07c-P1'), 'F07c-N P1'); await accion(op(F, 2), ir('F07c-A'), 'F07c-N aquí');
-  for (const c of ['F07c-5', 'F07c-6', 'F07c-6b', 'F07c-G', 'F07c-N']) { await conBarra(c, 'F02-A', 'F08-A', 'F09-A'); await accion(hijo(N(c), 'Ver alarmas'), ir('F07-2B'), c + ' ver alarmas'); const k = situacion('F07c'); await accion(hijo(N(c), 'Simulación'), ir('F07-D' + (k || '')), c + ' simulación'); }
+  let F; await intenta('F07c-5', async () => { F = await copia('F07c-5', 'cinco opciones'); puntoMapa(F, 'P3', 300, 330, '18 %'); ponOpciones(F, [P2, P3, P1, AQ, NO], 0); await clic('F07c-5', 'Confirmar destino', 'F07d'); });
+  await intenta('F07c-6', async () => { F = await copia('F07c-6', 'seis opciones'); puntoMapa(F, 'P3', 300, 330, '18 %'); puntoMapa(F, 'P4', 520, 200, '9 %'); ponOpciones(F, [P2, P3, ['Ver otros 2 destinos', '', 'mas'], AQ, NO], 0); await clic('F07c-6', 'Confirmar destino', 'F07d'); });
+  await intenta('F07c-6b', async () => { F = await copia('F07c-6b', 'seis opciones, segundo grupo'); puntoMapa(F, 'P3', 300, 330, '18 %'); puntoMapa(F, 'P4', 520, 200, '9 %'); ponOpciones(F, [P1, P4, ['Ver los primeros destinos', '', 'mas'], AQ, NO], -1); await accion(op(F, 2), ir('F07c-6'), 'F07c-6b'); await accion(op(N('F07c-6'), 2), ir('F07c-6b'), 'F07c-6'); });
+  await intenta('F07c-G', async () => { F = await copia('F07c-G', 'sin GPS, solo aquí'); ponOpciones(F, [['Aterrizar aquí', 'Única opción · en la vertical del dron', 'rec'], ['No disponibles: P1, P2, P3 y Casa', 'Sin GPS', 'no']], 0); { const m = hijo(F, 'Mapa'); m.children.filter(n => /^Etiqueta (P\d|Casa)/.test(n.name)).forEach(borrar); puntoMapa(F, 'P3', 300, 330); } marcar(F, 'Posición GPS', 'Alta'); { const p = ponPNR(F, 'F07-04b'); p.y = 304; } mando(F, 'Volver a casa', dis, 'Volver a casa\n(sin GPS)'); textos(hijo(F, 'Simulación'))[0].characters = 'Simulando: sin GPS'; await clic('F07c-G', 'Confirmar destino', 'F07d-A'); });
+  await intenta('F07c-N', async () => { F = await copia('F07c-N', 'la elegida deja de ser viable'); ponOpciones(F, [['P2 · no llega', 'No disponible: la batería no alcanza', 'gris'], P1, AQ, NO], -1); { const m = hijo(F, 'Mapa'); m.children.filter(n => /^Etiqueta P2/.test(n.name)).forEach(borrar); etiquetaMapa(m, 'P2', 'P2: no llega'); } await accion(op(F, 1), ir('F07c-P1'), 'F07c-N P1'); await accion(op(F, 2), ir('F07c-A'), 'F07c-N aquí'); });
+  for (const c of ['F07c-5', 'F07c-6', 'F07c-6b', 'F07c-G', 'F07c-N']) await intenta(c, async () => { await conBarra(c, 'F02-A', 'F08-A', 'F09-A'); await accion(hijo(N(c), 'Ver alarmas'), ir('F07-2B'), c + ' ver alarmas'); const k = situacion('F07c'); await accion(hijo(N(c), 'Simulación'), ir('F07-D' + (k || '')), c + ' simulación'); });
 }
 async function conBarra(c, ini, reg, his) { const b = barra(N(c)); for (const q of [['Inicio', ini], ['Registro de eventos', reg], ['Histórico de vuelos', his]]) if (pulsables(N(c), q[0]).length) await clic(c, q[0], q[1]); }
 async function cambios() {
-  L = []; for (const F of marcos()) { await respiro(cod(F)); franja(F); telemetria(F); opcionesDe(F); bandaClara(F); if (/^F08/.test(cod(F))) filasAlarma(F); }
+  L = []; for (const F of marcos()) await intentaTodo(F, [franja, telemetria, opcionesDe, bandaClara].concat(/^F08/.test(cod(F)) ? [filasAlarma] : []));
   // «Batería baja» no se puede simular si la batería ya no alcanza
-  for (const c of ['F07-D2', 'F07-D9']) { const f = hijo(hijo(N(c), 'Diálogo de simulación'), 'Situación Batería baja'), t = textos(f), k = hijo(f, 'Sin elegir'); f.fills = [pinta('Panel')]; t[0].fills = [pinta('Texto secundario')]; t[1].characters = 'No disponible: ya no alcanza para volver'; if (k) { k.fills = [pinta('Panel')]; k.strokes = [pinta('Borde')]; } await reaccion(f, []); }
+  for (const c of ['F07-D2', 'F07-D9']) await intenta(c, async () => { const f = hijo(hijo(N(c), 'Diálogo de simulación'), 'Situación Batería baja'), t = textos(f), k = hijo(f, 'Sin elegir'); f.fills = [pinta('Panel')]; t[0].fills = [pinta('Texto secundario')]; t[1].characters = 'No disponible: ya no alcanza para volver'; if (k) { k.fills = [pinta('Panel')]; k.strokes = [pinta('Borde')]; } await reaccion(f, []); });
   // Filas nuevas, debajo de la última
   const fila = s => { cx = 0; cy = Math.max.apply(null, marcos().map(abajo)) + 560; txt(pg, 'E5 · ' + s, 0, cy - 340, 96, true).name = 'E5 rótulo'; const r = pg.children[pg.children.length - 1]; r.setPluginData('e5', '1'); r.setPluginData('fase', String(nFase)); };
-  fila('Registrarse'); for (const c of ['F01', 'F01-A']) invitar(N(c)); await pasosRegistro();
+  fila('Registrarse'); for (const c of ['F01', 'F01-A']) await intenta(c, () => invitar(N(c))); await intenta('Registrarse', pasosRegistro);
   fila('Vuelo: elegir destino con más o menos opciones'); await destinosNuevos();
   fila('Detalle de una alarma e informe');
-  for (const q of [['F08-T', 'F08-S', 'F08-D', 'piloto', 160, 284], ['F08-I', 'F08-IS', 'F08-ID', 'inspectora', 88, 248]]) {
+  for (const q of [['F08-T', 'F08-S', 'F08-D', 'piloto', 160, 284], ['F08-I', 'F08-IS', 'F08-ID', 'inspectora', 88, 248]]) await intenta(q[1], async () => {
     const S = await clon(q[0], q[1] + ' · Registro de eventos · alarma elegida, ' + q[3]); await limpiar(S); const b = eligeAlarma(S), D = await clon(q[1], q[2] + ' · Registro de eventos · detalle de la alarma, ' + q[3]); const c = detalleAlarma(D, q[4], q[5]); await accion(b, ir(q[2]), q[1]); await accion(c, ir(q[1]), q[2]);
     for (const n of marcos().filter(z => cod(z) === q[0] || (q[0] === 'F08-T' && /^F08-A0?$/.test(cod(z))))) { for (const h of [FILA, 'Fila 10:43 Alarma']) { const r = hijo(n, h); if (r) await accion(r, ir(q[1]), cod(n)); } } for (const n of ['F08-S', 'F08-IS'].filter(z => z === q[1])) await clic(n, 'Exportar', q[3] === 'piloto' ? 'F08-X' : 'F08-IX');
     const B = q[3] === 'piloto' ? [['Inicio', 'F02-T'], ['Histórico de vuelos', 'F09']] : [['Inicio', 'F10'], ['Inspecciones', 'F11a'], ['Histórico de revisiones', 'F16']]; await enlaces(q[1], B); await salidas(S, 'F01');
-  }
-  for (const c of ['F16-S', 'F16-CS']) { const b = abrirInforme(N(c), false); if (b) await reaccion(b, []); }
-  const bs = ['F16-ES', 'F16-ECS'].map(c => [c, abrirInforme(N(c), true) || pulsables(N(c), 'Abrir informe')[0]]);
-  { const V = await clon('F16-ES', 'F16-V · Histórico de revisiones · informe en el visor del sistema (representación)'); await limpiar(V); const d = dialogo(V, 760, 280, 'Linea_MT_tramo3.pdf (ejemplo)'); txt(d, 'Se abre con el visor de PDF del sistema. La aplicación no cambia de pantalla. Este recuadro solo existe en Figma.', 32, 92, 20, false, 'Texto', 696); bot(pri, d, 516, 184, 212, 64, 'Cerrar'); await clic('F16-V', 'Cerrar', ATRAS); }
-  { const X = await clon('F16-ES', 'F16-F · Histórico de revisiones · el informe ya no está'); await limpiar(X); const d = dialogo(X, 760, 360, 'No se encuentra el informe'), a = txt(d, 'El archivo no está en /Informes/Linea_MT_tramo3.pdf. Puede que se haya movido o borrado.', 32, 92, 20, false, 'Texto', 696); txt(d, 'Para hacerlo otra vez, vaya a la inspección y pulse «Generar informe».', 32, 92 + a.height + 12, 20, false, 'Texto', 696); bot(sec, d, 32, 264, 212, 64, 'Cerrar'); bot(pri, d, 432, 264, 296, 64, 'Ir a la inspección'); await enlaces('F16-F', [['Cerrar', 'F16-ES'], ['Ir a la inspección', 'F14a']]); }
+  });
+  for (const c of ['F16-S', 'F16-CS']) await intenta(c, async () => { const b = abrirInforme(N(c), false); if (b) await reaccion(b, []); });
+  const bs = []; for (const c of ['F16-ES', 'F16-ECS']) bs.push([c, await intenta(c, () => abrirInforme(N(c), true) || pulsables(N(c), 'Abrir informe')[0])]);
+  await intenta('F16-V', async () => { const V = await clon('F16-ES', 'F16-V · Histórico de revisiones · informe en el visor del sistema (representación)'); await limpiar(V); const d = dialogo(V, 760, 280, 'Linea_MT_tramo3.pdf (ejemplo)'); txt(d, 'Se abre con el visor de PDF del sistema. La aplicación no cambia de pantalla. Este recuadro solo existe en Figma.', 32, 92, 20, false, 'Texto', 696); bot(pri, d, 516, 184, 212, 64, 'Cerrar'); await clic('F16-V', 'Cerrar', ATRAS); });
+  await intenta('F16-F', async () => { const X = await clon('F16-ES', 'F16-F · Histórico de revisiones · el informe ya no está'); await limpiar(X); const d = dialogo(X, 760, 360, 'No se encuentra el informe'), a = txt(d, 'El archivo no está en /Informes/Linea_MT_tramo3.pdf. Puede que se haya movido o borrado.', 32, 92, 20, false, 'Texto', 696); txt(d, 'Para hacerlo otra vez, vaya a la inspección y pulse «Generar informe».', 32, 92 + a.height + 12, 20, false, 'Texto', 696); bot(sec, d, 32, 264, 212, 64, 'Cerrar'); bot(pri, d, 432, 264, 296, 64, 'Ir a la inspección'); await enlaces('F16-F', [['Cerrar', 'F16-ES'], ['Ir a la inspección', 'F14a']]); });
   for (const q of bs) await accion(q[1], ir('F16-V'), q[0]);
   // Inicios para poder ver los estados que en la aplicación dependen de los datos
   const ya = pg.flowStartingPoints.slice(); for (const q of [['Destino · cinco opciones', 'F07c-5'], ['Destino · seis opciones', 'F07c-6'], ['Destino · sin GPS', 'F07c-G'], ['Destino · la elegida deja de ser viable', 'F07c-N'], ['Informe que ya no está', 'F16-F']]) { const id = N(q[1]).id; if (!ya.some(z => z.nodeId === id)) ya.push({ nodeId: id, name: q[0] }); } pg.flowStartingPoints = ya.filter(z => pg.children.some(n => n.id === z.nodeId));
@@ -1287,7 +1293,7 @@ function anilloWaypoint(F) { // el waypoint elegido, con anillo como el hallazgo
 }
 // 74: «Añadir foto» debajo de la foto actual
 function fotoCerca(F) {
-  const w = hijo(F, 'Panel de detalle'), b = w && (hijo(w, 'Botón Añadir foto') || hijo(w, 'Añadir foto')); if (!b || b.y === 286) return;
+  const w = hijo(F, 'Panel de detalle'), b = w && (boton(w, 'Añadir foto') || hijo(w, 'Añadir foto')); if (!b || b.y === 286) return;
   const Y = { 296: 364, 344: 408, 356: 420, 416: 480, 448: 512, 496: 556, 524: 584, 660: 720 }; for (const n of w.children) if (Y[Math.round(n.y)]) n.y = Y[Math.round(n.y)];
   b.y = 286; if (b.name === 'Botón Añadir foto' && b.width < 400) b.resize(358, 56);
   const e = hijo(w, 'Error'); if (e) { e.x = 390; e.y = 286; const t = textos(e)[0]; t.resize(328, t.height); e.resize(358, 56); }
@@ -1307,12 +1313,12 @@ function casa(F) {
   if (q && !hijo(q, 'Casa')) { const r = q.children.find(n => /^Ruta/.test(n.name)); if (r) { const p = [r.x - 20, r.y + r.height + 12]; casaH(q, p, 24, 2, 16); const l = trazo(q, 'Salida de la casa', 'M ' + p[0] + ' ' + p[1] + ' L ' + r.x + ' ' + (r.y + r.height), 'Acento', r.strokeWeight); q.insertChild(q.children.indexOf(r), l); } else avisos.push('Sin ruta en el mapa del informe: ' + cod(F)); }
 }
 async function repaso() {
-  L = []; const S = porNombre('Selector de prioridad'); for (const c of S.children) for (const b of c.children) if (b.type === 'INSTANCE' && (await b.getMainComponentAsync()) === pri) elegir(b);
-  const A = porNombre('Añadir foto'); if (A) for (const c of A.children) { const b = c.children.find(n => n.type === 'INSTANCE'), t = c.children.find(n => n.type === 'TEXT'); b.resize(358, 56); if (t) t.x = 374; }
-  for (const F of marcos()) { await respiro(cod(F)); await elegidos(F); anilloWaypoint(F); fotoCerca(F); aire(F); casa(F); }
+  L = []; const S = porNombre('Selector de prioridad'); if (S) for (const c of S.children) for (const b of c.children) if (b.type === 'INSTANCE' && (await b.getMainComponentAsync()) === pri) elegir(b);
+  await intenta('Añadir foto', () => { const A = porNombre('Añadir foto'); if (A) for (const c of A.children) { const b = c.children.find(n => n.type === 'INSTANCE'), t = c.children.find(n => n.type === 'TEXT'); b.resize(358, 56); if (t) t.x = 374; } });
+  for (const F of marcos()) await intentaTodo(F, [elegidos, anilloWaypoint, fotoCerca, aire, casa]);
   cx = 0; cy = Math.max.apply(null, marcos().map(abajo)) + 560; txt(pg, 'E5 · Nueva inspección: errores', 0, cy - 340, 96, true).name = 'E5 rótulo'; { const r = pg.children[pg.children.length - 1]; r.setPluginData('e5', '1'); r.setPluginData('fase', String(nFase)); }
-  const X = await clon('F12-R', 'F12-X · Planificar inspección · errores'), p = hijo(X, 'Plan'), n = hijo(p, 'Campo Nombre'), f = hijo(p, 'Campo Fecha'); textos(n)[0].characters = LMT; textos(f)[0].characters = '32-13-2026'; error(p, n, 'Ya hay una inspección con ese nombre.'); error(p, f, 'Escriba la fecha como dd-mm-aaaa.');
-  await reaccion(hijo(p, 'Botón Guardar'), []); PROPIOS.add(hijo(p, 'Botón Guardar').id); for (const k of ['Campo Nombre', 'Campo Fecha']) { await accion(hijo(p, k), ir('F12-R'), 'F12-X ' + k); await accion(hijo(hijo(N('F12-R'), 'Plan'), k), ir('F12-X'), 'F12-R ' + k); }
+  await intenta('F12-X', async () => { const X = await clon('F12-R', 'F12-X · Planificar inspección · errores'), p = hijo(X, 'Plan'), n = hijo(p, 'Campo Nombre'), f = hijo(p, 'Campo Fecha'); textos(n)[0].characters = LMT; textos(f)[0].characters = '32-13-2026'; error(p, n, 'Ya hay una inspección con ese nombre.'); error(p, f, 'Escriba la fecha como dd-mm-aaaa.');
+  await reaccion(boton(p, 'Guardar'), []); PROPIOS.add(boton(p, 'Guardar').id); for (const k of ['Campo Nombre', 'Campo Fecha']) { await accion(hijo(p, k), ir('F12-R'), 'F12-X ' + k); await accion(hijo(hijo(N('F12-R'), 'Plan'), k), ir('F12-X'), 'F12-R ' + k); } });
   L.push('Repaso con la Gestalt del 25-12-2026 hecho: fallos 73, 74, 75 y 76');
 }
 
@@ -1323,11 +1329,11 @@ function sinRelleno(F) { // 77: «ACCIÓN» deja de parecer un botón
   a.fills = []; const t = textos(a); t[0].x = t[1].x = 0; t[0].fills = [pinta('Texto secundario')]; t[1].fills = [pinta('Texto')];
 }
 function faltaEn(p, b) { // 79: encima del botón deshabilitado. Si no cabe, acaba donde acaba el botón
-  const t = p && textoDe(p, /^Falta:/), n = p && hijo(p, 'Botón ' + b); if (!t || !n) return; t.fontSize = 18; t.x = t.width > n.width ? n.x + n.width - t.width : n.x; t.y = n.y - 32;
+  const t = p && textoDe(p, /^Falta:/), n = p && boton(p, b); if (!t || !n) return; t.fontSize = 18; t.x = t.width > n.width ? n.x + n.width - t.width : n.x; t.y = n.y - 32;
 }
 function dialogoAcceso(F) { // 78, 79 y 82
   const d = hijo(F, 'Diálogo'); if (!/^F11[bc]$/.test(cod(F)) || d.height === 624) return; d.resize(760, 624); d.y = 228;
-  for (const b of ['Cancelar', 'Siguiente', 'Atrás', 'Confirmar']) { const n = hijo(d, 'Botón ' + b); if (n) n.y = 520; } if (cod(F) === 'F11c') return;
+  for (const b of ['Cancelar', 'Siguiente', 'Atrás', 'Confirmar']) { const n = boton(d, b); if (n) n.y = 520; } if (cod(F) === 'F11c') return;
   [[/^Usuario$/, 92], [/^Rol$/, 224], [/^Caduca el$/, 356]].forEach(q => { const t = textoDe(d, q[0]); t.y = q[1]; t.characters += ' *'; }); textoDe(d, /^Dentro de/).y = 456;
   [['Desplegable Rol', 252], ['Campo Caduca el', 384], ['Campo hora', 384]].forEach(q => { hijo(d, q[0]).y = q[1]; });
 }
@@ -1342,14 +1348,14 @@ function avisoMotivo(F, b, s, lado, ancho, x2) {
   trazo(F, 'Pico del aviso', 'M ' + c[0].join(' ') + ' L ' + c[1].join(' ') + ' L ' + c[2].join(' ') + ' Z', null, 0, 'Barra');
 }
 async function conAviso(base, titulo, buscar, s, lado, ancho, x2) { // copia del marco con el aviso a la vista
-  const F = await clon(base, base + '-Av · ' + titulo + ' · aviso del motivo'), n = buscar(N(base)); if (!n) { avisos.push('Sin botón para el aviso de ' + base); return; }
+  const F = await clon(base, base + '-Av · ' + titulo + ' · aviso del motivo'), n = await intenta(base, () => buscar(N(base))); if (!n) { avisos.push('Sin botón para el aviso de ' + base); return; }
   const o = cajaDe(N(base)), c = cajaDe(n), b = { x: c.x - o.x, y: c.y - o.y, w: c.w, h: c.h }; if (lado === 'pie') { b.x = 1400; b.w = 488; }
   avisoMotivo(F, b, s, lado, ancho, x2); await limpiar(F); for (const q of F.children) PROPIOS.add(q.id); // cualquier pulsación lo quita
   await reaccion(F, [{ trigger: { type: 'ON_CLICK' }, actions: [ir(base)] }, { trigger: { type: 'AFTER_TIMEOUT', timeout: 5 }, actions: [ir(base)] }]); await accion(n, ir(base + '-Av'), base + ' aviso');
 }
 // D49 a D51: textos que el programa ya tiene
 function alDia(F) {
-  const c = cod(F), m = hijo(F, 'Misión activa'), e = m && hijo(m, 'Botón Elegir misión'), nueva = m && hijo(m, 'Botón Nueva misión');
+  const c = cod(F), m = hijo(F, 'Misión activa'), e = m && boton(m, 'Elegir misión'), nueva = m && boton(m, 'Nueva misión');
   if (/^F02-A0?$/.test(c)) for (const b of [e, nueva]) P(b, { Texto: textos(b)[0].characters.split('\n')[0] + '\n(alarma alta)' });
   if (/^F09/.test(c)) for (const f of F.children.filter(n => n.name.startsWith('Fila '))) for (const b of f.children.filter(n => n.type === 'INSTANCE')) { const t = textos(b)[0]; if (/\(dron en vuelo\)/.test(t.characters)) { P(b, { Texto: t.characters.replace('(dron en vuelo)', '(alarma alta)') }); b.name = b.name.replace('(dron en vuelo)', '(alarma alta)'); } }
   if (/^F16/.test(c)) { const t = hijo(F, 'Ayuda'); if (t && /^Pulse una fila/.test(t.characters)) t.characters = 'Pulse una fila para abrir su informe'; }
@@ -1363,40 +1369,40 @@ async function ejemplo(base, c, nombre, inicio) { // marco de ejemplo: una pulsa
 }
 const suyos = F => { for (const q of F.children) PROPIOS.add(q.id); };
 async function ejemplos() {
-  let F = await ejemplo('F04-I', 'F04-I0', 'Preparar misión · inspectora, sin ruta', 'Inspectora · sin ruta'), p = hijo(F, 'Datos de la misión'), m = hijo(F, 'Mapa'); const val = (d, n, s) => { const t = textoDe(d, n), v = textos(d).find(q => q.parent === d && q.x === 312 && Math.abs(q.y - t.y) < 1); v.characters = s; return v; };
+  let F, p, m; const val = (d, n, s) => { const t = textoDe(d, n), v = textos(d).find(q => q.parent === d && q.x === 312 && Math.abs(q.y - t.y) < 1); v.characters = s; return v; };
+  await intenta('F04-I0', async () => { F = await ejemplo('F04-I', 'F04-I0', 'Preparar misión · inspectora, sin ruta', 'Inspectora · sin ruta'); p = hijo(F, 'Datos de la misión'); m = hijo(F, 'Mapa');
   for (const n of m.children.slice()) if (/^(Geovalla|Ruta|WP \d+|P\d)$/.test(n.name)) borrar(n); const l = hijo(m, 'Franja de leyenda'); l.children.slice().forEach(borrar); txt(l, 'Sin geovalla', 16, 7, 18, false, 'Texto secundario');
   for (const q of [[/^Longitud$/, '—'], [/^Duración$/, '—'], [/^Consumo$/, '—'], [/^Geovalla$/, 'Sin dibujar'], [/^Puntos de emergencia$/, 'Falta 1 como mínimo']]) val(p, q[0], q[1]); txt(p, 'Pulse en el mapa para poner el primer waypoint', 24, 140, 18, false);
-  tipo(hijo(p, 'Botón Guardar ruta'), dis); txt(p, 'Falta: ruta', 240, 768, 18, false, 'Texto secundario').name = 'Motivo'; faltaEn(p, 'Guardar ruta'); suyos(F);
+  tipo(boton(p, 'Guardar ruta'), dis); txt(p, 'Falta: ruta', 240, 768, 18, false, 'Texto secundario').name = 'Motivo'; faltaEn(p, 'Guardar ruta'); suyos(F); });
   // 84: cinco puntos de emergencia, en dos líneas. Lo de debajo baja
-  F = await ejemplo('F04-M', 'F04-5', 'Preparar misión · cinco puntos de emergencia', 'Preparar · cinco puntos de emergencia'); p = hijo(F, 'Datos de la misión'); m = hijo(F, 'Mapa'); [['P3', 420, 600], ['P4', 760, 330], ['P5', 300, 160]].forEach(q => { const k = hijo(m, 'P1').clone(); m.insertChild(m.children.indexOf(hijo(m, 'P1')) + 1, k); k.name = q[0]; k.x = q[1]; k.y = q[2]; textos(k)[0].characters = q[0]; });
-  { const v = val(p, /^Puntos de emergencia$/, ''), n = txt(p, 'P2 a 90 m · P4 a 110 m · P3 a 120 m y 2 más'.replace(/(P\d) a (\d+) m/g, '$1\u00a0a\u00a0$2\u00a0m').replace(' y 2 más', '\u00a0y\u00a02\u00a0más'), 312, v.y, 20, true, 'Texto', 272); borrar(v); for (const k of p.children) if (k !== n && k.y > 440 && k.y < 700) k.y += n.height - 24; } suyos(F);
+  await intenta('F04-5', async () => { F = await ejemplo('F04-M', 'F04-5', 'Preparar misión · cinco puntos de emergencia', 'Preparar · cinco puntos de emergencia'); p = hijo(F, 'Datos de la misión'); m = hijo(F, 'Mapa'); [['P3', 420, 600], ['P4', 760, 330], ['P5', 300, 160]].forEach(q => { const k = hijo(m, 'P1').clone(); m.insertChild(m.children.indexOf(hijo(m, 'P1')) + 1, k); k.name = q[0]; k.x = q[1]; k.y = q[2]; textos(k)[0].characters = q[0]; });
+  { const v = val(p, /^Puntos de emergencia$/, ''), n = txt(p, 'P2 a 90 m · P4 a 110 m · P3 a 120 m y 2 más'.replace(/(P\d) a (\d+) m/g, '$1\u00a0a\u00a0$2\u00a0m').replace(' y 2 más', '\u00a0y\u00a02\u00a0más'), 312, v.y, 20, true, 'Texto', 272); borrar(v); for (const k of p.children) if (k !== n && k.y > 440 && k.y < 700) k.y += n.height - 24; } suyos(F); });
   // 85: tres alarmas. Se ven dos y el texto dice que hay otra
-  F = await ejemplo('F07-2B', 'F07-2D', 'Vuelo · Tres alarmas, una más abajo', 'Tres alarmas'); m = hijo(F, 'Alarmas activas'); textoDe(m, /^Alarmas activas/).characters = 'Alarmas activas (3)'; dato(F, 'Altitud', '124 m'); marcar(F, 'Altitud', 'Media');
-  { const a = hijo(m, 'Alarma Alta'), v = hijo(m, 'Alarma Media'), n = v.clone(); m.insertChild(m.children.indexOf(v), n); borrar(a); v.y = 276; n.y = 80; n.name = 'Alarma Media 2'; textos(hijo(n, 'Prioridad'))[0].characters = 'MEDIA · 10:44'; textoDe(n, /^Viento/).characters = 'Altitud máxima superada'; n.resize(456, 180); } txt(m, 'Hay 1 alarma más abajo', 244, 509, 18, true, 'Texto'); suyos(F);
+  await intenta('F07-2D', async () => { F = await ejemplo('F07-2B', 'F07-2D', 'Vuelo · Tres alarmas, una más abajo', 'Tres alarmas'); m = hijo(F, 'Alarmas activas'); textoDe(m, /^Alarmas activas/).characters = 'Alarmas activas (3)'; dato(F, 'Altitud', '124 m'); marcar(F, 'Altitud', 'Media');
+  { const a = hijo(m, 'Alarma Alta'), v = hijo(m, 'Alarma Media'), n = v.clone(); m.insertChild(m.children.indexOf(v), n); borrar(a); v.y = 276; n.y = 80; n.name = 'Alarma Media 2'; textos(hijo(n, 'Prioridad'))[0].characters = 'MEDIA · 10:44'; textoDe(n, /^Viento/).characters = 'Altitud máxima superada'; n.resize(456, 180); } txt(m, 'Hay 1 alarma más abajo', 244, 509, 18, true, 'Texto'); suyos(F); });
   // 89: la lista arrastrada hasta abajo. Queda una sin reconocer por encima
-  F = await ejemplo('F07-2D', 'F07-2E', 'Vuelo · Tres alarmas, una más arriba', 'Tres alarmas, lista arrastrada'); m = hijo(F, 'Alarmas activas'); borrar(hijo(m, 'Alarma Media 2')); { const v = hijo(m, 'Alarma Media'), a = hijo(hijo(N('F07-2B'), 'Alarmas activas'), 'Alarma Alta').clone(); m.insertChild(m.children.indexOf(v) + 1, a); a.x = 16; a.y = 292; v.y = 96; } textoDe(m, /^Hay 1/).characters = 'Hay 1 alarma más arriba'; suyos(F);
+  await intenta('F07-2E', async () => { F = await ejemplo('F07-2D', 'F07-2E', 'Vuelo · Tres alarmas, una más arriba', 'Tres alarmas, lista arrastrada'); m = hijo(F, 'Alarmas activas'); borrar(hijo(m, 'Alarma Media 2')); { const v = hijo(m, 'Alarma Media'), a = hijo(hijo(N('F07-2B'), 'Alarmas activas'), 'Alarma Alta').clone(); m.insertChild(m.children.indexOf(v) + 1, a); a.x = 16; a.y = 292; v.y = 96; } textoDe(m, /^Hay 1/).characters = 'Hay 1 alarma más arriba'; suyos(F); });
   // 64 y 91: lo que no ha salido bien, en un recuadro blanco y sin rojo
   for (const q of [['F06', 'F06-O', 'Comprobación prevuelo · la misión no empieza', 'La misión no empieza', 1280, 808, 'El dron lo lleva otra ventana de la estación. Inicie la misión allí.'], ['F08', 'F08-G', 'Registro de eventos · no se puede exportar', 'Error al exportar el registro', 1280, 176, 'No se puede guardar en esa carpeta. Elija otra.'],
-    ['F09', 'F09-G', 'Histórico de vuelos · la ruta no se puede reutilizar', 'Error al reutilizar una ruta', 640, 176, 'Esa ruta no existe.'], ['F15b', 'F15b-G', 'Informe · carpeta no válida', 'Error de la carpeta del informe', 968, 512, 'No se puede guardar en esa carpeta. Elija otra.']]) {
+    ['F09', 'F09-G', 'Histórico de vuelos · la ruta no se puede reutilizar', 'Error al reutilizar una ruta', 640, 176, 'Esa ruta no existe.'], ['F15b', 'F15b-G', 'Informe · carpeta no válida', 'Error de la carpeta del informe', 968, 512, 'No se puede guardar en esa carpeta. Elija otra.']]) await intenta(q[1], async () => {
     F = await ejemplo(q[0], q[1], q[2], q[3]); m = caja(F, 'Aviso de pantalla', q[4], q[5], 608, 96, 'Fondo', 'Texto', 4); icono(m, 24, 28, false); const t = txt(m, q[6], 88, 24, 20, true, 'Texto', 496); if (t.height < 40) t.y = 36; suyos(F);
-  }
+  });
 }
+const faltas = F => { faltaEn(hijo(F, 'Datos de la misión'), 'Comprobación prevuelo'); faltaEn(hijo(F, 'Plan'), 'Guardar'); };
 async function motivos() {
-  L = []; for (const F of marcos()) {
-    await respiro(cod(F)); alDia(F); sinRelleno(F); dialogoAcceso(F); superada(F); etiquetar(F); faltaEn(hijo(F, 'Datos de la misión'), 'Comprobación prevuelo'); faltaEn(hijo(F, 'Plan'), 'Guardar');
-  }
+  L = []; for (const F of marcos()) await intentaTodo(F, [alDia, sinRelleno, dialogoAcceso, superada, etiquetar, faltas]);
   cx = 0; cy = Math.max.apply(null, marcos().map(abajo)) + 560; { const r = txt(pg, 'E5 · Botones deshabilitados: aviso con el motivo', 0, cy - 340, 96, true); r.name = 'E5 rótulo'; r.setPluginData('e5', '1'); r.setPluginData('fase', String(nFase)); }
-  const en = (caja, nom) => F => F.findOne(n => n.name === caja).children.find(n => n.name.startsWith(nom)), de = nom => F => F.children.find(n => n.name.startsWith(nom));
-  await conAviso('F02-A0', 'Inicio del piloto', en('Misión activa', 'Botón Elegir misión'), 'No se puede elegir otra misión: hay una alarma de prioridad alta', 'arriba', 392);
-  await conAviso('F04', 'Preparar misión', en('Datos de la misión', 'Botón Comprobación prevuelo'), 'Falta: ruta, geovalla, punto de emergencia', 'arriba', 392);
-  await conAviso('F07a', 'Vuelo, cerrar sesión', de('Cerrar sesión no disponible'), 'No se puede cerrar la sesión: hay una misión en curso', 'izquierda', 832);
-  await conAviso('F07-2C', 'Vuelo, mando', de('Mando Salir de hover'), 'Salir de hover: con una alarma alta, la salida se elige en el panel', 'arriba', 832, 1376);
-  await conAviso('F07c-N', 'Vuelo, opción del asistente', en('Panel de alarma', 'Opción P2'), 'P2: la batería no alcanza', 'pie', 488);
-  await conAviso('F11-CS', 'Inspecciones', en('Fila Línea MT tramo 3', 'Botón Dar acceso'), 'No se puede dar acceso: la inspección está completada', 'arriba', 392);
-  const B = await clon('F11b', 'F11b-F · Dar acceso, falta la fecha'), d = hijo(B, 'Diálogo'), k = hijo(d, 'Campo Caduca el'); await limpiar(B); borrar(textos(k)[0]); borrar(textoDe(d, /^Dentro de/)); tipo(hijo(d, 'Botón Siguiente'), dis); txt(d, 'Falta: fecha', 528, 488, 18, false, 'Texto secundario'); faltaEn(d, 'Siguiente');
-  await accion(k, ir('F11b'), 'F11b-F fecha'); await accion(hijo(d, 'Botón Cancelar'), ir('F11-N'), 'F11b-F cancelar'); await accion(hijo(hijo(N('F11b'), 'Diálogo'), 'Campo Caduca el'), ir('F11b-F'), 'F11b fecha');
-  await conAviso('F11b-F', 'Dar acceso', en('Diálogo', 'Botón Siguiente'), 'Falta: fecha', 'arriba', 392);
-  await conAviso('F15a', 'Informe', F => hijo(F, 'Informe con orden').children.find(n => n.name === 'Hallazgo 1').children.find(n => n.type === 'INSTANCE' && textos(n)[0].characters === '▲'), 'Ya es el primero', 'arriba', 392);
+  const en = (caja, nom) => F => { const p = F.findOne(n => n.name === caja); return p.children.find(n => n.name.startsWith(nom)) || (/^Botón /.test(nom) ? boton(p, nom.slice(6)) : undefined); }, de = nom => F => F.children.find(n => n.name.startsWith(nom));
+  await intenta('F02-A0-Av', () => conAviso('F02-A0', 'Inicio del piloto', en('Misión activa', 'Botón Elegir misión'), 'No se puede elegir otra misión: hay una alarma de prioridad alta', 'arriba', 392));
+  await intenta('F04-Av', () => conAviso('F04', 'Preparar misión', en('Datos de la misión', 'Botón Comprobación prevuelo'), 'Falta: ruta, geovalla, punto de emergencia', 'arriba', 392));
+  await intenta('F07a-Av', () => conAviso('F07a', 'Vuelo, cerrar sesión', de('Cerrar sesión no disponible'), 'No se puede cerrar la sesión: hay una misión en curso', 'izquierda', 832));
+  await intenta('F07-2C-Av', () => conAviso('F07-2C', 'Vuelo, mando', de('Mando Salir de hover'), 'Salir de hover: con una alarma alta, la salida se elige en el panel', 'arriba', 832, 1376));
+  await intenta('F07c-N-Av', () => conAviso('F07c-N', 'Vuelo, opción del asistente', en('Panel de alarma', 'Opción P2'), 'P2: la batería no alcanza', 'pie', 488));
+  await intenta('F11-CS-Av', () => conAviso('F11-CS', 'Inspecciones', en('Fila Línea MT tramo 3', 'Botón Dar acceso'), 'No se puede dar acceso: la inspección está completada', 'arriba', 392));
+  await intenta('F11b-F', async () => { const B = await clon('F11b', 'F11b-F · Dar acceso, falta la fecha'), d = hijo(B, 'Diálogo'), k = hijo(d, 'Campo Caduca el'); await limpiar(B); borrar(textos(k)[0]); borrar(textoDe(d, /^Dentro de/)); tipo(boton(d, 'Siguiente'), dis); txt(d, 'Falta: fecha', 528, 488, 18, false, 'Texto secundario'); faltaEn(d, 'Siguiente');
+  await accion(k, ir('F11b'), 'F11b-F fecha'); await accion(boton(d, 'Cancelar'), ir('F11-N'), 'F11b-F cancelar'); await accion(hijo(hijo(N('F11b'), 'Diálogo'), 'Campo Caduca el'), ir('F11b-F'), 'F11b fecha'); });
+  await intenta('F11b-F-Av', () => conAviso('F11b-F', 'Dar acceso', en('Diálogo', 'Botón Siguiente'), 'Falta: fecha', 'arriba', 392));
+  await intenta('F15a-Av', () => conAviso('F15a', 'Informe', F => hijo(F, 'Informe con orden').children.find(n => n.name === 'Hallazgo 1').children.find(n => n.type === 'INSTANCE' && textos(n)[0].characters === '▲'), 'Ya es el primero', 'arriba', 392));
   cx = 0; cy = Math.max.apply(null, marcos().map(abajo)) + 560; { const r = txt(pg, 'E5 · Datos largos, tres alarmas y misión que no empieza', 0, cy - 340, 96, true); r.name = 'E5 rótulo'; r.setPluginData('e5', '1'); r.setPluginData('fase', String(nFase)); }
   await ejemplos(); L.push('Segundo repaso del 25-12-2026 hecho: fallos 64 y 77 a 91, y D49 a D52');
 }
@@ -1406,17 +1412,26 @@ async function motivos() {
 const TROZO = 30000;
 function guarda(p, k, o) { const s = JSON.stringify(o).replace(/[\u0080-\uffff]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')), n = Math.ceil(s.length / TROZO), n0 = Number(p.getPluginData(k + '.n')) || 0; for (let i = 0; i < Math.max(n, n0); i++) p.setPluginData(k + '.' + i, s.slice(i * TROZO, (i + 1) * TROZO)); p.setPluginData(k + '.n', String(n)); }
 function lee(p, k) { const n = Number(p.getPluginData(k + '.n')) || 0; if (!n) return null; let s = ''; for (let i = 0; i < n; i++) s += p.getPluginData(k + '.' + i); try { return JSON.parse(s); } catch (e) { return null; } }
-let L = [], h0 = '', tiempos = [];
+let L = [], h0 = '', tiempos = [], fallos = {}, previos = {}; // fallos: veces que se ha parado cada fase. previos: avisos y errores que había antes de cada una
+const DESDE = 28, FALLO = /^Fase «(.+)» sin terminar/; // desde «cambios del 25-12», una fase que ha fallado se puede repetir
+function repite(e) { // la primera fase que falló y se puede repetir, o -1. Como mucho dos veces, para que «Continuar» siempre llegue al final
+  return e ? FASES.findIndex((f, i) => i >= DESDE && i < e.hecha && ((e.fallos || {})[f[0]] || 1) < 3 && e.errores.some(x => (x.match(FALLO) || [])[1] === f[0])) : -1;
+}
+function rebobina(e, n) { // el estado de antes de esa fase. Se llama después de quitar sus marcos
+  const hay = new Set(marcos().map(cod)), k = e.errores.findIndex(x => (x.match(FALLO) || [])[1] === FASES[n][0]), fs = FASES.slice(n).map(f => '«' + f[0] + '»:'), p = (e.previos || {})[n] || [e.avisos.length, k];
+  e.hecha = n; e.avisos = e.avisos.slice(0, p[0]); e.errores = e.errores.slice(0, Math.min(p[1], k)); // los avisos y errores de después salen otra vez si siguen
+  e.nuevos = e.nuevos.filter(c => hay.has(c)); e.copias = e.copias.filter(q => hay.has(q[0])); e.tiempos = e.tiempos.filter(t => !fs.some(q => t.startsWith(q)));
+}
 function guardaEstado(hecha) {
   DEST.forEach(q => { if (typeof q[1] === 'function') q[1] = q[1](); });
-  guarda(pg, 'estado', { version: VERSION, hecha: hecha, h0: h0, L: L, avisos: avisos, errores: errores, nuevos: nuevos, copias: COPIAS, propios: Array.from(PROPIOS), dest: DEST.map(q => [q[0] ? q[0].id : '', q[1], q[2] ? 1 : 0]), tipos: [pri.id, sec.id, dis.id], tiempos: tiempos });
+  guarda(pg, 'estado', { version: VERSION, hecha: hecha, h0: h0, L: L, avisos: avisos, errores: errores, fallos: fallos, previos: previos, nuevos: nuevos, copias: COPIAS, propios: Array.from(PROPIOS), dest: DEST.map(q => [q[0] ? q[0].id : '', q[1], q[2] ? 1 : 0]), tipos: [pri.id, sec.id, dis.id], tiempos: tiempos });
 }
 const porNombre = n => pg.children.find(q => /^COMPONENT/.test(q.type) && q.name === n);
-async function recupera(e) {
-  h0 = e.h0; L = e.L; tiempos = e.tiempos; avisos.push.apply(avisos, e.avisos); errores.push.apply(errores, e.errores); nuevos.push.apply(nuevos, e.nuevos); COPIAS.push.apply(COPIAS, e.copias); e.propios.forEach(q => PROPIOS.add(q));
+async function recupera(e, repetida) { // repetida: se han quitado marcos a propósito
+  fallos = e.fallos || {}; previos = e.previos || {}; h0 = e.h0; L = e.L; tiempos = e.tiempos; avisos.push.apply(avisos, e.avisos); errores.push.apply(errores, e.errores); nuevos.push.apply(nuevos, e.nuevos); COPIAS.push.apply(COPIAS, e.copias); e.propios.forEach(q => PROPIOS.add(q));
   const t = []; for (const id of e.tipos) t.push(await figma.getNodeByIdAsync(id)); if (t.some(q => !q)) throw new Error('No encuentro los botones de la página. Use «Empezar de nuevo»'); pri = t[0]; sec = t[1]; dis = t[2];
   salir = porNombre('Botón salir'); noSalir = porNombre('Botón salir no disponible'); terreno = porNombre('Terreno'); centrarMapa = porNombre('Botón centrar mapa'); verAlarmas = porNombre('Botón ver alarmas'); botSim = porNombre('Botón simulación');
-  for (const q of e.dest) { const n = q[0] ? await figma.getNodeByIdAsync(q[0]) : null; if (q[0] && !n) errores.push('Se ha perdido un botón al retomar (' + q[0] + ')'); else DEST.push([n, q[1], !!q[2]]); }
+  for (const q of e.dest) { const n = q[0] ? await figma.getNodeByIdAsync(q[0]) : null; if (q[0] && !n) { if (!repetida) errores.push('Se ha perdido un botón al retomar (' + q[0] + ')'); } else DEST.push([n, q[1], !!q[2]]); }
 }
 function limpiaFase(n) { // lo que dejó a medias la fase cortada. Los cambios en marcos de la entrega 4 se pueden repetir
   let c = 0; for (const q of pg.children.slice()) if ((q.getPluginData('e5') === '1' && Number(q.getPluginData('fase')) >= n) || (q.type === 'COMPONENT' && /^(Estado|Prioridad|Orden)=/.test(q.name)) || (q.type === 'COMPONENT_SET' && q.getPluginData('e5') === 'componente' && !q.getPluginData('listo')) || q.name === 'E5 Informe del plugin') { q.remove(); c++; } return c;
@@ -1445,16 +1460,16 @@ const ver = u => u ? '«' + u.fase + '»' + (u.punto ? ', en ' + u.punto : '') +
     const ord = figma.command || 'seguir'; wire = figma.root.children.find(p => p.name === ORIGEN); const vieja = figma.root.children.find(p => p.name === DESTINO); if (vieja) try { vieja.getPluginData('v3'); } catch (x) { await vieja.loadAsync(); }
     const v3 = vieja && vieja.getPluginData('v3') === '1';
     let e = v3 ? lee(vieja, 'estado') : null, u = null; try { u = v3 ? JSON.parse(vieja.getPluginData('ultima') || 'null') : null; } catch (x) { u = null; }
-    if (e && e.version !== VERSION) e = null; const total = FASES.length, cortada = u && !u.cerrada;
-    if (ord === 'estado') { const t = !vieja ? 'No hay página E5' : !v3 ? 'La página E5 es de una versión anterior' : (e ? 'Fases terminadas: ' + e.hecha + ' de ' + total : 'Página a medias, sin ninguna fase terminada') + (cortada ? '. Se cortó en ' + ver(u) : ''); console.log(t + (e ? '\n' + e.tiempos.join('\n') : '')); figma.closePlugin(t.slice(0, 200)); return; }
+    if (e && e.version !== VERSION) e = null; const total = FASES.length, cortada = u && !u.cerrada, otra = repite(e);
+    if (ord === 'estado') { const t = !vieja ? 'No hay página E5' : !v3 ? 'La página E5 es de una versión anterior' : (e ? 'Fases terminadas: ' + e.hecha + ' de ' + total : 'Página a medias, sin ninguna fase terminada') + (cortada ? '. Se cortó en ' + ver(u) : ''); const err = e && e.errores.length ? '. Errores: ' + e.errores.join(' | ') + (otra < 0 ? '' : '. «Continuar» repite esa fase') : ''; console.log(t + err + (e ? '\n' + e.tiempos.join('\n') : '')); figma.closePlugin((t + err).slice(0, 400)); return; }
     if (!e && ord === 'fotos') { figma.closePlugin('Todavía no hay una página de esta versión. Use «Continuar»'); return; }
-    if (e && ord === 'seguir' && e.hecha >= total) { figma.closePlugin('La página ya está terminada. Para rehacerla, use «Empezar de nuevo»'); return; }
+    if (e && ord === 'seguir' && e.hecha >= total && otra < 0) { figma.closePlugin('La página ya está terminada. Para rehacerla, use «Empezar de nuevo»'); return; }
     for (const s of ['Regular', 'Medium', 'Semi Bold', 'Bold']) await figma.loadFontAsync({ family: 'Inter', style: s });
     let n = 0; cabecera = 'E5 · parte 1 de ' + PARTES;
     if (e && ord !== 'nuevo') {
       pg = vieja; await pg.loadAsync(); await figma.setCurrentPageAsync(pg);
       if (ord === 'fotos') { faseAhora = 'fotos'; const c = await ponFotos(); pg.setPluginData('ultima', JSON.stringify({ cerrada: true })); quitaCartel(); figma.commitUndo(); figma.closePlugin('Fotos puestas: ' + c); return; }
-      lejos(); await recupera(e); n = e.hecha; await variables(); nFase = n; const q = limpiaFase(n); if (cortada) { const t = 'La ejecución anterior se cortó en ' + ver(u) + '. Se retoma en «' + FASES[n][0] + '»' + (q ? ' (quitados ' + q + ' nodos a medias)' : ''); tiempos.push(t); console.log(t); }
+      lejos(); let q = 0; if (otra >= 0) { q = limpiaFase(otra); rebobina(e, otra); console.log('Se repite «' + FASES[otra][0] + '»: quitados ' + q + ' nodos'); } await recupera(e, otra >= 0); n = e.hecha; await variables(); nFase = n; q += limpiaFase(n); if (cortada) { const t = 'La ejecución anterior se cortó en ' + ver(u) + '. Se retoma en «' + FASES[n][0] + '»' + (q ? ' (quitados ' + q + ' nodos a medias)' : ''); tiempos.push(t); console.log(t); }
       filaComp = Math.max.apply(null, [0].concat(pg.children.filter(z => z.getPluginData('e5') === 'componente').map(z => z.y + z.height + 80)));
     } else {
       paso = 'versión'; faseAhora = 'copia de la página'; anuncia(); try { await figma.saveVersionHistoryAsync('Antes del plugin de la entrega 5'); } catch (x) { avisos.push('No se ha guardado la versión: ' + motivo(x)); }
@@ -1463,7 +1478,9 @@ const ver = u => u ? '«' + u.fase + '»' + (u.punto ? ', en ' + u.punto : '') +
     const parte = parteDe(n); cabecera = 'E5 · parte ' + parte + ' de ' + PARTES;
     for (; n < total; n++) { // cada fase va aparte: si una falla, se apunta el error y se sigue con las demás
       const f = FASES[n], t = Date.now(); paso = faseAhora = f[0]; nFase = n; punto = ''; figma.skipInvisibleInstanceChildren = n >= OCULTAS_HASTA; anuncia(); console.log('E5 · empieza ' + (n + 1) + '/' + total + ' «' + f[0] + '» · ' + seg() + ' s'); await pausa(200);
-      try { await f[1](); } catch (x) { if (n === 0) throw x; errores.push('Fase «' + f[0] + '» sin terminar: ' + motivo(x)); }
+      previos[n] = [avisos.length, errores.length]; const antes = new Set(avisos), base = avisos.length;
+      try { await f[1](); } catch (x) { if (n === 0) throw x; fallos[f[0]] = (fallos[f[0]] || 0) + 1; errores.push('Fase «' + f[0] + '» sin terminar: ' + motivo(x)); }
+      if (n === otra) { const l = avisos.splice(base).filter(a => !antes.has(a)); avisos.push.apply(avisos, l); }
       tiempos.push('«' + f[0] + '»: ' + Math.round((Date.now() - t) / 1000) + ' s'); guardaEstado(n + 1); figma.commitUndo(); await pausa(300);
       if (f[2]) { n++; break; }
     }
