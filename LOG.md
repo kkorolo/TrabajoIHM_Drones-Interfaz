@@ -274,3 +274,10 @@ Kyrylo preguntó si se habían aplicado las leyes de la Gestalt y el resto de la
 - Pruebas automáticas en Windows: 233 de lógica y 87 de interfaz superadas. Pendiente contrastar la diferencia de recuento con las pruebas de Kyrylo.
 - Asistente: ChatGPT (Alejandra), apoyo en la revisión de la interfaz y documentación de las pruebas.
 - No se ha modificado el código de la aplicación.
+
+## 2026-12-26 · Alejandra Franco Vicente · Documentación y cierre de la entrega 5
+
+- Alejandra Franco Vicente coordinó la entrega y envió al profesor el enlace al repositorio de GitHub.
+- Alejandra elaboró el [manual de usuario](entrega5/IHM_E5_Manual_de_usuario.pdf) y revisó la versión final de la [memoria](entrega5/IHM_E5_Memoria_final.pdf) que redactó inicialmente Luisa.
+- El [commit `49b2b2e`](https://github.com/kkorolo/TrabajoIHM_Drones-Interfaz/commit/49b2b2e8e3062208869a8ac22a3739e35e2069cd) incorporó ambos documentos en PDF y Word. Esta revisión corrige la atribución de la coordinación en los cuatro archivos y actualiza la documentación del repositorio. El código y las fotografías de la [etiqueta `entrega5`](https://github.com/kkorolo/TrabajoIHM_Drones-Interfaz/tree/entrega5) se mantienen.
+- ChatGPT (Codex) ayudó a comparar las versiones, corregir la atribución y preparar la documentación de GitHub.

@@ -58,7 +58,42 @@
 - [ ] Averiguar la versión de Qt del laboratorio (en casa de Kyrylo, 6.12.0). No usar nada más nuevo.
 - [ ] (para E5) Instalar Qt Location y Qt Positioning con MaintenanceTool.
 
-## Entrega 5. Aplicación (30 %) — en curso
+## Entrega 5. Aplicación (30 %) — entregada
+
+**Alejandra Franco Vicente**, coordinadora de la entrega 5.
+
+### Documentación
+
+- [x] Luisa redactó la primera versión de la memoria y Alejandra hizo la revisión final. [Memoria en PDF](entrega5/IHM_E5_Memoria_final.pdf) · [Word](entrega5/IHM_E5_Memoria_final.docx)
+- [x] Alejandra elaboró el manual para los perfiles de piloto e inspectora. [Manual en PDF](entrega5/IHM_E5_Manual_de_usuario.pdf) · [Word](entrega5/IHM_E5_Manual_de_usuario.docx)
+- [x] Los apartados 2, 4.3, 9 y 10 de la memoria documentan los cambios respecto a la entrega 4, el simulador propio, las contribuciones y el uso de IA.
+- [x] Kyrylo preparó el [guion de demostración](entrega5/IHM_E5_Guion_demostracion.pdf) de los cinco fallos simulados en dos vuelos. El recorrido se comprobó con Qt Test.
+
+### Diseño, aplicación y pruebas
+
+- [x] Kyrylo completó las 34 fases de diseño en Figma y desarrolló la lógica en C++ y la interfaz en QML. Los históricos de alarmas y eventos se guardan en SQLite.
+- [x] Isaac revisó las [decisiones de diseño](entrega5/coordinacion.md), corrigió incidencias y comprobó el recorrido completo de la aplicación.
+- [x] Luisa implementó los avisos sonoros y comprobó la salida de audio en Linux mediante una grabación.
+- [x] El equipo realizó seis rondas de revisión. Corrigió los fallos 89 a 92 y añadió pruebas automáticas.
+- [x] Alejandra realizó y repitió las [pruebas en Windows](entrega5/revision/prueba_alejandra.md), tomó capturas del recorrido de 35 pasos y comprobó las dos ventanas, los históricos y las exportaciones.
+- [x] Alejandra verificó visualmente las correcciones 89 y 90 y registró las [observaciones 95 a 100](entrega5/revision/fallos.md).
+
+### Entrega al profesor
+
+- [x] Alejandra Franco Vicente coordinó la entrega y envió al profesor el enlace al repositorio de GitHub.
+- [x] La [etiqueta `entrega5`](https://github.com/kkorolo/TrabajoIHM_Drones-Interfaz/tree/entrega5) identifica la revisión `eecd23c`. El [commit `49b2b2e`](https://github.com/kkorolo/TrabajoIHM_Drones-Interfaz/commit/49b2b2e8e3062208869a8ac22a3739e35e2069cd) incorporó la primera versión de los documentos a `main`.
+
+### Comprobaciones pendientes
+
+- [ ] Revisar visualmente las correcciones 91 y 92 y comprobar las incidencias 93 y 94.
+- [ ] Investigar el sonido en Windows y valorar las demás observaciones de la [prueba final](entrega5/revision/fallos.md).
+- [ ] Contrastar los recuentos de pruebas automáticas y completar las validaciones del apartado 7 de la memoria.
+
+<details>
+<summary>Historial de tareas y decisiones previo a la entrega</summary>
+
+El listado siguiente conserva el estado anterior a la revisión final. Las tareas actualizadas figuran en el resumen de arriba.
+
 Estado y decisiones: `entrega5/coordinacion.md`. Fecha límite: hoy, 2026-12-23, según Kyrylo, que dice que no es importante.
 
 Siguiente, por este orden:
@@ -107,6 +142,8 @@ Hecho:
 - [x] Histórico de alarmas y eventos en SQLite (2026-12-23).
 
 Diseño alternativo en Figma: descartado por Kyrylo (2026-12-25). No se hace.
+
+</details>
 
 ## Defensa (10 %)
 - [ ] Reflexión de 1 página «qué haría distinto».
